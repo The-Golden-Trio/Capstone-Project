@@ -1,19 +1,22 @@
 # Kinh tế và sức khoẻ JobQuest: lương thật, sức có hạn
 
 JobQuest thêm một lớp **đời sống** quanh công việc:
-- **Xu** kiếm bằng việc chơi, theo lương thật của nghề và cấp.
-- **Lịch**: mỗi màn chính là một ngày làm việc; giữa hai màn lịch nhảy vài tuần, và khoảng nghỉ đó là lúc mở cửa hàng, nhiệm vụ phụ, cột mốc.
-- **Cửa hàng sáu nhóm**: vật phẩm buff, vé nhiệm vụ phụ, thân mật và mở khoá nhân vật, cột mốc cuộc sống, hồi sức khoẻ, decor góc làm việc.
-- **Sức khoẻ** 0–100, không phải máu.
-- **Làm thêm giờ (OT)**: lựa chọn đổi lượt lấy sức khoẻ, có lương hay không tuỳ loại công ty.
+- **Xu** kiếm bằng việc chơi, tỉ lệ thẳng với lương thật của nghề và cấp (bản 2).
+- **Lịch** (bản 2.1): **một cấp là một tuần**. Các màn rải vào các ngày làm; mọi buổi tối và các ngày nghỉ là ô rảnh. Lịch chạy liền qua mọi nghề, chỉ hiện ngày và tháng, bắt đầu 9/4; 27 dịp trong năm, Tết ở tuần 42.
+- **Cửa hàng sáu nhóm**: vật phẩm buff, vé nhiệm vụ phụ, thân mật và mở khoá nhân vật, món đời sống, hồi sức khoẻ, decor góc làm việc. Một bảng giá chung cho mọi nghề (bản 2).
+- **Sức khoẻ ba mức** hiện bằng thanh (bản 2), tiêu và hồi theo từng buổi trong ngày như một thanh năng lượng.
+- **Làm thêm giờ (OT)** chỉ ở buổi tối hoặc ngày nghỉ (bản 2); có lương hay không tuỳ loại công ty.
+- **Nhiệm vụ phụ** chiếm trọn một buổi tối hay một ngày nghỉ, tốn sức khoẻ, cho điểm soft skill và tình thân (bản 2).
 - **22 NPC tarot** mở dần bằng việc chơi hoặc bằng xu.
-- **17 cột mốc cuộc sống**, mỗi mốc một cảnh riêng và một buff vĩnh viễn nhỏ.
+- **124 thành tựu**, gộp cả 17 cột mốc cuộc sống và thêm loại Dịp (26 huy hiệu) (bản 2.2, file riêng `Thành tựu JobQuest.md`).
 
-Hai nguyên tắc giữ cho lớp này công bằng:
-- **Tiền mua tốc độ và lựa chọn, không mua trần.** Mọi buff cộng lại không quá +50%, và điểm sau buff không vượt trần của màn.
-- **Lương thật hiện ở mức sống, không ở khả năng qua cấp.** Món ảnh hưởng tiến độ tính giá theo xu của chính nghề đang chơi; món đời sống tính giá theo mặt bằng của band.
+Hai nguyên tắc (bản 2, sửa theo góp ý W45 của cô):
+- **Tiền mua tốc độ, không mua trần.** Người nhiều tiền mua nhiều buff hơn và qua cấp nhanh hơn, như ngoài đời. Không còn trần chung +50%, nhưng điểm sau buff vẫn không vượt trần của màn.
+- **Không ai bị khoá vì nghèo.** Nghề lương thấp qua cấp chậm hơn chứ không kẹt: người kèm đỡ khi chơi lại nhiều lần, một nửa nhiệm vụ phụ không tốn xu, nghỉ ngơi cơ bản miễn phí, tuần ở lại vẫn có đủ lương.
 
-Mô phỏng 4 nghề × 3 mức chơi × 4 kiểu người chơi (300 lượt mỗi tổ hợp) cho thấy không kiểu nào áp đảo, và cày OT là kiểu tệ nhất. Mọi số trong file là số tạm.
+Mô phỏng bản 2.1: 5 nghề × 3 mức chơi × 4 kiểu người chơi, 300 lượt mỗi tổ hợp. Người chơi trung bình đi hết một nghề trong 5–7 tuần; người chơi yếu kiểu cân bằng mất 8–11 tuần và kẹt 0–1% ở mọi nghề. Cày OT tốn sức khoẻ nhất và làm người yếu kẹt 17–28%. Mọi số trong file là số tạm.
+
+> **Đọc bản 2 trước.** Mục "Bản 2 · Sửa theo góp ý W45" ngay dưới đây thay các phần tương ứng của khối 1–8. Mỗi khối cũ có dòng ghi chú chỉ phần nào đã bị thay.
 
 ## Cách đọc file này
 
@@ -30,6 +33,9 @@ File chia **tám khối**. Mỗi khối đi theo thứ tự **Đề xuất** →
 - **3/11/2026:** bản đề xuất đầu.
 - **4/11/2026:** ghép phần Phúc đã chốt ở session walkthrough seed (bốn cơ chế thêm, cửa hàng 6 nhóm, 17 cột mốc, lịch) và chạy mô phỏng cân bằng.
 - **4/11/2026, lượt hai:** Phúc chốt sáu điểm còn mở, bỏ chi cố định, chốt nhánh rẻ (L2) và nhiệm vụ phụ không chấm (N5); mô phỏng chạy lại với các thay đổi đó.
+- **12/11/2026, bản 2.1:** Phúc đổi lịch: một cấp là một tuần, bỏ năm, bắt đầu 9/4; thêm 54 dịp (18/11 lọc còn 27), hồi tưởng dịp tốn gấp đôi sức khoẻ, lương trả theo tuần. Viết lại B2.1, sửa B2.2–B2.5, B2.8; mô phỏng chạy lại.
+- **18/11/2026, bản 2.2:** mô phỏng thêm ngày nghỉ lễ (theo Điều 112), nghỉ bù, nơi làm theo ca có thể đi làm ngày lễ với lương 300%, số màn của tuần theo số ngày làm thực, thưởng Tết tuần 42, và tham số tuần bắt đầu của nghề. Thêm luật vào B2.1, kết quả vào B2.8, hai việc cần chốt V12 và V13 vào B2.11. Đều là đề xuất. Cùng ngày, Phúc duyệt lọc lịch dịp từ 54 còn 27 dịp thân thuộc với người Việt (bỏ nhóm Ngày của nghề, giữ Quốc tế Lao động cho mọi nghề, tách 30/4 và 1/5); ngày nghỉ không đổi nên kết quả mô phỏng giữ nguyên, đã chạy lại để kiểm.
+- **11/11/2026, bản 2:** sửa theo 10 góp ý của cô ở buổi gặp W45, Phúc đã duyệt hướng sửa. Gồm: lịch theo ngày trong tuần, OT chỉ buổi tối và ngày nghỉ, sức khoẻ ba mức tính theo buổi, nhiệm vụ phụ tốn sức khoẻ, giá chung, bỏ trần +50%, lương tỉ lệ thẳng, bảng mốc mở NPC, 100 thành tựu. Mô phỏng viết lại thành bản 2.
 
 Phần đã chốt ghi **(đã chốt)**; phần còn lại là đề xuất. Chưa sửa `docs/project-hub/02-quyet-dinh.md`.
 
@@ -43,14 +49,428 @@ Ghi chú nguồn ở `research/research_notes/Kinh tế và sức khoẻ/`:
 | `suc_khoe_cang_thang_game.md` | Mệt, ốm, căng thẳng trong Persona 3, The Sims 4, Stardew, Darkest Dungeon, Frostpunk, Papers, Please, Spent; mẫu chống phạt (Celeste, Hades) |
 | `kinh_te_game_dong_luc.md` | Nguồn tiền vào và nơi tiêu tiền, nén chênh lệch lương, công bằng, phần thưởng bên ngoài và động lực, cày cuốc |
 | `ot_suc_khoe_xem_truoc_cong_viec.md` | Xem trước công việc thật (RJP), giờ làm dài và sức khoẻ (WHO/ILO), Bộ luật Lao động 2019, lương và giờ làm ở Việt Nam |
-| `luong_quy_xu.csv`, `luong_quy_xu.py` | Lương ước theo cấp và xu mỗi màn cho 1.318 cấp của 221 nghề |
-| `mo_phong_can_bang.py`, `ket_qua_mo_phong.md` | Mô phỏng cân bằng và bảng kết quả đầy đủ (khối 6) |
+| `luong_quy_xu.csv`, `luong_quy_xu.py` | Lương ước theo cấp và xu mỗi màn cho 1.318 cấp của 221 nghề; cột `xu_ban2` (tỉ lệ thẳng) và `cap_dao_tao` thêm ở bản 2 |
+| `lich_cap_man.py`, `lich_cap_man.csv` | Số tháng mỗi cấp ngoài đời và số màn cho 1.318 cấp. Bản 2.1 chỉ dùng cột tháng cho dòng "ngoài đời lên cấp này mất bao lâu"; cột tuần giữa hai màn là của bản 2, đã bỏ |
+| `lich_dip.py`, `lich_dip.csv` | Bản 2.2: 27 dịp của năm chơi đầu (ngày, thứ, tuần, ngày nghỉ lễ, nhiệm vụ phụ gợi ý, huy hiệu); tự tính âm lịch |
+| `mo_phong_can_bang.py`, `ket_qua_mo_phong.md` | Mô phỏng cân bằng bản 2.2 (một cấp một tuần, thêm ngày nghỉ lễ và thưởng Tết; tắt lễ thì ra đúng bản 2.1) và bảng kết quả đầy đủ, so bốn cấu hình và so có lễ, không lễ |
 
 Mức kiểm chứng ghi cạnh nguồn như ở `Hồ sơ JobQuest cơ chế game.md`: **toàn văn**, **tóm tắt**, **thứ cấp**, **trang chính thức**, **wiki người hâm mộ**, **chưa xác nhận**.
 - Phần lớn số liệu game lấy từ wiki người hâm mộ và hướng dẫn của người chơi. Nhiều wiki chặn công cụ đọc trang, nên một số số chỉ thấy qua trích đoạn tìm kiếm. Giá trong game là để so tỉ lệ, không trích như sự thật.
 - Bộ luật Lao động đọc trên bản ký đăng ở cổng Chính phủ. Phần pháp lý là đọc văn bản, không phải tư vấn pháp lý.
 
+## Bản 2 · Sửa theo góp ý W45 (11/11/2026)
+
+### B2.0 · Góp ý và chỗ sửa
+
+| # | Góp ý của cô | Sửa thế nào | Mục |
+|---|---|---|---|
+| 1 | OT chỉ vào chiều tối hoặc cuối tuần, không tính buổi trưa | Một cấp là một tuần có buổi tối và ngày nghỉ (bản 2.1). "Ở lại làm nốt" chỉ có ở màn kết thúc lúc tan ca. OT do công ty yêu cầu chiếm buổi tối hoặc một ngày nghỉ | B2.1, B2.3 |
+| 2 | Buff và vật phẩm khác giá giữa các nghề, khác band; xem lại u và X | Bỏ hai thước u và X. **Một bảng giá xu chung** cho mọi nghề, mọi cấp | B2.4 |
+| 3 | Nhiệm vụ phụ cũng mất máu; mặc định hết một màn; có nhà hay tương tác thì mở cảnh tương ứng | Nhiệm vụ phụ là một màn phụ trọn vẹn, chiếm một buổi tối hay một ngày nghỉ, tốn sức khoẻ. Đổi lại, nó cho **điểm soft skill và tình thân**. Có nhà, xe, thú cưng hay NPC thân thì mở thêm cảnh | B2.5 |
+| 4 | Mỗi màn, mỗi cấp qua mấy ngày hay tuần; nhiệm vụ phụ xếp vào cấp theo quy luật nào | Bản 2.1: **một cấp là một tuần**, mỗi màn là một ngày làm; lịch chạy liền, chỉ hiện ngày tháng. Dòng "ngoài đời lên cấp này mất bao lâu" lấy từ số năm thật (trung vị 24 tháng). Có luật xếp nhiệm vụ phụ vào 8–9 ô rảnh mỗi tuần | B2.1, B2.5 |
+| 5 | Nhắc lại các mốc mở NPC: mở thế nào, để làm gì | Ba bảng: mức thân, đường mở lá, 22 lá | B2.6 |
+| 6 | Máu là mana, chia cho hợp với thời gian trong ngày | Sức khoẻ là thanh năng lượng: ngày làm tiêu, tối và ngày nghỉ tiêu hay hồi tuỳ việc, ngủ hồi. Mỗi lối chơi hao khác nhau | B2.2 |
+| 7 | Bỏ giới hạn 50% khi dùng xu cho buff; nhiều tiền thì buff nhanh hơn | Bỏ trần chung và bỏ luật một ô. Mỗi nhóm soft skill dùng được một vật phẩm mỗi màn. Vẫn giữ luật điểm không vượt trần màn | B2.4 |
+| 8 | Sức khoẻ ba mức, UI hiện thanh, ghi rõ mỗi mức cộng trừ bao nhiêu | Khoẻ, Mệt, Kiệt sức. Bảng tác động của từng mức và lượng cộng trừ của từng việc | B2.2 |
+| 9 | Lương phải như thực tế dù chênh lớn | Xu tỉ lệ thẳng với lương, sàn 30, không trần. Phản biện của nhóm "nghề lương cao đòi học vấn trước" xử lý bằng **cấp đào tạo lương thấp**, không bằng chi phí học (người mới vào game chưa có xu) | B2.4 |
+| 10 | Các cột mốc chuyển thành thành tựu | 17 cột mốc gộp vào 124 thành tựu, loại Đời sống (15) và Dịp (mốc Tết) | B2.7, `Thành tựu JobQuest.md` |
+
+### B2.1 · Lịch: một cấp là một tuần
+
+> **Bản 2.1 (12/11).** Thay bản 11/11 ("mỗi màn một tuần chơi, giữa hai màn tua theo số năm thật của cấp"). Phúc chốt: bỏ năm, chỉ quan tâm ngày và tháng; một cấp là một tuần; ai muốn xem dịp đặc biệt thì chơi tiếp nghề khác, nên phải đổi cấp và đổi nghề nhiều mới đi hết một năm.
+
+**Luật lịch.**
+1. **Một cấp là một tuần lịch**, thứ Hai đến Chủ nhật. Các màn chính của cấp rải vào các ngày làm trong tuần. Ngày làm không có màn hiện một dòng (*"Thứ Tư làm như thường"*) và vẫn hao sức khoẻ như một ngày làm.
+2. **Số màn tối đa bằng số ngày làm của nơi làm** (5 hay 6). Cấp có nhiều keyword hơn thì một màn nâng hai keyword; tổng quỹ điểm của cấp không đổi. Hiện 65 cấp có 6 màn (49 nghề, phần lớn làm ca hoặc làm 6 ngày); ở nơi làm nghỉ cả thứ Bảy và Chủ nhật, các cấp này gộp còn 5 màn. Đây là sửa nhỏ của D-119 (số màn = số keyword đầu ra + 1).
+3. **Chưa đủ điểm lên cấp thì tuần sau vẫn ở cấp đó**, lịch vẫn chạy, có ô rảnh và lương như thường; mỗi ngày làm chơi lại một màn. Một cấp vì vậy dài **ít nhất một tuần**, người yếu ở lâu hơn.
+   - Chơi lại ngay màn vừa xong (thử lại) không chạy lịch.
+   - Chơi lại một cấp đã qua là **hồi tưởng**: không chạy lịch, không có ô rảnh, trừ hồi tưởng dịp (B2.5).
+4. **Lịch chạy liền qua mọi nghề.** Nhảy nghề thì vào thứ Hai kế tiếp. Một nghề trung vị có 6 cấp, tức khoảng 6 tuần; người chơi yếu thêm 3–4 tuần ở lại (B2.8). Muốn đi hết 52 tuần, người chơi cần khoảng 9 nghề.
+5. **UI chỉ hiện ngày và tháng**, không hiện năm, không hiện tuổi.
+   - Ngày bắt đầu: người chơi đến nơi ở mới thứ Bảy 9/4, đi làm từ thứ Hai 11/4 (cùng ngày bắt đầu lịch của Persona 5). Tết rơi vào tuần 42, nên người chơi phải ở lại lâu mới tới Tết.
+   - Code dùng **năm ẩn** 2016–2017 (năm 2016 có 9/4 là thứ Bảy) để biết thứ trong tuần và ngày âm. Hết 52 tuần thì sang năm chơi thứ hai, dùng lịch 2017–2018, cứ thế.
+6. **Vẫn nói thật về nghề.** Màn lên cấp có một dòng: *"Ngoài đời, lên cấp này thường mất khoảng 2 năm"*, lấy từ cột `thang` của `lich_cap_man.csv` (trung vị 24 tháng, từ 6 tới 108 tháng). Game chạy nhanh, nhưng không để người chơi nghĩ một tuần là lên chức.
+
+**Một tuần trong game.** Mỗi ngày ba buổi: ban ngày, tối, đêm. Đêm là ngủ, code tự tính. **Ô rảnh** là buổi người chơi không đi làm và tự chọn làm gì: nghỉ, nhiệm vụ phụ, OT, việc của món đời sống. Tính như một tuần ngoài đời:
+
+| `weekend` của nơi làm | Số loại hình | Ngày làm | Ô rảnh mỗi tuần |
+|---|---|---|---|
+| `nghi` | 13 | T2–T6 | 7 buổi tối + ban ngày T7, CN = **9** |
+| `sang_thu_7` | 16 | T2–T6, sáng T7 | 7 buổi tối + chiều T7 + ban ngày CN = **9** |
+| `xoay_ca_ca_tuan` | 39 | 5 ca | 7 buổi sau ca + ban ngày 2 ngày nghỉ bù = **9** |
+| `thu_7`, `theo_lich`, `theo_viec` | 42 | 6 ngày | 7 buổi tối + ban ngày 1 ngày nghỉ = **8** |
+
+Nhiệm vụ phụ và OT chỉ rơi vào ô rảnh, không rơi vào giờ làm. Có nút **"Nghỉ tới hết tuần"** để bỏ qua các ô không dùng.
+
+**Ba tầng thời gian trên UI:**
+
+| Tầng | Hiện gì | Lúc nào |
+|---|---|---|
+| Đồng hồ trong màn | Giờ:phút theo điểm thời gian (D-127) | Trong màn chính và màn phụ |
+| Dải tuần | 7 ô T2–CN: ô làm tô đậm, ô tối và ô nghỉ để chọn, ô đã dùng có icon; dòng dịp sắp tới (*"Thứ Năm này sinh nhật Lan"*, *"Còn 3 tuần nữa tới Trung thu"*) | Đầu tuần và giữa hai màn |
+| Dòng cấp | `Cấp 2 · Điều dưỡng hạng III · tuần 1` và `Thứ Sáu 15/4` | Luôn hiện ở góc |
+
+**Lịch dịp** (`lich_dip.py`, `lich_dip.csv`): **27 dịp** trong năm chơi đầu, năm nhóm. Bản 18/11 lọc từ 54 dịp: chỉ giữ dịp mà phần đông người Việt đều biết; bỏ 20 ngày của nghề (giữ Quốc tế Lao động cho mọi nghề), Tết Hàn thực, Ngày Gia đình, Halloween, mùa sale 11/11, Giờ Trái Đất, Cá tháng Tư, mùa hè, mùa nồm. Ngày âm tính bằng thuật toán âm lịch Việt Nam của Hồ Ngọc Đức (múi giờ +7), đã kiểm khớp với ngày Tết 2016, 2017, 2024, 2025 và Trung thu 2016. "Cần khoảng" là số nghề phải đi qua để tới tuần đó, với 6 cấp một nghề.
+
+| Nhóm | Số dịp | Dịp |
+|---|---|---|
+| Lễ có ngày nghỉ (Điều 112 BLLĐ 2019) | 6 | Giỗ Tổ, Giải phóng miền Nam 30/4, Quốc tế Lao động 1/5, Quốc khánh 2/9, Tết Dương lịch, Tết Nguyên đán |
+| Lễ theo âm lịch | 7 | Phật đản, Đoan Ngọ, Vu Lan, Trung thu, ông Công ông Táo, tất niên, Rằm tháng Giêng |
+| Kỷ niệm, ngày xã hội | 8 | 1/6, mùa thi THPT, khai giảng, 20/10, 20/11, Giáng sinh, Valentine, 8/3 |
+| Mùa | 3 | Tháng cô hồn, mùa mưa bão miền Trung, mùa cưới |
+| Cá nhân | 3 | Ngày đầu đi làm, sinh nhật người chơi (theo ngày sinh đã khai cho chòm sao, D-113), sinh nhật NPC |
+
+| Tuần | Ngày | Dịp | Cần khoảng |
+|---|---|---|---|
+| 1 | T7 16/4 | Giỗ Tổ Hùng Vương | 1 nghề |
+| 3 | T7 30/4, CN 1/5 | Giải phóng miền Nam, Quốc tế Lao động | 1 nghề |
+| 6 | T7 21/5 | Phật đản | 1 nghề |
+| 8–9 | 1/6, 9/6 | Quốc tế Thiếu nhi, Đoan Ngọ | 2 nghề |
+| 12 | 27/6 | Mùa thi THPT | 2 nghề |
+| 19 | T4 17/8 | Vu Lan | 4 nghề |
+| 21–23 | 2/9, 5/9, 15/9 | Quốc khánh, khai giảng, Trung thu | 4 nghề |
+| 25–32 | 1/10 → 20/11 | Mùa bão, mùa cưới, 20/10, 20/11 | 5–6 nghề |
+| 37–38 | 24/12, 1/1 | Giáng sinh, Tết Dương lịch | 7 nghề |
+| 41–42 | 20/1, 21/1, 28/1 | Ông Táo, tất niên, **Tết Nguyên đán** | 7 nghề |
+| 44–48 | 11/2 → 8/3 | Rằm tháng Giêng, Valentine, 8/3 | 8 nghề |
+
+**Luật dịp:**
+- **Kỳ nghỉ lễ** thành ô rảnh thêm của tuần đó. Nơi làm nghỉ lễ thì màn rơi vào ngày làm trước kỳ nghỉ (tất niên, chạy việc trước Tết). Nơi làm theo ca hay theo lịch (y tế, nhà hàng, vận tải) có thể có màn đúng ngày lễ; công ty trả lương thì ít nhất 300% (Điều 98). Lễ trùng ngày nghỉ hằng tuần thì nghỉ bù vào ngày làm kế tiếp (Điều 111).
+  - **Lễ rơi vào ngày làm (đề xuất, mô phỏng 18/11):** ngày đó thành ngày nghỉ, ban ngày là ô rảnh như ngày nghỉ hằng tuần. Lễ rơi vào ngày nghỉ hằng tuần thì nghỉ bù vào ngày làm kế tiếp, có thể sang tuần sau; ví dụ 30/4 và 1/5 là T7 và CN, nơi làm 5 ngày nghỉ bù T2 và T3 của tuần 4, còn Tết Nguyên đán kéo từ T6 27/1 tới T3 31/1, nên nơi làm 5 ngày nghỉ T2, T3 (lễ) và T4, T5 (bù) của tuần 43, chỉ còn thứ Sáu đi làm. Kỳ nghỉ Tết tính từ một ngày trước mùng 1 (Điều 112).
+  - **Nơi làm theo ca hoặc theo lịch (đề xuất, số tạm):** mỗi ngày lễ rơi vào ngày làm có xác suất 0,5 vẫn đi làm; khi đó không nghỉ, không nghỉ bù, và được thêm 200% lương ngày (tổng 300%, Điều 98). Lễ rơi vào ngày nghỉ hằng tuần của nơi làm 5 ngày thì chỉ nghỉ bù.
+  - **Số màn của tuần theo số ngày làm thực (đề xuất):** số màn = min(số màn của cấp, số ngày làm thực trong tuần); dư thì gộp keyword như luật 2 (quỹ điểm không đổi). Ngày lễ trả nguyên lương nên lương tuần vẫn là xu × m. Áp cho cả tuần đầu của cấp lẫn tuần ở lại; màn chơi lại giữ cách gộp của tuần đầu, mỗi ngày làm chơi lại một màn. Tuần không có ngày làm thì chỉ có ô rảnh, vẫn đủ lương, cấp dời sang tuần sau (trường hợp này chưa gặp ở 5 nghề mô phỏng).
+- **Mùa** kéo dài nhiều tuần, đổi lời mời và đổi giá. Ví dụ tháng cô hồn thì NPC kiêng chuyển nhà, mua xe; mùa cưới thì NPC mời cưới.
+- **Sinh nhật** đến thì đến, vì lịch chạy liền. Dải tuần báo trước một tuần.
+- **Dịp đã qua mà chưa làm** thì lấy lại bằng hồi tưởng, tốn gấp đôi sức khoẻ (B2.5). Thành tựu của dịp ở `Thành tựu JobQuest.md` loại Dịp.
+
+**Chỗ căng.** Người chơi chỉ 1–2 nghề thấy được 6–12 tuần, tức tháng 4 tới tháng 6: Giỗ Tổ, 30/4, 1/5, Phật đản, 1/6, Đoan Ngọ, mùa thi. Phần lớn dịp lớn là phần thưởng cho người đi xa, đúng ý "giữ chân lâu". Bản ĐATN viết trước nội dung dịp tháng 4–6, các tháng sau viết dần.
+
+### B2.2 · Sức khoẻ: ba mức, tiêu theo buổi
+
+**Thang** 0–100, số chỉ nằm trong code. UI hiện **một thanh ba đoạn màu** và tên mức. Trước mỗi lựa chọn có tốn sức (OT, nhiệm vụ phụ), thanh hiện **phần mờ** đúng bằng lượng sẽ mất, để người chơi thấy giá trước khi chọn.
+
+| Mức | Khoảng (nội bộ) | Màu | Trong màn chính | Buổi tối và ngày nghỉ | Lời dẫn |
+|---|---|---|---|---|---|
+| **Khoẻ** | 70–100 | Xanh | Ngân sách điểm thời gian **+10%** | Có mọi lời mời | Bình thường |
+| **Mệt** | 35–69 | Vàng | Ngân sách **−10%** | Có mọi lời mời; NPC đã thân hỏi han (cảnh ngắn, tăng tình thân) | Giọng mệt |
+| **Kiệt sức** | 0–34 | Đỏ | Ngân sách **−25%**; không có lời mời OT | Chỉ nghỉ, hoặc nhiệm vụ phụ hồi phục của Sức Mạnh, Tiết Độ; game đề nghị nghỉ phép | Giọng kiệt sức |
+
+Lint seed đòi ngân sách bằng đường ngắn nhất cộng ít nhất 30% dư (Luật dẫn truyện A1). Vì vậy người Mệt vẫn đi hết đường ngắn nhất. Người Kiệt sức đi chậm thì có thể không kịp, và mục chưa kịp làm không bị trừ điểm (móc 4).
+
+**Cộng trừ theo buổi** (số tạm, đã qua mô phỏng bản 2.1; ngủ hồi nhiều hơn bản 2 vì nay ngủ sau mỗi ngày và không còn tua):
+
+| Việc | Sức khoẻ | Ghi chú |
+|---|---|---|
+| Một ngày làm việc | −(6 + lịch ca + rủi ro thể chất + tiếp xúc khách) | Lịch ca xoay, trực, theo chuyến, khung đêm +3; rủi ro vừa +3, cao +6; khách vừa +1, cao +3. Dải −6 tới −18. Back-end ở công ty product −6; lao động trồng trọt ở nông hộ −9; phục vụ nhà hàng chuỗi −15; điều dưỡng bệnh viện công −15 |
+| Ngày làm không có màn | Như một ngày làm việc | Hiện một dòng *"Thứ Tư làm như thường"* |
+| OT buổi tối, lần 1 | −10 | Quỹ dự phòng 6 tháng: ×0,8 |
+| OT buổi tối, lần 2 | −14 | Lần sau mệt hơn lần trước |
+| OT một ngày nghỉ | −16 | Lương 200% ngày nghỉ hằng tuần (Điều 98) |
+| Nhiệm vụ phụ buổi tối | −4 | Karaoke, xem phim, ăn tối |
+| Nhiệm vụ phụ cả ngày | −6 | Đi chơi xa, phượt (−10), lớp nấu ăn |
+| Nhiệm vụ phụ nhẹ | −2 | Cà phê, đi bộ |
+| Việc tốn suất của món đời sống | −2 | Tập chạy, CLB, làm portfolio |
+| Nghỉ ở nhà một ngày nghỉ | +12 | |
+| Ngủ sau buổi tối nghỉ | +14 | Bản 2: +10 |
+| Ngủ sau buổi tối có nhiệm vụ phụ | +10 | Ngủ muộn. Bản 2: +6 |
+| Ngủ sau buổi tối OT | +6 | Ngủ ít. Bản 2: +4 |
+| OT ở 3 tuần liền | Ban ngày của ngày nghỉ chỉ hồi một nửa | Gỡ như cũ: khám, nghỉ phép, hoặc một tuần không OT. Bản 2: tua chỉ còn +7. Bản 2.1 bỏ hẳn khoản +15 khi tua |
+| Đồ hồi, căn hộ, gym, khám, nghỉ phép | Như khối 2 nhóm 5 | Căn hộ +5 mỗi sáng thứ Hai; gym +5 mỗi sáng thứ Hai trong 4 tuần. Đồ hồi mua tối Chủ nhật sau khi nhận lương. Bản 2.1 bỏ luật "vào cấp mới nâng lên ít nhất 70", vì nay cấp đổi mỗi tuần |
+| Nghỉ một buổi khi Kiệt sức | +35 | Như cũ; Tiết Độ thân thì +45 |
+
+**Một tuần điển hình** (bản 2.1, chưa tính trần 100):
+
+| Nghề, lối chơi | Một ngày làm, tối nghỉ | Cả tuần | Đọc |
+|---|---|---|---|
+| Back-end ở công ty product (−6 một ngày, nghỉ T7, CN), 2 tối và 1 ngày nghỉ có nhiệm vụ phụ | −6 rồi ngủ +14: **+8** | khoảng +58, chạm trần | Luôn Khoẻ; dư sức cho nhiệm vụ phụ |
+| Điều dưỡng bệnh viện tư (−15, làm cả thứ Bảy), 1 tối có nhiệm vụ phụ | −15 rồi ngủ +14: **−1** | 5 ngày −1, 1 ngày −9, Chủ nhật nghỉ +12 rồi ngủ +14: **+12** | Giữ mức, cuối tuần sát vạch Mệt |
+| Điều dưỡng bệnh viện tư, OT hai tối | Ngày OT: −15, −10 rồi ngủ +6 = −19; lần 2: −23 | 4 ngày −1, hai ngày OT, Chủ nhật +26: **−20** | Tuần sau Mệt từ giữa tuần; OT 3 tuần liền thì ngày nghỉ chỉ hồi một nửa |
+
+Nghề nặng vì vậy còn ít sức cho buổi tối hơn nghề nhẹ: điều dưỡng làm một nhiệm vụ phụ buổi tối là tối đó gần như không hồi. Đó là cái giá của nghề, đúng góp ý "máu đo ra mana".
+
+**Đo theo lối chơi** (mô phỏng bản 2.1, người chơi trung bình): kiểu cày OT bắt đầu màn ở mức Mệt 36–61% số màn ở nghề trồng trọt, nhà hàng, điều dưỡng, bác sĩ, và 7% ở Back-end; 0–8% số màn ở mức Kiệt sức. Kiểu cân bằng Mệt 1–10%. Kiểu tiết kiệm không mua đồ hồi nên Mệt nhiều ở nghề nặng (điều dưỡng 51%). Chỉ kiểu cày OT chạm Kiệt sức.
+
+### B2.3 · OT: chỉ buổi tối và ngày nghỉ
+
+| Loại | Khi nào có | Được gì | Mất gì |
+|---|---|---|---|
+| **Ở lại làm nốt** | Chỉ ở màn có hạn chót trùng giờ tan ca (seed ghi `context.clock.ends_at_shift_end: true`), khi còn việc chưa xong, và không ở mức Kiệt sức | Lần 1: **+20% ngân sách điểm**; lần 2: **+10%**. Lương OT theo `overtime_pay` | −10, rồi −14 sức khoẻ; mất ô buổi tối |
+| **Công ty yêu cầu, buổi tối** | Theo `overtime_level` (`it` 10%, `theo_dot` 35%, `thuong_xuyen` 80% số tuần); NPC quản lý mời cuối một màn trong tuần | Lương OT (nếu có) | −10; mất ô buổi tối |
+| **Công ty yêu cầu, ngày nghỉ** | Mùa cao điểm của nghề (`peak_season`), lời mời tối thứ Sáu | Lương 200% (Điều 98) nếu công ty trả | −16; mất một ô ngày nghỉ |
+
+- **Màn hết giờ trước tan ca** (ví dụ hạn chót lúc trưa như seed Back-end L3 m2) **không có lời mời OT**. Việc dở thành "chưa kịp làm", không bị trừ. Tổng kết ghi: *"Chiều bạn làm tiếp phần còn lại trong giờ."*
+- **Giờ trong truyện của ca tối.** Ca tối chậm hơn ban ngày: lần 1, mỗi điểm thời gian bằng 2 lần số phút ban ngày; lần 2, bằng 4 lần ([Pencavel 2014](https://docs.iza.org/dp8129.pdf): quá một ngưỡng giờ làm, sản lượng tăng chậm dần). Ví dụ màn văn phòng IT 28 điểm, 1 điểm = 5 phút: lần 1 được 6 điểm × 10 phút = 1 giờ, lần 2 được 3 điểm × 20 phút = 1 giờ. Tổng 2 giờ, dưới trần 4 giờ một ngày của Điều 107.
+- Giữ nguyên các luật cũ: lời mời ghi đủ giá; lựa chọn OT không chấm; sự kiện ép OT quá trần; dòng bằng chứng WHO/ILO.
+
+### B2.4 · Tiền và giá
+
+**Xu mỗi màn = 100 × lương tháng của cấp ÷ 13 triệu**, làm tròn, sàn 30, không trần (cột `xu_ban2` của `luong_quy_xu.csv`).
+
+| Phép quy | Thấp nhất | P5 | Trung vị | P95 | Cao nhất |
+|---|---|---|---|---|---|
+| Bản 1: căn bậc hai, sàn 60, trần 250 | 60 | 72 | 103 | 189 | 250 |
+| **Bản 2: tỉ lệ thẳng, sàn 30** | 31 | 52 | 105 | 352 | 3.600 |
+
+| Nghề | Xu mỗi màn, cấp đầu → cấp cuối (bản 2) | Lương tham khảo (triệu/tháng) |
+|---|---|---|
+| Lao động trồng trọt | 33 → 54 | 4,3 → 7,0 |
+| Nhân viên phục vụ nhà hàng | 58 → 85 | 7,5 → 11,0 |
+| Điều dưỡng | 81 → 114 | 10,5 → 14,8 |
+| Bác sĩ | 131 → 298 | 17,0 → 38,8 |
+| Lập trình viên Back-end | 145 → 422 | 18,9 → 54,9 |
+
+**Lương trả theo tuần** (bản 2.1). Tối Chủ nhật có phiếu lương: xu một màn × số màn của cấp, cộng tiền OT của tuần. Tổng xu của một cấp vì vậy giữ như bản 2; chỉ đổi lúc nhận, để người chơi lên cấp hay đổi nghề vẫn còn tiền mua đồ dự trữ cho tuần sau.
+- **Tuần ở lại cấp cũ vẫn có đủ lương**, như đi làm thật. Đây là một lưới đỡ tự nhiên cho người chơi yếu.
+- Phiếu lương ghi thêm số tiền thật quy theo tuần (lương tháng ÷ 4,33) để giữ ý "lương như thực tế".
+- **Tuần đầu chưa có xu**, nên cấp đầu không mua được buff. Cấp đầu là cấp dễ; mô phỏng cho thấy người chơi yếu vẫn qua được (B2.8).
+- Bỏ khoản thưởng "Tết, lương tháng 13" 0,5 màn lương mỗi lần vào cấp mới của bản 2. Thay bằng **thưởng Tết vào tuần Tết** (tuần 42), đề xuất bằng một tháng lương, chỉ người đi xa mới nhận (V9).
+
+**Phản biện "nghề lương cao đòi học vấn trước".** Bỏ ý thu chi phí học bằng xu, vì người mới vào game chưa có xu nào. Cái giá của học vấn đã nằm sẵn trong thang cấp:
+- Nghề cần học dài bắt đầu ở **cấp đào tạo**: sinh viên y thực tập, học viên phi công, luật sư tập sự. Lương thật của cấp này là trợ cấp thực tập, nên xu thấp. Lương cao chỉ đến sau vài cấp, tức sau vài năm trong lịch game.
+- 12 nghề cấp cao không mở sẵn cấp đầu (D-121).
+- **Lỗi dữ liệu cần sửa trước (K3).** 156 cấp có tên đào tạo (cờ `cap_dao_tao`), 150 cấp trong số đó là cấp 1. Lương của 36 cấp hiện trên 12 triệu, vì nội suy từ mức thấp của cả nghề. Ví dụ "Học viên phi công" 208 triệu (1.600 xu một màn), "Luật sư tập sự" 72 triệu, các cấp Intern của IT 15–20 triệu (lấy mức "dưới 1 năm" của ITviec). Đề xuất: cấp đào tạo dùng mức trợ cấp thực tập có nguồn; khi chưa có thì tạm 4 triệu (31 xu). Chưa sửa số trong CSV.
+
+**Một bảng giá chung** (xu, mọi nghề như nhau). Bậc giá đổi từ "u" sang xu theo trung vị cũ, 1 u = 100 xu:
+
+| Món | Giá |
+|---|---|
+| Vật phẩm buff nhẹ · vừa · mạnh (+10 · +20 · +30%) | 25 · 50 · 90 |
+| Lá Vận may (+50%) | 150 |
+| Nước dừa · phở · massage · khám · nghỉ phép 3 ngày | 5 · 10 · 50 · 80 · 100 |
+| Gym (mua 4 tuần một lần) | 30 một tuần |
+| Cà phê mời NPC · quà đúng gu · quà sinh nhật | 5 · 30 · 50 |
+| Vé nhiệm vụ phụ (phim 20, karaoke 30, nấu ăn 60, concert 100, chợ hoa 40) | 20–100; một nửa nhiệm vụ phụ không tốn xu |
+| Danh thiếp (lá thường · lá hiếm) | 100 · 300 |
+| Món đời sống (khối 5) | Như cột "Giá" × 100: phòng riêng 300, xe máy 400, căn hộ 800 (bố mẹ góp 400)… |
+| Decor | 30–300 |
+
+Với 33 xu một màn, một vật phẩm nhẹ ở nghề trồng trọt tốn gần một màn lương; ở Back-end cấp cuối thì chưa tới 0,1 màn. Đó chính là "người nhiều tiền buff nhanh hơn".
+
+**Luật buff bản 2** (thay luật 1 và 3 của khối 2):
+1. **Mỗi nhóm soft skill dùng tối đa một vật phẩm mỗi màn**, tức tối đa 7 món một màn. Lá Vận may tính là món của nhóm nó chọn.
+2. **Không còn trần chung +50%.** Chòm sao (12%), buff món đời sống (5%), vật phẩm và Vận may cộng thẳng.
+3. **Giữ:** nhân sau khi judge chấm, chỉ nhân phần dương; **điểm sau buff không vượt trần của nhóm trong màn**; hai sổ điểm (gợi ý nghề, điểm mạnh và điểm cần luyện tính trên điểm gốc).
+4. **Lưới đỡ (mới).** Chơi lại từ lần thứ 3 liền mà chưa mở được cấp kế thì người kèm (NPC ở vai người kèm hoặc quản lý của cấp) tặng một vật phẩm vừa cho nhóm thấp nhất, mỗi lần chơi lại một món. Lời dẫn: *"Chị thấy em làm đi làm lại phần này, cầm cuốn sổ checklist của chị nè."* Ngoài đời người mới chật vật thì có người kèm đỡ; trong game, lưới đỡ giữ cho nghề lương thấp không bị khoá vì tiền.
+
+### B2.5 · Nhiệm vụ phụ bản 2
+
+| Phần | Bản 2 |
+|---|---|
+| **Dạng** | Một **màn phụ trọn vẹn** với một NPC, như confidant của Persona: có mở, có diễn biến, có kết, không chấm. Mặc định dài một màn phụ, chiếm **một ô**: buổi tối hoặc một ngày nghỉ |
+| **Tốn** | Sức khoẻ (bảng B2.2). Một nửa nhiệm vụ phụ không tốn xu (đi bộ, ăn cơm nhà, giúp chuyển nhà); nửa còn lại tốn vé hay bữa ăn như ngoài đời |
+| **Cho** | (1) **Điểm soft skill cố định**: mỗi nhiệm vụ phụ gắn 1–2 nhóm theo nội dung, xong được +2,5% quỹ của nhóm đó; tổng không quá quỹ 10% của cấp, nên mỗi cấp tối đa 4 nhiệm vụ phụ có điểm. (2) **Điểm thân** với NPC đó (B2.6). (3) Một ký ức hay tấm ảnh trong sổ tay. Vẫn không chấm: xong là nhận đủ |
+| **Cảnh mở thêm** | Seed nhiệm vụ phụ khai `cutscene_variants[]`, mỗi biến thể có điều kiện: có phòng riêng hay căn hộ thì "rủ về nhà mình nấu lẩu"; có xe máy thì "chở bạn về"; có ô tô thì đi xa hơn; có thú cưng thì "mèo ra đón"; có NPC khác đã thân thì người đó ghé ngang; đúng dịp thì cảnh của dịp. Cảnh thêm không đổi điểm |
+| **Sau 4 nhiệm vụ phụ có điểm trong cấp** | Vẫn chơi được, vẫn cho điểm thân và ký ức, không cho điểm soft skill |
+
+**Luật xếp nhiệm vụ phụ vào cấp:**
+1. **Ô:** mỗi tuần có 8–9 ô rảnh (B2.1, bản 2.1). Một ô một việc.
+2. **Lời mời mỗi tuần:** tối đa bằng số ô rảnh. Thứ tự ưu tiên:
+   1. Chương tuyến truyện của NPC đã đủ điểm thân (B2.6).
+   2. Nhiệm vụ phụ của dịp, nếu tuần đó có dịp (B2.1).
+   3. Nhiệm vụ phụ ngoài tuyến (cà phê, đi ăn) với NPC đã Gặp, ưu tiên hai vai cố định của cấp.
+3. **Nhịp:** mỗi cấp tối đa 4 nhiệm vụ phụ có điểm trong 8–9 ô của tuần. Ô còn lại cho nghỉ, OT, việc của món đời sống, hay nhiệm vụ phụ chỉ cho tình thân và ký ức. Người chơi tự chọn làm dồn hay rải. Mô phỏng: người chơi trung bình kiểu cân bằng làm 19–28 nhiệm vụ phụ có điểm cả nghề.
+4. **Báo trước khi cửa sổ sắp đóng:** dịp, sinh nhật NPC, chương có hạn hiện ở dải tuần từ tuần trước đó (gợi ý 0b của `Hồ sơ NPC JobQuest.md`).
+5. **Chương 1 của một NPC** mở sớm nhất ở tuần ngay sau lần đầu gặp trong màn.
+6. **Kiệt sức:** chỉ còn lời mời hồi phục của Sức Mạnh hoặc Tiết Độ (nếu đã Gặp). Đây là ngoại lệ duy nhất cộng sức khoẻ (+20) thay vì trừ.
+7. **Hồi tưởng dịp** (bản 2.1). Dịp đã qua mà người chơi chưa làm nhiệm vụ phụ của dịp đó (bận OT, Kiệt sức, hay chọn việc khác) thì làm lại được bằng hồi tưởng cấp chứa tuần đó.
+   - Sức khoẻ trừ **gấp đôi** mức của nhiệm vụ phụ đó, trừ vào sức khoẻ hiện tại. Không vào được khi đang Kiệt sức.
+   - Đề xuất thêm: hồi tưởng chiếm **một ô rảnh của tuần đang chơi**, để không thành việc miễn phí (V7).
+   - Được huy hiệu của dịp, ký ức và điểm thân. Điểm soft skill tính vào trần 4 nhiệm vụ phụ của cấp cũ, nên không cộng hai lần.
+   - Chỉ hồi tưởng được tuần đã qua; dịp chưa tới thì phải chơi tới.
+
+**Lượng nội dung cần viết.** Một người đi hết một năm dùng chừng 150 lượt nhiệm vụ phụ (52 tuần × khoảng 3 ô). Phần lớn nhiệm vụ phụ thuộc thế giới đời sống, không gắn với nghề, nên viết một lần là dùng cho cả 221 nghề.
+
+| Tầng | Số lượng | Cách làm | Bản ĐATN |
+|---|---|---|---|
+| Tuyến truyện NPC | 22 lá × 3 chương = 66 chương | Viết tay, có móc cuối chương | 6 lá mở sẵn = 18 chương |
+| Nhiệm vụ phụ theo dịp | 27 dịp, mỗi dịp 1–2 | Viết tay | Dịp tuần 1–12 (tháng 4–6), 8 dịp |
+| Ngoài tuyến (cà phê, đi ăn, giúp chuyển nhà…) | 20–30 mẫu × `cutscene_variants` | Seed do quản trị nội dung duyệt; lời có thể để AI-4 viết theo seed vì phần này không chấm | 10 mẫu |
+
+Phần níu chân nằm ở lịch: dải tuần báo dịp và sinh nhật sắp tới, thành tựu loại Dịp, Tết ở tuần 42. Giữ chân bằng thứ người chơi muốn thấy tiếp, không bằng phạt khi nghỉ chơi; lịch game không chạy theo giờ thật nên không có sự kiện hết hạn ngoài đời.
+
+### B2.6 · Các mốc mở NPC: mở thế nào, để làm gì
+
+Gộp khối 4 với luật đã chốt ở `Hồ sơ NPC JobQuest.md`: hai thế giới tách nhau, 3 chương tuyến truyện mỗi lá, không bao giờ mất mức.
+
+**Bảng 1. Bốn mức thân**
+
+| Mức | Vào mức khi | Mở gì | Năng lực | Để làm gì cho người chơi |
+|---|---|---|---|---|
+| **Gặp** | Lá được bốc vào màn và cùng làm một màn | Trang sổ tay: tên, mặt, mô tả ngắn, nơi gặp. Lời mời nhiệm vụ phụ ngoài tuyến. Chương 1 mở khi đủ **3 điểm thân** | Không | Biết người đó là ai; móc của tuyến truyện |
+| **Thân** | Xong chương 1 | Sinh nhật, một phần danh sách thích; lá ở lại bộ bài vĩnh viễn (lá vào từ ô người mới); chương 2 mở khi đủ **10 điểm thân** | Không | NPC rủ đi chơi; có thể tặng quà sinh nhật |
+| **Gắn bó** | Xong chương 2 | NPC gọi người chơi bằng tên ở nhiệm vụ phụ; đủ danh sách thích; chương 3 mở khi đủ **20 điểm thân** | **Năng lực 1** | Lợi ích nhỏ gắn với nghề hay tính của người đó (bảng 3) |
+| **Tri kỷ** | Xong chương 3 | Cảnh kết của người đó, ký ức cuối | **Năng lực 2** | Kết một tuyến truyện; mở thành tựu GK03 |
+
+**Điểm thân** (không bao giờ giảm, không cộng theo "câu trả lời đúng"):
+
+| Nguồn | Điểm thân |
+|---|---|
+| Cùng làm một màn (tối đa một lần mỗi màn) | +1 |
+| Nhiệm vụ phụ ngoài tuyến | +3 |
+| Cà phê | +1 |
+| Quà thường · quà đúng gu · quà sinh nhật đúng dịp | +1 · +3 · +4 (quà NPC ghét: 0, không trừ) |
+| Hỏi han khi người chơi Mệt | +1 |
+| Lá Duyên (màn kế) · họp mặt hội bạn | ×2 · ×1,25 |
+
+Nhịp ước tính: NPC ở vai cố định gặp mọi màn, cộng một nhiệm vụ phụ mỗi cấp, được khoảng 7 điểm mỗi cấp. Vậy họ lên Thân trong cấp đầu, Gắn bó sau khoảng 2 cấp, Tri kỷ sau 3–4 cấp; với một cấp một tuần (bản 2.1), tức tuần 1, tuần 2–3 và tuần 3–4 của nghề. NPC ở vai random chậm hơn. Quà chỉ làm nhanh hơn, không mở được chương khi chưa đủ điểm.
+
+**Bảng 2. Bốn đường đưa lá vào bộ bài công ty**
+
+| Đường | Lá | Giá | Để làm gì |
+|---|---|---|---|
+| Mở sẵn | 0, II, III, IV, VI, XIX | 0 | Có đủ người cho hai vai cố định và đời sống ngay từ đầu |
+| Ô người mới | Mỗi cấp bốc một lá chưa mở, ngẫu nhiên | 0 | Ai cũng mở dần được, không cần xu |
+| Danh thiếp | Người chơi chọn lá | 100 xu, lá hiếm 300 | Người có tiền chọn người muốn gặp sớm |
+| Theo mốc | X khi trả phí xem bài lần đầu (500 xu, hoàn lại khi Tri kỷ); XIII khi nhảy nghề lần đầu; XXI khi xong cấp cuối một nghề | Như cột Lá | Lá gắn với một bước ngoặt nghề nghiệp |
+
+**Bảng 3. 22 lá: mở bằng gì, năng lực, để làm gì** (số theo thang bản 2; dòng có ✱ đổi số so với khối 4)
+
+| Lá | Vai gợi ý | Mở | Gắn bó · Tri kỷ | Để làm gì |
+|---|---|---|---|---|
+| 0 Chàng Khờ | Bạn cùng đợt vào nghề | Sẵn | +10% ngân sách khi cùng màn · đi cùng khi nhảy nghề | Người đồng hành xuyên nghề |
+| I Nhà Ảo Thuật | Đồng nghiệp rành công cụ | Danh thiếp, người mới | Vật phẩm nhẹ −30% · mỗi cấp một lần hỏi nhanh như gợi ý | Buff rẻ hơn, gỡ bí |
+| II Nữ Tư Tế | Người kèm việc | Sẵn | Vật phẩm Tư duy, Thích ứng −30% · bậc vừa của hai nhóm này kéo dài thêm 1 màn | Ba cấp đầu là người kèm, nên thường là người trao lưới đỡ |
+| III Hoàng Hậu | Cô chủ quán cơm | Sẵn | Đồ ăn −30% · phở hồi thêm +5 | Hồi sức rẻ |
+| IV Hoàng Đế ✱ | Quản lý trực tiếp | Sẵn | Lời mời OT báo trước sớm hơn · OT tối lần 1 chỉ −7 | OT đỡ hại |
+| V Giáo Hoàng | Thầy cũ, người hướng nghiệp | Danh thiếp, người mới | Xem lộ trình nghề sâu hơn · gợi ý nghề kèm một câu vì sao | Định hướng nghề |
+| VI Tình Nhân ✱ | Bạn thân ngoài công việc | Sẵn | Cà phê hồi gấp đôi · mỗi cấp một nhiệm vụ phụ ngày nghỉ không tốn xu, không trừ sức khoẻ | Đời sống ngoài giờ |
+| VII Cỗ Xe ✱ | Bạn tập thể thao | Danh thiếp, người mới | Gym −30% · ngày làm việc −2 hao tổn | Bền sức |
+| VIII Sức Mạnh ✱ | Điều dưỡng, huấn luyện viên | Danh thiếp, người mới | Khám −50% · đi bơi hồi phục khi Kiệt sức (+20) | Thoát Kiệt sức |
+| IX Ẩn Sĩ | Người ít nói, giỏi một việc | Danh thiếp, người mới | Lá Xem trước miễn phí mỗi cấp một lần | Biết trước nhóm trọng tâm |
+| X Bánh Xe Số Phận | Người đọc bài | Theo mốc | Bán bốn lá · Vận may −30% | Lá bài |
+| XI Công Lý | Người làm công đoàn, luật | Danh thiếp, người mới | Giải thích quyền khi làm thêm · đỡ sự kiện ép OT quá trần | Biết quyền của mình |
+| XII Người Treo Ngược | Người đã đổi nghề | Danh thiếp, người mới | Màn nhảy nghề kể thêm kinh nghiệm | Đổi nghề tự tin hơn |
+| XIII Cái Chết | Người vừa nghỉ việc | Theo mốc | Cảnh "nhìn lại" khi rời một nghề | Khép một chặng |
+| XIV Tiết Độ | Bạn tập yoga, thiền | Danh thiếp, người mới | Massage −30% · nghỉ một buổi +45 thay vì +35 | Hồi sâu |
+| XV Ác Quỷ | Người rủ "kiếm nhanh" | Danh thiếp, người mới | Mời OT trả cao hơn, trừ sức khoẻ nhiều hơn; luôn từ chối được | Cám dỗ có giá |
+| XVI Toà Tháp | Đồng nghiệp hay gặp sự cố | Danh thiếp, người mới | Nhiệm vụ phụ "xử lý khủng hoảng" | Luyện xử lý sự cố ngoài màn |
+| XVII Ngôi Sao | Người truyền cảm hứng, mê nhạc | Danh thiếp, người mới | Decor −30% · cảnh concert; đọc thẻ mục tiêu để động viên | Giữ động lực |
+| XVIII Mặt Trăng ✱ | Người làm ca đêm | Danh thiếp, người mới | Ngày làm ca đêm −3 hao tổn | Đỡ nghề ca đêm |
+| XIX Mặt Trời | Em trong nhà | Sẵn | Về quê hồi thêm, cảnh báo hiếu | Gia đình |
+| XX Phán Xét | Người làm tuyển dụng | Danh thiếp, người mới | Thi thử phỏng vấn trước cấp mới (màn luyện, không tính điểm) | Chuẩn bị lên cấp |
+| XXI Thế Giới | Người đã đi hết một con đường nghề | Theo mốc | Cảnh kết; thành tựu TT03 | Ghi nhận xong một nghề |
+
+Năm dòng ✱ đổi số nên phải báo luồng NPC viết lại `mo_ta_so_tay` (mục 8 của `Hồ sơ NPC JobQuest.md`).
+
+### B2.7 · Cột mốc thành thành tựu
+
+17 cột mốc cuộc sống nay là 15 thành tựu loại **Đời sống** và một thành tựu loại **Dịp** (DP20 Tết sum vầy, vì gắn với tuần 42 của lịch), nằm trong bảng 124 thành tựu ở `Thành tựu JobQuest.md`. Cưới và nuôi thú cưng gộp làm một huy hiệu, vì là nhánh thay thế; hai mốc của bố mẹ cũng gộp làm một.
+- Món tốn xu (phòng, xe, căn hộ, chứng chỉ…) vẫn bán ở cửa hàng nhóm 4, nay gọi là **món đời sống**, và giữ nguyên tác dụng: buff +5% một nhóm, căn hộ +5 sức khoẻ mỗi tuần (bản 2.1), xe máy −20% chi tiêu đi lại…
+- Có món thì mở huy hiệu. Huy hiệu chỉ ghi nhận, không cho thêm gì.
+- Cảnh độc quyền của mỗi mốc giữ nguyên, và nay còn là điều kiện mở cảnh thêm ở nhiệm vụ phụ (B2.5).
+
+### B2.8 · Mô phỏng bản 2.1
+
+`mo_phong_can_bang.py` viết lại theo luật bản 2.1 (12/11): một cấp là một tuần, các màn rải vào ngày làm, ngày làm không có màn vẫn hao sức, ô rảnh là mọi buổi tối cộng ban ngày của ngày nghỉ, ngủ sau mỗi ngày, lương trả tối Chủ nhật, tuần ở lại vẫn đủ lương. Giữ luật bản 2: OT chỉ buổi tối và ngày nghỉ (50% số màn kết thúc lúc tan ca), nhiệm vụ phụ tốn sức khoẻ và một nửa không tốn xu, lưới đỡ từ lần chơi lại thứ 3. Bảng đầy đủ ở `ket_qua_mo_phong.md`.
+
+Hai chỗ đổi cách đo:
+- **Kẹt** là sau 2 tuần ở lại một cấp vẫn chưa đủ điểm lên cấp, tức 10–12 lần chơi lại. Bản 2 đo sau 8 lần chơi lại. Con số nhạy với mốc này: nếu chỉ cho 1 tuần ở lại, người yếu chơi cân bằng kẹt 32–56%. Nghĩa là người yếu thường phải ở lại hai tuần ở một vài cấp, rồi mới qua.
+- Người chơi theo kiểu cân bằng và tiết kiệm không làm nhiệm vụ phụ buổi tối nếu sáng mai đi làm mà sẽ tụt khỏi mức Khoẻ. Đó là cách chơi hợp lý; không có luật này, người chơi mô phỏng hay đi làm trong tình trạng Mệt và kẹt nhiều hơn hẳn.
+
+**Người chơi yếu, kiểu cân bằng: tỉ lệ kẹt · số lần chơi lại cả nghề · số tuần cả nghề**
+
+| Cấu hình | Trồng trọt | Nhà hàng | Điều dưỡng | Bác sĩ | Back-end |
+|---|---|---|---|---|---|
+| Luật giá bản 1 (giá theo nghề, căn bậc hai, một ô, trần +50%) | 5% · 20,1 · 8,2 | 11% · 19,0 · 9,2 | 9% · 21,7 · 10,6 | 2% · 23,1 · 11,3 | 15% · 19,8 · 10,1 |
+| Theo góp ý, chưa có lưới đỡ | 16% · 21,3 · 7,9 | 14% · 18,1 · 8,9 | 9% · 20,6 · 10,4 | 6% · 19,7 · 10,4 | 8% · 15,8 · 9,7 |
+| Giá chung, bỏ trần, giữ căn bậc hai, có lưới đỡ | 0% · 18,0 · 8,0 | 1% · 16,3 · 9,2 | 0% · 19,4 · 10,7 | 0% · 18,2 · 10,4 | 1% · 16,4 · 10,2 |
+| **Đề xuất: giá chung, bỏ trần, tỉ lệ thẳng, có lưới đỡ** | **1% · 19,4 · 8,2** | **1% · 17,0 · 9,4** | **0% · 19,4 · 10,7** | **1% · 18,5 · 10,5** | **1% · 14,7 · 9,9** |
+
+Số cấp: trồng trọt 5, nhà hàng 6, ba nghề còn lại 7. Người chơi trung bình đi hết một nghề trong 5,1 · 6,1 · 7,1 · 7,1 · 7,1 tuần.
+
+**Người chơi trung bình, cấu hình đề xuất**
+
+| Nghề | % quỹ: cày OT / cân bằng / tiết kiệm / tiêu hết | Màn Mệt khi cày OT | Phòng riêng · xe máy · căn hộ (cân bằng; tiết kiệm) | Buff vĩnh viễn (cân bằng) |
+|---|---|---|---|---|
+| Trồng trọt | 73 / 76 / 75 / 74 | 36% | phòng cấp 5 (44% lượt); phòng cấp 3 | 4,4 / 7 |
+| Nhà hàng | 73 / 76 / 74 / 74 | 55% | phòng cấp 4, xe cấp 6 (56%); phòng cấp 2, xe cấp 6 | 4,1 / 7 |
+| Điều dưỡng | 73 / 76 / 72 / 73 | 59% | phòng cấp 3, xe cấp 6; thêm căn hộ cấp 7 (70%) | 4,6 / 7 |
+| Bác sĩ | 76 / 78 / 75 / 74 | 61% | phòng cấp 2, xe cấp 1, căn hộ cấp 5; căn hộ cấp 4 | 6,2 / 7 |
+| Back-end | 81 / 80 / 77 / 75 | 7% | phòng cấp 2, xe cấp 1, căn hộ cấp 5; căn hộ cấp 4 | 7 / 7 |
+
+**Đọc kết quả:**
+1. **Không ai bị khoá vì nghèo.** Với lưới đỡ, người yếu chơi cân bằng kẹt 0–1% ở mọi nghề. Tuần ở lại vẫn có đủ lương, nên nghề lương thấp cũng có xu mua buff khi chơi lại.
+2. **Cấp đầu là cấp khó nhất**, vì tuần đầu chưa có lương nên chưa mua được buff. Các lượt kẹt còn lại gần như đều ở lần mở cấp 2. Nếu thấy cần, người kèm có thể đỡ sớm hơn ở cấp đầu (lá II là người kèm ba cấp đầu).
+3. **Tiền vẫn mua tốc độ, nhưng chênh ít hơn bản 2.** Người yếu ở nghề trồng trọt chơi lại 19,4 lần cả nghề, ở Back-end 14,7 lần: chênh 1,3 lần (bản 2: 3,4 lần), vì lương tuần ở lại bù cho nghề nghèo. Chênh lệch lương hiện rõ hơn ở mức sống: Back-end và Bác sĩ có xe ngay cấp 1 và căn hộ ở cấp 4–5; trồng trọt chơi cân bằng chỉ 44% lượt thuê nổi phòng riêng.
+4. **Cày OT tệ cho người yếu.** Người yếu cày OT kẹt 17–28% ở bốn nghề hao tổn cao (1% ở Back-end): OT làm Mệt, Mệt làm thiếu lượt. Người chơi trung bình cày OT được ít hơn kiểu cân bằng 2–3 điểm, trừ Back-end hơn 1 điểm.
+5. **Nghề nặng còn ít sức cho buổi tối.** Điều dưỡng chơi cân bằng có 10% số màn bắt đầu ở mức Mệt, Back-end 1%.
+
+**Mục tiêu cân bằng bản 2 (đề xuất thay B1), đo lại ở bản 2.1:**
+
+| # | Mục tiêu | Cách đo | Bản 2.1 |
+|---|---|---|---|
+| 1 | Không kiểu chơi nào áp đảo mà không phải trả giá | Cùng mức chơi, kiểu cao nhất hơn kiểu thấp nhất ≤ 5 điểm % quỹ | ≤ 4 điểm ở bốn nghề; **Back-end 6 điểm**, vì kiểu tiêu hết dồn xu vào decor (75%) · gần đạt |
+| 2 | Nghề lương thấp vẫn qua được cấp, chỉ chậm hơn | Người yếu chơi cân bằng kẹt ≤ 5% ở mọi nghề; số lần chơi lại ở nghề lương thấp nhất ≤ 4 lần nghề lương cao nhất | 0–1%; 1,3 lần · đạt |
+| 3 | Cày OT không phải cách tốt nhất | % quỹ của cày OT không hơn cân bằng quá 2 điểm, và luôn tốn sức khoẻ hơn | +1 điểm ở Back-end, thấp hơn ở nghề khác; Mệt 7–61% · đạt |
+| 4 | Lương thật hiện ở mức sống | Nghề lương trung vị trở lên (người chơi trung bình) mua căn hộ trong nghề đầu nếu tiết kiệm; nghề lương thấp có ít nhất 3 buff vĩnh viễn qua đường không tốn xu | Điều dưỡng cấp 7 (70% lượt), Bác sĩ và Back-end cấp 4; trồng trọt 4,4 · đạt |
+| 5 | Kinh tế căng ở nghề lương trung vị | Cuối nghề dư ≤ 10 màn lương ở nghề lương trung vị; nghề lương cao dư nhiều hơn và tiêu vào decor | Điều dưỡng dư khoảng 2–3 màn; Back-end tiết kiệm dư khoảng 14 màn · đạt |
+
+**Giới hạn:** như khối 6, cộng thêm: tỉ lệ 50% màn kết thúc lúc tan ca là giả định; bản 2.1 chạy một nghề từ tuần 1 nên chưa có dịp, kỳ nghỉ lễ và thưởng Tết (kỳ nghỉ lễ và thưởng Tết do bản 2.2 thêm, ngay dưới đây; các dịp khác vẫn chưa mô phỏng); lỗi lương cấp đào tạo (B2.4) chưa sửa. Kiểu chơi là luật đơn giản, người chơi thật sẽ khôn hơn.
+
+**Bản 2.2 (18/11): ngày nghỉ lễ và thưởng Tết.** Mô phỏng thêm luật lễ ở B2.1 (đề xuất), thưởng Tết 4,3 × xu × m ở tuần 42 (V9), và tham số tuần bắt đầu của nghề. Chạy cấu hình đề xuất với lễ tắt (đúng từng số với bản 2.1, so 62 dòng của bảng đầy đủ) và lễ bật ở ba tuần bắt đầu: **1** (nghề đầu: Giỗ Tổ, 30/4 và 1/5), **19** (nghề thứ 4: Quốc khánh tuần 21), **37** (nghề thứ 7: Tết Dương lịch tuần 38, Tết Nguyên đán tuần 42). Mọi số là số tạm; sai số mẫu của 300 lượt xem `ket_qua_mo_phong.md`.
+
+Ô là *tỉ lệ kẹt · số lần chơi lại cả nghề* của người yếu kiểu cân bằng, rồi *xu kiếm cả nghề* của người trung bình kiểu cân bằng:
+
+| Cấu hình | Trồng trọt | Nhà hàng | Điều dưỡng | Bác sĩ | Back-end |
+|---|---|---|---|---|---|
+| Không lễ (bản 2.1) | 1% · 19,4 · 1161 | 1% · 17,0 · 1960 | 0% · 19,4 · 2775 | 1% · 18,5 · 6103 | 1% · 14,7 · 7551 |
+| Có lễ, bắt đầu tuần 1 | 0% · 19,0 · 1212 | 2% · 16,1 · 1960 | 1% · 18,3 · 2767 | 1% · 17,2 · 6094 | 2% · 13,8 · 7554 |
+| Có lễ, bắt đầu tuần 19 | 2% · 18,4 · 1216 | 2% · 16,2 · 2020 | 1% · 18,7 · 2834 | 1% · 17,1 · 6228 | 2% · 13,8 · 7554 |
+| Có lễ, bắt đầu tuần 37 | 2% · 18,1 · 1282 | 3% · 15,3 · 3843 | 1% · 15,9 · 4836 | 3% · 14,2 · 11230 | 2% · 13,0 · 12819 |
+
+- **Kẹt không đổi:** 0–3% ở mọi nghề và mọi tuần bắt đầu, trong khoảng sai số. Số lần chơi lại giảm 0,4–1,3 ở tuần bắt đầu 1, vì mỗi lượt mất 2,2–3,0 ngày làm vào lễ và nghỉ bù và mỗi ngày làm chỉ chơi lại một màn.
+- **% quỹ của người trung bình** chênh tối đa 2 điểm ở tuần 1 và 19; ở tuần 37 điều dưỡng và bác sĩ cày OT và cân bằng cao hơn 3–4 điểm (73 → 77, 76 → 79 ở điều dưỡng). Tỉ lệ màn Mệt khi cày OT giảm 2–8 điểm ở bốn nghề hao tổn cao ở tuần 1 và 19.
+- **Lương 300% nhỏ** (cộng khoảng 2–5% xu ở tuần 19). **Thưởng Tết lớn:** một lượt chơi từ tuần 37 kiếm gấp 1,7–2,0 lần ở nhà hàng, điều dưỡng, bác sĩ và Back-end, vì thưởng Tết 4,3 tuần lương trong khi cả nghề chỉ 6–7 tuần. Nếu nhóm không muốn xu phình ở nghề rơi vào tuần Tết, có thể giảm V9 hoặc tính thưởng theo thời gian trong game thay vì theo tháng ngoài đời.
+- Một lỗi đo suýt đưa vào: nếu chia lại quỹ mỗi màn theo số ngày làm của tuần ở lại, màn chơi lại khác thang với màn gốc của tuần đầu bị nghỉ lễ và người yếu ở nhà hàng kẹt 45%. Luật V12 vì vậy ghi rõ màn chơi lại giữ cách gộp của tuần đầu.
+
+### B2.9 · Quyết định cần sửa thêm (chưa ghi vào `02-quyet-dinh.md`, trừ dòng Lịch)
+
+| ID | Sửa |
+|---|---|
+| D-110 | Sức khoẻ **ba mức** hiện bằng thanh: Khoẻ +10% · Mệt −10% · Kiệt sức −25% ngân sách điểm; tiêu và hồi theo buổi |
+| D-113 | Chòm sao cộng thẳng, không còn trần chung; vẫn không vượt trần màn |
+| D-114 | Ngoại lệ "buff mua được": **mỗi nhóm một vật phẩm mỗi màn, không trần chung**; lưới đỡ của người kèm |
+| D-17 | Giữ miễn phí, không quy đổi xu ra tiền thật. Bỏ "món tiến độ tính giá theo xu của nghề"; thay bằng **giá chung** và **lưới đỡ**, để mở cấp không bị khoá vì tiền dù chậm hơn |
+| D-119 | Nhiệm vụ phụ **chiếm một ô** (buổi tối hay ngày nghỉ), **tốn sức khoẻ**, cho điểm soft skill cố định (tối đa 4 mỗi cấp, trong quỹ 10%) và điểm thân; cảnh thêm theo món đời sống; số màn tối đa bằng số ngày làm của nơi làm (bản 2.1) |
+| D-127 | Thêm: OT "ở lại làm nốt" chỉ ở màn có hạn chót trùng giờ tan ca; ca tối 1 điểm = 2 lần (lần 1), 4 lần (lần 2) số phút ban ngày |
+| K2, K6 | Xu tỉ lệ thẳng với lương, sàn 30, không trần; bỏ hai thước u và X |
+| B1 | Năm mục tiêu cân bằng bản 2 (B2.8) |
+| Lịch (khối 1) | Đã ghi D-137 (12/11), thay phần lịch của D-131. Bản 2.1: một cấp là một tuần; lịch chạy liền qua mọi nghề, chỉ hiện ngày tháng, bắt đầu 9/4; 27 dịp (`lich_dip.csv`); hồi tưởng dịp tốn gấp đôi sức khoẻ; lương trả theo tuần |
+| Cột mốc (khối 5) | 17 cột mốc thành 15 thành tựu Đời sống và DP20; món vẫn bán, huy hiệu chỉ ghi nhận |
+
+### B2.10 · Móc seed sửa và thêm (khối 8)
+
+| # | Móc | Sửa |
+|---|---|---|
+| 2 | Đồng hồ | Thêm `context.clock.ends_at_shift_end` (true thì màn có lời mời "ở lại làm nốt") |
+| 3 | Điểm mời OT | `ot_offers[].kind: deadline` chỉ hợp lệ khi `ends_at_shift_end`; `kind: company` đặt ở cuối màn (buổi tối) hoặc lời mời tối thứ Sáu (ngày nghỉ) |
+| 11 | Dịp trong lịch | Thêm `context.calendar.weekday` |
+| 14 (mới) | Ô rảnh | Code tính từ `weekend` và `schedule_type` của loại hình nơi làm; seed không ghi |
+| 15 (mới) | Nhiệm vụ phụ | Seed nhiệm vụ phụ khai `slot: toi\|ngay_nghi`, `health_cost`, `skill_groups[]` (1–2 nhóm), `ticket` (0 nếu miễn phí), `cutscene_variants[]` = `{requires, scene_id}` |
+
+**Lint thêm:** màn có `ot_offers` kiểu `deadline` mà `ends_at_shift_end` là false thì báo lỗi. Nhiệm vụ phụ không có `health_cost` thì báo lỗi.
+
+### B2.11 · Cần chốt ở bản 2
+
+| # | Việc | Đề xuất |
+|---|---|---|
+| V1 | Phép quy lương | Tỉ lệ thẳng, sàn 30 (đề xuất). Phương án nhẹ hơn: căn bậc hai, vẫn bỏ trần chung |
+| V2 | Lưới đỡ | Từ lần chơi lại thứ 3 liền, một vật phẩm vừa mỗi lần |
+| V3 | Lương cấp đào tạo | Dùng trợ cấp thực tập có nguồn; tạm 4 triệu; sửa CSV ở một việc riêng |
+| V4 | Ngưỡng ba mức | 70 / 35; tác động +10% / −10% / −25% |
+| V5 | Nhiệm vụ phụ hồi phục khi Kiệt sức | Ngoại lệ duy nhất cộng sức khoẻ (+20) |
+| V6 | Ngưỡng điểm thân của ba chương | 3 / 10 / 20 |
+| V7 | Hồi tưởng dịp có chiếm thêm một ô rảnh của tuần đang chơi không | Có (bản 2.1) |
+| V8 | Ngủ hồi +14 / +10 / +6 (tối nghỉ, nhiệm vụ phụ, OT) | Giữ; thay +10 / +6 / +4 của bản 2 vì nay ngủ sau mỗi ngày |
+| V9 | Thưởng Tết vào tuần 42 | Một tháng lương (khoảng 4,3 tuần lương) |
+| V10 | Mùa sale giảm giá món đời sống | Bỏ 18/11: mùa sale 11/11 không còn trong lịch dịp |
+| V11 | Kẹt được đo sau mấy tuần ở lại | 2 tuần; quá mức đó thì lưới đỡ chưa đủ, cần xem lại cấp |
+| V12 | Tuần có lễ thì gộp màn theo số ngày làm thực | Số màn của tuần = min(số màn của cấp, số ngày làm thực); dư thì gộp keyword, quỹ điểm không đổi; lương tuần giữ nguyên. Màn chơi lại giữ cách gộp của tuần đầu. Mô phỏng 18/11: kẹt không đổi (0–3%) |
+| V13 | Nơi làm theo ca hoặc theo lịch làm ngày lễ | Mỗi ngày lễ rơi vào ngày làm, xác suất 0,5 vẫn đi làm, lương 300% (thêm 200% lương ngày), không nghỉ bù. Số 0,5 là giả định; lương 300% cộng thêm khoảng 2–5% xu cả nghề |
+
 ## Bức tranh chung
+
+> Bảng dưới là bản 1 (4/11). Những dòng đã đổi ở bản 2: khối 1 (B2.1, B2.4), khối 2 (B2.4), khối 3 (B2.2, B2.3), khối 4 (B2.5, B2.6), khối 5 (B2.7), khối 6 (B2.8).
 
 Câu đó là: *"Nghề nào cũng có lương và có giá phải trả. Bạn chọn tiêu sức và tiêu tiền vào đâu."*
 
@@ -68,6 +488,8 @@ Câu đó là: *"Nghề nào cũng có lương và có giá phải trả. Bạn 
 ---
 
 ## Khối 1 · Tiền và lịch
+
+> **Bản 2 thay:** phép quy lương (tỉ lệ thẳng, sàn 30), hai thước u và X (bỏ; giá chung), lịch (bản 2.1: một cấp là một tuần, lịch chạy liền, chỉ hiện ngày tháng). Xem B2.1, B2.4. Phần "Không có", chơi lại, cách hiện lương bằng đồng giữ nguyên.
 
 ### Đề xuất
 
@@ -160,6 +582,8 @@ Thưởng công ty là sự kiện ở màn tổng kết hoặc thư trong lịc
 ---
 
 ## Khối 2 · Cửa hàng
+
+> **Bản 2 thay:** luật 1 (một ô) và luật 3 (trần chung +50%); mọi giá theo u hay X đổi sang bảng giá xu chung; thêm lưới đỡ. Xem B2.4. Sáu nhóm, luật chung và danh sách "Không bán" giữ nguyên; nhóm 4 nay gọi là món đời sống.
 
 ### Đề xuất
 
@@ -287,6 +711,8 @@ Trung bình mỗi nhiệm vụ phụ trong mô phỏng tốn 0,2 u; mức này g
 
 ## Khối 3 · Sức khoẻ và làm thêm giờ
 
+> **Bản 2 thay:** bốn mức thành ba mức hiện bằng thanh, tác động tính theo % ngân sách điểm, hao tổn và hồi tính theo buổi, OT chỉ buổi tối và ngày nghỉ. Xem B2.2, B2.3. Phần OT dài, thói quen nghề, tổng kết cuối màn, căn cứ pháp lý giữ nguyên.
+
 ### Đề xuất
 
 | Phần | Đề xuất |
@@ -395,6 +821,8 @@ Ví dụ: *"Hôm nay bạn làm 12 tiếng, 4 tiếng là làm thêm (được t
 
 ## Khối 4 · 22 NPC tarot và nhiệm vụ phụ
 
+> **Bản 2 thay:** nhiệm vụ phụ (chiếm một ô, tốn sức khoẻ, cho điểm và tình thân, cảnh thêm), giá danh thiếp và quà theo xu chung, năm năng lực đổi số. Bảng mốc mở NPC đầy đủ ở B2.6, nhiệm vụ phụ ở B2.5.
+
 ### Đề xuất
 
 | Phần | Đề xuất |
@@ -487,6 +915,8 @@ Nhiệm vụ phụ (D-119) là cảnh ngắn **ngoài công việc chính** vớ
 
 ## Khối 5 · Cột mốc, lịch và sự kiện cuộc sống
 
+> **Bản 2 thay:** cột mốc thành thành tựu loại Đời sống (B2.7, `Thành tựu JobQuest.md`); giá đổi sang xu chung (× 100). Luật cột mốc và bảng 17 món giữ nguyên. Lịch trong năm thay bằng lịch dịp của B2.1 (27 dịp từ bản 2.2).
+
 ### Đề xuất
 
 **Luật (đã chốt):**
@@ -569,6 +999,8 @@ Lịch đi qua một dịp thì hub hiện lời mời nhiệm vụ phụ độc
 ---
 
 ## Khối 6 · Cân bằng: mô phỏng qua cả một nghề
+
+> **Bản 2 thay:** toàn bộ số liệu khối này là của mô phỏng bản 1. Kết quả bản 2 và năm mục tiêu cân bằng sửa ở B2.8.
 
 ### Cách chạy
 
@@ -688,6 +1120,8 @@ Phúc đã đồng ý năm dòng này (4/11). Từ nay mọi lần chỉnh số 
 
 ## Khối 7 · Quyết định cũ đề xuất sửa
 
+> **Bản 2 thêm:** các sửa ở B2.9, nhất là D-17, D-113, D-114 (bỏ trần chung, giá chung) và D-110 (ba mức).
+
 | ID | Đang ghi | Đề xuất sửa | Lý do |
 |---|---|---|---|
 | **D-110** | Không danh hiệu, cấp tài khoản, XP, chuỗi ngày, **máu**. Tiền tệ để sau, **nếu làm chỉ mua đồ trang trí** | Giữ: không danh hiệu, cấp tài khoản, XP, chuỗi ngày, **không có thanh làm thua**. Thêm: **sức khoẻ** 0–100 chỉ đổi lượt và lời dẫn. Tiền tệ là **xu** kiếm bằng việc chơi, mua sáu nhóm món của cửa hàng | Phúc đã chốt cửa hàng 6 nhóm; "chỉ trang trí" thì lương không có tác động nào |
@@ -703,6 +1137,8 @@ Phúc đã đồng ý năm dòng này (4/11). Từ nay mọi lần chỉnh số 
 ---
 
 ## Khối 8 · Móc cho seed màn
+
+> **Bản 2 thêm:** móc 14, 15 và sửa móc 2, 3, 11 ở B2.10.
 
 Phần nối với walkthrough thiết kế seed. Tên trường theo kiểu của `occupation-data/scenarios/*/*.json` (`context`, `cast`, `activities`, `random_events`). Đây là gợi ý; walkthrough seed chốt tên cuối.
 
@@ -770,6 +1206,7 @@ Phần nối với walkthrough thiết kế seed. Tên trường theo kiểu c�
 
 ### Còn mở
 
+- **Bản 2:** bảy việc V1–V7 ở B2.11, và ghi các sửa của B2.9 vào `02-quyet-dinh.md` khi Phúc đồng ý.
 - **B2:** có dựng bản chơi thử nhỏ trước khi làm cửa hàng đầy đủ không.
 - **Ghi vào `02-quyet-dinh.md`:** các điểm đã chốt ở trên chưa được ghi. Cần Phúc đồng ý trước khi sửa file quyết định.
 - **Các mục khác trong bảng "Cần chốt" của từng khối** (K1, K3–K5, C4, C5, S3, S5, S6, N2, N4, L1, L3) vẫn là đề xuất, chưa ai chốt.

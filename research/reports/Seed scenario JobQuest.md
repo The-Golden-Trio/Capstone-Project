@@ -428,7 +428,7 @@ Trường cũ đổi như sau: `isOrigin` và `forward_to` thay bằng `kind` v�
 
 ## Móc nối với các thiết kế khác
 
-- **Kinh tế, sức khoẻ, cửa hàng** (`Kinh tế và sức khoẻ JobQuest.md`): sức khoẻ và vật phẩm cộng trừ vào ngân sách điểm thời gian trong phần dự phòng; OT đổi sức khoẻ lấy thêm thời gian và không được chấm; nhiệm vụ phụ không chấm soft skill, làm xong được thưởng cố định trong quỹ 10% của D-119; "luật hôm nay" của mỗi màn đi vào nút mở và email phản hồi cuối màn.
+- **Kinh tế, sức khoẻ, cửa hàng** (`Kinh tế và sức khoẻ JobQuest.md`): sức khoẻ và vật phẩm cộng trừ vào ngân sách điểm thời gian trong phần dự phòng; OT đổi sức khoẻ lấy thêm thời gian và không được chấm, và từ bản 2 chỉ có ở buổi tối, ngày nghỉ, hay ở màn có hạn chót trùng giờ tan ca (`context.clock.ends_at_shift_end`); nhiệm vụ phụ không chấm soft skill, làm xong được thưởng cố định trong quỹ 10% của D-119, và từ bản 2 chiếm một buổi tối hay một ngày nghỉ, tốn sức khoẻ; "luật hôm nay" của mỗi màn đi vào nút mở và email phản hồi cuối màn.
 - **Môi trường làm việc** (`occupation-data/datasets/work_environments.json`, `decisions/occupation_work_environments.csv`): loại hình nơi làm, trọng số random công ty, `peak_season` cho lịch năm.
 - **Thiết kế AI** (§5.3.6): khử định danh (D-110), luật R1–R4, AI-4 không thấy rubric.
 
