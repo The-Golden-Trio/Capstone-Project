@@ -2,7 +2,7 @@
 bản 2.3b, 19/11: màn hình chuẩn bị trước lượt chơi lại, đối số `may_an`).
 
 Chạy từ gốc repo:
-  python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" [giá] [lương] [trần] [lưới] [lễ] [tuần bắt đầu] [chơi lại] [α] [nghề thêm] [chấm lại]
+  python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" [giá] [lương] [trần] [lưới] [lễ] [tuần bắt đầu] [chơi lại] [α] [nghề thêm] [chấm lại] [mức]
     giá:   chung (mặc định, một bảng giá xu cho mọi nghề) | rieng (bản 1: món tiến độ theo xu một màn của nghề)
     lương: tuyen (mặc định, xu tỉ lệ thẳng với lương, sàn 30) | can (bản 1: căn bậc hai, sàn 60, trần 250)
     trần:  khong (mặc định bản 2.2, mỗi nhóm một món mỗi màn, không trần chung) | co (bản 1: một ô mỗi màn, trần chung +50%)
@@ -20,6 +20,7 @@ Chạy từ gốc repo:
     α:     hệ số áp lực, mặc định 0 (tắt). Hao sức một ngày làm nhân với (1 + α·a), a từ ap_luc_nghe.csv
     nghề thêm: khong (mặc định) | lech (thêm hai nghề lệch: bán dẫn k thấp lương cao, hộ sinh áp lực cao lương thấp)
     chấm lại: nhom (mặc định bản 2.2: chơi lại lấy max từng nhóm) | luot (bản 2.3, Q3: lấy nguyên lượt có tổng điểm cao nhất)
+    mức:   ba (mặc định: Khoẻ ≥ 70 +10%, Mệt, Kiệt sức) | bon (bản 2.4, Phúc chốt 19/11: Khoẻ mạnh ≥ 85 +10%, Bình thường 70–84 0%, Mệt, Kiệt sức)
 Mọi tham số là số tạm. Kết quả in ra bảng Markdown. `chung tuyen khong co khong 1` tái hiện đúng bản 2.1; mọi tuỳ chọn bản 2.3 ở mặc định
 tái hiện từng số của bản 2.2 (`chung tuyen khong co co 1`).
 
@@ -73,8 +74,9 @@ REPLAY = sys.argv[7] if len(sys.argv) > 7 else 'tuan'
 ALPHA = float(sys.argv[8]) if len(sys.argv) > 8 else 0.0
 EXTRA = sys.argv[9] if len(sys.argv) > 9 else 'khong'
 GRADE = sys.argv[10] if len(sys.argv) > 10 else 'nhom'
+LEVELS = sys.argv[11] if len(sys.argv) > 11 else 'ba'
 BAC = CAP in ('bac', 'bac_van')
-NEW_OPTIONS = BAC or REPLAY != 'tuan' or ALPHA != 0 or EXTRA != 'khong' or GRADE != 'nhom'
+NEW_OPTIONS = BAC or REPLAY != 'tuan' or ALPHA != 0 or EXTRA != 'khong' or GRADE != 'nhom' or LEVELS != 'ba'
 NET_AFTER = 3
 REPLAY_CAP = 40                           # chơi lại tối đa mỗi cấp ở kiểu may; chạm trần = kẹt
 REPLAY_LONG = 10                          # ngưỡng 'cần nhiều lần chơi lại' ở kiểu may (≈ 2 tuần ở lại của bản 2.2)
@@ -96,6 +98,8 @@ SIGN = ('giao_tiep_hop_tac', 'thich_ung_hoc_hoi')
 # ---- màn và lượt ----
 N_ACT, BUFFER = 8, 2                      # hoạt động mỗi màn, phần dư (ngân sách = 10 đơn vị)
 TIER = [(70, 1.0), (35, -1.0), (0, -2.5)]  # (ngưỡng, đổi ngân sách): Khoẻ +10%, Mệt −10%, Kiệt sức −25%
+if LEVELS == 'bon':
+    TIER = [(85, 1.0), (70, 0.0), (35, -1.0), (0, -2.5)]   # Khoẻ mạnh +10%, Bình thường 0%, Mệt −10%, Kiệt sức −25%
 SHIFT_END_SHARE = 0.5                     # tỉ lệ màn có hạn chót trùng giờ tan ca: chỉ màn này mới có "ở lại làm nốt"
 OT_TURNS = [2, 1]                         # +20% rồi +10% ngân sách
 # ---- sức khoẻ theo buổi (số nội bộ; UI chỉ hiện thanh) ----
@@ -344,6 +348,7 @@ def play_match(p, lv, m_eff, cum_pts, asked):
     p.log['màn'] += 1
     p.log['màn mệt'] += t == 'mệt'
     p.log['màn kiệt'] += t == 'kiệt'
+    p.log['màn khoẻ mạnh'] += p.h >= 85
     turns = N_ACT + BUFFER + tier_turns(p.h)
     p.turns_base = turns   # ngân sách lượt lúc chơi lần đầu, để cỗ máy thời gian khôi phục
     p.h_base = p.h         # sức khoẻ lúc chơi lần đầu (may_an)
@@ -666,7 +671,7 @@ def run(job, skill, strat, seed):
     share_raw = {g: cum_raw[g] / cum_bud[g] for g in GROUPS}
     return dict(pct=statistics.mean(share.values()), pct_min=min(share.values()),
                 pct_raw=statistics.mean(share_raw.values()), replays=replays, stuck=stuck, weeks=p.log['tuần'],
-                tired=p.log['màn mệt'] / p.log['màn'], exhausted=p.log['màn kiệt'] / p.log['màn'],
+                tired=p.log['màn mệt'] / p.log['màn'], exhausted=p.log['màn kiệt'] / p.log['màn'], strong=p.log['màn khoẻ mạnh'] / p.log['màn'],
                 ot=p.log['OT'] / p.log['tuần'], side=p.log['nhiệm vụ phụ'], earned=p.log['xu kiếm'], buff=p.log['xu buff'],
                 health=p.log['xu sức khoẻ'], miles=p.log['xu cột mốc'], decor=p.log['xu trang trí'],
                 bought=dict(p.bought_at), n_perm=len(p.perm), n_miles=len(p.owned), cash=p.cash, n_levels=len(job['levels']),
@@ -689,6 +694,7 @@ def main():
     print('|' + '---|' * 21)
     hol_stats = defaultdict(list)
     extra_rows = []
+    strong_rows = []
     for jn, job in jobs.items():
         for sk in SKILL:
             for st in ['cày OT', 'cân bằng', 'tiết kiệm', 'tiêu hết']:
@@ -701,6 +707,7 @@ def main():
                 print(f"| {jn} | {sk} | {st} | {m('pct'):.0%} | {m('pct_raw'):.0%} | {m('pct_min'):.0%} | {m('replays'):.1f} | {m('weeks'):.1f} | {m('stuck'):.0%} | "
                       f"{m('tired'):.0%} / {m('exhausted'):.0%} | {m('ot'):.2f} | {m('side'):.1f} | {m('earned'):.0f} | {m('buff'):.0f} | {m('health'):.0f} | {m('miles'):.0f} | "
                       f"{m('cash'):.0f} | {m('n_perm'):.1f} | {at('phòng riêng')} | {at('xe máy')} | {at('căn hộ')} |")
+                strong_rows.append(f"| {jn} | {sk} | {st} | {m('strong'):.0%} | {1 - m('strong') - m('tired') - m('exhausted'):.0%} | {m('tired'):.0%} | {m('exhausted'):.0%} |")
                 lv_all = sorted(x for r in rs for x in r['lvl_replays'])   # số lần chơi lại của từng lần chuyển cấp, mọi lượt
                 p90 = lv_all[min(len(lv_all) - 1, int(0.9 * len(lv_all)))]
                 long_share = sum(x > REPLAY_LONG for x in lv_all) / len(lv_all)
@@ -713,6 +720,11 @@ def main():
         print('| Nghề | Mức chơi | Kiểu | Lưới đỡ | Xu trang trí | Trung vị | P90 | Cấp cần hơn ngưỡng | Lượt có cấp hơn ngưỡng | Chạm trần |')
         print('|---|---|---|---|---|---|---|---|---|---|')
         print('\n'.join(extra_rows))
+    if LEVELS == 'bon':
+        print('\nBốn mức (bản 2.4): tỉ lệ màn chơi lần đầu ở từng mức sức khoẻ:\n')
+        print('| Nghề | Mức chơi | Kiểu | Khoẻ mạnh | Bình thường | Mệt | Kiệt sức |')
+        print('|---|---|---|---|---|---|---|')
+        print('\n'.join(strong_rows))
     if HOLIDAY:
         print('\nTác động của lễ, trung bình mọi mức chơi và kiểu (xu thưởng Tết và xu lễ đi làm đã nằm trong cột Xu kiếm):\n')
         print('| Nghề | Ngày nghỉ lễ và nghỉ bù | Ngày lễ đi làm | Xu lễ đi làm | Xu thưởng Tết | Lượt nhận thưởng Tết |')

@@ -610,3 +610,54 @@ python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_c
 1. **Người yếu kẹt 95–98% ở cả bảy nghề** (kiểu cân bằng), 92–100% với mọi kiểu chơi và cả α 0,15. Kẹt ở đây là chạm trần 40 lần chơi lại ở một cấp, thường ngay cấp 1–2 (trung bình 1,2–1,4 tuần cả nghề). Nguyên nhân: D-114 đòi mọi nhóm đạt 60% quỹ, mà một lượt của người yếu hiếm khi đều cả bảy nhóm; chấm từng nhóm thì mỗi nhóm lấy điểm tốt nhất riêng qua nhiều lượt nên chỉ kẹt 0–2%.
 2. **Người trung bình không đổi:** kẹt 0% ở mọi nghề, chơi lại 0,1–0,2 lần cả nghề, vì họ gần như không cần chơi lại.
 3. **Phúc chấp nhận (19/11):** người yếu phải chơi tốt hơn, nhận xét và hướng dẫn cải thiện cuối game giúp việc đó (như lý do bỏ lưới đỡ, D-140). Đây là cận trên: mô phỏng giả định người yếu không tiến bộ qua các lượt, trong khi người chơi thật học từ nhận xét sau mỗi màn. Playtest cần đo tỉ lệ kẹt thật ở cấp 1–2.
+
+## Bản 2.4 (19/11): bốn mức sức khoẻ
+
+Phúc chốt ý 8: bốn mức Khoẻ mạnh 85–100 (+10% thời gian màn), Bình thường 70–84 (0%), Mệt 35–69 (−10%), Kiệt sức 0–34 (−25%); α = 0,15. Đối số mới `mức = bon`; với `mức = ba` output khớp từng ký tự bản 2.2 và bản 2.3b.
+
+```
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac khong co 1 may_an 0.15 lech luot bon
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac khong co 1 may_an 0 lech luot bon
+```
+
+**Ba mức → bốn mức, α 0,15, chấm nguyên lượt, màn hình chuẩn bị. Người trung bình cân bằng: % quỹ có buff · chơi lại cả nghề · kẹt; người yếu cân bằng: chơi lại · kẹt**
+
+| Nghề | TB ba mức | **TB bốn mức** | Yếu ba mức | **Yếu bốn mức** | Bốn mức, α 0: TB · yếu |
+|---|---|---|---|---|---|
+| Trồng trọt | 76% · 0,1 · 0% | **76% · 0,1 · 0%** | 41,7 · 96% | **40,0 · 100%** | 0% · 100% |
+| Nhà hàng | 77% · 0,2 · 0% | **77% · 0,2 · 0%** | 40,6 · 98% | **40,0 · 100%** | 0% · 100% |
+| Điều dưỡng | 76% · 0,1 · 0% | **76% · 0,1 · 0%** | 41,7 · 98% | **40,0 · 100%** | 0% · 100% |
+| Bác sĩ | 78% · 0,2 · 0% | **78% · 0,2 · 0%** | 41,0 · 98% | **40,0 · 100%** | 0% · 100% |
+| Back-end | 79% · 0,2 · 0% | **79% · 0,2 · 0%** | 40,4 · 96% | **40,0 · 100%** | 0% · 100% |
+| Bán dẫn | 77% · 0,1 · 0% | **77% · 0,1 · 0%** | 41,1 · 92% | **40,0 · 100%** | 0% · 100% |
+| Hộ sinh | 75% · 0,2 · 0% | **75% · 0,2 · 0%** | 41,9 · 99% | **40,0 · 100%** | 0% · 100% |
+
+**Bốn mức, α 0,15: tỉ lệ màn chơi lần đầu ở từng mức (Khoẻ mạnh / Bình thường / Mệt / Kiệt sức), người trung bình**
+
+| Nghề | Cày OT | Cân bằng | Tiết kiệm | Tiêu hết |
+|---|---|---|---|---|
+| Trồng trọt | 37% / 26% / 35% / 2% | 49% / 51% / 1% / 0% | 46% / 51% / 3% / 0% | 82% / 17% / 1% / 0% |
+| Nhà hàng | 17% / 28% / 49% / 6% | 32% / 64% / 5% / 0% | 29% / 62% / 9% / 0% | 64% / 30% / 7% / 0% |
+| Điều dưỡng | 9% / 20% / 60% / 10% | 10% / 71% / 19% / 0% | 4% / 39% / 58% / 0% | 41% / 37% / 22% / 0% |
+| Bác sĩ | 10% / 23% / 57% / 10% | 18% / 64% / 18% / 0% | 12% / 54% / 34% / 0% | 46% / 35% / 19% / 0% |
+| Back-end | 74% / 17% / 9% / 0% | 87% / 12% / 1% / 0% | 86% / 13% / 1% / 0% | 92% / 8% / 0% / 0% |
+| Bán dẫn | 31% / 34% / 33% / 2% | 30% / 67% / 3% / 0% | 20% / 62% / 17% / 0% | 67% / 26% / 6% / 0% |
+| Hộ sinh | 9% / 20% / 59% / 12% | 7% / 64% / 29% / 0% | 4% / 40% / 55% / 0% | 37% / 38% / 25% / 0% |
+
+**Người trung bình, % quỹ có buff ở mọi kiểu: ba mức → bốn mức (α 0,15)**
+
+| Nghề | Cày OT | Cân bằng | Tiết kiệm | Tiêu hết |
+|---|---|---|---|---|
+| Trồng trọt | 73% → 73% | 76% → 76% | 75% → 75% | 74% → 74% |
+| Nhà hàng | 73% → 73% | 77% → 77% | 75% → 75% | 75% → 75% |
+| Điều dưỡng | 72% → 72% | 76% → 76% | 72% → 72% | 74% → 74% |
+| Bác sĩ | 74% → 74% | 78% → 78% | 75% → 75% | 74% → 74% |
+| Back-end | 78% → 78% | 79% → 79% | 77% → 77% | 75% → 75% |
+| Bán dẫn | 75% → 75% | 77% → 77% | 75% → 75% | 75% → 75% |
+| Hộ sinh | 72% → 72% | 75% → 75% | 72% → 72% | 74% → 74% |
+
+**Đọc kết quả bản 2.4:**
+1. **Người trung bình không đổi:** % quỹ, số lần chơi lại và kẹt giữ nguyên từng số ở mọi nghề và mọi kiểu. Trong mô phỏng, người trung bình luôn đi hết màn trong ngân sách của mức Bình thường, nên phần +10% của Khoẻ mạnh chỉ là dư.
+2. **Người yếu kẹt 100% ở cả bảy nghề** (ba mức: 92–99%). Với họ, +10% thời gian quyết định có kịp hết màn hay không, nên mất phần thưởng ở khoảng 70–84 làm kẹt tăng thêm. Cùng giới hạn như bản 2.3b: mô phỏng chưa có việc người chơi tiến bộ qua các lượt.
+3. **Bình thường là mức hay gặp nhất ở nghề nặng:** người trung bình cân bằng ở điều dưỡng 71% số màn, bác sĩ 64%, hộ sinh 64%; ở Back-end thì 87% số màn là Khoẻ mạnh. Kiểu tiêu hết (mua đồ hồi nhiều) Khoẻ mạnh 37–92%. Tức là mức Khoẻ mạnh là thứ phải chăm mới có, đúng ý "máu đo ra mana".
+4. **Kiệt sức chỉ ở kiểu cày OT** (2–12% số màn ở nghề nặng), như bản 2.1.
