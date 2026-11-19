@@ -5,6 +5,7 @@ Chạy từ gốc repo:
   python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" [giá] [lương] [trần] [lưới] [lễ] [tuần bắt đầu] [chơi lại] [α] [nghề thêm] [chấm lại] [mức]
     giá:   chung (mặc định, một bảng giá xu cho mọi nghề) | rieng (bản 1: món tiến độ theo xu một màn của nghề)
     lương: tuyen (mặc định, xu tỉ lệ thẳng với lương, sàn 30) | can (bản 1: căn bậc hai, sàn 60, trần 250)
+           | nen (bản 2.5, Phúc chốt 19/11: lương đã kiểm nguồn, xu = 100 × (lương ÷ 13 triệu)^0,7, sàn 30; cột xu_ban25)
     trần:  khong (mặc định bản 2.2, mỗi nhóm một món mỗi màn, không trần chung) | co (bản 1: một ô mỗi màn, trần chung +50%)
            | bac (bản 2.3, cách B: mỗi màn tối đa một món nhẹ, một vừa, một mạnh, mỗi món một nhóm khác nhau)
            | bac_van (như bac, thêm lá Vận may +50% 150 xu cho kiểu cày OT và tiêu hết từ cấp 3; giả định, xem LUCK_FROM)
@@ -154,14 +155,14 @@ MILESTONES = {                            # giá xu một lần ở bảng giá 
 
 
 def coin(row):
-    return int(row['xu_moi_man'] if PAY == 'can' else row['xu_ban2'])
+    return int(row['xu_moi_man'] if PAY == 'can' else row['xu_ban25'] if PAY == 'nen' else row['xu_ban2'])
 
 
 def load():
     budgets = {r['role_code']: r for r in json.load(open('occupation-data/generated/point_budgets.json', encoding='utf-8'))['roles']}
     coins = defaultdict(dict)
     for r in csv.DictReader(open(NOTES + 'luong_quy_xu.csv', encoding='utf-8')):
-        if r['xu_moi_man']:
+        if r['xu_ban25' if PAY == 'nen' else 'xu_moi_man']:
             coins[r['role_code']][int(r['cap'])] = coin(r)
     km = {c['role_code']: c for c in json.load(open('occupation-data/generated/keyword_map.json', encoding='utf-8'))['careers']}
     envs = {e['id']: e for e in json.load(open('occupation-data/datasets/work_environments.json', encoding='utf-8'))['environments']}

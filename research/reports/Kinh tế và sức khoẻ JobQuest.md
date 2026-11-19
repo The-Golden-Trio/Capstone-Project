@@ -76,7 +76,7 @@ Mức kiểm chứng ghi cạnh nguồn như ở `Hồ sơ JobQuest cơ chế ga
 | 6 | Máu là mana, chia cho hợp với thời gian trong ngày | Sức khoẻ là thanh năng lượng: ngày làm tiêu, tối và ngày nghỉ tiêu hay hồi tuỳ việc, ngủ hồi. Mỗi lối chơi hao khác nhau | B2.2 |
 | 7 | Bỏ giới hạn 50% khi dùng xu cho buff; nhiều tiền thì buff nhanh hơn | Bỏ trần chung và bỏ luật một ô. Mỗi nhóm soft skill dùng được một vật phẩm mỗi màn. Vẫn giữ luật điểm không vượt trần màn. **Bản 2.3 (18/11):** cách B, mỗi màn tối đa một món mỗi bậc, mỗi món một nhóm | B2.4 |
 | 8 | Sức khoẻ ba mức, UI hiện thanh, ghi rõ mỗi mức cộng trừ bao nhiêu | Khoẻ, Mệt, Kiệt sức; 19/11 Phúc đổi thành bốn mức Khoẻ mạnh, Bình thường, Mệt, Kiệt sức. Bảng tác động của từng mức và lượng cộng trừ của từng việc | B2.2 |
-| 9 | Lương phải như thực tế dù chênh lớn | Xu tỉ lệ thẳng với lương, sàn 30, không trần. Phản biện của nhóm "nghề lương cao đòi học vấn trước" xử lý bằng **cấp đào tạo lương thấp**, không bằng chi phí học (người mới vào game chưa có xu) | B2.4 |
+| 9 | Lương phải như thực tế dù chênh lớn | Xu tỉ lệ thẳng với lương, sàn 30, không trần. **19/11 Phúc đổi thành số mũ 0,7** để chênh lệch giữa các nghề bớt gắt (lệch góp ý, cần báo cô), và mọi số lương được kiểm nguồn. Phản biện của nhóm "nghề lương cao đòi học vấn trước" xử lý bằng **cấp đào tạo lương thấp**, không bằng chi phí học (người mới vào game chưa có xu) | B2.4, B2.12 mục 5 |
 | 10 | Các cột mốc chuyển thành thành tựu | 17 cột mốc gộp vào 124 thành tựu, loại Đời sống (15) và Dịp (mốc Tết) | B2.7, `Thành tựu JobQuest.md` |
 
 ### B2.1 · Lịch: một cấp là một tuần
@@ -219,20 +219,27 @@ Nghề nặng vì vậy còn ít sức cho buổi tối hơn nghề nhẹ: đi�
 
 ### B2.4 · Tiền và giá
 
-**Xu mỗi màn = 100 × lương tháng của cấp ÷ 13 triệu**, làm tròn, sàn 30, không trần (cột `xu_ban2` của `luong_quy_xu.csv`).
+**Bản 2.5 (Phúc chốt 19/11): xu mỗi màn = 100 × (lương tháng của cấp ÷ 13 triệu)^0,7**, làm tròn, sàn 30, không trần (cột `xu_ban25` của `luong_quy_xu.csv`). Lương là **số đã kiểm nguồn** (cột `luong_kiem_trieu`, B2.12 mục 5). Bản 2 dùng tỉ lệ thẳng (`xu_ban2`) với lương chưa kiểm.
+- Số mũ 0,7 nén chênh lệch: lương gấp đôi thì xu gấp 1,62 lần, lương gấp 10 thì xu gấp 5.
+- **Lệch góp ý của cô** (lương như thực tế dù chênh lớn). Lý do của Phúc: để trải nghiệm các nghề không quá lệch nhau. Lương thật vẫn ghi trên phiếu lương. Cần báo cô (07 B35).
 
 | Phép quy | Thấp nhất | P5 | Trung vị | P95 | Cao nhất |
 |---|---|---|---|---|---|
 | Bản 1: căn bậc hai, sàn 60, trần 250 | 60 | 72 | 103 | 189 | 250 |
-| **Bản 2: tỉ lệ thẳng, sàn 30** | 31 | 52 | 105 | 352 | 3.600 |
+| Bản 2: tỉ lệ thẳng, sàn 30, lương chưa kiểm | 31 | 52 | 105 | 352 | 3.600 |
+| **Bản 2.5: số mũ 0,7, sàn 30, lương đã kiểm** | 30 | 40 | 102 | 236 | 1.229 |
 
-| Nghề | Xu mỗi màn, cấp đầu → cấp cuối (bản 2) | Lương tham khảo (triệu/tháng) |
-|---|---|---|
-| Lao động trồng trọt | 33 → 54 | 4,3 → 7,0 |
-| Nhân viên phục vụ nhà hàng | 58 → 85 | 7,5 → 11,0 |
-| Điều dưỡng | 81 → 114 | 10,5 → 14,8 |
-| Bác sĩ | 131 → 298 | 17,0 → 38,8 |
-| Lập trình viên Back-end | 145 → 422 | 18,9 → 54,9 |
+Tính trên trung vị xu của các cấp làm việc trong từng nghề (221 nghề), nghề ở P95 kiếm gấp 6,2 lần nghề ở P5 ở bản 2, còn 3,3 lần ở bản 2.5; nghề cao nhất so với nghề thấp nhất từ 63 lần còn 15,5 lần. 34 cấp chạm sàn 30, phần lớn là cấp đào tạo.
+
+| Nghề | Lương đã kiểm, cấp đầu → cấp cuối (triệu/tháng) | Xu mỗi màn bản 2 | **Xu mỗi màn bản 2.5** |
+|---|---|---|---|
+| Lao động trồng trọt | 4,3 → 7,0 | 33 → 54 | **46 → 65** |
+| Nhân viên phục vụ nhà hàng | 7,5 → 11,0 | 58 → 85 | **68 → 89** |
+| Điều dưỡng | 1,0 (thực hành trước giấy phép) → 14,8 | 81 → 114 | **30 → 110** |
+| Bác sĩ | 1,0 (thực hành trước giấy phép) → 38,8 | 131 → 298 | **30 → 215** |
+| Lập trình viên Back-end | 4,3 (intern) → 54,9 | 145 → 422 | **46 → 274** |
+| Luật sư | 3,0 (trợ lý) → 140 | 62 → 1.538 | **36 → 528** |
+| Phi công | 4,0 (học viên, tạm) → 468 | 1.600 → 3.600 | **44 → 1.229** |
 
 **Lương trả theo tuần** (bản 2.1). Tối Chủ nhật có phiếu lương: xu một màn × số màn của cấp, cộng tiền OT của tuần. Tổng xu của một cấp vì vậy giữ như bản 2; chỉ đổi lúc nhận, để người chơi lên cấp hay đổi nghề vẫn còn tiền mua đồ dự trữ cho tuần sau.
 - **Tuần ở lại có lương: bỏ (Phúc chốt 18/11).** Chơi lại theo cỗ máy thời gian không chạy lịch nên không có lương (B2.1 luật 3). Bản 2.1–2.2 coi tuần ở lại có đủ lương là một lưới đỡ tự nhiên cho người chơi yếu; nay người yếu mất 26–45% xu cả nghề (B2.8).
@@ -243,7 +250,7 @@ Nghề nặng vì vậy còn ít sức cho buổi tối hơn nghề nhẹ: đi�
 **Phản biện "nghề lương cao đòi học vấn trước".** Bỏ ý thu chi phí học bằng xu, vì người mới vào game chưa có xu nào. Cái giá của học vấn đã nằm sẵn trong thang cấp:
 - Nghề cần học dài bắt đầu ở **cấp đào tạo**: sinh viên y thực tập, học viên phi công, luật sư tập sự. Lương thật của cấp này là trợ cấp thực tập, nên xu thấp. Lương cao chỉ đến sau vài cấp, tức sau vài năm trong lịch game.
 - 12 nghề cấp cao không mở sẵn cấp đầu (D-121).
-- **Lỗi dữ liệu cần sửa trước (K3).** 156 cấp có tên đào tạo (cờ `cap_dao_tao`), 150 cấp trong số đó là cấp 1. Lương của 36 cấp hiện trên 12 triệu, vì nội suy từ mức thấp của cả nghề. Ví dụ "Học viên phi công" 208 triệu (1.600 xu một màn), "Luật sư tập sự" 72 triệu, các cấp Intern của IT 15–20 triệu (lấy mức "dưới 1 năm" của ITviec). Đề xuất: cấp đào tạo dùng mức trợ cấp thực tập có nguồn; khi chưa có thì tạm 4 triệu (31 xu). Chưa sửa số trong CSV.
+- **Lỗi dữ liệu cần sửa trước (K3).** 156 cấp có tên đào tạo (cờ `cap_dao_tao`), 150 cấp trong số đó là cấp 1. Lương của 36 cấp hiện trên 12 triệu, vì nội suy từ mức thấp của cả nghề. Ví dụ "Học viên phi công" 208 triệu (1.600 xu một màn), "Luật sư tập sự" 72 triệu, các cấp Intern của IT 15–20 triệu (lấy mức "dưới 1 năm" của ITviec). Đề xuất: cấp đào tạo dùng mức trợ cấp thực tập có nguồn; khi chưa có thì tạm 4 triệu (31 xu). **Đã sửa ở bản 2.5 (19/11, V3):** 114 cấp có trợ cấp từ nguồn, 14 cấp thực hành ngành y trước giấy phép 1 triệu, 12 cấp intern IT 4,3 triệu, 30 cấp còn tạm 4 triệu (B2.12 mục 5).
 
 **Một bảng giá chung** (xu, mọi nghề như nhau). Bậc giá đổi từ "u" sang xu theo trung vị cũ, 1 u = 100 xu:
 
@@ -702,6 +709,31 @@ python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_c
 3. **Bình thường là mức hay gặp nhất ở nghề nặng:** người trung bình cân bằng ở điều dưỡng 71% số màn, bác sĩ 64%, hộ sinh 64%; ở Back-end thì 87% số màn là Khoẻ mạnh. Kiểu tiêu hết (mua đồ hồi nhiều) Khoẻ mạnh 37–92%. Tức là mức Khoẻ mạnh là thứ phải chăm mới có, đúng ý "máu đo ra mana".
 4. **Kiệt sức chỉ ở kiểu cày OT** (2–12% số màn ở nghề nặng), như bản 2.1.
 
+**Bản 2.5 (19/11): lương đã kiểm, số mũ 0,7 (Phúc chốt).** Cấu hình như bản 2.4, đổi đối số lương thành `nen` (đọc cột `xu_ban25`). Kiểm hồi quy: với lương `tuyen`, output khớp từng ký tự bản 2.2 (`chung tuyen khong co co 1`) và bản 2.4. Bảy nghề mẫu không có nghề nào trong phiên viên chức, nên quyết định viên chức (B2.12 mục 5) không đổi số ở đây.
+
+```
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung nen bac khong co 1 may_an 0.15 lech luot bon
+```
+
+**Kiểu cân bằng, bản 2.4 → 2.5: xu kiếm cả nghề · xu còn cuối nghề · cấp mua căn hộ (tỉ lệ lượt mua)**
+
+| Nghề | Yếu | Trung bình | Giỏi |
+|---|---|---|---|
+| Trồng trọt | 190 → 264 · 17 → 15 | 1.195 → 1.529 · 157 → 370 · không mua | 1.196 → 1.528 · 96 → 312 · không mua |
+| Nhà hàng | 234 → 274 · 8 → 9 | 1.933 → 2.133 · 138 → 99 · không mua | 1.932 → 2.132 · 112 → 157 · không mua |
+| Điều dưỡng | 326 → 121 · 13 → 9 | 2.735 → 2.289 · 186 → 188 · không mua | 2.725 → 2.281 · 165 → 170 · không mua |
+| Bác sĩ | 528 → 121 · 10 → 8 | 6.040 → 3.966 · 1.289 → 219 · cấp 5 (100%) → cấp 7 (83%) | 6.021 → 3.954 · 1.512 → 166 · cấp 5 → cấp 7 (98%) |
+| Back-end | 602 → 191 · 31 → 32 | 7.472 → 4.824 · 2.465 → 438 · cấp 5 → cấp 7 (100%) | 7.469 → 4.823 · 2.822 → 295 · cấp 5 → cấp 7 (100%) |
+| Bán dẫn | 283 → 267 · 8 → 6 | 3.822 → 2.944 · 243 → 544 · cấp 5 (80%) → không mua | 3.817 → 2.939 · 267 → 178 · cấp 5 (95%) → không mua |
+| Hộ sinh | 165 → 121 · 8 → 6 | 2.371 → 2.139 · 343 → 289 · không mua | 2.364 → 2.133 · 368 → 285 · không mua |
+
+**Đọc kết quả bản 2.5:**
+1. **Chênh lệch xu giữa các nghề giảm một nửa:** người trung bình cân bằng, nghề kiếm nhiều nhất gấp 6,3 lần nghề ít nhất ở bản 2.4 (Back-end 7.472 so với trồng trọt 1.195), còn 3,2 lần (4.824 so với 1.529).
+2. **% quỹ, số lần chơi lại và kẹt không đổi** (chênh tối đa 1 điểm %), vì xu chỉ đổi lượng buff mua được.
+3. **Xu dư của nghề lương cao giảm mạnh (V21):** Back-end còn 438 xu cuối nghề (bản 2.4: 2.465), bác sĩ 219 (1.289). Nghề lương cao vẫn mua được căn hộ, nhưng ở cấp 7 thay vì cấp 5. Nghề lương thấp mua sớm hơn: trồng trọt mua phòng riêng ở cấp 4 thay vì cấp 5, có lượt mua được xe máy.
+4. **Người yếu ở nghề có cấp đào tạo kiếm ít hơn hẳn** (bác sĩ 528 → 121, Back-end 602 → 191), vì họ kẹt ở cấp đào tạo, mà lương cấp này nay là trợ cấp thật (1 triệu, 4,3 triệu). Người yếu vẫn kẹt 100% như bản 2.4.
+5. Thưởng Tết không xuất hiện ở tuần bắt đầu 1 (nghề xong trước tuần 42), như bản 2.2.
+
 
 
 ### B2.9 · Quyết định cần sửa thêm (chưa ghi vào `02-quyet-dinh.md`, trừ các dòng có mũi tên tới D mới)
@@ -739,15 +771,15 @@ python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_c
 
 | # | Việc | Đề xuất |
 |---|---|---|
-| V1 | Phép quy lương | Tỉ lệ thẳng, sàn 30 (đề xuất). Phương án nhẹ hơn: căn bậc hai, vẫn bỏ trần chung |
+| V1 | Phép quy lương | **Phúc chốt 19/11 (bản 2.5): xu = 100 × (lương ÷ 13 triệu)^0,7, sàn 30, không trần**, dùng lương đã kiểm (B2.12 mục 5). Thay tỉ lệ thẳng của bản 2. Lệch góp ý của cô (lương như thực tế dù chênh lớn), cần báo cô (07 B35) |
 | V2 | Lưới đỡ | **Phúc chốt 18/11: bỏ hẳn lưới đỡ.** Luật cũ: từ lần chơi lại thứ 3 liền, một vật phẩm vừa mỗi lần |
-| V3 | Lương cấp đào tạo | Dùng trợ cấp thực tập có nguồn; tạm 4 triệu; sửa CSV ở một việc riêng |
+| V3 | Lương cấp đào tạo | **Phúc chốt 19/11, đã sửa CSV:** trợ cấp có nguồn (114 cấp); thực hành ngành y trước giấy phép 1 triệu (14 cấp); intern IT 4,3 triệu (12 cấp); còn lại tạm 4 triệu (30 cấp); phóng viên tập sự 85% lương bậc 1 viên chức |
 | V4 | Ngưỡng và tác động các mức | **Phúc chốt 19/11: bốn mức** Khoẻ mạnh +10%, Bình thường 0%, Mệt −10%, Kiệt sức −25%. Ngưỡng 85 / 70 / 35 (Phúc chốt 19/11). Lệch góp ý "ba mức" của cô, cần báo cô |
 | V5 | Nhiệm vụ phụ hồi phục khi Kiệt sức | **Phúc chốt 19/11:** +20, ngoại lệ duy nhất của D-135 (nhiệm vụ phụ luôn tốn sức) |
 | V6 | Ngưỡng điểm thân của ba chương | **Phúc chốt 19/11: 3 / 10 / 20.** Chơi lại màn không cộng thêm điểm thân |
 | V7 | Hồi tưởng dịp có chiếm thêm một ô rảnh của tuần đang chơi không | Có (bản 2.1) |
 | V8 | Ngủ hồi +14 / +10 / +6 (tối nghỉ, nhiệm vụ phụ, OT) | **Phúc chốt 19/11: giữ**; thay +10 / +6 / +4 của bản 2 vì nay ngủ sau mỗi ngày |
-| V9 | Thưởng Tết vào tuần 42 | Một tháng lương (khoảng 4,3 tuần lương) |
+| V9 | Thưởng Tết vào tuần 42 | **Phúc chốt 19/11:** một tháng lương (khoảng 4,3 tuần lương) |
 | V10 | Mùa sale giảm giá món đời sống | Bỏ 18/11: mùa sale 11/11 không còn trong lịch dịp |
 | V11 | ~~Kẹt được đo sau mấy tuần ở lại~~ | **Bỏ (18/11):** không còn tuần ở lại. Thay bằng phân bố số lần chơi lại để lên cấp (B2.8, bản 2.3) |
 | V12 | Tuần có lễ thì gộp màn theo số ngày làm thực | Số màn của tuần = min(số màn của cấp, số ngày làm thực); dư thì gộp keyword, quỹ điểm không đổi; lương tuần giữ nguyên. Màn chơi lại giữ cách gộp của tuần đầu. Mô phỏng 18/11: kẹt không đổi (0–3%) |
@@ -757,9 +789,9 @@ python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_c
 | V16 | Định nghĩa lại "kẹt" và mục tiêu cân bằng 2 | Đề xuất: người yếu cân bằng chạm trần 40 lần ≤ 5%, tỉ lệ lần chuyển cấp cần hơn 10 lần ≤ 10%, mọi nghề; ngưỡng 10 bằng khoảng hai tuần ở lại của bản 2.2. Trần 40 lần chơi lại trong mô phỏng là số tạm |
 | V17 | Hệ số áp lực α | **Phúc chốt 19/11: 0,15.** Người trung bình cân bằng Mệt nhiều hơn ở điều dưỡng, bác sĩ, hộ sinh; không đổi tỉ lệ kẹt (B2.8, bản 2.3b và 2.4) |
 | V18 | Trọng số của a | **Phúc chốt 19/11:** Time Pressure : giờ làm : lịch : sai sót : xung đột = 2:2:1:1:1; trọng số đều cho a trùng 0,96 và cùng kết luận |
-| V19 | Sàn độ khó seed theo hạng k | Nghề hạng khó và rất khó (k ≥ 1,75; 78 nghề) có ít nhất 2 trong 4 biến `difficulty` ở mức "vừa" từ cấp 1; thêm lint. Chưa mô phỏng, chưa kiểm seed hiện có |
-| V20 | Sửa lương nghi lỗi nội suy (K3b) | Gán lương từng cấp theo khung `by_experience` của nguồn, không nội suy đều; 7 nghề nghi lỗi (luật sư, môi giới chứng khoán, chăm sóc thú cưng, trang điểm, nhà tâm lý học, y học cổ truyền, ca sĩ nhạc công), 11 nghề dùng trung bình nhóm ngành, 36 cấp đào tạo (V3). Không sửa CSV khi chưa duyệt |
-| V21 | Xu dư của nghề lương cao tăng dưới cách B | Back-end cân bằng dư 7,6 → 10,7 màn lương; thêm chỗ tiêu (decor, đời sống) hay chấp nhận. Giá hồi sức theo nghề là một hướng nếu muốn "nghề áp lực cao phải tiêu xu" |
+| V19 | Sàn độ khó seed theo hạng k | **Phúc chốt 19/11:** nghề hạng khó và rất khó (k ≥ 1,75; 78 nghề) có ít nhất 2 trong 4 biến `difficulty` ở mức "vừa" từ cấp 1; thêm lint. Lint chưa viết, chưa kiểm seed hiện có, chưa mô phỏng |
+| V20 | Sửa lương nghi lỗi nội suy (K3b) | **Phúc chốt 19/11, đã làm:** kiểm nguồn mọi nghề có cờ (102 nghề) qua năm phiên kiểm; còn 23 nghề có cờ, đều đã ghi lý do (B2.12 mục 5) |
+| V21 | Xu dư của nghề lương cao tăng dưới cách B | **Phúc chốt 19/11:** xử lý bằng nén lương (V1), chưa thêm chỗ tiêu. Bản 2.5: Back-end cân bằng còn 438 xu cuối nghề (bản 2.4: 2.465), bác sĩ 219 (1.289) |
 | V22 | Lá Vận may: mở khi nào, có giữ giá 150 xu không | Cần NPC Bánh Xe Số Phận (X) đã thân, mở bằng phí xem bài đầu (B2.6). Mô phỏng giả định dùng được từ cấp 3 cho cày OT và tiêu hết; xu buff tăng 3–47% (nhiều nhất Back-end cày OT), % quỹ tăng tối đa 2 điểm |
 | V23 | Năng lực của 22 lá NPC | **Để bàn sau** (Phúc 19/11: chốt trải nghiệm chính trước, vài tuần sau bàn lại năng lực của mọi NPC). Đã ghi hai chỗ cần xem: (1) lá II "bậc vừa kéo dài thêm 1 màn" phải khớp luật mất buff mỗi lượt của cỗ máy thời gian; đề xuất chỉ áp vào lượt đầu của màn kế. (2) lá VI "nhiệm vụ phụ ngày nghỉ không trừ sức khoẻ" trái D-135; đề xuất tốn nửa sức khoẻ, không tốn xu |
 | V24 | Cờ phản tác dụng của judge có ghi thêm nhắm vào ai không | **Phúc chốt 19/11: không cần.** Màn có cờ phản tác dụng thì mọi NPC cùng màn không được +1; judge panel không phải đổi |
@@ -768,7 +800,7 @@ python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_c
 
 **Câu hỏi.** Xu tỉ lệ thẳng với lương (góp ý 9 của cô). Nghề lương cao ngoài đời thường đòi cái giá gì, và JobQuest nên đưa cái giá đó vào đâu? **Ràng buộc:** không hạ hay nâng độ khó chấm theo lương, vì làm vậy nói sai về nghề (điều dưỡng khó hơn Back-end mà lương thấp hơn). Độ khó của nghề giữ ở k, tính từ O\*NET, không dính vào lương.
 
-Việc làm: đo lại tương quan lương–k; tính chỉ số áp lực a của từng nghề từ O\*NET; đề xuất hai cơ chế. Script `ap_luc_nghe.py` và bảng `ap_luc_nghe.csv` ở `research/research_notes/Kinh tế và sức khoẻ/`. **Không sửa số nào trong `luong_quy_xu.csv`.** Mọi đề xuất dưới đây chờ nhóm duyệt.
+Việc làm: đo lại tương quan lương–k; tính chỉ số áp lực a của từng nghề từ O\*NET; đề xuất hai cơ chế. Script `ap_luc_nghe.py` và bảng `ap_luc_nghe.csv` ở `research/research_notes/Kinh tế và sức khoẻ/`. **Không sửa số nào trong `luong_quy_xu.csv`.** Mọi đề xuất dưới đây chờ nhóm duyệt. **19/11:** Phúc chốt α, trọng số a và sàn độ khó (V17–V19); số lương đã kiểm và sửa ở mục 5. Số ở mục 1 tính trên lương chưa kiểm.
 
 #### 1. Lương và độ khó k
 
@@ -875,6 +907,56 @@ a ∈ [0, 1], tính từ năm mục của O\*NET 31.0 `Work Context`, mỗi mụ
 - **Chênh lệch bù đắp (equalizing differences).** Lý thuyết nói nghề khó chịu hơn phải trả lương cao hơn để có người làm, các điều khác như nhau ([Rosen 1986](https://doi.org/10.1016/S1573-4463(86)01015-5), *Handbook of Labor Economics* tập 1, tr. 641–692). Đây là lý do chính để cân nhắc đưa cái giá của nghề lương cao vào game. **Nhưng bằng chứng thực nghiệm lẫn lộn:** Brown (1980) tìm thấy ủng hộ khá hạn chế, theo tóm tắt của [BLS 2013](https://www.bls.gov/osmr/research-papers/2013/pdf/ec130100.pdf). Dữ liệu O\*NET ở trên cũng không thấy áp lực đi theo lương (ρ = 0,10).
 - **Lương và điều kiện làm việc thường đi cùng chiều.** [Maestas và cộng sự (2023)](https://doi.org/10.1257/aer.20190846), *American Economic Review* 113(7), tr. 2007–2047: điều chỉnh lương theo điều kiện làm việc (qua mức sẵn lòng trả của người lao động) thường làm chênh lệch lương rộng thêm, không thu hẹp. Hợp với việc a – lương thấp. Chỉ đọc tóm tắt, chưa đọc toàn văn.
 - **Nghề chăm sóc trả thấp hơn nghề tương đương.** [England, Budig và Folbre (2002)](https://www.ipr.northwestern.edu/our-work/working-papers/2002/ipr-wp-02-07.html), "Wages of Virtue: The Relative Pay of Care Work", *Social Problems* 49(4), tr. 455–473: nghề chăm sóc (giáo dục, tư vấn, y tế, trông trẻ) trả thấp hơn nghề tương đương ở Mỹ. Giải thích một phần vì sao điều dưỡng, hộ sinh, tâm lý có k cao mà lương thấp. Đây là kết quả ở Mỹ, chưa kiểm ở Việt Nam. Chỉ đọc tóm tắt, chưa đọc toàn văn.
+
+#### 5. Kiểm lương 19/11 (ý 9, Phúc duyệt)
+
+**Yêu cầu của Phúc:** mọi số lương có nguồn và ở mức hợp lý, cả dữ liệu nghề lẫn phần quy ra xu. Kết quả là cột `luong_kiem_trieu`, `cach_kiem`, `nguon_kiem`, `xu_ban25` của `luong_quy_xu.csv`; cột cũ giữ nguyên để so.
+
+**Cách làm.**
+- `kiem_luong.py` gắn 10 loại cờ cho từng nghề (chưa có lương, nguồn yếu, trung bình nhóm ngành, nội suy lệch, cấp đào tạo trên 12 triệu, ngoại lệ, số cũ, phẳng, lên cấp mà lương giảm, lệch xa LFS). Lần đầu 102 trong 221 nghề có cờ.
+- Năm phiên kiểm, mỗi phiên ghi một file `kiem_luong_<nhóm>.json` và `.md` (nguồn, ngày, câu trích, cách ra số từng cấp) trong `research/research_notes/Kinh tế và sức khoẻ/`:
+
+| Phiên | Số nghề | Sửa · giữ · chưa rõ |
+|---|---|---|
+| IT (`it`) | 22 | 20 · 0 · 2 |
+| Cấp đào tạo (`dao_tao`) | 140 | 107 · 3 · 30 |
+| Nội suy lệch và ngoại lệ (`noi_suy`) | 20 | 15 · 4 · 1 |
+| Nguồn yếu và trung bình nhóm ngành (`nguon_yeu`) | 42 | 22 · 10 · 10 |
+| Nghề theo hạng viên chức (`vien_chuc`) | 20 | 19 · 1 · 0 |
+
+- `luong_quy_xu.py` gộp lần lượt nguồn yếu, IT, nội suy, viên chức; phiên sau đè phiên trước. Cấp đào tạo lấy riêng từ phiên `dao_tao`. "Chưa rõ" giữ số cũ, trừ cấp đã có số trong file.
+
+**Luật gộp (Phúc chốt 19/11):**
+1. **Cấp đào tạo:** trợ cấp có nguồn. Thực hành ngành y trước giấy phép (Nghị định 96/2023) 1 triệu, intern IT 4,3 triệu, còn lại tạm 4 triệu (V3). Phóng viên tập sự 85% lương bậc 1 hạng III (Nghị định 115/2020 Điều 23), 5,0 triệu.
+2. **Nghề có cấp theo hạng viên chức** (nghiên cứu viên, bảo tàng, diễn viên, múa, lâm nghiệp, kiểm lâm, y tế cộng đồng, cấp cứu ngoại viện, quản lý giáo dục và y tế, HLV, phóng viên…): thu nhập = lương ngạch bậc (2,53 triệu × hệ số) + phụ cấp có văn bản 2025–2026 mà người ở cấp đó chắc chắn nhận (ưu đãi nghề, đặc thù). Không cộng thâm niên. Phụ cấp chức vụ chỉ cộng ở cấp có tên là chức vụ đó. Ví dụ: ưu đãi nghề y tế 30–80% (Nghị định 350/2026, thay Nghị định 56/2011), nghệ thuật biểu diễn 20–50% (Nghị định 261/2026). HLV viên chức lấy mức cao hơn giữa lương và tiền công tập luyện (Nghị định 349/2025). Nghiên cứu, bảo tàng, báo chí, vườn quốc gia, địa chất không có phụ cấp ưu đãi chắc chắn, nên chỉ có ngạch bậc.
+3. **Y tế cộng đồng cấp 1–2** dùng lương viên chức hạng IV thay khoản hỗ trợ 1,3–1,8 triệu của y tế thôn bản (Nghị định 192/2026). Tên hai cấp này nên đổi theo sau (việc của dữ liệu nghề).
+4. **Cấp chưa có số trong nghề đã có cấp kiểm:** nằm giữa hai cấp kiểm thì nội suy thẳng (1 cấp); cao hơn cấp kiểm cao nhất thì giữ tỉ lệ cũ, neo vào cấp đó (3 cấp, nhà thiết kế sản phẩm công nghiệp cấp 5–7).
+5. **Lên cấp không giảm lương:** số nguồn thấp hơn cấp trước thì lấy bằng cấp trước, ghi `+giu_thu_tu` (6 cấp: trưởng phòng Sở GD&ĐT, giám đốc Sở Y tế, HLV hạng III, biên đạo múa, trưởng ban biên tập, chủ tiệm nail). Lý do: số thấp vì rời vị trí có phụ cấp ưu đãi hoặc vì hạng thấp hơn, nhưng trong game lên cấp không nên bị trừ lương.
+
+**Kết quả.**
+
+| Cờ | Trước | Sau |
+|---|---|---|
+| Nghề có ít nhất một cờ | 102 | 23 |
+| `chua_co_luong` · `nguon_yeu` · `tb_nhom_nganh` | 4 · 34 · 11 | 0 · 4 · 3 |
+| `noi_suy_lech` · `dao_tao_cao` · `phang` · `giam_cap` | 18 · 34 · 2 · 1 | 0 · 1 · 0 · 0 |
+| `ngoai_le` · `nam_cu` · `lech_lfs` | 2 · 1 · 19 | 5 · 1 · 15 |
+
+- **Hai chiều sửa ngược nhau.** Lao động chân tay, kỹ thuật, dịch vụ đang dùng trung bình nhóm nghề đều tăng khi so với tin tuyển 2025–2026 (chăn nuôi, lâm nghiệp, ngư dân, viễn thông, thợ sửa máy +35% đến +186%). Nghề theo hạng viên chức đang dùng số mô hình hay số thị trường thì giảm khi theo thang nhà nước. Luật sư giảm mạnh nhất (trung vị 152 → 60 triệu), vì nội suy cũ lấy mức partner cho các cấp giữa.
+- **Cờ còn lại đều có lý do:**
+  - `lech_lfs` (15) là nghề lương cao có nguồn (IT, phi công, luật sư, tiếp viên, thuyền viên). LFS là bình quân cả nhóm nghề cấp 1, nên lệch là đúng.
+  - `nguon_yeu` (4) và `tb_nhom_nganh` (3): phiên kiểm không tìm được nguồn tốt hơn.
+  - `ngoai_le` (5) gồm luật sư 140, phi công 468, môi giới chứng khoán 115, trưởng phòng kỹ thuật IT 101 triệu ở cấp cuối, và VĐV năng khiếu 2,9 triệu (được bao ăn ở).
+  - `dao_tao_cao` (1): KTV bảo dưỡng máy bay cấp đào tạo 17,5 triệu, có nguồn.
+- **Phi công cấp 3 (cơ phó nhiều năm) là ước lượng:** 0,6 × cơ trưởng, tỉ lệ cơ phó/cơ trưởng trong tin tuyển của Vietravel 2025 và Bamboo 2022.
+
+**Giới hạn:**
+- Chưa sinh lại `occupation_profiles.json` theo số mới; số đã kiểm mới chỉ nằm ở `luong_quy_xu.csv`.
+- `salary_by_band` của các nghề IT trong `game-data.json` thuộc pipeline khác, chưa đổi.
+- Nghị định 350/2026 chỉ đọc qua LuatVietnam và báo, chưa có toàn văn.
+- Hạng viên chức của từng cấp và số năm lên hạng một phần là suy luận.
+- Câu trích ở nguồn thứ hai của môi giới chứng khoán (CafeBiz) cần đối lại nguyên văn.
+- 26 ngày tập trung mỗi tháng khi tính tiền công VĐV là giả định.
 
 ## Bức tranh chung
 
