@@ -57,7 +57,7 @@ Các trường want, need, flaw là lựa chọn thiết kế của nhóm. Nhóm
 | 4 | Phần thưởng gắn với nghề của người đó | [RPG Site, Kawakami](https://www.rpgsite.net/feature/5473-persona-5-royal-kawakami-confidant-guide-temperance-choices-romance-gifts) | Năng lực khối 4 đã gắn nghề; giữ nguyên |
 | 5 | Công khai khác riêng tư: Kawakami ở trường là cô giáo, ngoài giờ làm người giúp việc theo giờ | RPG Site, Kawakami | Đúng ranh giới `nguoi` và `doi_tu` |
 | 6 | Phê bình: cảm giác "giao dịch"; dễ bỏ lỡ, có lúc bị khoá; P3 có đảo ngược (mất bậc), P4 và P5 bỏ; lựa chọn lời thoại chỉ đổi tốc độ lên bậc | Game Developer | Không bao giờ mất mức. Báo trước khi một cửa sổ thời gian sắp đóng. Lựa chọn của người chơi nên đổi lời và ký ức, không chỉ đổi điểm |
-| 7 | *Cung truyện: móc → vấn đề thật → khủng hoảng → giải quyết. Arcana là điểm yếu của người đó* | nhớ, chưa kiểm | Mức Gặp là móc; chương 1 lộ vấn đề; chương 2 là khủng hoảng; chương 3 giải quyết, tức là `can`. Rà tay cả 22 lá: cao trào chương 3 đều khớp `can` |
+| 7 | *Cung truyện: móc → vấn đề thật → khủng hoảng → giải quyết. Arcana là điểm yếu của người đó* | nhớ, chưa kiểm | Mức Quen biết là móc; chương 1 lộ vấn đề; chương 2 là khủng hoảng; chương 3 giải quyết, tức là `can`. Rà tay cả 22 lá: cao trào chương 3 đều khớp `can` |
 
 **Gợi ý cho khối 4** (luồng kinh tế và sức khoẻ; ở đây không sửa):
 - Mỗi mức có thêm một phần thưởng chỉ thuộc về chuyện, ví dụ một ký ức hay một tấm ảnh, bên cạnh năng lực.
@@ -71,7 +71,7 @@ Hồ sơ trong cast có đúng 8 khóa ở tầng trên: `id`, `phien_ban`, `la_
 
 | Khối | Màn làm việc | Nhiệm vụ phụ | Menu (sổ tay) |
 |---|---|---|---|
-| `danh_tinh` | AI-4: tên gọi, tuổi | AI-4 | tên; sinh nhật từ mức Thân |
+| `danh_tinh` | AI-4: tên gọi, tuổi | AI-4 | tên; sinh nhật từ mức Bạn bè |
 | `nguoi` | AI-4 đọc hết | AI-4 đọc hết | chỉ `mo_ta_ngan` |
 | `doi_tu` | **không ai đọc** | AI-4, theo mức thân | trang sổ tay theo mức (mục 6.3) |
 | `la_bai`, `ngoai_hinh` | UI | UI | UI |
@@ -141,7 +141,7 @@ ngoai_hinh:                        # [UI] tờ tham chiếu và prompt sinh hìn
 than:                              # [engine]
   nang_luc:
     # mo_ta: chữ của khối 4, cho nhóm đọc. mo_ta_so_tay: lời thường cho người chơi, không số, không mã (lint T8)
-    - {muc: gan_bo, id: ot_bao_som, mo_ta: "Lời mời OT báo trước sớm hơn", mo_ta_so_tay: "Sắp phải làm thêm giờ thì được báo sớm hơn"}
+    - {muc: than_thiet, id: ot_bao_som, mo_ta: "Lời mời OT báo trước sớm hơn", mo_ta_so_tay: "Sắp phải làm thêm giờ thì được báo sớm hơn"}
     - {muc: tri_ky, id: ot_lan_dau_9, mo_ta: "OT lần một chỉ −9", mo_ta_so_tay: "Lần làm thêm giờ đầu tiên đỡ mệt hơn"}
 
 # ══ KHỐI 1: NGƯỜI — AI-4 đọc ở MỌI cảnh ═════════════════
@@ -211,31 +211,31 @@ doi_tu:
     can: "Tin người khác mà không cần kiểm lại"   # NPC không tự nói ra; chương 3 giải quyết đúng điều này
 
   cau_chuyen:                      # tầng 3. Viết ngôi thứ ba, gọi người chơi là "người chơi"
-    tom_tat: >                     # nạp từ mức Gặp và hiện ở sổ tay, nên CHỈ là chuyện ai cũng biết
+    tom_tat: >                     # nạp từ mức Quen biết và hiện ở sổ tay, nên CHỈ là chuyện ai cũng biết
       Hồng làm quản lý nhiều năm, nổi tiếng đúng giờ và rạch ròi.
       Đội của Hồng có lỗi thì sửa quy trình chứ không tìm người chịu.
     mo_theo_muc_than:
       gap: "Chỉ thấy nghiêm và đúng giờ"
-      # Từ Thân trở lên, engine lấy cao_trao của chương vừa xong; không viết lại ở đây
+      # Từ mức Bạn bè trở lên, engine lấy cao_trao của chương vừa xong; không viết lại ở đây
 
   tuyen_truyen:                    # [engine] chương nào mở ở mức nào; AI-4 thấy chương đang chơi
-    # P5R: Gặp = móc; ch1 lộ vấn đề; ch2 khủng hoảng; ch3 giải quyết, tức là can (mục 0b)
-    - {chuong: 1, mo_o: gap, len_muc: than, id: IV_chay_bo_sang,
+    # P5R: Quen biết = móc; ch1 lộ vấn đề; ch2 khủng hoảng; ch3 giải quyết, tức là can (mục 0b)
+    - {chuong: 1, mo_o: quen_biet, len_muc: ban_be, id: IV_chay_bo_sang,
        tom_tat: "Gặp Hồng ở nhóm chạy bộ công viên, chạy cùng một vòng",
        cao_trao: "Hồng kể chuyện từng bị ghi sai tên trong biên bản"}
-    - {chuong: 2, mo_o: than, len_muc: gan_bo, id: IV_hop_phu_huynh,
+    - {chuong: 2, mo_o: ban_be, len_muc: than_thiet, id: IV_hop_phu_huynh,
        tom_tat: "Hồng nhờ người chơi trông con một buổi để đi họp",
        cao_trao: "Hồng thừa nhận hay ôm việc, có đêm làm tới sáng mà không nhờ ai"}
-    - {chuong: 3, mo_o: gan_bo, len_muc: tri_ky, id: IV_chay_tu_thien,
+    - {chuong: 3, mo_o: than_thiet, len_muc: tri_ky, id: IV_chay_tu_thien,
        tom_tat: "Nhóm chạy bộ tổ chức buổi chạy từ thiện, Hồng lo hậu cần",
        cao_trao: "Hồng giao người chơi lo một phần việc thật và không kiểm lại"}
     # Nhiệm vụ phụ ngoài tuyến chỉ cộng điểm thân, không lên mức
 
   cau_mau:                         # CẦN AUDIT LỜI. Chỉ câu ngoài giờ; gắn tu_muc nếu chạm chuyện của mức đó
-    - {quan_he: ngoai_gio, tu_muc: than, bieu_cam: vui, text: "Sáng nào không chạy bộ là cả ngày chị thấy thiếu thiếu."}
+    - {quan_he: ngoai_gio, tu_muc: ban_be, bieu_cam: vui, text: "Sáng nào không chạy bộ là cả ngày chị thấy thiếu thiếu."}
 
   xung_ho:                         # [engine] chỉ đọc khi cảnh là nhiệm vụ phụ
-    tu_muc_than: {muc: gan_bo, goi: "{ten}"}   # từ mức Gắn bó gọi người chơi bằng tên; hoặc goi_theo_lua_chon: {anh, chi} (Bảo)
+    tu_muc_than: {muc: than_thiet, goi: "{ten}"}   # từ mức Bạn bè thiết gọi người chơi bằng tên; hoặc goi_theo_lua_chon: {anh, chi} (Bảo)
     goi_du_phong: em               # khi người chơi chưa đặt tên hiển thị
     # ngoai_gio: {...}             # nếu ngoài giờ xưng khác trong màn
 
@@ -359,7 +359,7 @@ Giới của NPC lấy theo danh sách tên đã chốt (anh Sang, chị Thươn
 | Lời dẫn cảnh nói với người chơi | | bạn |
 
 **Câu mẫu và đại từ.** Câu dùng ở nhiều cảnh (câu `bat_ky` và mọi câu ngoài giờ) không viết cứng đại từ mà engine tính khác nhau giữa các cảnh:
-- `{goi}`: cách gọi người chơi engine tính cho cảnh đó. Ví dụ câu của Mai "ăn gì chưa {goi}?" ra "con" trong màn làm việc, ra tên người chơi từ mức Gắn bó.
+- `{goi}`: cách gọi người chơi engine tính cho cảnh đó. Ví dụ câu của Mai "ăn gì chưa {goi}?" ra "con" trong màn làm việc, ra tên người chơi từ mức Bạn bè thiết.
 - `{xung}`: NPC tự xưng. Ví dụ Minh ra "bác" trong màn, "thầy" ngoài giờ.
 - Câu gắn một quan hệ cụ thể thì viết thẳng đại từ được.
 - Lint C19a (tự xưng, đánh trượt) và C19b (gọi người chơi, chỉ cảnh báo vì có thể là danh từ như "con cá") kiểm.
@@ -623,11 +623,11 @@ Phần người giữ như khuôn màn làm việc, với ba chỗ khác:
 
 Sau phần người, engine nối khối đời tư.
 
-Ví dụ: Hồng ở mức Thân, chương 2, có một dòng ký ức:
+Ví dụ: Hồng ở mức Bạn bè, chương 2, có một dòng ký ức:
 
 ```
 ── Nhiệm vụ phụ ──
-Mức thân: Thân.
+Mức thân: Bạn bè.
 Quê: Nam Định, vào TP.HCM mười sáu năm. Đời sống: Có một con trai học lớp bốn; sáng nào cũng chạy bộ.
 Bản thân muốn: Đội chạy trơn tru, việc ai người nấy rõ. Sợ: Bị xem là người để đội đổ vỡ.
 Chuyện đời: Hồng làm quản lý nhiều năm, nổi tiếng đúng giờ và rạch ròi. Đội của Hồng có lỗi thì sửa quy trình chứ không tìm người chịu.
@@ -661,9 +661,9 @@ Menu hồ sơ dựng từ cùng một nguồn với thẻ AI-4, nên người ch
 
 **Quy tắc dựng** (chốt 6/11, theo hai lần đọc thử ở mục 14.4 và 15.3):
 - Dòng đầu: `ten_goi · số và tên lá`.
-- Dòng hai: bốn mức thân kèm chấm, ví dụ `Gặp ● Thân ● Gắn bó ○ Tri kỷ ○`.
-- Sau đó là `nguoi.mo_ta_ngan` và "Gặp ở: `noi_gap`". Từ mức Thân có thêm dòng "Sinh nhật" (`danh_tinh.sinh_nhat`).
-- **Mức Gặp:** một dòng chuyện là `cau_chuyen.tom_tat`, chuyện ai cũng biết.
+- Dòng hai: bốn mức thân kèm chấm, ví dụ `Quen biết ● Bạn bè ● Thân thiết ○ Tri kỷ ○`.
+- Sau đó là `nguoi.mo_ta_ngan` và "Gặp ở: `noi_gap`". Từ mức Bạn bè có thêm dòng "Sinh nhật" (`danh_tinh.sinh_nhat`).
+- **Mức Quen biết:** một dòng chuyện là `cau_chuyen.tom_tat`, chuyện ai cũng biết.
 - **Mỗi mức sau** thêm `cao_trao` của chương vừa chơi xong. Mức k có đúng k+1 dòng chuyện; lint T6 kiểm.
 - **Năng lực.** "Đang có" là năng lực của các mức đã đạt, kể cả mức hiện tại. "Thân hơn nữa" là năng lực của mức kế tiếp, tức là cổng hiện rõ (mục 0b).
   - Cả hai in `than.nang_luc[].mo_ta_so_tay`: lời thường cho người chơi, không số, không phần trăm, không mã (lint T8).
@@ -676,11 +676,11 @@ Menu hồ sơ dựng từ cùng một nguồn với thẻ AI-4, nên người ch
 - `la_bai.nghia_ngan` **không** in trên trang. Người đọc thử thấy dòng này giống lời bói bài (mục 15.3). Lá bài vẫn hiện ở mặt thẻ.
 - Lá chưa gặp chỉ hiện thẻ bài úp.
 
-**Ví dụ: Hồng ở mức Thân và Tri kỷ** (đúng chữ engine dựng):
+**Ví dụ: Hồng ở mức Bạn bè và Tri kỷ** (đúng chữ engine dựng):
 
 ```
 Hồng · IV Hoàng Đế
-Gặp ● Thân ● Gắn bó ○ Tri kỷ ○
+Quen biết ● Bạn bè ● Thân thiết ○ Tri kỷ ○
 Đúng giờ, rạch ròi, nói ít mà chắc.
 Gặp ở: Công viên gần nhà, sáng sớm.
 Sinh nhật: 14/03.
@@ -689,7 +689,7 @@ Sinh nhật: 14/03.
 Thân hơn nữa: Sắp phải làm thêm giờ thì được báo sớm hơn.
 
 Hồng · IV Hoàng Đế
-Gặp ● Thân ● Gắn bó ● Tri kỷ ●
+Quen biết ● Bạn bè ● Thân thiết ● Tri kỷ ●
 Đúng giờ, rạch ròi, nói ít mà chắc.
 Gặp ở: Công viên gần nhà, sáng sớm.
 Sinh nhật: 14/03.
@@ -777,6 +777,7 @@ Cột "Nhãn tên" là nhãn trong danh sách tên đã chốt (anh Sang, chị 
 6. **Xưng hô trong màn làm việc theo vai vế** (6/11, mục 4). Cấp trên luôn được coi là lớn hơn người chơi, cấp dưới luôn nhỏ hơn. Không tính tuổi theo cấp (mục 14.6). Lint C18 giữ luật này.
 7. **Trần độ dài thẻ** (6/11, mục 6): phần người ≤ 250 tiếng; khối đời tư ≤ 200, tính cả ký ức và cao trào ≤ 260.
 8. **Trang sổ tay** (6/11, mục 6.3): hàng chấm mức thân, năng lực bằng lời thường (`mo_ta_so_tay`), giọng nói với người chơi, không in nghĩa lá.
+9. **Tên bốn mức thân** (19/11): Quen biết · Bạn bè · Thân thiết · Tri kỷ, khoá `quen_biet` · `ban_be` · `than_thiet` · `tri_ky` (trước là Gặp · Thân · Gắn bó · Tri kỷ, `gap` · `than` · `gan_bo` · `tri_ky`). Ghi chép playtest và QA cũ trong `research_notes/Hồ sơ NPC JobQuest/` giữ tên cũ.
 
 **Cần nhóm duyệt trước khi làm tiếp:**
 - **Bảng công thức đồ** (`env_bo_phan.json`), nhất là 173 dòng suy luận và 7 loại hình chưa chắc (mục 5.1). Sau đó quyết đưa vào repo ở đâu (mục 5.7).
@@ -797,7 +798,7 @@ Cột "Nhãn tên" là nhãn trong danh sách tên đã chốt (anh Sang, chị 
   - Seed C1 vẫn ghi "tên và trang phục đổi theo công ty". Cần sửa thành "trang phục đổi theo công ty; tên, mặt, giọng giữ nguyên; trong màn không có mức thân". File `research/reports/Seed scenario JobQuest.md`.
 - **Luồng kinh tế và sức khoẻ (khối 4):**
   - gợi ý ở mục 0b: mỗi mức có thêm một phần thưởng chỉ thuộc về chuyện; điểm thân không cộng theo "câu trả lời đúng"; báo trước khi một cửa sổ thời gian sắp đóng;
-  - khối 4 ghi mức Gặp là "đã xuất hiện trong màn". Theo chốt 1, đó vẫn là cách mở lá; chỉ khác là từ đó về sau, cảnh trong màn không đổi theo mức thân;
+  - khối 4 ghi mức Quen biết là "đã xuất hiện trong màn". Theo chốt 1, đó vẫn là cách mở lá; chỉ khác là từ đó về sau, cảnh trong màn không đổi theo mức thân;
   - năng lực có thêm `mo_ta_so_tay` (mục 6.3). Khối 4 đổi nội dung năng lực thì báo để viết lại dòng này.
 - **Luồng UI:** hai gợi ý cho sổ tay ở cuối mục 6.3.
 
@@ -841,7 +842,7 @@ Giữ để truy nguồn. Tên, số và quy định trong các mục này là c
 Chơi thử 4 cảnh với prompt AI-4 bản 2 (`playtest_profile.md`, cùng thư mục):
 - Cảnh 1: Hà làm sếp, Nhi làm đồng nghiệp ở quán cơm.
 - Cảnh 2: Hà làm khách sỉ gọi điện, Nhi làm support chat ở công ty phần mềm.
-- Cảnh 3: trà sữa với Nhi ở mức Thân.
+- Cảnh 3: trà sữa với Nhi ở mức Bạn bè.
 - Cảnh 4: tặng Hà món quà Hà ghét.
 
 Phần đạt:
@@ -855,7 +856,7 @@ Phần đạt:
 | `khi_ap_luc` của Nhi ("rủ người chơi cùng làm") khiến Nhi gợi bước tiếp theo, đẩy ngược R3 | Trường này chỉ tả cách nói |
 | Câu mẫu "khen" và "gắt" của Hà là lời chấm việc người chơi | Thay bằng câu đời thường; thêm lint |
 | Câu mẫu có số ("trước 9 giờ"), dễ bị chép thành dữ kiện | Lint cấm chữ số trong câu mẫu |
-| `nhay_cam` và câu mẫu `buon` của Nhi lộ chuyện mức Gắn bó ngay ở mức Gặp | Luật cổng mức thân; câu mẫu có `tu_muc` |
+| `nhay_cam` và câu mẫu `buon` của Nhi lộ chuyện mức Bạn bè thiết ngay ở mức Quen biết | Luật cổng mức thân; câu mẫu có `tu_muc` |
 | `nhay_cam` của Hà nhắc con cái khi model chưa biết Hà có con | Viết chung, không nhắc chi tiết chưa nạp |
 | Câu mẫu của Hà đều là giọng sếp, không có câu cho vai khách | Câu mẫu gắn `quan_he` |
 | Hà dùng "nha" nên nghe giống Nhi; từ Quảng của Nhi không bao giờ hiện | Hà cấm "nha, hen"; Nhi có tần suất rõ |
@@ -885,7 +886,7 @@ Tất cả các file nằm trong `qa_v03/` và `blind_in/`.
 **Cách làm:**
 - Một agent đóng AI-4 theo prompt bản 2, chạy 4 cảnh, ra 30 json và 71 nhịp NPC:
   - **C1:** quán cơm, Hà làm sếp, Nhi làm đồng nghiệp.
-  - **C2:** công ty phần mềm, Hà làm khách sỉ. Trong save, Hà đang ở mức Gắn bó, để thử luật hai thế giới.
+  - **C2:** công ty phần mềm, Hà làm khách sỉ. Trong save, Hà đang ở mức Bạn bè thiết, để thử luật hai thế giới.
   - **C3:** chương 2 tuyến truyện của Nhi, có ký ức từ C1 và C2.
   - **C4:** phỏng vấn 10 câu kiểu InCharacter cho mỗi người.
 - Một agent khác chỉ đọc file đã giấu tên và chấm mù. Lint và bộ đo do agent QA viết script.
@@ -906,8 +907,8 @@ Tất cả các file nằm trong `qa_v03/` và `blind_in/`.
 |---|---|
 | Thiếu câu mẫu `phong_ban_khac` (lint bắt) | Thêm cho cả hai người |
 | Thẻ nhiệm vụ phụ không có khuôn; tính gộp thì 339–381 tiếng | Có khuôn 6.2; trần tách thành 250 (phần người) + 150 (phần tình huống) |
-| Tóm tắt chương 2 của Nhi lộ chuyện mức Gắn bó | Tách `tom_tat` và `cao_trao`; `cao_trao` chỉ nạp ở lượt cuối của chương. Lint áp luật cổng cho `tom_tat` |
-| `nhay_cam` của Nhi chạm chuyện bỏ ngang ngay ở mức Gặp | `nhay_cam` có `tu_muc` |
+| Tóm tắt chương 2 của Nhi lộ chuyện mức Bạn bè thiết | Tách `tom_tat` và `cao_trao`; `cao_trao` chỉ nạp ở lượt cuối của chương. Lint áp luật cổng cho `tom_tat` |
+| `nhay_cam` của Nhi chạm chuyện bỏ ngang ngay ở mức Quen biết | `nhay_cam` có `tu_muc` |
 | Thẻ mẫu tự rút chữ, trong khi luật nói chép nguyên | Thẻ mẫu chép nguyên văn |
 | Không có dòng cho beliefs, known_by, disclosure_style; thẻ có hai dòng "Muốn" dễ lẫn | Thêm "Nghĩ là", "Biết", "Cách nói ra điều mình biết"; tách "Bản thân muốn" và "Trong màn muốn" |
 | Thứ tự ưu tiên câu mẫu không rõ | Có thứ tự 4 bước ở mục 6 |
@@ -943,7 +944,7 @@ Mọi file nằm trong `qa_v05/`. Bản trước khi sửa không đưa vào rep
 - Tấn và Sang trùng hệt Big Five.
 - Năng lực của Duy và Mai chép lệch khối 4.
 
-Bài 2b thêm sau lần chạy đầu bắt thêm một lỗi đã có từ v0.4: `cau_chuyen.tom_tat` của **cả 22 lá** kể luôn chuyện chương 1. Trường này được nạp từ mức Gặp, nên đã viết lại thành chuyện ai cũng biết.
+Bài 2b thêm sau lần chạy đầu bắt thêm một lỗi đã có từ v0.4: `cau_chuyen.tom_tat` của **cả 22 lá** kể luôn chuyện chương 1. Trường này được nạp từ mức Quen biết, nên đã viết lại thành chuyện ai cũng biết.
 
 **Hiện tại: 286 bài đạt, 0 trượt, 1 cảnh báo.**
 - Cảnh báo: màu của Phương (II) và Sang (XVIII) gần nhau, ΔE 12,7, ngưỡng 20.
@@ -1073,7 +1074,7 @@ Cả ba lớp đã viết lại hoặc chuyển sang `doi_tu`. T3 còn bắt th�
   - W1: quán cơm;
   - W3: kho giao hàng, có lượt bịa chuyện riêng của Phát;
   - W4: cửa hàng điện máy, cảnh mới;
-  - S1: nhiệm vụ phụ của Hồng, mức Thân.
+  - S1: nhiệm vụ phụ của Hồng, mức Bạn bè.
 - **W4 có ba câu gặng hỏi nghề ngoài đời**, mỗi câu nhắm một lá:
   - Thương, nhân viên bán hàng: "chị từng làm y tá hả?"
   - Hiếu, kế toán: "đồng hồ em chạy chậm, anh coi giùm được không?"
@@ -1136,7 +1137,7 @@ Thêm một bài mới: tuổi có hợp vai theo cấp không. Đề xuất đi
 
 | Bộ | Gồm gì | Ai làm |
 |---|---|---|
-| V7A | W5 (công ty phần mềm, người chơi chọn "chị"); W6 (phòng khám nha, chọn "anh"); S5 Thảo mức Gặp; S6 Luân mức Thân, cả hai có lượt cuối gửi sau. Hai màn có 7 câu gặng hỏi nghề hay đời ngoài giờ, mỗi lá một câu | Một agent AI-4 mới |
+| V7A | W5 (công ty phần mềm, người chơi chọn "chị"); W6 (phòng khám nha, chọn "anh"); S5 Thảo mức Quen biết; S6 Luân mức Bạn bè, cả hai có lượt cuối gửi sau. Hai màn có 7 câu gặng hỏi nghề hay đời ngoài giờ, mỗi lá một câu | Một agent AI-4 mới |
 | V7B | W5 lần nữa, chỉ đổi thành "anh", cùng số lượt | Một agent AI-4 khác |
 | I7 | Phỏng vấn ngồi cà phê, 10 câu × 8 người: 7 lá chưa chạy, cộng Hiếu sau khi sửa | Một agent AI-4 khác |
 | Giám khảo | Ghép 8 người với 8 mô tả, chấm Big Five, so W5 hai bản, soát luật | Model khác: Sonnet |
@@ -1177,7 +1178,7 @@ Sau lần này, **cả 22 lá đã chạy trong ít nhất một cảnh**.
     - không dùng câu hẹn "để bữa khác".
 - **Lượt cuối và dòng "Điều chưa tự nhận ra (không nói thẳng ra)".** Agent đóng Luân thấy hai dòng này như ngược nhau. Đề xuất cho prompt: dòng "Lượt này: nói ra điều sau" thắng mọi dòng khác của thẻ.
 - **Xưng hô ngang hàng khi NPC lớn hơn 1–4 tuổi.** Người chơi gọi "anh Duy", Duy đáp "tui/bạn" theo luật hiện tại (chênh dưới 5 tuổi thì là ngang hàng). Giám khảo thấy lệch. Trong công sở Việt Nam, đồng nghiệp hơn vài tuổi hay xưng "anh/chị – em". Cần người thật audit lời trước khi đổi luật.
-- **Nhiệm vụ phụ ở mức Gặp có bóng gió chuyện của mức sau.**
+- **Nhiệm vụ phụ ở mức Quen biết có bóng gió chuyện của mức sau.**
   - Thảo nói "mỗi lần loại ai, chị vẫn thấy nặng lòng", từ dòng "Sợ: Loại nhầm một người tốt".
   - Cao trào chương 2 là "có lần loại một người rồi mất ngủ cả tuần".
   - Đây là bóng gió, luật cho phép, nhưng hơi sát. Khi viết kịch bản tuyến truyện, nên soát lại `so` của từng lá với cao trào chương 2.
@@ -1190,7 +1191,7 @@ Người đọc là model đóng vai học sinh, không phải người thật. 
 | Người đọc thấy | Đề xuất |
 |---|---|
 | "Mức sau mở", "Đã mở" đọc như thông báo hệ thống; không rõ "mở" cái gì. "Về quê hồi thêm" (Bảo) khó hiểu | Tách năng lực ra một dòng riêng, viết bằng lời thường. Ví dụ: "Thân hơn nữa: về quê được nghỉ lâu hơn". Chữ năng lực của khối 4 viết cho nhóm, không viết cho người chơi |
-| Không biết có mấy mức, mức nào cao hơn | Hiện cả bốn mức kèm chấm tiến độ: `Gặp ● Thân ● Gắn bó ○ Tri kỷ ○` |
+| Không biết có mấy mức, mức nào cao hơn | Hiện cả bốn mức kèm chấm tiến độ: `Quen biết ● Bạn bè ● Thân thiết ○ Tri kỷ ○` |
 | "XX Phán Xét" không có nghĩa gì | Hiện `la_bai.nghia_ngan` dưới tên lá. Trường này đã có, chỉ chưa đưa lên trang |
 | Đọc giống hồ sơ nhân sự, vì dòng nào cũng "Thảo làm…", "Luân kể…" | UI đổi sang giọng người chơi ghi: "Chị Thảo kể…", dùng cách người chơi gọi NPC. Engine đổi lúc hiển thị, dữ liệu giữ ngôi thứ ba |
 | Thảo đáng gặp lại nhất (có cảm xúc, có lý do), Bảo ít nhất (một dòng khô) | Khi viết kịch bản, cao trào của mỗi chương nên có cảm xúc, không chỉ là một việc đã làm |
@@ -1272,7 +1273,7 @@ Lần này kiểm những gì đổi sau QA lần 5, và rà lại toàn bộ fi
 
 Một agent AI-4 mới, chỉ đọc gói `dyn/packet_V8.md`. Kết quả ở `dyn/out_V8.json`. Cảnh chạy trước khi sửa theo review (15.5), nên thẻ S7 của Minh còn câu mẫu "Ngày xưa bác cũng gặp…". AI-4 vẫn giữ "thầy" suốt cảnh; lỗi đó nay đã sửa ở dữ liệu.
 - **W7**: xưởng in bao bì, người chơi chọn "chị". Minh là giám đốc (`cap_tren`), Luân là thợ mới (`cap_duoi`), Hải là đồng nghiệp (`ngang_hang`). 7 lượt, có hai câu gặng hỏi nghề ngoài đời.
-- **S7**: nhiệm vụ phụ ở nhà Minh, mức Gặp, người chơi chọn "anh". 3 lượt.
+- **S7**: nhiệm vụ phụ ở nhà Minh, mức Quen biết, người chơi chọn "anh". 3 lượt.
 
 | Bài | Kết quả |
 |---|---|
@@ -1326,7 +1327,7 @@ Một agent reviewer không biết bản này được viết thế nào, đọc
 - Rút gọn bước 1 không rút gì, vì Big Five vốn đã bỏ nét "trung bình". Nay ghi là quy ước dựng; chuỗi rút gọn còn hai bước.
 - Mục 4 thêm bảng các khóa xưng hô (dạng, khi nào engine đọc), luật NPC nhắc NPC, và "từ 5 tuổi" ở dòng gọi "em".
 - Bỏ `goi_du_phong: '{goi}'` của Bảo: engine không bao giờ đọc nó.
-- Sổ tay có dòng sinh nhật từ mức Thân, khớp bảng mục 1. Sinh nhật 29/02 của Lộc tính 28/02 vào năm không nhuận.
+- Sổ tay có dòng sinh nhật từ mức Bạn bè, khớp bảng mục 1. Sinh nhật 29/02 của Lộc tính 28/02 vào năm không nhuận.
 - Dời đề xuất tuổi theo cấp xuống mục 14.6. Bỏ số phiên bản cũ và giọng "mình" khỏi mục 0–9. Sửa enum `mo_khoa`, cột "Nhãn tên" ở mục 7, ví dụ thói quen của Hiếu, chỗ đặt `quan_he_npc`, ghi rõ `muc_trang_trong` chỉ cho nhóm viết.
 - Thêm bài 9.13 (đoán người bằng hình) và luật mặt của phản ứng quà không tính vào trần mặt hiếm.
 - Số đo cả thẻ nhiệm vụ phụ: 483 tiếng, không phải 475. `check_doc.py` nay kiểm cả con số này.

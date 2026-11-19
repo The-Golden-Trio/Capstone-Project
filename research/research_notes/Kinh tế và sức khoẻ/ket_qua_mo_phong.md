@@ -1,6 +1,6 @@
 # Kết quả mô phỏng cân bằng (bản 2.1, 12/11/2026)
 
-Chạy `mo_phong_can_bang.py` (bản 2.1) với luật lịch mới: **một cấp là một tuần**, màn chính rải vào các ngày làm, ô rảnh là mọi buổi tối cộng ban ngày của ngày nghỉ, ngủ sau mỗi ngày, lương trả tối Chủ nhật. Giữ các luật của bản 2: OT chỉ buổi tối hoặc ngày nghỉ, nhiệm vụ phụ tốn sức khoẻ, sức khoẻ ba mức. 5 nghề × 3 mức chơi × 4 kiểu, 300 lượt mỗi tổ hợp. Mọi số là số tạm. Các bảng dưới là bản 2.1, chưa có ngày nghỉ lễ; bản 2.2 (18/11) thêm lễ và thưởng Tết ở mục cuối file.
+Chạy `mo_phong_can_bang.py` (bản 2.1) với luật lịch mới: **một cấp là một tuần**, màn chính rải vào các ngày làm, ô rảnh là mọi buổi tối cộng ban ngày của ngày nghỉ, ngủ sau mỗi ngày, lương trả tối Chủ nhật. Giữ các luật của bản 2: OT chỉ buổi tối hoặc ngày nghỉ, nhiệm vụ phụ tốn sức khoẻ, sức khoẻ ba mức. 5 nghề × 3 mức chơi × 4 kiểu, 300 lượt mỗi tổ hợp. Mọi số là số tạm. Các bảng dưới là bản 2.1, chưa có ngày nghỉ lễ; bản 2.2 (18/11) thêm lễ và thưởng Tết ở mục "Ngày nghỉ lễ và thưởng Tết"; bản 2.3 (18/11) thêm cách B, cỗ máy thời gian và hệ số áp lực ở mục cuối file.
 
 Lệnh chạy cho từng cấu hình (từ gốc repo):
 
@@ -197,3 +197,416 @@ Cả bốn chạy cấu hình đề xuất (giá chung, bỏ trần, lương t�
 - Tối Chủ nhật, "sáng mai đi làm" lấy theo lịch tuần sau (thứ Hai là lễ hoặc nghỉ bù thì không phải đi làm); với nơi làm theo ca, ngày lễ coi như nghỉ.
 - Lương ngày để tính 300% = xu × m / số ngày làm danh nghĩa (5 hoặc 6).
 - Thưởng Tết tính theo cấp đang chơi, kể cả khi tuần đó là tuần ở lại.
+
+## Cách B, cỗ máy thời gian và hệ số áp lực (bản 2.3, 18/11/2026)
+
+Bản 2.3 thêm vào `mo_phong_can_bang.py` các luật dưới đây, đều tắt mặc định, và hai nghề lệch. Cột "Trạng thái" tách **Phúc chốt 18/11** khỏi **đề xuất** (số tạm, chưa ghi vào `02-quyet-dinh.md`).
+
+| Luật | Trạng thái | Cài trong mô phỏng |
+|---|---|---|
+| **Q1. Cách B** | Phúc chốt 18/11 | `trần = bac`: mỗi màn tối đa một món nhẹ (+10%, 25 xu), một vừa (+20%, 50 xu), một mạnh (+30%, 90 xu), mỗi món một nhóm khác nhau. Kiểu chơi gán bậc theo thứ tự nhóm yếu nhất (cân bằng: vừa rồi nhẹ cho hai nhóm yếu nhất nếu dưới 70% quỹ; tiết kiệm: nhẹ cho nhóm yếu nhất dưới 63%; cày OT: mạnh cho nhóm yếu nhất, vừa cho nhóm kế nếu dưới 75%; tiêu hết: cả ba bậc). Lá Vận may (+50%, 150 xu) không nằm trong cấu hình chính vì cần mở NPC Bánh Xe Số Phận (B2.6); chạy riêng `bac_van`, giả định dùng được từ cấp 3 cho cày OT và tiêu hết |
+| **Q2–Q4** | Phúc chốt 18/11 | Thử lại mất buff, mua lại bằng ví hiện tại; điểm màn theo lượt cao nhất; hồi tưởng không có buff (mô phỏng không có hồi tưởng, nên không đổi) |
+| **Chơi lại = cỗ máy thời gian** | Phúc chốt 18/11, thay "tuần ở lại" của D-137 | `chơi lại = may`: mỗi màn luôn qua. Hết tuần mà chưa đủ điểm (60% quỹ mọi nhóm) thì chơi lại màn đang yếu nhất của cấp đó; lịch đứng yên, **không lương, không ô rảnh mới**. Mỗi lượt chơi lại khôi phục ngân sách điểm thời gian của lúc chơi lần đầu (kể cả mức sức khoẻ lúc đó), không hao sức, không OT, không tốn xu, không nhận xu. Buff lượt trước mất; kiểu chơi quyết định mua lại bằng ví hiện tại (sau khi đã nhận lương và mua sắm tối Chủ nhật của tuần đó), ví không được khôi phục. Xu chơi lại không được nhận thêm là **đề xuất** nằm trong cách 1 Phúc đã đồng ý. Tối đa 40 lần chơi lại mỗi cấp (`REPLAY_CAP`); chạm trần là kẹt. Mô phỏng cũ (`chơi lại = tuan`, mặc định) giữ làm mốc |
+| **Bỏ lưới đỡ** | Phúc chốt 18/11 | Mọi cấu hình bản 2.3 đặt `lưới = khong`. Mốc bản 2.2 giữ lưới đỡ |
+| **Q3 đọc thế nào** | Phúc chốt "lượt có điểm cao nhất"; **19/11 chốt nguyên lượt** (bản 2.3b) | Mô phỏng giữ **điểm cao nhất của từng nhóm** (`chấm lại = nhom`, D-119). `luot` (giữ nguyên lượt có tổng điểm cao nhất) chạy riêng. Sổ điểm gốc (Phúc chốt 18/11) lấy điểm gốc cao nhất qua các lượt, tính độc lập với sổ có buff |
+| **Chơi lại ở mức Khoẻ** | Biến thể thử, của mình | `chơi lại = may_khoe`: như `may` nhưng mỗi lượt chơi lại có ngân sách của mức Khoẻ, dù lần đầu chơi lúc Mệt. Chạy để đo xem khôi phục sức khoẻ nguyên trạng có phải nguyên nhân của kẹt không (V14) |
+| Hệ số áp lực α | Đề xuất | Hao tổn một ngày làm nhân với (1 + α·a), a ở `ap_luc_nghe.csv` (B2.12). Chỉ tác động lên lần chơi đầu (chơi lại không hao sức) |
+| Hai nghề thêm | Chọn của mình | `lech`: **Kỹ thuật viên sản xuất bán dẫn** (k 1,26, a 0,53, lương trung vị 21,4 triệu, nguồn Hội Vi mạch TP.HCM chất lượng "tốt": k thấp, lương cao thật) và **Hộ sinh** (k 1,80, a 0,78, 12,4 triệu, thang viên chức: áp lực cao, lương thấp). Không dùng chăm sóc thú cưng hay luật sư, vì lương nghi lỗi nội suy (B2.12) |
+
+Sáng 18/11 mình đã chạy thêm hai biến thể "thử lại không hao sức / hao sức"; chiều cùng ngày Phúc bỏ việc đó vì thử lại cùng ngày chỉ còn là một trường hợp của cỗ máy thời gian. Biến thể đã gỡ khỏi script và file này.
+
+Lệnh chạy (từ gốc repo). Thứ tự đối số: `[giá] [lương] [trần] [lưới] [lễ] [tuần bắt đầu] [chơi lại] [α] [nghề thêm] [chấm lại]`.
+
+```
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen khong co co 1 tuan 0 lech nhom
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen khong khong co 1 tuan 0 lech nhom
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac khong co 1 tuan 0 lech nhom
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac khong co 1 may 0 lech nhom
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac khong co 1 may_khoe 0 lech nhom
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac khong co 1 may 0.05 lech nhom
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac khong co 1 may 0.1 lech nhom
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac khong co 1 may 0.15 lech nhom
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac khong co 1 may 0.3 lech nhom
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac khong co 1 may_khoe 0.15 lech nhom
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac khong co 1 may_khoe 0.3 lech nhom
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac khong co 1 may 0 lech luot
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac_van khong co 1 may 0 lech nhom
+```
+
+Mốc "2.2" ở các bảng dưới là lệnh thứ nhất (lưới đỡ, tuần ở lại; không tuỳ chọn nào của bản 2.3 bật, có thêm hai nghề lệch). Mọi cấu hình chạy 7 nghề × 3 mức chơi × 4 kiểu, 300 lượt mỗi tổ hợp, tuần bắt đầu 1, cùng 300 seed (chênh lệch giữa hai cấu hình là so cặp).
+
+**Kiểm hồi quy.** Khi mọi tuỳ chọn bản 2.3 ở mặc định, output khớp từng ký tự với bản 2.2 gốc đã lưu trước khi sửa (`diff` rỗng): `chung tuyen khong co co 1` (83 dòng) và `chung tuyen khong co khong 1` (tái hiện bản 2.1, 64 dòng). 62 dòng của 5 nghề gốc trong lệnh thứ nhất khớp từng ký tự với bản 2.2.
+
+**Định nghĩa lại "kẹt".** Bản 2.1–2.2 đo kẹt là sau 2 tuần ở lại vẫn chưa đủ điểm (khoảng 10–12 lần chơi lại). Cỗ máy thời gian không còn tuần ở lại, nên bản 2.3 đo **phân bố số lần chơi lại để lên một cấp**, mỗi lần chuyển cấp của mỗi lượt là một mẫu (người trung bình hầu như không cần chơi lại):
+- **Trung vị, P90** của số lần chơi lại để lên một cấp.
+- **Tỉ lệ cấp cần hơn 10 lần** (`REPLAY_LONG = 10`). Ngưỡng 10 chọn vì bằng khoảng hai tuần ở lại của bản 2.2 (5–6 ngày làm mỗi tuần); đề xuất, chờ nhóm duyệt.
+- **Chạm trần** (40 lần chơi lại mà chưa đủ điểm) là phần còn lại của kẹt; vẫn in ở cột "Kẹt" của bảng đầy đủ và dùng làm "chạm trần" ở các bảng dưới.
+- Số cấp ở mốc 2.2 (tuần ở lại) bị cắt ở khoảng 12 lần (hai tuần), nên P90 và tỉ lệ cấp hơn 10 lần của mốc không so thẳng với cỗ máy thời gian; so bằng chạm trần và tổng lần chơi lại.
+
+**Sai số mẫu** như mục bản 2.2: % quỹ người trung bình cân bằng ±0,1 điểm; tỉ lệ màn Mệt khi cày OT ±0,6 tới 0,8 điểm; số lần chơi lại người yếu ±0,2; tỉ lệ kẹt khoảng 5% có sai số chuẩn khoảng 1,3 điểm. Chạm trần quanh 20–50% nhạy với những khác biệt nhỏ của luồng ngẫu nhiên (đổi α từ 0,05 sang 0,1 làm tỉ lệ này ở bác sĩ nhảy 33% → 2%), nên đọc theo khoảng, không đọc từng số.
+
+### Người chơi yếu
+
+**Người yếu, kiểu cân bằng: tổng lần chơi lại cả nghề · kẹt hoặc chạm trần**
+
+| Nghề | 2.2 (lưới đỡ, tuần ở lại; mốc) | 2.2 bỏ lưới đỡ | Cách B, bỏ lưới đỡ, tuần ở lại | Cách B + cỗ máy thời gian | Cách B + cỗ máy, chơi lại ở mức Khoẻ |
+|---|---|---|---|---|---|
+| Trồng trọt | 19,0 · 0% | 20,1 · 20% | 22,1 · 11% | 21,9 · 3% | 20,7 · 0% |
+| Nhà hàng | 16,1 · 2% | 16,0 · 17% | 17,1 · 10% | 25,8 · 14% | 18,0 · 0% |
+| Điều dưỡng | 18,3 · 1% | 18,7 · 11% | 19,8 · 2% | 31,5 · 20% | 19,0 · 0% |
+| Bác sĩ | 17,2 · 1% | 17,9 · 12% | 19,7 · 3% | 31,0 · 22% | 20,8 · 0% |
+| Back-end | 13,8 · 2% | 14,1 · 11% | 17,1 · 4% | 17,7 · 5% | 15,8 · 0% |
+| Bán dẫn | 15,5 · 6% | 14,8 · 29% | 16,7 · 11% | 20,6 · 7% | 17,6 · 0% |
+| Hộ sinh | 18,5 · 1% | 18,9 · 17% | 19,4 · 12% | 34,2 · 25% | 20,7 · 0% |
+
+**Người yếu, kiểu cân bằng: số lần chơi lại để lên một cấp, trung vị · P90 · % cấp cần hơn 10 lần**
+
+| Nghề | 2.2 (lưới đỡ, tuần ở lại; mốc) | 2.2 bỏ lưới đỡ | Cách B, bỏ lưới đỡ, tuần ở lại | Cách B + cỗ máy thời gian | Cách B + cỗ máy, chơi lại ở mức Khoẻ |
+|---|---|---|---|---|---|
+| Trồng trọt | 6 · 11 · 11,7% | 6 · 12 · 27,4% | 6 · 12 · 26,6% | 4 · 12 · 13,8% | 3 · 11 · 12,6% |
+| Nhà hàng | 4 · 9 · 0,0% | 5 · 9 · 0,0% | 5 · 9 · 0,0% | 2 · 15 · 14,4% | 2 · 9 · 7,0% |
+| Điều dưỡng | 4 · 6 · 0,4% | 4 · 9 · 1,0% | 4 · 9 · 1,0% | 2 · 18 · 17,1% | 2 · 8 · 4,3% |
+| Bác sĩ | 0 · 9 · 0,6% | 0 · 9 · 1,2% | 4 · 9 · 1,1% | 2 · 19 · 17,0% | 2 · 10 · 9,0% |
+| Back-end | 0 · 9 · 0,0% | 0 · 9 · 0,0% | 0 · 9 · 0,0% | 1 · 8 · 6,5% | 1 · 8 · 5,4% |
+| Bán dẫn | 5 · 9 · 0,0% | 5 · 9 · 0,0% | 5 · 9 · 0,0% | 3 · 12 · 13,0% | 3 · 10 · 9,6% |
+| Hộ sinh | 5 · 9 · 0,6% | 5 · 9 · 1,4% | 5 · 9 · 1,0% | 3 · 28 · 24,0% | 2 · 10 · 9,4% |
+
+**Người yếu, kiểu cày OT: tổng lần chơi lại cả nghề · kẹt hoặc chạm trần**
+
+| Nghề | 2.2 (lưới đỡ, tuần ở lại; mốc) | 2.2 bỏ lưới đỡ | Cách B, bỏ lưới đỡ, tuần ở lại | Cách B + cỗ máy thời gian | Cách B + cỗ máy, chơi lại ở mức Khoẻ |
+|---|---|---|---|---|---|
+| Trồng trọt | 22,9 · 12% | 21,9 · 37% | 22,0 · 37% | 39,4 · 47% | 25,2 · 0% |
+| Nhà hàng | 21,7 · 18% | 18,9 · 44% | 19,8 · 40% | 47,6 · 83% | 23,1 · 0% |
+| Điều dưỡng | 26,2 · 21% | 22,6 · 46% | 23,3 · 44% | 53,0 · 92% | 26,3 · 0% |
+| Bác sĩ | 22,6 · 13% | 22,3 · 25% | 25,3 · 21% | 52,3 · 84% | 21,7 · 0% |
+| Back-end | 12,5 · 0% | 13,2 · 6% | 15,6 · 6% | 18,7 · 8% | 14,1 · 0% |
+| Bán dẫn | 17,2 · 5% | 15,6 · 31% | 16,9 · 21% | 35,8 · 50% | 17,8 · 0% |
+| Hộ sinh | 22,4 · 34% | 17,3 · 63% | 17,6 · 63% | 51,1 · 92% | 25,1 · 0% |
+
+**Người yếu, kiểu cày OT: số lần chơi lại để lên một cấp, trung vị · P90 · % cấp cần hơn 10 lần**
+
+| Nghề | 2.2 (lưới đỡ, tuần ở lại; mốc) | 2.2 bỏ lưới đỡ | Cách B, bỏ lưới đỡ, tuần ở lại | Cách B + cỗ máy thời gian | Cách B + cỗ máy, chơi lại ở mức Khoẻ |
+|---|---|---|---|---|---|
+| Trồng trọt | 6 · 11 · 20,5% | 6 · 12 · 39,5% | 6 · 12 · 39,5% | 7 · 40 · 36,2% | 5 · 13 · 17,8% |
+| Nhà hàng | 5 · 9 · 0,0% | 5 · 9 · 0,0% | 5 · 9 · 0,0% | 25 · 40 · 63,7% | 3 · 10 · 9,9% |
+| Điều dưỡng | 5 · 10 · 2,6% | 5 · 10 · 5,4% | 5 · 10 · 3,8% | 35 · 40 · 76,6% | 3 · 9 · 7,3% |
+| Bác sĩ | 5 · 9 · 1,2% | 5 · 9 · 2,6% | 5 · 9 · 2,2% | 20 · 40 · 60,8% | 3 · 8 · 4,4% |
+| Back-end | 0 · 5 · 0,0% | 0 · 9 · 0,0% | 3 · 5 · 0,0% | 2 · 6 · 5,7% | 2 · 5 · 2,4% |
+| Bán dẫn | 5 · 9 · 0,0% | 5 · 9 · 0,0% | 5 · 9 · 0,0% | 5 · 40 · 35,9% | 3 · 11 · 10,7% |
+| Hộ sinh | 5 · 10 · 2,6% | 6 · 10 · 4,4% | 6 · 10 · 4,6% | 40 · 40 · 79,3% | 3 · 11 · 11,7% |
+
+**Người yếu, kiểu tiêu hết: tổng lần chơi lại cả nghề · kẹt hoặc chạm trần**
+
+| Nghề | 2.2 (lưới đỡ, tuần ở lại; mốc) | 2.2 bỏ lưới đỡ | Cách B, bỏ lưới đỡ, tuần ở lại | Cách B + cỗ máy thời gian | Cách B + cỗ máy, chơi lại ở mức Khoẻ |
+|---|---|---|---|---|---|
+| Trồng trọt | 22,7 · 2% | 23,9 · 23% | 22,6 · 17% | 23,2 · 1% | 22,7 · 0% |
+| Nhà hàng | 21,7 · 2% | 20,8 · 29% | 20,2 · 20% | 31,6 · 23% | 21,7 · 0% |
+| Điều dưỡng | 26,1 · 4% | 24,9 · 28% | 23,5 · 21% | 40,0 · 27% | 25,4 · 0% |
+| Bác sĩ | 26,3 · 4% | 24,9 · 30% | 23,3 · 22% | 37,5 · 27% | 25,1 · 0% |
+| Back-end | 24,9 · 4% | 21,1 · 41% | 21,2 · 30% | 24,1 · 0% | 23,9 · 0% |
+| Bán dẫn | 20,1 · 5% | 17,0 · 43% | 16,6 · 36% | 24,5 · 16% | 20,8 · 0% |
+| Hộ sinh | 23,6 · 3% | 22,5 · 28% | 21,5 · 20% | 38,8 · 31% | 23,2 · 0% |
+
+**Người yếu, kiểu tiêu hết: số lần chơi lại để lên một cấp, trung vị · P90 · % cấp cần hơn 10 lần**
+
+| Nghề | 2.2 (lưới đỡ, tuần ở lại; mốc) | 2.2 bỏ lưới đỡ | Cách B, bỏ lưới đỡ, tuần ở lại | Cách B + cỗ máy thời gian | Cách B + cỗ máy, chơi lại ở mức Khoẻ |
+|---|---|---|---|---|---|
+| Trồng trọt | 6 · 11 · 14,6% | 6 · 12 · 33,9% | 6 · 12 · 25,6% | 4 · 12 · 15,1% | 4 · 12 · 14,5% |
+| Nhà hàng | 5 · 9 · 0,0% | 5 · 9 · 0,0% | 5 · 9 · 0,0% | 4 · 25 · 19,6% | 3 · 10 · 9,5% |
+| Điều dưỡng | 5 · 9 · 1,0% | 5 · 10 · 3,4% | 5 · 9 · 1,6% | 4 · 27 · 23,8% | 3 · 10 · 8,1% |
+| Bác sĩ | 5 · 9 · 0,9% | 5 · 10 · 3,7% | 5 · 9 · 1,5% | 3 · 25 · 21,1% | 3 · 10 · 8,3% |
+| Back-end | 5 · 9 · 0,0% | 5 · 9 · 0,0% | 5 · 9 · 0,0% | 3 · 10 · 7,3% | 3 · 10 · 7,2% |
+| Bán dẫn | 5 · 9 · 0,0% | 5 · 9 · 0,0% | 5 · 9 · 0,0% | 4 · 14 · 16,1% | 4 · 11 · 12,2% |
+| Hộ sinh | 5 · 9 · 1,0% | 5 · 10 · 3,7% | 5 · 10 · 2,1% | 4 · 37 · 27,8% | 3 · 11 · 10,4% |
+
+### Người chơi trung bình và giỏi
+
+**Người trung bình: % quỹ có buff, cày OT / cân bằng / tiết kiệm / tiêu hết**
+
+| Nghề | 2.2 (lưới đỡ, tuần ở lại; mốc) | 2.2 bỏ lưới đỡ | Cách B, bỏ lưới đỡ, tuần ở lại | Cách B + cỗ máy thời gian | Cách B + cỗ máy, chơi lại ở mức Khoẻ |
+|---|---|---|---|---|---|
+| Trồng trọt | 73 / 76 / 75 / 74 | 73 / 76 / 75 / 74 | 73 / 76 / 75 / 75 | 73 / 76 / 75 / 75 | 73 / 76 / 75 / 75 |
+| Nhà hàng | 74 / 77 / 76 / 75 | 74 / 77 / 76 / 75 | 73 / 77 / 76 / 75 | 73 / 77 / 76 / 75 | 73 / 77 / 76 / 75 |
+| Điều dưỡng | 74 / 77 / 74 / 74 | 74 / 77 / 74 / 74 | 73 / 77 / 74 / 75 | 73 / 77 / 74 / 75 | 73 / 77 / 74 / 75 |
+| Bác sĩ | 77 / 78 / 76 / 74 | 77 / 78 / 76 / 74 | 75 / 78 / 76 / 75 | 75 / 78 / 76 / 75 | 75 / 78 / 76 / 75 |
+| Back-end | 81 / 80 / 77 / 75 | 81 / 80 / 77 / 75 | 78 / 79 / 77 / 75 | 78 / 79 / 77 / 75 | 78 / 79 / 77 / 75 |
+| Bán dẫn | 75 / 77 / 75 / 74 | 75 / 77 / 75 / 74 | 75 / 77 / 75 / 75 | 75 / 77 / 75 / 75 | 75 / 77 / 75 / 75 |
+| Hộ sinh | 73 / 76 / 74 / 74 | 73 / 76 / 74 / 74 | 73 / 76 / 74 / 75 | 73 / 76 / 74 / 75 | 73 / 76 / 74 / 75 |
+
+**Người giỏi: % quỹ có buff, cày OT / cân bằng / tiết kiệm / tiêu hết**
+
+| Nghề | 2.2 (lưới đỡ, tuần ở lại; mốc) | Cách B + cỗ máy thời gian |
+|---|---|---|
+| Trồng trọt | 89 / 90 / 90 / 89 | 89 / 90 / 90 / 89 |
+| Nhà hàng | 89 / 91 / 90 / 89 | 89 / 91 / 90 / 89 |
+| Điều dưỡng | 90 / 91 / 90 / 89 | 90 / 91 / 90 / 89 |
+| Bác sĩ | 92 / 92 / 91 / 89 | 91 / 92 / 91 / 89 |
+| Back-end | 93 / 93 / 91 / 89 | 92 / 92 / 91 / 89 |
+| Bán dẫn | 90 / 91 / 90 / 89 | 90 / 91 / 90 / 89 |
+| Hộ sinh | 89 / 90 / 90 / 89 | 89 / 91 / 90 / 89 |
+
+### Tiền và sức khoẻ
+
+Cột "xu hồi sức" là xu tiêu cho đồ hồi, gym, khám; "xu buff" là xu tiêu cho vật phẩm buff; "xu còn" là xu cuối nghề (kiểu tiêu hết luôn còn 150, phần dư vào trang trí). Mỗi lượt chơi lại là một lần mua buff nữa, trừ vào ví.
+
+**Người trung bình, kiểu cân bằng: xu kiếm · xu buff · xu hồi sức · xu còn · màn Mệt / Kiệt sức**
+
+| Nghề | 2.2 (mốc) | Cách B + cỗ máy thời gian | B + cỗ máy + α 0,3 |
+|---|---|---|---|
+| Trồng trọt | 1212 · 544 · 1 · 207 · 1%/0% | 1197 · 522 · 0 · 159 · 1%/0% | 1197 · 514 · 10 · 154 · 1%/0% |
+| Nhà hàng | 1960 · 810 · 30 · 166 · 3%/0% | 1933 · 775 · 31 · 141 · 3%/0% | 1933 · 740 · 57 · 139 · 5%/0% |
+| Điều dưỡng | 2767 · 988 · 122 · 185 · 8%/0% | 2729 · 928 · 120 · 173 · 8%/0% | 2731 · 867 · 154 · 196 · 32%/0% |
+| Bác sĩ | 6094 · 1056 · 72 · 1201 · 6%/0% | 6028 · 895 · 64 · 1308 · 6%/0% | 6028 · 887 · 113 · 1304 · 30%/0% |
+| Back-end | 7554 · 2013 · 1 · 1763 · 1%/0% | 7475 · 1222 · 1 · 2471 · 1%/0% | 7473 · 1223 · 2 · 2469 · 1%/0% |
+| Bán dẫn | 3850 · 701 · 22 · 608 · 4%/0% | 3833 · 624 · 21 · 212 · 4%/0% | 3811 · 615 · 33 · 353 · 2%/0% |
+| Hộ sinh | 2389 · 536 · 98 · 350 · 8%/0% | 2367 · 549 · 100 · 359 · 8%/0% | 2366 · 554 · 125 · 332 · 39%/0% |
+
+**Người trung bình, kiểu tiêu hết: xu kiếm · xu buff · xu hồi sức · xu trang trí · màn Mệt / Kiệt sức**
+
+| Nghề | 2.2 (mốc) | Cách B + cỗ máy thời gian | B + cỗ máy + α 0,3 |
+|---|---|---|---|
+| Trồng trọt | 1207 · 368 · 0 · 495 · 0%/0% | 1196 · 536 · 0 · 481 · 0%/0% | 1196 · 535 · 0 · 481 · 1%/0% |
+| Nhà hàng | 1963 · 439 · 3 · 1116 · 6%/0% | 1931 · 627 · 1 · 1070 · 5%/0% | 1931 · 627 · 2 · 1069 · 7%/0% |
+| Điều dưỡng | 2776 · 532 · 26 · 1776 · 18%/0% | 2727 · 775 · 6 · 1722 · 10%/0% | 2736 · 777 · 37 · 1700 · 33%/0% |
+| Bác sĩ | 6107 · 532 · 20 · 5112 · 15%/0% | 6023 · 776 · 4 · 5020 · 8%/0% | 6038 · 773 · 24 · 5015 · 27%/0% |
+| Back-end | 7470 · 526 · 0 · 6490 · 0%/0% | 7396 · 763 · 0 · 6397 · 0%/0% | 7396 · 763 · 0 · 6397 · 0%/0% |
+| Bán dẫn | 3814 · 341 · 0 · 3118 · 2%/0% | 3792 · 482 · 0 · 3072 · 2%/0% | 3793 · 484 · 0 · 3073 · 1%/0% |
+| Hộ sinh | 2392 · 444 · 24 · 1530 · 17%/0% | 2366 · 637 · 8 · 1499 · 12%/0% | 2370 · 637 · 18 · 1494 · 33%/0% |
+
+**Người trung bình, kiểu cày OT: xu buff · xu hồi sức · màn Mệt / Kiệt sức**
+
+| Nghề | 2.2 (mốc) | Cách B + cỗ máy thời gian | B + cỗ máy + α 0,3 |
+|---|---|---|---|
+| Trồng trọt | 791 · 64 · 30%/2% | 743 · 63 · 31%/2% | 733 · 82 · 38%/3% |
+| Nhà hàng | 1312 · 192 · 47%/5% | 1217 · 194 · 49%/6% | 1212 · 201 · 50%/7% |
+| Điều dưỡng | 2046 · 264 · 53%/7% | 1901 · 265 · 55%/8% | 1902 · 268 · 58%/14% |
+| Bác sĩ | 3417 · 210 · 53%/5% | 2648 · 204 · 55%/6% | 2656 · 210 · 59%/12% |
+| Back-end | 4332 · 12 · 5%/0% | 2818 · 19 · 7%/0% | 2823 · 22 · 10%/0% |
+| Bán dẫn | 1397 · 36 · 24%/2% | 1299 · 42 · 27%/2% | 1272 · 67 · 37%/2% |
+| Hộ sinh | 1497 · 213 · 52%/8% | 1415 · 210 · 55%/8% | 1417 · 209 · 58%/16% |
+
+**Người yếu, kiểu cân bằng: xu kiếm · xu buff · xu hồi sức · xu còn · tuần cả nghề**
+
+| Nghề | 2.2 (mốc) | Cách B + cỗ máy thời gian | B + cỗ máy + α 0,3 |
+|---|---|---|---|
+| Trồng trọt | 1825 · 1178 · 1 · 227 · 8,3 | 1169 · 548 · 1 · 206 · 4,9 | 1166 · 532 · 14 · 241 · 4,9 |
+| Nhà hàng | 2870 · 1687 · 10 · 261 · 9,4 | 1696 · 736 · 26 · 176 · 5,3 | 1582 · 672 · 45 · 174 · 5,0 |
+| Điều dưỡng | 4071 · 1988 · 73 · 317 · 10,8 | 2250 · 904 · 94 · 140 · 5,8 | 1940 · 819 · 102 · 138 · 5,1 |
+| Bác sĩ | 8281 · 3256 · 37 · 1235 · 10,5 | 4820 · 798 · 47 · 954 · 5,7 | 3741 · 600 · 60 · 711 · 4,5 |
+| Back-end | 9608 · 4142 · 2 · 1753 · 9,9 | 7132 · 1513 · 2 · 2008 · 6,7 | 7146 · 1513 · 1 · 2015 · 6,7 |
+| Bán dẫn | 5138 · 1430 · 26 · 620 · 8,2 | 3569 · 661 · 12 · 436 · 4,7 | 3788 · 667 · 34 · 569 · 5,0 |
+| Hộ sinh | 3368 · 1104 · 64 · 228 · 9,7 | 1844 · 472 · 78 · 284 · 4,8 | 1344 · 369 · 75 · 191 · 3,8 |
+
+**Người yếu, kiểu tiêu hết ở nghề lương cao: xu kiếm · xu buff · xu còn · xu trang trí**
+
+| Nghề | 2.2 (mốc) | Cách B + cỗ máy thời gian | B + cỗ máy + α 0,3 |
+|---|---|---|---|
+| Trồng trọt | 1932 · 704 · 150 · 884 | 1182 · 553 · 148 · 479 | 1167 · 547 · 146 · 472 |
+| Nhà hàng | 3190 · 832 · 150 · 1947 | 1545 · 571 · 118 · 853 | 1201 · 458 · 89 · 650 |
+| Điều dưỡng | 4553 · 977 · 150 · 3106 | 2089 · 655 · 112 · 1318 | 1128 · 381 · 51 · 683 |
+| Bác sĩ | 9656 · 978 · 150 · 8210 | 4548 · 654 · 112 · 3779 | 2945 · 458 · 65 · 2413 |
+| Back-end | 11626 · 972 · 150 · 10209 | 7396 · 838 · 150 · 6406 | 7396 · 838 · 150 · 6406 |
+| Bán dẫn | 5721 · 702 · 150 · 4671 | 3229 · 492 · 128 · 2608 | 3777 · 557 · 149 · 3068 |
+| Hộ sinh | 3711 · 848 · 150 · 2443 | 1702 · 535 · 106 · 1056 | 932 · 343 · 56 · 527 |
+
+**Kiểu tiết kiệm, người trung bình: xu còn · buff vĩnh viễn · căn hộ (cấp trung vị, tỉ lệ lượt mua)**
+
+| Nghề | 2.2 (mốc) | Cách B + cỗ máy thời gian | B + cỗ máy + α 0,3 |
+|---|---|---|---|
+| Trồng trọt | 451 · 3,9 · — | 448 · 3,9 · — | 445 · 3,7 · — |
+| Nhà hàng | 136 · 4,0 · — | 103 · 4,0 · — | 97 · 4,0 · — |
+| Điều dưỡng | 383 · 3,6 · 7 (58%) | 391 · 3,6 · 7 (50%) | 130 · 3,3 · 7 (90%) |
+| Bác sĩ | 2434 · 6,7 · 4 (100%) | 2324 · 6,7 · 4 (100%) | 2358 · 6,5 · 4 (100%) |
+| Back-end | 4087 · 7,0 · 4 (100%) | 4050 · 7,0 · 4 (100%) | 4055 · 7,0 · 4 (100%) |
+| Bán dẫn | 186 · 6,9 · 5 (100%) | 146 · 7,0 · 5 (100%) | 133 · 6,7 · 5 (100%) |
+| Hộ sinh | 706 · 3,5 · 6 (1%) | 710 · 3,5 · 6 (1%) | 745 · 2,3 · 6 (0%) |
+
+### Hệ số áp lực α
+
+**Cách B + cỗ máy thời gian, người yếu cân bằng: chạm trần · % cấp cần hơn 10 lần, theo α**
+
+| Nghề | α = 0 | α = 0,05 | α = 0,1 | α = 0,15 | α = 0,3 |
+|---|---|---|---|---|---|
+| Trồng trọt | 3% · 13,8% | 2% · 13,4% | 3% · 13,4% | 4% · 13,2% | 3% · 14,8% |
+| Nhà hàng | 14% · 14,4% | 19% · 13,9% | 20% · 14,6% | 20% · 14,1% | 21% · 14,3% |
+| Điều dưỡng | 20% · 17,1% | 34% · 22,0% | 38% · 25,2% | 8% · 15,7% | 38% · 41,9% |
+| Bác sĩ | 22% · 17,0% | 33% · 20,5% | 2% · 10,9% | 28% · 25,7% | 44% · 38,8% |
+| Back-end | 5% · 6,5% | 5% · 6,5% | 5% · 6,5% | 4% · 6,6% | 5% · 6,5% |
+| Bán dẫn | 7% · 13,0% | 2% · 12,1% | 3% · 12,4% | 1% · 12,7% | 1% · 10,0% |
+| Hộ sinh | 25% · 24,0% | 42% · 32,6% | 6% · 16,2% | 45% · 47,8% | 51% · 60,5% |
+
+**Cách B + cỗ máy thời gian, người trung bình cân bằng: tỉ lệ màn bắt đầu ở mức Mệt, theo α**
+
+| Nghề | α = 0 | α = 0,05 | α = 0,1 | α = 0,15 | α = 0,3 |
+|---|---|---|---|---|---|
+| Trồng trọt | 1% | 1% | 1% | 1% | 1% |
+| Nhà hàng | 3% | 4% | 5% | 5% | 5% |
+| Điều dưỡng | 8% | 14% | 20% | 19% | 32% |
+| Bác sĩ | 6% | 15% | 10% | 19% | 30% |
+| Back-end | 1% | 1% | 1% | 1% | 1% |
+| Bán dẫn | 4% | 4% | 3% | 4% | 2% |
+| Hộ sinh | 8% | 18% | 15% | 29% | 39% |
+
+**Cách B + cỗ máy, chơi lại ở mức Khoẻ, người yếu cân bằng: chạm trần · % cấp cần hơn 10 lần, theo α**
+
+| Nghề | α = 0 | α = 0,15 | α = 0,3 |
+|---|---|---|---|
+| Trồng trọt | 0% · 12,6% | 0% · 12,3% | 0% · 12,8% |
+| Nhà hàng | 0% · 7,0% | 0% · 6,7% | 0% · 6,7% |
+| Điều dưỡng | 0% · 4,3% | 0% · 4,6% | 0% · 6,1% |
+| Bác sĩ | 0% · 9,0% | 0% · 8,6% | 0% · 9,5% |
+| Back-end | 0% · 5,4% | 0% · 5,5% | 0% · 5,4% |
+| Bán dẫn | 0% · 9,6% | 0% · 9,1% | 0% · 9,0% |
+| Hộ sinh | 0% · 9,4% | 0% · 10,2% | 0% · 10,9% |
+
+### Chấm lại theo lượt (Q3 đọc nguyên lượt)
+
+Ô là *trung vị · P90 · % cấp cần hơn 10 lần · chạm trần* của người yếu cân bằng; sau dấu chấm phẩy là *% cấp cần hơn 10 lần · chạm trần* của người yếu cày OT.
+
+**Chấm lại theo lượt (Q3 đọc nguyên lượt) với cỗ máy thời gian: người yếu cân bằng, trung vị · P90 · % cấp cần hơn 10 lần · chạm trần; người yếu cày OT, % cấp cần hơn 10 lần · chạm trần**
+
+| Nghề | Theo nhóm | Theo lượt |
+|---|---|---|
+| Trồng trọt | 4 · 12 · 13,8% · 0,8%; 36,2% · 15,4% | 40 · 40 · 93,3% · 85,1%; 97,6% · 91,1% |
+| Nhà hàng | 2 · 15 · 14,4% · 3,4%; 63,7% · 41,0% | 40 · 40 · 94,8% · 91,4%; 99,7% · 99,3% |
+| Điều dưỡng | 2 · 18 · 17,1% · 4,3%; 76,6% · 47,2% | 40 · 40 · 94,8% · 91,4%; 100,0% · 100,0% |
+| Bác sĩ | 2 · 19 · 17,0% · 4,7%; 60,8% · 35,3% | 40 · 40 · 96,8% · 94,0%; 98,7% · 98,7% |
+| Back-end | 1 · 8 · 6,5% · 0,9%; 5,7% · 1,5% | 40 · 40 · 83,6% · 79,5%; 82,7% · 75,5% |
+| Bán dẫn | 3 · 12 · 13,0% · 1,9%; 35,9% · 18,4% | 40 · 40 · 89,6% · 81,7%; 93,9% · 90,0% |
+| Hộ sinh | 3 · 28 · 24,0% · 6,3%; 79,3% · 52,0% | 40 · 40 · 97,2% · 91,1%; 100,0% · 100,0% |
+
+### Lá Vận may (giả định mở từ cấp 3 cho cày OT và tiêu hết)
+
+**Lá Vận may (cày OT, tiêu hết, từ cấp 3), cỗ máy thời gian: người trung bình, xu buff cày OT / tiêu hết; % quỹ cày OT / tiêu hết**
+
+| Nghề | Cách B | B + Vận may |
+|---|---|---|
+| Trồng trọt | 743 / 536; 73% / 75% | 769 / 558; 73% / 74% |
+| Nhà hàng | 1217 / 627; 73% / 75% | 1250 / 658; 73% / 75% |
+| Điều dưỡng | 1901 / 775; 73% / 75% | 1928 / 816; 73% / 75% |
+| Bác sĩ | 2648 / 776; 75% / 75% | 3285 / 817; 76% / 75% |
+| Back-end | 2818 / 763; 78% / 75% | 4153 / 804; 80% / 75% |
+| Bán dẫn | 1299 / 482; 75% / 75% | 1331 / 502; 75% / 74% |
+| Hộ sinh | 1415 / 637; 73% / 75% | 1448 / 668; 72% / 74% |
+
+### Mục tiêu cân bằng của B2.8, đo ở các cấu hình
+
+Mục tiêu 2 đo lại theo định nghĩa mới (đề xuất): người yếu cân bằng chạm trần ≤ 5% và ≤ 10% số lần chuyển cấp cần hơn 10 lần, ở mọi nghề; số lần chơi lại cả nghề ở nghề lương thấp nhất ≤ 4 lần nghề lương cao nhất.
+
+| Mục tiêu | 2.2 (mốc, 7 nghề) | 2.2 bỏ lưới đỡ | Cách B, bỏ lưới, tuần ở lại | Cách B + cỗ máy | Cỗ máy, chơi lại ở mức Khoẻ | Cỗ máy + α 0,15 | Cỗ máy + α 0,3 | Cỗ máy, chấm theo lượt |
+|---|---|---|---|---|---|---|---|---|
+| 1. Chênh giữa kiểu chơi ≤ 5 điểm % quỹ | **Trượt**: Back-end 6 | **Trượt**: 6 | Đạt (4) | Đạt (4) | Đạt (4) | Đạt (4) | Đạt (4) | Đạt (4) |
+| 2. Người yếu cân bằng: chạm trần ≤ 5%, cấp cần hơn 10 lần ≤ 10%, chơi lại thấp nhất ≤ 4 lần cao nhất | **Trượt nhẹ**: bán dẫn chạm 6%, trồng trọt 11,7% (mốc bị cắt ở 12 lần); chơi lại 1,38 | **Trượt**: chạm 11–29% | **Trượt**: chạm 2–12%, trồng trọt 26,6% | **Trượt**: chạm trần nhà hàng 14%, điều dưỡng 20%, bác sĩ 22%, hộ sinh 25%, bán dẫn 7%; cấp hơn 10 lần 13–24% (trừ Back-end 6,5%); chơi lại 1,24 | Đạt trừ trồng trọt: chạm trần 0%, cấp hơn 10 lần 4–10% (trồng trọt 12,6%); 1,31 | **Trượt**: chạm trần bác sĩ 28%, hộ sinh 45% | **Trượt**: chạm trần điều dưỡng 38%, bác sĩ 44%, hộ sinh 51% | **Trượt nặng**: chạm trần 96–100% |
+| 3. Cày OT hơn cân bằng ≤ 2 điểm và luôn Mệt hơn | Đạt (+1) | Đạt (+1) | Đạt (+0) | Đạt (+0) | Đạt (+0) | Đạt (+0) | Đạt (+0) | Đạt (+0) |
+| 4. Lương thật hiện ở mức sống (căn hộ ở nghề lương trung vị trở lên nếu tiết kiệm; nghề lương thấp có ≥ 3 buff vĩnh viễn) | Đạt: điều dưỡng 58% lượt; bác sĩ, Back-end, bán dẫn 100%; trồng trọt 3,9, nhà hàng 4,0 buff | Như mốc | Như mốc | Đạt: điều dưỡng 50% lượt | Như cách B | Đạt: điều dưỡng 74% | Đạt: điều dưỡng 90%; trồng trọt 3,7 buff | Như cách B |
+| 5. Nghề lương trung vị dư ≤ 10 màn lương; nghề lương cao dư nhiều hơn, tiêu vào decor | Đạt: điều dưỡng 1,9 màn; Back-end 7,6 | Như mốc | Điều dưỡng 2,0; Back-end 10,9 | Điều dưỡng 1,8; Back-end 10,7 | Như cách B | Như cách B | Như cách B | Như cách B |
+
+Xu dư tính ở người trung bình cân bằng, chia cho trung vị xu mỗi màn của nghề.
+
+### Đọc kết quả
+
+1. **Bỏ lưới đỡ là thay đổi lớn nhất với người yếu, và tuần ở lại có lương không thay được nó.** Ngay ở luật bản 2.2, bỏ lưới đỡ làm người yếu cân bằng chạm trần từ 0–6% lên 11–29% ở cả bảy nghề (trồng trọt 0% → 20%, bán dẫn 6% → 29%). Cách B làm giảm lại phần nào (2–12%), vì kiểu cân bằng mua ít món hơn nên ví đỡ cạn.
+2. **Cỗ máy thời gian đưa chạm trần của người yếu ở nghề nặng lên 14–25%, mà nguyên nhân không phải là lương.** Người yếu cân bằng chạm trần 40 lần chơi lại: nhà hàng 14%, điều dưỡng 20%, bác sĩ 22%, hộ sinh 25% (mốc 2.2: 1–2%), trong khi trồng trọt (lương thấp nhất) chỉ 3% và Back-end 5%. Trung vị số lần chơi lại để lên một cấp chỉ 1–4, nhưng P90 là 8–28 lần và 6,5–24% số lần chuyển cấp cần hơn 10 lần.
+3. **Nguyên nhân là khôi phục sức khoẻ lúc chơi lần đầu.** Một màn chơi lần đầu ở mức Mệt (ngân sách −10%) thì mọi lượt chơi lại cũng bị −10% ngân sách, nên không bao giờ đạt đủ điểm nhóm đó dù buff thế nào. Người yếu cân bằng ở nghề nặng chơi Mệt ở 2–4% số màn (nghề nhẹ 0–2%), nhưng chỉ cần một màn Mệt ở một cấp là đủ khoá. Khi cho chơi lại ở mức Khoẻ (`may_khoe`), chạm trần về **0% ở cả bảy nghề** và tỉ lệ cấp hơn 10 lần còn 4,3–12,6%. Cũng vì vậy α chỉ ảnh hưởng chơi lại qua kênh này (xem dưới). Đây là chỗ cần chốt (V14).
+4. **Người yếu mất 26–45% xu cả nghề.** Không còn lương tuần ở lại: xu kiếm cả nghề của người yếu cân bằng 1.825 → 1.169 (trồng trọt), 2.870 → 1.696 (nhà hàng), 4.071 → 2.250 (điều dưỡng), 8.281 → 4.820 (bác sĩ), 9.608 → 7.132 (Back-end); số tuần cả nghề 8–11 → 4,7–6,7. Người yếu cân bằng ở nghề lương cao vẫn dư xu (bác sĩ 954, Back-end 2.008), nghề lương thấp và trung vị còn khoảng 140–440.
+5. **Tiền vẫn mua tốc độ ở chơi lại, nhưng chênh ít.** Ở `may_khoe`, người yếu cân bằng chơi lại cả nghề 20,7 lần ở trồng trọt, 15,8 ở Back-end (chênh 1,31 lần); tỉ lệ cấp cần hơn 10 lần 12,6% so với 5,4%.
+6. **Người trung bình không đổi so với 2.2** ngoài hiệu ứng cách B: % quỹ chênh tối đa 3 điểm, chênh giữa kiểu chơi tối đa 4 điểm (mốc 6 ở Back-end); họ gần như không cần chơi lại (trung vị 0 lần mỗi cấp). Nghề lương cao dư xu hơn: Back-end cân bằng dư 1.763 → 2.471 xu (7,6 → 10,7 màn lương), vì cách B giảm xu buff (2.013 → 1.222).
+7. **Kiểu tiêu hết ở nghề lương cao đổ phần dư vào trang trí** (Back-end người yếu 6.406 xu, người trung bình 6.397; bác sĩ 3.779 và 5.020). Vận may không phải chỗ tiêu xu đáng kể: chỉ tăng xu buff cày OT và tiêu hết 3–47%, nhiều nhất Back-end cày OT (2.818 → 4.153 xu, % quỹ 78 → 80).
+8. **α tác động qua Mệt ở lần chơi đầu rồi khoá vào chơi lại.** Người trung bình cân bằng: tỉ lệ màn bắt đầu ở mức Mệt của điều dưỡng 8% → 14% (α 0,05) → 20% (0,1) → 19% (0,15) → 32% (0,3); hộ sinh 8% → 18% → 15% → 29% → 39%; Back-end và trồng trọt không đổi. Nếu giữ khôi phục nguyên trạng, chạm trần của người yếu cân bằng ở bác sĩ và hộ sinh là 28–51% ở α 0,15–0,3, ở điều dưỡng 8–38%, và 33–42% ở cả ba nghề khi α 0,05, không đơn điệu theo α. Nếu chơi lại ở mức Khoẻ, α 0,15 và 0,3 không làm kẹt (0%) và cấp hơn 10 lần ở 4,6–12,3%.
+9. **Cách đọc Q3 vẫn quyết định kẹt.** Nếu điểm màn lấy nguyên lượt cao nhất thay vì cao nhất từng nhóm, người yếu cân bằng chạm trần 96–100% ở mọi nghề: ngưỡng 60% mọi nhóm dựa vào việc mỗi nhóm lấy điểm tốt nhất riêng qua nhiều lượt. Người trung bình không đổi vì họ không cần chơi lại (V15).
+
+### Giả định mô phỏng phải tự đặt (bản 2.3)
+
+- Ví xu khi chơi lại là ví sau khi tuần đó đã nhận lương và mua sắm tối Chủ nhật. Kiểu chơi mua buff mỗi lượt chơi lại theo cùng luật mua của lượt thường (có giữ dự trữ: cân bằng 50 xu, tiết kiệm 100 xu, cày OT và tiêu hết không); người yếu cân bằng vì vậy tốn tới 75 xu mỗi lượt, và ví cạn sau vài lượt.
+- Chơi lại luôn chọn màn có tổng điểm thấp nhất; không OT, không hao sức, không nhiệm vụ phụ.
+- α chỉ nhân hao tổn ngày làm (mục 1 B2.2), không nhân hao OT, nhiệm vụ phụ, và không đổi tần suất OT. Hao tổn ngày làm đã có thành phần lịch ca, rủi ro thể chất, tiếp xúc khách; a có mục Work Schedules, nên có chồng lấn nhỏ.
+- Hai nghề thêm giữ nguyên luật chung; loại hình nơi làm của chúng lấy ở `occupation_work_environments.csv`.
+
+## Bản 2.3b (19/11): màn hình chuẩn bị trước lượt chơi lại
+
+Phúc chốt V14: trước mỗi lượt chơi lại có màn hình hiện sức khoẻ lúc chơi lần đầu; người chơi mua đồ hồi sức và buff bằng ví hiện tại. Đối số chơi lại mới `may_an`. Kiểm hồi quy: `chung tuyen khong co co 1` và `chung tuyen khong co khong 1` khớp từng ký tự với bản ở commit `f1982b0`; `may` cho đúng số bản 2.3.
+
+```
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac khong co 1 may_an 0 lech nhom
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac khong co 1 may_an 0.15 lech nhom
+```
+
+**Người yếu, kiểu cân bằng: tổng lần chơi lại cả nghề · kẹt · trung vị · P90 · % cấp cần hơn 10 lần · xu hồi sức cả nghề**
+
+| Nghề | Khôi phục nguyên trạng (18/11) | **Màn hình chuẩn bị (chốt 19/11)** | Chơi lại ở mức Khoẻ (biến thể thử) |
+|---|---|---|---|
+| Trồng trọt | 21,9 · 3% · 4 · 12 · 13,8% · 1 | **20,9 · 0% · 3 · 11 · 12,7% · 4** | 20,7 · 0% · 3 · 11 · 12,6% · 1 |
+| Nhà hàng | 25,8 · 14% · 2 · 15 · 14,4% · 26 | **18,2 · 1% · 2 · 9 · 7,2% · 38** | 18,0 · 0% · 2 · 9 · 7,0% · 34 |
+| Điều dưỡng | 31,5 · 20% · 2 · 18 · 17,1% · 94 | **19,4 · 0% · 2 · 8 · 4,6% · 132** | 19,0 · 0% · 2 · 8 · 4,3% · 120 |
+| Bác sĩ | 31,0 · 22% · 2 · 19 · 17,0% · 47 | **21,0 · 0% · 2 · 10 · 9,2% · 82** | 20,8 · 0% · 2 · 10 · 9,0% · 70 |
+| Back-end | 17,7 · 5% · 1 · 8 · 6,5% · 2 | **16,0 · 1% · 1 · 8 · 5,5% · 5** | 15,8 · 0% · 1 · 8 · 5,4% · 2 |
+| Bán dẫn | 20,6 · 7% · 3 · 12 · 13,0% · 12 | **18,0 · 2% · 3 · 11 · 10,2% · 22** | 17,6 · 0% · 3 · 10 · 9,6% · 15 |
+| Hộ sinh | 34,2 · 25% · 3 · 28 · 24,0% · 78 | **20,6 · 1% · 2 · 10 · 9,5% · 116** | 20,7 · 0% · 2 · 10 · 9,4% · 90 |
+
+**Người yếu, kẹt theo kiểu chơi: khôi phục nguyên trạng → màn hình chuẩn bị** (mô phỏng giả định kiểu cày OT chỉ hồi tới 40, tiết kiệm tới 45, tức vẫn ở mức Mệt)
+
+| Nghề | Cày OT | Cân bằng | Tiết kiệm | Tiêu hết |
+|---|---|---|---|---|
+| Trồng trọt | 47% → 46% | 3% → 0% | 11% → 11% | 1% → 0% |
+| Nhà hàng | 83% → 83% | 14% → 1% | 21% → 21% | 23% → 13% |
+| Điều dưỡng | 92% → 92% | 20% → 0% | 46% → 42% | 27% → 19% |
+| Bác sĩ | 84% → 81% | 22% → 0% | 32% → 31% | 27% → 19% |
+| Back-end | 8% → 8% | 5% → 1% | 7% → 7% | 0% → 0% |
+| Bán dẫn | 50% → 49% | 7% → 2% | 25% → 26% | 16% → 11% |
+| Hộ sinh | 92% → 91% | 25% → 1% | 43% → 38% | 31% → 17% |
+
+**Màn hình chuẩn bị với α = 0,15: người yếu cân bằng kẹt · % cấp cần hơn 10 lần; người trung bình cân bằng, màn Mệt / Kiệt sức**
+
+| Nghề | α = 0 | α = 0,15 |
+|---|---|---|
+| Trồng trọt | 0% · 12,7%; 1% / 0% | 1% · 12,7%; 1% / 0% |
+| Nhà hàng | 1% · 7,2%; 3% / 0% | 3% · 7,5%; 5% / 0% |
+| Điều dưỡng | 0% · 4,6%; 8% / 0% | 0% · 4,6%; 19% / 0% |
+| Bác sĩ | 0% · 9,2%; 6% / 0% | 0% · 8,9%; 18% / 0% |
+| Back-end | 1% · 5,5%; 1% / 0% | 1% · 5,5%; 1% / 0% |
+| Bán dẫn | 2% · 10,2%; 4% / 0% | 0% · 9,5%; 4% / 0% |
+| Hộ sinh | 1% · 9,5%; 8% / 0% | 1% · 11,0%; 29% / 0% |
+
+**Đọc kết quả bản 2.3b:**
+1. **Màn hình chuẩn bị đưa người yếu cân bằng về kẹt 0–2% ở cả bảy nghề**, gần bằng biến thể "chơi lại luôn ở mức Khoẻ" (0%). Số lần chơi lại cả nghề ở nghề nặng giảm từ 31–34 về 19–21. Giá phải trả là thêm 3–38 xu hồi sức cả nghề, phần lớn ở điều dưỡng và hộ sinh.
+2. **Người không mua đồ hồi vẫn kẹt nhiều.** Kiểu cày OT trong mô phỏng chỉ hồi tới 40 và kiểu tiết kiệm tới 45, tức vẫn ở mức Mệt, nên kẹt gần như không đổi (cày OT 46–92% ở nghề nặng). Đây là hệ quả của giả định kiểu chơi, không phải của luật: người chơi thật thấy thanh Mệt ngay trên màn hình chuẩn bị. Màn hình nên ghi rõ mức Mệt làm giảm 10% thời gian của màn.
+3. **Mục tiêu cân bằng 2 (V16) gần đạt:** chạm trần ≤ 5% đạt ở mọi nghề; % cấp cần hơn 10 lần ≤ 10% còn trượt nhẹ ở trồng trọt (12,7%) và bán dẫn (10,2%), như ở biến thể mức Khoẻ.
+4. **α = 0,15 dùng được với màn hình chuẩn bị:** người yếu cân bằng vẫn kẹt 0–3%; người trung bình cân bằng Mệt nhiều hơn ở điều dưỡng (8% → 19%), bác sĩ (6% → 18%), hộ sinh (8% → 29%), các nghề khác gần như không đổi. Đó đúng là điều α muốn: nghề áp lực cao mệt hơn và phải tiêu xu hồi sức.
+
+## Bản 2.3b (19/11): chấm nguyên lượt
+
+Phúc chốt V15: điểm màn lấy trọn lượt có tổng điểm cao nhất, giữ ngưỡng 60% mọi nhóm (D-114). Cùng ngày: chơi lại không nhận thêm xu, lương tuần trả một lần theo số màn.
+
+```
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac khong co 1 may_an 0 lech luot
+python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" chung tuyen bac khong co 1 may_an 0.15 lech luot
+```
+
+**Chấm nguyên lượt (V15, chốt 19/11) so với từng nhóm, có màn hình chuẩn bị. Người yếu cân bằng: lần chơi lại cả nghề · kẹt · trung vị lần chơi lại một cấp · % cấp chạm trần 40**
+
+| Nghề | Từng nhóm (α 0) | **Nguyên lượt (α 0)** | Nguyên lượt (α 0,15) | Người trung bình cân bằng, nguyên lượt: chơi lại · kẹt |
+|---|---|---|---|---|
+| Trồng trọt | 20,9 · 0% · 3 · 0,1% | **41,1 · 97% · 40 · 84,3%** | 41,7 · 96% · 40 · 82,1% | 0,1 · 0% |
+| Nhà hàng | 18,2 · 1% · 2 · 0,3% | **41,0 · 97% · 40 · 82,2%** | 40,6 · 98% · 40 · 88,6% | 0,1 · 0% |
+| Điều dưỡng | 19,4 · 0% · 2 · 0,1% | **42,1 · 95% · 40 · 71,3%** | 41,7 · 98% · 40 · 83,1% | 0,2 · 0% |
+| Bác sĩ | 21,0 · 0% · 2 · 0,0% | **40,9 · 98% · 40 · 85,2%** | 41,0 · 98% · 40 · 87,3% | 0,2 · 0% |
+| Back-end | 16,0 · 1% · 1 · 0,1% | **40,4 · 96% · 40 · 78,1%** | 40,4 · 96% · 40 · 79,5% | 0,2 · 0% |
+| Bán dẫn | 18,0 · 2% · 3 · 0,5% | **40,7 · 96% · 40 · 80,4%** | 41,1 · 92% · 40 · 73,0% | 0,1 · 0% |
+| Hộ sinh | 20,6 · 1% · 2 · 0,1% | **41,9 · 96% · 40 · 78,9%** | 41,9 · 99% · 40 · 86,6% | 0,2 · 0% |
+
+**Người yếu, kẹt theo kiểu chơi khi chấm nguyên lượt (α 0)**
+
+| Nghề | Cày OT | Cân bằng | Tiết kiệm | Tiêu hết |
+|---|---|---|---|---|
+| Trồng trọt | 99% | 97% | 99% | 99% |
+| Nhà hàng | 100% | 97% | 99% | 100% |
+| Điều dưỡng | 100% | 95% | 100% | 100% |
+| Bác sĩ | 100% | 98% | 100% | 100% |
+| Back-end | 97% | 96% | 98% | 99% |
+| Bán dẫn | 99% | 96% | 95% | 97% |
+| Hộ sinh | 100% | 96% | 100% | 100% |
+
+**Đọc kết quả, chấm nguyên lượt:**
+1. **Người yếu kẹt 95–98% ở cả bảy nghề** (kiểu cân bằng), 92–100% với mọi kiểu chơi và cả α 0,15. Kẹt ở đây là chạm trần 40 lần chơi lại ở một cấp, thường ngay cấp 1–2 (trung bình 1,2–1,4 tuần cả nghề). Nguyên nhân: D-114 đòi mọi nhóm đạt 60% quỹ, mà một lượt của người yếu hiếm khi đều cả bảy nhóm; chấm từng nhóm thì mỗi nhóm lấy điểm tốt nhất riêng qua nhiều lượt nên chỉ kẹt 0–2%.
+2. **Người trung bình không đổi:** kẹt 0% ở mọi nghề, chơi lại 0,1–0,2 lần cả nghề, vì họ gần như không cần chơi lại.
+3. **Phúc chấp nhận (19/11):** người yếu phải chơi tốt hơn, nhận xét và hướng dẫn cải thiện cuối game giúp việc đó (như lý do bỏ lưới đỡ, D-140). Đây là cận trên: mô phỏng giả định người yếu không tiến bộ qua các lượt, trong khi người chơi thật học từ nhận xét sau mỗi màn. Playtest cần đo tỉ lệ kẹt thật ở cấp 1–2.

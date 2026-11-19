@@ -1,14 +1,36 @@
-"""Mô phỏng cân bằng xu, buff và sức khoẻ qua cả một nghề (bản 2.2, 18/11: thêm ngày nghỉ lễ và thưởng Tết).
+"""Mô phỏng cân bằng xu, buff và sức khoẻ qua cả một nghề (bản 2.3, 18/11: cách B, chơi lại kiểu cỗ máy thời gian, hệ số áp lực;
+bản 2.3b, 19/11: màn hình chuẩn bị trước lượt chơi lại, đối số `may_an`).
 
 Chạy từ gốc repo:
-  python -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" [giá] [lương] [trần] [lưới] [lễ] [tuần bắt đầu]
+  python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_can_bang.py" [giá] [lương] [trần] [lưới] [lễ] [tuần bắt đầu] [chơi lại] [α] [nghề thêm] [chấm lại]
     giá:   chung (mặc định, một bảng giá xu cho mọi nghề) | rieng (bản 1: món tiến độ theo xu một màn của nghề)
     lương: tuyen (mặc định, xu tỉ lệ thẳng với lương, sàn 30) | can (bản 1: căn bậc hai, sàn 60, trần 250)
-    trần:  khong (mặc định, mỗi nhóm một món mỗi màn, không trần chung) | co (bản 1: một ô mỗi màn, trần chung +50%)
-    lưới:  co (mặc định: từ lần chơi lại thứ 3 ở một cấp, người kèm tặng một buff vừa cho nhóm thấp nhất) | khong
+    trần:  khong (mặc định bản 2.2, mỗi nhóm một món mỗi màn, không trần chung) | co (bản 1: một ô mỗi màn, trần chung +50%)
+           | bac (bản 2.3, cách B: mỗi màn tối đa một món nhẹ, một vừa, một mạnh, mỗi món một nhóm khác nhau)
+           | bac_van (như bac, thêm lá Vận may +50% 150 xu cho kiểu cày OT và tiêu hết từ cấp 3; giả định, xem LUCK_FROM)
+    lưới:  co (mặc định bản 2.2: từ lần chơi lại thứ 3 ở một cấp, người kèm tặng một buff vừa cho nhóm thấp nhất) | khong (Phúc chốt 18/11: bỏ lưới đỡ; mọi cấu hình bản 2.3 đặt khong)
     lễ:    co (mặc định, bản 2.2: các lễ có ngày nghỉ của lich_dip.csv và thưởng Tết) | khong (bản 2.1, lịch không có lễ)
     tuần bắt đầu: tuần toàn cục (1–52) của tuần đầu tiên của nghề; mặc định 1. Quá tuần 52 thì quay lại tuần 1
-Mọi tham số là số tạm. Kết quả in ra bảng Markdown. `chung tuyen khong co khong 1` tái hiện đúng bản 2.1.
+    chơi lại: tuan (mặc định bản 2.2: chưa đủ điểm thì ở lại cấp thêm tuần, mỗi ngày làm chơi lại một màn, có hao sức, có lương)
+              | may_khoe (biến thể thử: như may nhưng mỗi lượt chơi lại có ngân sách của mức Khoẻ, dù lần đầu chơi lúc Mệt)
+              | may_an (Phúc chốt 19/11, V14: như may; trước mỗi lượt chơi lại có màn hình hiện sức khoẻ lúc chơi lần đầu,
+                người chơi mua đồ hồi sức như mua buff, trả bằng ví HIỆN TẠI; mục tiêu sức khoẻ theo kiểu chơi như tối Chủ nhật)
+              | may (bản 2.3, cỗ máy thời gian, Phúc chốt 18/11: hết tuần chưa đủ điểm thì quay về chơi lại màn của cấp; lịch đứng yên, không lương;
+                mỗi lượt khôi phục sức khoẻ lúc chơi lần đầu, không hao sức, không OT, không tốn xu, mất buff lượt trước, mua lại bằng ví HIỆN TẠI)
+    α:     hệ số áp lực, mặc định 0 (tắt). Hao sức một ngày làm nhân với (1 + α·a), a từ ap_luc_nghe.csv
+    nghề thêm: khong (mặc định) | lech (thêm hai nghề lệch: bán dẫn k thấp lương cao, hộ sinh áp lực cao lương thấp)
+    chấm lại: nhom (mặc định bản 2.2: chơi lại lấy max từng nhóm) | luot (bản 2.3, Q3: lấy nguyên lượt có tổng điểm cao nhất)
+Mọi tham số là số tạm. Kết quả in ra bảng Markdown. `chung tuyen khong co khong 1` tái hiện đúng bản 2.1; mọi tuỳ chọn bản 2.3 ở mặc định
+tái hiện từng số của bản 2.2 (`chung tuyen khong co co 1`).
+
+Bản 2.3 đổi so với bản 2.2 (18/11):
+- Cách B (Phúc chốt 18/11, Q1): trần = bac. Mỗi nhóm một món nên một nhóm nhận tối đa một món mỗi màn; kiểu chơi gán bậc theo thứ tự nhóm yếu nhất.
+- Chấm lại = luot (Q3): điểm của màn lấy theo lượt có điểm cao nhất (lượt có tổng điểm có buff cao nhất); sổ điểm gốc lấy lượt có tổng điểm gốc cao nhất, độc lập (đề xuất).
+- Chơi lại = may (Phúc chốt 18/11, thay "tuần ở lại" của D-137): xem mô tả ở đối số [chơi lại]. Chơi lại tối đa REPLAY_CAP lần mỗi cấp; chạm trần thì tính là kẹt.
+  Thử lại cùng ngày chỉ còn là một trường hợp của cỗ máy thời gian (bỏ hai biến thể hao sức, đã chạy lúc đầu ngày 18/11 rồi bỏ).
+- Lưới đỡ: Phúc chốt 18/11 bỏ hẳn; mọi cấu hình bản 2.3 đặt lưới = khong. Bản 2.2 (lưới co) giữ làm mốc.
+- α (đề xuất): hao sức một ngày làm nhân (1 + α·a). Nghề thêm: hai nghề lệch.
+- Hồi tưởng (Q4) không có buff; mô phỏng không có hồi tưởng nên không đổi.
 
 Bản 2.2 đổi so với bản 2.1 (12/11):
 - Ngày nghỉ lễ tính theo ngày tuyệt đối (ngày 0 = 11/4/2016), đọc từ lich_dip.csv, nhóm "Lễ có ngày nghỉ".
@@ -47,7 +69,15 @@ CAP = sys.argv[3] if len(sys.argv) > 3 else 'khong'
 NET = sys.argv[4] if len(sys.argv) > 4 else 'co'   # lưới đỡ khi chơi lại nhiều lần
 HOLIDAY = (sys.argv[5] if len(sys.argv) > 5 else 'co') == 'co'
 START_WEEK = int(sys.argv[6]) if len(sys.argv) > 6 else 1
+REPLAY = sys.argv[7] if len(sys.argv) > 7 else 'tuan'
+ALPHA = float(sys.argv[8]) if len(sys.argv) > 8 else 0.0
+EXTRA = sys.argv[9] if len(sys.argv) > 9 else 'khong'
+GRADE = sys.argv[10] if len(sys.argv) > 10 else 'nhom'
+BAC = CAP in ('bac', 'bac_van')
+NEW_OPTIONS = BAC or REPLAY != 'tuan' or ALPHA != 0 or EXTRA != 'khong' or GRADE != 'nhom'
 NET_AFTER = 3
+REPLAY_CAP = 40                           # chơi lại tối đa mỗi cấp ở kiểu may; chạm trần = kẹt
+REPLAY_LONG = 10                          # ngưỡng 'cần nhiều lần chơi lại' ở kiểu may (≈ 2 tuần ở lại của bản 2.2)
 GROUPS = ['giao_tiep_hop_tac', 'tri_tue_cam_xuc', 'lanh_dao_kinh_doanh', 'tu_duy_giai_quyet_van_de',
           'tu_quan_ly_ap_luc', 'thich_ung_hoc_hoi', 'dao_duc_chuyen_nghiep']
 JOBS = {
@@ -57,6 +87,9 @@ JOBS = {
     'Bác sĩ': 'ONET-29-1215.00',
     'Lập trình viên Back-end': 'SWE_BACKEND',
 }
+if EXTRA == 'lech':
+    JOBS['Kỹ thuật viên bán dẫn (k thấp, lương cao)'] = 'ONET-51-9141.00'
+    JOBS['Hộ sinh (áp lực cao, lương thấp)'] = 'ONET-29-1161.00'
 SKILL = {'yếu': (0.55, 0.35), 'trung bình': (0.70, 0.20), 'giỏi': (0.85, 0.05)}
 SIGN = ('giao_tiep_hop_tac', 'thich_ung_hoc_hoi')
 
@@ -85,8 +118,8 @@ HOLIDAY_PAY = 2.0                         # lương thêm cho ngày lễ đi là
 TET_WEEK, TET_BONUS = 42, 4.3             # thưởng Tết tối Chủ nhật tuần 42: 4,3 tuần lương (một tháng lương, V9)
 # ---- buff ----
 CONST, PERM = 0.12, 0.05
-ITEM = {'nhẹ': (0.10, 25), 'vừa': (0.20, 50), 'mạnh': (0.30, 90)}   # (hệ số, giá xu ở bảng giá chung)
-CAP_MULT = 0.50                           # chỉ dùng khi trần=co
+ITEM = {'nhẹ': (0.10, 25), 'vừa': (0.20, 50), 'mạnh': (0.30, 90), 'vận may': (0.50, 150)}   # (hệ số, giá xu ở bảng giá chung)
+LUCK_FROM = 2                             # bac_van: lá Vận may dùng được từ cấp 3 (chỉ số 2); giả định, mở lá cần NPC Bánh Xe Số Phận đã thân (B2.6)
 # ---- nhiệm vụ phụ ----
 SIDE_SHARE, SIDE_CAP = 0.025, 0.10        # thưởng cố định mỗi nhiệm vụ phụ, trần mỗi cấp
 TICKET = 30                               # vé hoặc bữa ăn của nhiệm vụ phụ có tốn tiền
@@ -130,6 +163,7 @@ def load():
     envs = {e['id']: e for e in json.load(open('occupation-data/datasets/work_environments.json', encoding='utf-8'))['environments']}
     weights = {r['role_code']: [(p.split(':')[0], int(p.split(':')[1])) for p in r['environments'].split(';')]
                for r in csv.DictReader(open('occupation-data/decisions/occupation_work_environments.csv', encoding='utf-8'))}
+    pressure = {r['role_code']: float(r['a']) for r in csv.DictReader(open(NOTES + 'ap_luc_nghe.csv', encoding='utf-8'))}
     jobs = {}
     for name, rc in JOBS.items():
         levels = []
@@ -137,7 +171,7 @@ def load():
             k = km[rc]['levels'][i]
             raised = sum(1 for kk, v in k['output'].items() if v > k.get('entry', {}).get(kk, 0))
             levels.append(dict(budget=lv['budget'], m=raised + 1, xu=coins[rc][i + 1]))
-        jobs[name] = dict(levels=levels, envs=[(envs[e], w) for e, w in weights[rc]])
+        jobs[name] = dict(levels=levels, envs=[(envs[e], w) for e, w in weights[rc]], a=pressure[rc])
     return jobs
 
 
@@ -221,6 +255,23 @@ def buy_buffs(p, cum_pts):
                                                               'nhẹ' if s == 'tiết kiệm' and r < 0.63 else None)
         if pick:
             plan[bn] = pick
+    elif BAC:         # bản 2.3, cách B: mỗi bậc tối đa một món, mỗi món một nhóm khác nhau, gán theo thứ tự nhóm yếu nhất
+        net = NET == 'co' and p.net >= NET_AFTER
+        held = {order[0]} if net else set()   # lưới đỡ chiếm ô bậc vừa, đặt vào nhóm thấp nhất
+        rules = {
+            'tiêu hết': [('vận may', 1.1), ('mạnh', 1.1), ('vừa', 1.1), ('nhẹ', 1.1)],
+            'cày OT': [('vận may', 1.1), ('mạnh', 1.1), ('vừa', 0.75)],
+            'cân bằng': [('vừa', 0.70), ('nhẹ', 0.70)],
+            'tiết kiệm': [('nhẹ', 0.63)],
+        }[s]
+        for tier_name, limit in rules:
+            if tier_name == 'vận may' and not (CAP == 'bac_van' and p.lvl_idx >= LUCK_FROM):
+                continue
+            if tier_name == 'vừa' and net:
+                continue
+            g = next((g for g in order if g not in held and g not in plan), None)
+            if g is not None and ratio(p, g, cum_pts) < limit:
+                plan[g] = tier_name
     else:             # bản 2: mỗi nhóm một món
         for i, g in enumerate(order):
             r = ratio(p, g, cum_pts)
@@ -294,6 +345,8 @@ def play_match(p, lv, m_eff, cum_pts, asked):
     p.log['màn mệt'] += t == 'mệt'
     p.log['màn kiệt'] += t == 'kiệt'
     turns = N_ACT + BUFFER + tier_turns(p.h)
+    p.turns_base = turns   # ngân sách lượt lúc chơi lần đầu, để cỗ máy thời gian khôi phục
+    p.h_base = p.h         # sức khoẻ lúc chơi lần đầu (may_an)
     items = buy_buffs(p, cum_pts)
     p.h -= p.day_cost
     n_ot = 0
@@ -324,6 +377,40 @@ def play_match(p, lv, m_eff, cum_pts, asked):
     return pts, raw, n_ot
 
 
+def replay_food(p, h):
+    """may_an: màn hình trước lượt chơi lại hiện sức khoẻ lúc chơi lần đầu; mua đồ hồi bằng ví hiện tại tới mục tiêu của kiểu chơi."""
+    disc = 0.8 if 'xe máy' in p.owned else 1
+    want_h = {'cày OT': 40, 'cân bằng': 70, 'tiết kiệm': 45, 'tiêu hết': 75}[p.strat]
+    for base, hp in FOOD:
+        while h < want_h and p.cash >= price(p, base) * disc:
+            c = price(p, base) * disc
+            p.cash -= c; p.log['xu sức khoẻ'] += c; p.log['xu hồi chơi lại'] += c; h = min(p.hmax, h + hp)
+    return h
+
+
+def replay_match(p, lv, m_eff, cum_pts, turns_base, h_base=None):
+    """Một lượt chơi lại kiểu cỗ máy thời gian (bản 2.3, Phúc chốt 18/11): khôi phục trạng thái lúc chơi màn lần đầu
+    (ngân sách lượt `turns_base`, gồm cả mức sức khoẻ lúc đó), không hao sức, không OT, không tốn xu, không nhận lương.
+    Buff của lượt trước mất; kiểu chơi quyết định mua lại bằng ví xu HIỆN TẠI (ví không được khôi phục). Trả (điểm có buff, điểm gốc)."""
+    trần = {g: lv['budget'][g] / m_eff for g in GROUPS}
+    if REPLAY == 'may_khoe':   # biến thể thử: lượt chơi lại luôn có ngân sách của mức Khoẻ, dù lần đầu chơi lúc Mệt
+        turns_base = N_ACT + BUFFER + TIER[0][1]
+    elif REPLAY == 'may_an':
+        h = replay_food(p, h_base)
+        p.log['lượt chơi lại'] += 1
+        p.log['lượt chơi lại mệt'] += tier(h) != 'khoẻ'
+        turns_base = N_ACT + BUFFER + tier_turns(h)
+    c = min(1.0, turns_base / (N_ACT * (1 + p.slow)))
+    items = buy_buffs(p, cum_pts)
+    pts, raw = {}, {}
+    for g in GROUPS:
+        qg = min(1, max(0, p.rng.gauss(p.q0, 0.10)))
+        r = trần[g] * qg * c
+        raw[g] = r
+        pts[g] = min(trần[g] * c, r * mult(p, g, items))
+    return pts, raw
+
+
 def week_calendar(p, week, work, shifts):
     """Lịch thực của tuần toàn cục `week`: (ngày làm bị nghỉ, số ngày lễ vẫn đi làm, Chủ nhật này sang thứ Hai có nghỉ không).
     Cập nhật p.carry: số ngày nghỉ bù còn nợ sang tuần sau."""
@@ -350,6 +437,9 @@ def play_week(p, lv, env, cum_pts, lvl_idx, side_left, week, first_week=False, r
     nếu tính lại theo số ngày làm của tuần ở lại thì điểm chơi lại khác thang với màn gốc và không bao giờ thắng được.
     Trả ({chỉ số màn: (điểm có buff, điểm gốc)} của tuần đầu, số màn đã chơi trong tuần)."""
     s = p.strat
+    if first_week:
+        p.tb = {}
+        p.hb = {}
     p.lv_xu = lv['xu']
     L = env['levels']
     work, off, half_sat = WEEK.get(L.get('weekend'), (6, 1, False))
@@ -359,7 +449,8 @@ def play_week(p, lv, env, cum_pts, lvl_idx, side_left, week, first_week=False, r
     matches = len(work_days) if replay else m_eff
     p.log['ngày nghỉ lễ'] += len(off_days)
     p.log['ngày lễ đi làm'] += worked_hol
-    p.day_cost = day_cost(env)
+    p.day_cost = day_cost(env) * (1 + ALPHA * p.a) if ALPHA else day_cost(env)
+    p.lvl_idx = lvl_idx
     p.ot_pay_k = OT_PAY.get(L.get('overtime_pay'), 0)
     p.week_sides = 0
     p.side_pts = {}
@@ -383,6 +474,9 @@ def play_week(p, lv, env, cum_pts, lvl_idx, side_left, week, first_week=False, r
                 else:
                     p.net += 1   # đếm lần chơi lại ở cấp này: lưới đỡ từ lần thứ NET_AFTER
                 pts, raw, n_ot = play_match(p, lv, m_eff, cum_pts, asked_week and p.rng.random() < 0.5)
+                if first_week:
+                    p.tb[k] = p.turns_base
+                    p.hb[k] = p.h_base
                 if replay:
                     replay(k, pts, raw)
                 else:
@@ -466,6 +560,26 @@ def sunday_shop(p, lvl_idx):
         p.cash -= spend; p.log['xu trang trí'] += spend
 
 
+def record(best, best_raw, cum_pts, cum_raw, k, pts, raw):
+    """Ghi một lượt chơi lại của màn k vào sổ điểm. GRADE = luot: giữ nguyên lượt có tổng điểm cao nhất (Q3 đọc nguyên lượt),
+    sổ gốc chọn độc lập theo tổng điểm gốc; nhom: mỗi nhóm giữ điểm cao nhất (D-119, cách đọc của bản 2.2)."""
+    if GRADE == 'luot':
+        if sum(pts.values()) > sum(best[k].values()):
+            for g in GROUPS:
+                cum_pts[g] += pts[g] - best[k][g]
+            best[k] = dict(pts)
+        if sum(raw.values()) > sum(best_raw[k].values()):
+            for g in GROUPS:
+                cum_raw[g] += raw[g] - best_raw[k][g]
+            best_raw[k] = dict(raw)
+        return
+    for g in GROUPS:
+        if pts[g] > best[k][g]:
+            cum_pts[g] += pts[g] - best[k][g]; best[k][g] = pts[g]
+        if raw[g] > best_raw[k][g]:
+            cum_raw[g] += raw[g] - best_raw[k][g]; best_raw[k][g] = raw[g]
+
+
 def pick_env(job, rng):
     return rng.choices([e for e, _ in job['envs']], [w for _, w in job['envs']])[0]
 
@@ -474,16 +588,27 @@ def run(job, skill, strat, seed):
     rng = random.Random(seed)
     p = Player(skill, strat, rng)
     p.h = START_H
+    p.a = job['a']
     p.hrng, p.carry = random.Random(seed * 7919 + 1), 0
     p.band_x = statistics.median(lv['xu'] for lv in job['levels'])
     cum_pts = defaultdict(float); cum_bud = defaultdict(float); cum_raw = defaultdict(float)
     replays = stuck = 0
-    best = best_raw = side_left = None
+    lvl_replays = []
+    best = best_raw = side_left = tb = hb = None
     for li, lv in enumerate(job['levels']):
         if li > 0:
             prev = job['levels'][li - 1]
             weeks_here = n_replay = 0
-            while any(cum_pts[g] < UNLOCK * cum_bud[g] for g in GROUPS) and weeks_here < MAX_REPEAT_WEEKS:
+            if REPLAY in ('may', 'may_khoe', 'may_an'):   # cỗ máy thời gian: lịch đứng yên, không lương, không hao sức, buff mua lại bằng ví hiện tại
+                p.net = 0
+                p.lvl_idx = li - 1
+                while any(cum_pts[g] < UNLOCK * cum_bud[g] for g in GROUPS) and n_replay < REPLAY_CAP:
+                    k = min(range(len(best)), key=lambda i: sum(best[i].values()))
+                    pts, raw = replay_match(p, prev, len(best), cum_pts, tb[k], hb[k])
+                    record(best, best_raw, cum_pts, cum_raw, k, pts, raw)
+                    n_replay += 1
+                replays += n_replay
+            while REPLAY == 'tuan' and any(cum_pts[g] < UNLOCK * cum_bud[g] for g in GROUPS) and weeks_here < MAX_REPEAT_WEEKS:
                 env = pick_env(job, rng)
                 state = {}
 
@@ -491,6 +616,16 @@ def run(job, skill, strat, seed):
                     if pts is None:   # chọn màn đang yếu nhất
                         state['k'] = min(range(len(best)), key=lambda i: sum(best[i].values()))
                         return state['k']
+                    if GRADE == 'luot':   # Q3: lấy nguyên lượt có tổng điểm cao nhất; sổ gốc chọn độc lập theo tổng điểm gốc
+                        if sum(pts.values()) > sum(best[k].values()):
+                            for g in GROUPS:
+                                cum_pts[g] += pts[g] - best[k][g]
+                            best[k] = dict(pts)
+                        if sum(raw.values()) > sum(best_raw[k].values()):
+                            for g in GROUPS:
+                                cum_raw[g] += raw[g] - best_raw[k][g]
+                            best_raw[k] = dict(raw)
+                        return
                     for g in GROUPS:
                         if pts[g] > best[k][g]:
                             cum_pts[g] += pts[g] - best[k][g]; best[k][g] = pts[g]
@@ -503,6 +638,7 @@ def run(job, skill, strat, seed):
                     cum_pts[g] += v
                 n_replay += n; replays += n; weeks_here += n > 0   # tuần không có ngày làm không tính là một tuần ở lại
             p.net = 0
+            lvl_replays.append(n_replay)
             if any(cum_pts[g] < UNLOCK * cum_bud[g] for g in GROUPS):
                 stuck = 1
                 break
@@ -517,6 +653,8 @@ def run(job, skill, strat, seed):
                 side[g] += v
             if m_eff:
                 break
+        tb = [p.tb[k] for k in range(m_eff)]
+        hb = [p.hb[k] for k in range(m_eff)]
         best = [res[k][0] for k in range(m_eff)]
         best_raw = [res[k][1] for k in range(m_eff)]
         for k in range(m_eff):
@@ -532,13 +670,15 @@ def run(job, skill, strat, seed):
                 ot=p.log['OT'] / p.log['tuần'], side=p.log['nhiệm vụ phụ'], earned=p.log['xu kiếm'], buff=p.log['xu buff'],
                 health=p.log['xu sức khoẻ'], miles=p.log['xu cột mốc'], decor=p.log['xu trang trí'],
                 bought=dict(p.bought_at), n_perm=len(p.perm), n_miles=len(p.owned), cash=p.cash, n_levels=len(job['levels']),
-                hol_off=p.log['ngày nghỉ lễ'], hol_work=p.log['ngày lễ đi làm'], hol_pay=p.log['xu lễ đi làm'], tet=p.log['xu thưởng Tết'])
+                hol_off=p.log['ngày nghỉ lễ'], hol_work=p.log['ngày lễ đi làm'], hol_pay=p.log['xu lễ đi làm'], tet=p.log['xu thưởng Tết'],
+                net_given=p.log['lưới đỡ'], lvl_replays=lvl_replays)
 
 
 def main():
     jobs = load()
     print(f'Cấu hình: giá={PRICE}, lương={PAY}, trần={CAP}, lưới đỡ={NET}, lễ={"co" if HOLIDAY else "khong"}, '
-          f'tuần bắt đầu={START_WEEK}, {RUNS} lượt mỗi tổ hợp\n')
+          f'tuần bắt đầu={START_WEEK}, {RUNS} lượt mỗi tổ hợp'
+          + (f', chơi lại={REPLAY}, α={ALPHA}, nghề thêm={EXTRA}, chấm lại={GRADE}' if NEW_OPTIONS else '') + '\n')
     if HOLIDAY:
         print('Ngày nghỉ lễ (ngày 0 = T2 11/4/2016, tuần 1):')
         for ma, ten, days in HOLIDAYS:
@@ -548,6 +688,7 @@ def main():
     print('| Nghề | Mức chơi | Kiểu | % quỹ (có buff) | % quỹ gốc | Nhóm thấp nhất | Chơi lại | Tuần cả nghề | Kẹt | Màn Mệt / Kiệt sức | OT mỗi tuần | Nhiệm vụ phụ | Xu kiếm | Buff | Sức khoẻ | Cột mốc | Xu còn | Buff vĩnh viễn | Phòng riêng | Xe máy | Căn hộ |')
     print('|' + '---|' * 21)
     hol_stats = defaultdict(list)
+    extra_rows = []
     for jn, job in jobs.items():
         for sk in SKILL:
             for st in ['cày OT', 'cân bằng', 'tiết kiệm', 'tiêu hết']:
@@ -560,6 +701,18 @@ def main():
                 print(f"| {jn} | {sk} | {st} | {m('pct'):.0%} | {m('pct_raw'):.0%} | {m('pct_min'):.0%} | {m('replays'):.1f} | {m('weeks'):.1f} | {m('stuck'):.0%} | "
                       f"{m('tired'):.0%} / {m('exhausted'):.0%} | {m('ot'):.2f} | {m('side'):.1f} | {m('earned'):.0f} | {m('buff'):.0f} | {m('health'):.0f} | {m('miles'):.0f} | "
                       f"{m('cash'):.0f} | {m('n_perm'):.1f} | {at('phòng riêng')} | {at('xe máy')} | {at('căn hộ')} |")
+                lv_all = sorted(x for r in rs for x in r['lvl_replays'])   # số lần chơi lại của từng lần chuyển cấp, mọi lượt
+                p90 = lv_all[min(len(lv_all) - 1, int(0.9 * len(lv_all)))]
+                long_share = sum(x > REPLAY_LONG for x in lv_all) / len(lv_all)
+                any_long = sum(any(x > REPLAY_LONG for x in r['lvl_replays']) for r in rs) / len(rs)
+                capped = sum(x >= REPLAY_CAP for x in lv_all) / len(lv_all)
+                extra_rows.append(f"| {jn} | {sk} | {st} | {m('net_given'):.1f} | {m('decor'):.0f} | {statistics.median(lv_all):.0f} | {p90} | {long_share:.1%} | {any_long:.0%} | {capped:.1%} |")
+    if NEW_OPTIONS:
+        print(f'\nThêm (bản 2.3): số lần người kèm tặng món (lưới đỡ), xu trang trí, và phân bố số lần chơi lại để lên cấp '
+              f'(mỗi lần chuyển cấp là một mẫu; ngưỡng "nhiều" = hơn {REPLAY_LONG} lần; trần {REPLAY_CAP} lần):\n')
+        print('| Nghề | Mức chơi | Kiểu | Lưới đỡ | Xu trang trí | Trung vị | P90 | Cấp cần hơn ngưỡng | Lượt có cấp hơn ngưỡng | Chạm trần |')
+        print('|---|---|---|---|---|---|---|---|---|---|')
+        print('\n'.join(extra_rows))
     if HOLIDAY:
         print('\nTác động của lễ, trung bình mọi mức chơi và kiểu (xu thưởng Tết và xu lễ đi làm đã nằm trong cột Xu kiếm):\n')
         print('| Nghề | Ngày nghỉ lễ và nghỉ bù | Ngày lễ đi làm | Xu lễ đi làm | Xu thưởng Tết | Lượt nhận thưởng Tết |')

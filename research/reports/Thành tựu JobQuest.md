@@ -165,11 +165,11 @@ Huy hiệu không thêm buff. Buff +5% của món đời sống (khối 5) vẫn
 
 | Mã | Tên | Điều kiện | Lấy từ | Độ khó | Ẩn tên |
 |---|---|---|---|---|---|
-| GK01 | Người quen đầu tiên | Một NPC lên mức Thân | Sổ tay NPC | Dễ | |
-| GK02 | Bạn thân | Một NPC lên mức Gắn bó | Sổ tay NPC | Vừa | |
+| GK01 | Người bạn đầu tiên | Một NPC lên mức Bạn bè | Sổ tay NPC | Dễ | |
+| GK02 | Bạn thân | Một NPC lên mức Bạn bè thiết | Sổ tay NPC | Vừa | |
 | GK03 | Tri kỷ | Một NPC lên mức Tri kỷ | Sổ tay NPC | Khó | |
 | GK04 | Ba hồi kết | 3 NPC ở mức Tri kỷ | Sổ tay NPC | Rất khó | |
-| GK05 | Vòng tròn thân | 5 NPC từ mức Thân | Sổ tay NPC | Vừa | |
+| GK05 | Vòng tròn bạn bè | 5 NPC từ mức Bạn bè | Sổ tay NPC | Vừa | |
 | GK06 | Nửa bộ bài | 11 lá đã vào bộ bài công ty | Sổ tay NPC | Vừa | |
 | GK07 | Đủ 22 lá | Cả 22 lá đã vào bộ bài | Sổ tay NPC | Khó | |
 | GK08 | Quà đúng gu | Tặng quà đúng danh sách thích lần đầu | Cửa hàng, sổ tay NPC | Dễ | |

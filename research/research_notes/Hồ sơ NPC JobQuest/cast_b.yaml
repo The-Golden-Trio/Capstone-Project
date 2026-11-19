@@ -9,7 +9,7 @@
   ngoai_hinh: {dang: 'Cao, vai ngang, ngồi thẳng lưng', toc: 'Tóc ngắn rẽ ngôi, gọn', mau_chu_dao: '#1F4E5F'}
   than:
     nang_luc:
-    - {muc: gan_bo, id: giai_thich_quyen_lam_them, mo_ta: Giải thích quyền khi làm thêm, mo_ta_so_tay: "Làm thêm giờ thì được giải thích quyền lợi"}
+    - {muc: than_thiet, id: giai_thich_quyen_lam_them, mo_ta: Giải thích quyền khi làm thêm, mo_ta_so_tay: "Làm thêm giờ thì được giải thích quyền lợi"}
     - {muc: tri_ky, id: do_ep_ot_qua_tran, mo_ta: Đỡ sự kiện ép OT quá trần, mo_ta_so_tay: "Bị ép làm thêm quá giờ thì có người gỡ giúp"}
   nguoi:
     mo_ta_ngan: Rạch ròi đúng sai, không chịu được chuyện ép người.
@@ -60,16 +60,16 @@
       tom_tat: Đạt trực văn phòng tư vấn pháp lý miễn phí cho người lao động ở khu trọ. Ai hỏi chuyện quyền lợi, Đạt cũng ngồi giải thích tới nơi.
       mo_theo_muc_than: {gap: 'Anh tư vấn luật nghiêm, nói chuyện rõ ràng'}
     tuyen_truyen:
-    - {chuong: 1, mo_o: gap, len_muc: than, id: XI_van_phong_tu_van, tom_tat: Ghé văn phòng tư vấn ở khu trọ một buổi tối, cao_trao: Đạt kể chuyện bỏ việc pháp chế vì phải soạn giấy
+    - {chuong: 1, mo_o: quen_biet, len_muc: ban_be, id: XI_van_phong_tu_van, tom_tat: Ghé văn phòng tư vấn ở khu trọ một buổi tối, cao_trao: Đạt kể chuyện bỏ việc pháp chế vì phải soạn giấy
         né tiền làm thêm}
-    - {chuong: 2, mo_o: than, len_muc: gan_bo, id: XI_to_roi, tom_tat: Phụ Đạt soạn tờ rơi quyền lợi cho công nhân ca đêm, cao_trao: Đạt thừa nhận sợ mình chỉ giỏi nói lý mà không giúp
+    - {chuong: 2, mo_o: ban_be, len_muc: than_thiet, id: XI_to_roi, tom_tat: Phụ Đạt soạn tờ rơi quyền lợi cho công nhân ca đêm, cao_trao: Đạt thừa nhận sợ mình chỉ giỏi nói lý mà không giúp
         được ai}
-    - {chuong: 3, mo_o: gan_bo, len_muc: tri_ky, id: XI_hoa_giai, tom_tat: 'Một vụ tranh chấp giữa chủ xưởng nhỏ và thợ, hai bên đều có lý', cao_trao: 'Đạt chọn ngồi hoà giải thay vì
+    - {chuong: 3, mo_o: than_thiet, len_muc: tri_ky, id: XI_hoa_giai, tom_tat: 'Một vụ tranh chấp giữa chủ xưởng nhỏ và thợ, hai bên đều có lý', cao_trao: 'Đạt chọn ngồi hoà giải thay vì
         thắng, lần đầu không phân đúng sai'}
     cau_mau:
     - {quan_he: ngoai_gio, bieu_cam: vui, text: 'Tối qua đánh cầu thắng hai séc liền, sướng cả người.'}
     xung_ho:
-      tu_muc_than: {muc: gan_bo, goi: '{ten}'}
+      tu_muc_than: {muc: than_thiet, goi: '{ten}'}
       goi_du_phong: em
     hieu_biet: {luat_lao_dong: 3}
     do_rieng: Kẹp tài liệu nhựa trong, lúc nào cũng cầm
@@ -89,7 +89,7 @@
   ngoai_hinh: {dang: 'Cao, hơi gầy, đi hơi khập khiễng chân trái', toc: 'Tóc dài chấm vai, buộc túm', mau_chu_dao: '#8A6A3B'}
   than:
     nang_luc:
-    - {muc: gan_bo, id: ke_kinh_nghiem_nhay_nghe, mo_ta: Màn giải thích nhảy nghề kể thêm kinh nghiệm của người đó (Luân), mo_ta_so_tay: "Mỗi lần bạn đổi nghề, được nghe thêm một lời khuyên thật"}
+    - {muc: than_thiet, id: ke_kinh_nghiem_nhay_nghe, mo_ta: Màn giải thích nhảy nghề kể thêm kinh nghiệm của người đó (Luân), mo_ta_so_tay: "Mỗi lần bạn đổi nghề, được nghe thêm một lời khuyên thật"}
   nguoi:
     mo_ta_ngan: Chậm rãi, nghĩ khác người, hay tự giễu mình.
     tinh_cach:
@@ -138,14 +138,14 @@
       tom_tat: Luân từng làm kỹ sư xây dựng, giờ mở một xưởng mộc nhỏ ở Thủ Đức. Luân đi hơi khập khiễng và ít khi kể vì sao.
       mo_theo_muc_than: {gap: 'Anh thợ mộc trầm tính, nói chuyện chậm'}
     tuyen_truyen:
-    - {chuong: 1, mo_o: gap, len_muc: than, id: XII_xuong_moc, tom_tat: 'Ghé xưởng mộc, Luân chỉ cách bào một miếng gỗ', cao_trao: Luân kể chuyện ngã giàn giáo và ba tháng nằm viện}
-    - {chuong: 2, mo_o: than, len_muc: gan_bo, id: XII_giao_do, tom_tat: Phụ Luân giao một bộ bàn ghế cho khách khó tính, cao_trao: Luân thừa nhận vẫn tự trách đã phí tám năm}
-    - {chuong: 3, mo_o: gan_bo, len_muc: tri_ky, id: XII_dam_gio, tom_tat: 'Luân về Đà Lạt ăn giỗ, người nhà hỏi chuyện nghề', cao_trao: 'Luân nói với ba là mình đổi nghề, không phải
+    - {chuong: 1, mo_o: quen_biet, len_muc: ban_be, id: XII_xuong_moc, tom_tat: 'Ghé xưởng mộc, Luân chỉ cách bào một miếng gỗ', cao_trao: Luân kể chuyện ngã giàn giáo và ba tháng nằm viện}
+    - {chuong: 2, mo_o: ban_be, len_muc: than_thiet, id: XII_giao_do, tom_tat: Phụ Luân giao một bộ bàn ghế cho khách khó tính, cao_trao: Luân thừa nhận vẫn tự trách đã phí tám năm}
+    - {chuong: 3, mo_o: than_thiet, len_muc: tri_ky, id: XII_dam_gio, tom_tat: 'Luân về Đà Lạt ăn giỗ, người nhà hỏi chuyện nghề', cao_trao: 'Luân nói với ba là mình đổi nghề, không phải
         bỏ cuộc'}
     cau_mau:
     - {quan_he: ngoai_gio, bieu_cam: vui, text: Con Mực nhà anh già rồi mà thấy mùn cưa là vẫn nhảy vô nằm.}
     xung_ho:
-      tu_muc_than: {muc: than, goi: '{ten}'}
+      tu_muc_than: {muc: ban_be, goi: '{ten}'}
       goi_du_phong: em
     hieu_biet: {xay_dung: 3, lam_moc: 2}
     thoi_quen: Phủi mùn cưa trên tay áo
@@ -168,7 +168,7 @@
   ngoai_hinh: {dang: 'Thấp, đậm người, đi chậm, tay hay chắp sau lưng', toc: 'Tóc ngắn, hai bên thái dương bạc', mau_chu_dao: '#5C5470'}
   than:
     nang_luc:
-    - {muc: gan_bo, id: canh_nhin_lai, mo_ta: Cảnh "nhìn lại" khi rời một nghề, mo_ta_so_tay: "Rời một nghề thì có lúc ngồi nhìn lại"}
+    - {muc: than_thiet, id: canh_nhin_lai, mo_ta: Cảnh "nhìn lại" khi rời một nghề, mo_ta_so_tay: "Rời một nghề thì có lúc ngồi nhìn lại"}
   nguoi:
     mo_ta_ngan: Điềm, ít than, việc gì cũng làm cho gọn.
     tinh_cach:
@@ -216,16 +216,16 @@
       tom_tat: Tấn làm kế toán hai mươi năm ở một chỗ, giờ vừa nghỉ việc. Ngày nào Tấn cũng dậy đúng năm giờ dù chẳng có chỗ nào để tới.
       mo_theo_muc_than: {gap: 'Ông chú hàng xóm điềm đạm, ít nói chuyện mình'}
     tuyen_truyen:
-    - {chuong: 1, mo_o: gap, len_muc: than, id: XIII_bua_com_dau, tom_tat: Tấn mời qua ăn thử bữa cơm đầu tiên tự nấu, cao_trao: Tấn kể nhà máy chuyển đi và chuyện vẫn dậy năm giờ mỗi
+    - {chuong: 1, mo_o: quen_biet, len_muc: ban_be, id: XIII_bua_com_dau, tom_tat: Tấn mời qua ăn thử bữa cơm đầu tiên tự nấu, cao_trao: Tấn kể nhà máy chuyển đi và chuyện vẫn dậy năm giờ mỗi
         sáng}
-    - {chuong: 2, mo_o: than, len_muc: gan_bo, id: XIII_don_do_cu, tom_tat: Phụ Tấn dọn thùng giấy tờ hai mươi năm ở nhà máy cũ, cao_trao: Tấn thừa nhận mấy tháng nay chưa dám nói với
+    - {chuong: 2, mo_o: ban_be, len_muc: than_thiet, id: XIII_don_do_cu, tom_tat: Phụ Tấn dọn thùng giấy tờ hai mươi năm ở nhà máy cũ, cao_trao: Tấn thừa nhận mấy tháng nay chưa dám nói với
         vợ là đã nghỉ việc}
-    - {chuong: 3, mo_o: gan_bo, len_muc: tri_ky, id: XIII_ngay_dau_moi, tom_tat: 'Tấn đi học nghề mới, ngày đầu tới lớp', cao_trao: 'Tấn bỏ chiếc thẻ nhân viên cũ vào ngăn kéo, lần đầu
+    - {chuong: 3, mo_o: than_thiet, len_muc: tri_ky, id: XIII_ngay_dau_moi, tom_tat: 'Tấn đi học nghề mới, ngày đầu tới lớp', cao_trao: 'Tấn bỏ chiếc thẻ nhân viên cũ vào ngăn kéo, lần đầu
         nói là chặng đó xong rồi'}
     cau_mau:
     - {quan_he: ngoai_gio, bieu_cam: vui, text: 'Nồi cá kho bữa ni mặn quá, mà ăn cũng được mà.'}
     xung_ho:
-      tu_muc_than: {muc: gan_bo, goi: '{ten}'}
+      tu_muc_than: {muc: than_thiet, goi: '{ten}'}
       goi_du_phong: em
     hieu_biet: {ke_toan: 3}
     thoi_quen: Xoay chiếc nhẫn cưới trên ngón tay
@@ -249,7 +249,7 @@
   ngoai_hinh: {dang: 'Mảnh, dáng đứng thẳng, cử chỉ chậm', toc: 'Tóc dài, kẹp càng cua gỗ', mau_chu_dao: '#7FA88B'}
   than:
     nang_luc:
-    - {muc: gan_bo, id: massage_giam_30, mo_ta: Massage −30%, mo_ta_so_tay: "Đi massage rẻ hơn"}
+    - {muc: than_thiet, id: massage_giam_30, mo_ta: Massage −30%, mo_ta_so_tay: "Đi massage rẻ hơn"}
     - {muc: tri_ky, id: nghi_hoi_45, mo_ta: Nghỉ một buổi hồi +45 thay vì +35, mo_ta_so_tay: "Nghỉ một buổi hồi sức nhiều hơn"}
   nguoi:
     mo_ta_ngan: Nói nhỏ, không vội phán, thỉnh thoảng đùa bất ngờ.
@@ -299,14 +299,14 @@
       tom_tat: Lam từng làm khách sạn, giờ dạy yoga buổi tối và hướng dẫn thiền buổi sáng. Ai ở lớp của Lam cũng thấy mình thở chậm lại.
       mo_theo_muc_than: {gap: 'Cô bạn tập yoga điềm tĩnh, nói nhỏ'}
     tuyen_truyen:
-    - {chuong: 1, mo_o: gap, len_muc: than, id: XIV_lop_toi, tom_tat: 'Ở lại sau lớp yoga tối, Lam pha trà', cao_trao: Lam kể chuyện từng nổi nóng trước cả đội rồi xin nghỉ}
-    - {chuong: 2, mo_o: than, len_muc: gan_bo, id: XIV_chua_ngay_ram, tom_tat: 'Đi chùa ngày rằm, ăn cơm chay với Lam', cao_trao: Lam thừa nhận hay nhịn cho êm rồi về buồn một mình}
-    - {chuong: 3, mo_o: gan_bo, len_muc: tri_ky, id: XIV_mo_lop, tom_tat: 'Lam muốn mở lớp riêng, phải nói chuyện với chủ phòng tập', cao_trao: 'Lam nói rõ điều mình muốn, không lùi
+    - {chuong: 1, mo_o: quen_biet, len_muc: ban_be, id: XIV_lop_toi, tom_tat: 'Ở lại sau lớp yoga tối, Lam pha trà', cao_trao: Lam kể chuyện từng nổi nóng trước cả đội rồi xin nghỉ}
+    - {chuong: 2, mo_o: ban_be, len_muc: than_thiet, id: XIV_chua_ngay_ram, tom_tat: 'Đi chùa ngày rằm, ăn cơm chay với Lam', cao_trao: Lam thừa nhận hay nhịn cho êm rồi về buồn một mình}
+    - {chuong: 3, mo_o: than_thiet, len_muc: tri_ky, id: XIV_mo_lop, tom_tat: 'Lam muốn mở lớp riêng, phải nói chuyện với chủ phòng tập', cao_trao: 'Lam nói rõ điều mình muốn, không lùi
         về đứng giữa'}
     cau_mau:
     - {quan_he: ngoai_gio, bieu_cam: cuoi_lon, text: 'Sáng ni cả lớp ngồi thiền, có ông chú ngủ gật ngáy luôn.'}
     xung_ho:
-      tu_muc_than: {muc: than, goi: '{ten}'}
+      tu_muc_than: {muc: ban_be, goi: '{ten}'}
       goi_du_phong: em
     hieu_biet: {suc_khoe_tinh_than: 3, dich_vu_khach_san: 2}
     do_rieng: Vòng tay chuỗi hạt gỗ
@@ -326,7 +326,7 @@
   ngoai_hinh: {dang: 'Vừa người, đi nhanh, lúc nào cũng như đang trễ', toc: 'Tóc vuốt keo, hơi rối cuối ngày', mau_chu_dao: '#A83232'}
   than:
     nang_luc:
-    - {muc: gan_bo, id: ot_tra_cao, mo_ta: Mời OT trả cao hơn nhưng sức khoẻ trừ nhiều hơn; luôn từ chối được, mo_ta_so_tay: "Có lời mời làm thêm trả cao mà mệt hơn; luôn từ chối được"}
+    - {muc: than_thiet, id: ot_tra_cao, mo_ta: Mời OT trả cao hơn nhưng sức khoẻ trừ nhiều hơn; luôn từ chối được, mo_ta_so_tay: "Có lời mời làm thêm trả cao mà mệt hơn; luôn từ chối được"}
   nguoi:
     mo_ta_ngan: Xởi lởi, rộng tay, lúc nào cũng tính tiền và giờ.
     tinh_cach:
@@ -376,14 +376,14 @@
       tom_tat: Phát đi làm từ năm mười tám, nhận mọi việc trả cao, và chưa bao giờ nghỉ phép. Ai cần kèo làm thêm cũng tìm Phát.
       mo_theo_muc_than: {gap: 'Anh xởi lởi, hay rủ kèo làm thêm'}
     tuyen_truyen:
-    - {chuong: 1, mo_o: gap, len_muc: than, id: XV_an_khuya, tom_tat: Ăn khuya với Phát sau ca làm thêm, cao_trao: Phát kể chuyện nhà phải bán nhà đi thuê trọ hồi Phát mười hai tuổi}
-    - {chuong: 2, mo_o: than, len_muc: gan_bo, id: XV_phong_kham, tom_tat: 'Phát xỉu ở chỗ làm, người chơi đưa đi khám', cao_trao: Phát thừa nhận sợ nhà túng lại hơn sợ bệnh}
-    - {chuong: 3, mo_o: gan_bo, len_muc: tri_ky, id: XV_com_voi_me, tom_tat: Một kèo làm thêm lớn trùng ngày giỗ ông nội, cao_trao: 'Phát từ chối kèo lớn, về ăn cơm với mẹ, lần đầu nghỉ
+    - {chuong: 1, mo_o: quen_biet, len_muc: ban_be, id: XV_an_khuya, tom_tat: Ăn khuya với Phát sau ca làm thêm, cao_trao: Phát kể chuyện nhà phải bán nhà đi thuê trọ hồi Phát mười hai tuổi}
+    - {chuong: 2, mo_o: ban_be, len_muc: than_thiet, id: XV_phong_kham, tom_tat: 'Phát xỉu ở chỗ làm, người chơi đưa đi khám', cao_trao: Phát thừa nhận sợ nhà túng lại hơn sợ bệnh}
+    - {chuong: 3, mo_o: than_thiet, len_muc: tri_ky, id: XV_com_voi_me, tom_tat: Một kèo làm thêm lớn trùng ngày giỗ ông nội, cao_trao: 'Phát từ chối kèo lớn, về ăn cơm với mẹ, lần đầu nghỉ
         mà không thấy phí'}
     cau_mau:
-    - {quan_he: ngoai_gio, tu_muc: than, bieu_cam: buon, text: Ba năm rồi anh chưa nghỉ một ngày phép nào.}
+    - {quan_he: ngoai_gio, tu_muc: ban_be, bieu_cam: buon, text: Ba năm rồi anh chưa nghỉ một ngày phép nào.}
     xung_ho:
-      tu_muc_than: {muc: than, goi: '{ten}'}
+      tu_muc_than: {muc: ban_be, goi: '{ten}'}
       goi_du_phong: em
     hieu_biet: {ban_hang: 3, tai_chinh_ca_nhan: 2}
     do_rieng: Hai cái điện thoại, một cái nứt màn hình
@@ -405,7 +405,7 @@
   ngoai_hinh: {dang: 'Gầy, cao, hay đứng khép nép', toc: 'Tóc ngố, cắt bằng', mau_chu_dao: '#5E7C2A'}
   than:
     nang_luc:
-    - {muc: gan_bo, id: nhiem_vu_khung_hoang, mo_ta: Nhiệm vụ phụ "xử lý khủng hoảng", mo_ta_so_tay: "Mở thêm một chuyến cùng xử lý sự cố"}
+    - {muc: than_thiet, id: nhiem_vu_khung_hoang, mo_ta: Nhiệm vụ phụ "xử lý khủng hoảng", mo_ta_so_tay: "Mở thêm một chuyến cùng xử lý sự cố"}
   nguoi:
     mo_ta_ngan: Hay hoảng, hay xin lỗi, mà lúc gấp lại làm được việc.
     tinh_cach:
@@ -453,14 +453,14 @@
       tom_tat: Hải làm kỹ thuật toà nhà, đi đâu cũng gặp đúng lúc có sự cố. Ai cũng gọi Hải là Hải xui, dù lần nào Hải cũng là người sửa.
       mo_theo_muc_than: {gap: 'Cậu kỹ thuật hay hoảng, đi đâu cũng gặp sự cố'}
     tuyen_truyen:
-    - {chuong: 1, mo_o: gap, len_muc: than, id: XVI_ket_thang_may, tom_tat: Kẹt thang máy cùng Hải hai mươi phút, cao_trao: Hải kể vụ chập điện ngày đầu đi làm và cái tên Hải xui}
-    - {chuong: 2, mo_o: than, len_muc: gan_bo, id: XVI_doi_ca, tom_tat: Hải bị đổi ca vì có người nói Hải đem xui, cao_trao: Hải thừa nhận sợ bị đẩy ra khỏi đội vì một cái tên}
-    - {chuong: 3, mo_o: gan_bo, len_muc: tri_ky, id: XVI_ngap_khu_tro, tom_tat: 'Mưa lớn, khu trọ ngập và cúp điện', cao_trao: 'Hải đứng ra chỉ việc cho mọi người, xong việc không xin
+    - {chuong: 1, mo_o: quen_biet, len_muc: ban_be, id: XVI_ket_thang_may, tom_tat: Kẹt thang máy cùng Hải hai mươi phút, cao_trao: Hải kể vụ chập điện ngày đầu đi làm và cái tên Hải xui}
+    - {chuong: 2, mo_o: ban_be, len_muc: than_thiet, id: XVI_doi_ca, tom_tat: Hải bị đổi ca vì có người nói Hải đem xui, cao_trao: Hải thừa nhận sợ bị đẩy ra khỏi đội vì một cái tên}
+    - {chuong: 3, mo_o: than_thiet, len_muc: tri_ky, id: XVI_ngap_khu_tro, tom_tat: 'Mưa lớn, khu trọ ngập và cúp điện', cao_trao: 'Hải đứng ra chỉ việc cho mọi người, xong việc không xin
         lỗi ai'}
     cau_mau:
     - {quan_he: ngoai_gio, bieu_cam: cuoi_lon, text: 'Hồ cá mới mua có ba bữa mà con cá vàng đẻ rồi, trời ơi.'}
     xung_ho:
-      tu_muc_than: {muc: than, goi: '{ten}'}
+      tu_muc_than: {muc: ban_be, goi: '{ten}'}
       goi_du_phong: bạn
     hieu_biet: {dien_toa_nha: 3}
     do_rieng: Thắt lưng đồ nghề lủng lẳng tua vít
@@ -482,8 +482,8 @@
   ngoai_hinh: {dang: 'Vừa người, đi lắc lư như theo nhạc', toc: 'Tóc xoăn sóng dài, nhuộm nâu khói', mau_chu_dao: '#4FA3C7'}
   than:
     nang_luc:
-    - {muc: gan_bo, id: decor_giam_30, mo_ta: Decor −30%, mo_ta_so_tay: "Đồ trang trí phòng mua rẻ hơn"}
-    - {muc: gan_bo, id: canh_concert, mo_ta: Cảnh concert, mo_ta_so_tay: "Được rủ đi nghe nhạc sống"}
+    - {muc: than_thiet, id: decor_giam_30, mo_ta: Decor −30%, mo_ta_so_tay: "Đồ trang trí phòng mua rẻ hơn"}
+    - {muc: than_thiet, id: canh_concert, mo_ta: Cảnh concert, mo_ta_so_tay: "Được rủ đi nghe nhạc sống"}
     - {muc: tri_ky, id: doc_the_muc_tieu, mo_ta: Cảnh động viên đọc thẻ mục tiêu (D-109), mo_ta_so_tay: "Có lúc được động viên nhìn lại mục tiêu của mình"}
   nguoi:
     mo_ta_ngan: Mơ màng mà tinh ý, khen thật lòng, dễ xúc động.
@@ -531,13 +531,13 @@
       tom_tat: My làm thiết kế, có tiếng trong cộng đồng trẻ, tối thứ năm đi hát ở một quán acoustic, toàn bài của người khác.
       mo_theo_muc_than: {gap: 'Cô thiết kế dễ mến, hay khen và hay hát'}
     tuyen_truyen:
-    - {chuong: 1, mo_o: gap, len_muc: than, id: XVII_quan_acoustic, tom_tat: Nghe My hát ở quán acoustic tối thứ năm, cao_trao: My kể chuyện bỏ về trước giờ diễn chung kết}
-    - {chuong: 2, mo_o: than, len_muc: gan_bo, id: XVII_thu_demo, tom_tat: Phụ My thu một bản demo ở phòng trọ, cao_trao: My thừa nhận có cả một cuốn sổ bài tự viết mà chưa cho ai xem}
-    - {chuong: 3, mo_o: gan_bo, len_muc: tri_ky, id: XVII_open_mic, tom_tat: 'Buổi open mic, My ghi tên lên hát', cao_trao: My hát bài tự viết lần đầu trước người lạ}
+    - {chuong: 1, mo_o: quen_biet, len_muc: ban_be, id: XVII_quan_acoustic, tom_tat: Nghe My hát ở quán acoustic tối thứ năm, cao_trao: My kể chuyện bỏ về trước giờ diễn chung kết}
+    - {chuong: 2, mo_o: ban_be, len_muc: than_thiet, id: XVII_thu_demo, tom_tat: Phụ My thu một bản demo ở phòng trọ, cao_trao: My thừa nhận có cả một cuốn sổ bài tự viết mà chưa cho ai xem}
+    - {chuong: 3, mo_o: than_thiet, len_muc: tri_ky, id: XVII_open_mic, tom_tat: 'Buổi open mic, My ghi tên lên hát', cao_trao: My hát bài tự viết lần đầu trước người lạ}
     cau_mau:
     - {quan_he: ngoai_gio, bieu_cam: cuoi_lon, text: 'Hôm qua hát lộn lời giữa chừng, cả quán hát giùm luôn.'}
     xung_ho:
-      tu_muc_than: {muc: than, goi: '{ten}'}
+      tu_muc_than: {muc: ban_be, goi: '{ten}'}
       goi_du_phong: bạn
     hieu_biet: {thiet_ke: 3, am_nhac: 3}
     do_rieng: Hoa tai hình ngôi sao
@@ -557,7 +557,7 @@
   ngoai_hinh: {dang: 'Vừa người, vai hơi xuôi, dáng mệt mà hiền', toc: 'Tóc ngắn, hơi bù', mau_chu_dao: '#3B3F6B'}
   than:
     nang_luc:
-    - {muc: gan_bo, id: hao_ton_ca_dem_2, mo_ta: Hao tổn ca đêm −2, mo_ta_so_tay: "Làm ca đêm bớt mệt hơn"}
+    - {muc: than_thiet, id: hao_ton_ca_dem_2, mo_ta: Hao tổn ca đêm −2, mo_ta_so_tay: "Làm ca đêm bớt mệt hơn"}
   nguoi:
     mo_ta_ngan: Trầm, nói ít mà ấm, để ý ai thiếu ngủ.
     tinh_cach:
@@ -605,14 +605,14 @@
       tom_tat: Sang trực điều phối ban đêm ở kho giao hàng nhiều năm, ban ngày đưa đón con gái đi học. Sang thuộc từng con hẻm lúc ba giờ sáng nhưng ít khi thấy nắng trưa.
       mo_theo_muc_than: {gap: 'Anh trực đêm trầm tính, hay ngáp'}
     tuyen_truyen:
-    - {chuong: 1, mo_o: gap, len_muc: than, id: XVIII_an_sang_6h, tom_tat: Ăn sáng với Sang lúc sáu giờ sau ca đêm, cao_trao: 'Sang kể vì sao chọn ca đêm: gửi trẻ thì không đủ tiền'}
-    - {chuong: 2, mo_o: than, len_muc: gan_bo, id: XVIII_van_nghe, tom_tat: 'Sang ngủ quên, lỡ buổi văn nghệ của con gái', cao_trao: Sang thừa nhận đã lỡ gần hết các buổi lễ ở trường
+    - {chuong: 1, mo_o: quen_biet, len_muc: ban_be, id: XVIII_an_sang_6h, tom_tat: Ăn sáng với Sang lúc sáu giờ sau ca đêm, cao_trao: 'Sang kể vì sao chọn ca đêm: gửi trẻ thì không đủ tiền'}
+    - {chuong: 2, mo_o: ban_be, len_muc: than_thiet, id: XVIII_van_nghe, tom_tat: 'Sang ngủ quên, lỡ buổi văn nghệ của con gái', cao_trao: Sang thừa nhận đã lỡ gần hết các buổi lễ ở trường
         của con}
-    - {chuong: 3, mo_o: gan_bo, len_muc: tri_ky, id: XVIII_doi_ca, tom_tat: Sang tính xin đổi sang ca ngày, cao_trao: Sang xin đổi ca và ăn bữa tối đầu tiên với cả nhà sau nhiều năm}
+    - {chuong: 3, mo_o: than_thiet, len_muc: tri_ky, id: XVIII_doi_ca, tom_tat: Sang tính xin đổi sang ca ngày, cao_trao: Sang xin đổi ca và ăn bữa tối đầu tiên với cả nhà sau nhiều năm}
     cau_mau:
     - {quan_he: ngoai_gio, bieu_cam: vui, text: 'Con nhỏ nhà anh mới học vẽ con trăng, vẽ nó méo xẹo.'}
     xung_ho:
-      tu_muc_than: {muc: gan_bo, goi: '{ten}'}
+      tu_muc_than: {muc: than_thiet, goi: '{ten}'}
       goi_du_phong: em
     hieu_biet: {van_chuyen: 3}
     do_rieng: Cặp mắt quầng thâm và đèn pin kẹp túi áo
@@ -632,7 +632,7 @@
   ngoai_hinh: {dang: 'Gầy, cao vọt, tay chân dài lóng ngóng', toc: 'Tóc ngố, xoáy đỉnh dựng lên', mau_chu_dao: '#F2C14E'}
   than:
     nang_luc:
-    - {muc: gan_bo, id: ve_que_hoi_them, mo_ta: Về quê hồi thêm, mo_ta_so_tay: "Về quê thăm nhà thì lấy lại sức nhiều hơn"}
+    - {muc: than_thiet, id: ve_que_hoi_them, mo_ta: Về quê hồi thêm, mo_ta_so_tay: "Về quê thăm nhà thì lấy lại sức nhiều hơn"}
     - {muc: tri_ky, id: canh_bao_hieu, mo_ta: Cảnh báo hiếu (nhắc khi lâu chưa về quê), mo_ta_so_tay: "Lâu chưa về quê thì được nhắc"}
   nguoi:
     mo_ta_ngan: Lém lỉnh, cãi giỏi, miệng cãi mà bụng tốt.
@@ -680,15 +680,15 @@
       tom_tat: Bảo lớn lên khi anh hay chị đã đi xa, nên quen gọi điện hơn gặp mặt. Bảo mê máy tính và nói nhiều nhất nhà.
       mo_theo_muc_than: {gap: 'Em trai lém lỉnh, hay xin tiền nạp game'}
     tuyen_truyen:
-    - {chuong: 1, mo_o: gap, len_muc: than, id: XIX_ve_que, tom_tat: 'Về quê, Bảo dẫn ra đồng chỉ chỗ bắt được sóng mạnh nhất', cao_trao: Bảo khoe đã tự viết được một trò chơi nhỏ trên
+    - {chuong: 1, mo_o: quen_biet, len_muc: ban_be, id: XIX_ve_que, tom_tat: 'Về quê, Bảo dẫn ra đồng chỉ chỗ bắt được sóng mạnh nhất', cao_trao: Bảo khoe đã tự viết được một trò chơi nhỏ trên
         điện thoại cũ}
-    - {chuong: 2, mo_o: than, len_muc: gan_bo, id: XIX_tron_hoc, tom_tat: Ba gọi lên báo Bảo trốn học đi tiệm net, cao_trao: Bảo thừa nhận giấu ba mẹ bảng điểm toán học kỳ này}
-    - {chuong: 3, mo_o: gan_bo, len_muc: tri_ky, id: XIX_thi_tin_hoc, tom_tat: Bảo đi thi tin học cấp tỉnh, cao_trao: 'Bảo gọi cho anh hoặc chị đầu tiên, trước cả ba mẹ, để kể kết quả'}
+    - {chuong: 2, mo_o: ban_be, len_muc: than_thiet, id: XIX_tron_hoc, tom_tat: Ba gọi lên báo Bảo trốn học đi tiệm net, cao_trao: Bảo thừa nhận giấu ba mẹ bảng điểm toán học kỳ này}
+    - {chuong: 3, mo_o: than_thiet, len_muc: tri_ky, id: XIX_thi_tin_hoc, tom_tat: Bảo đi thi tin học cấp tỉnh, cao_trao: 'Bảo gọi cho anh hoặc chị đầu tiên, trước cả ba mẹ, để kể kết quả'}
     cau_mau:
-    - {quan_he: ngoai_gio, tu_muc: than, bieu_cam: cuoi_lon, text: 'Má nói {goi} về là má làm bánh xèo, em ăn ké nha.'}
+    - {quan_he: ngoai_gio, tu_muc: ban_be, bieu_cam: cuoi_lon, text: 'Má nói {goi} về là má làm bánh xèo, em ăn ké nha.'}
     xung_ho:
       tu_muc_than:
-        muc: than
+        muc: ban_be
         goi_theo_lua_chon: {anh: anh Hai, chi: chị Hai}
     do_rieng: Áo thun đồng phục trường có tên thêu ở ngực
     qua:
@@ -709,7 +709,7 @@
   ngoai_hinh: {dang: 'Cao, dáng gọn, bước đều', toc: 'Tóc ngắn uốn cụp, gọn', mau_chu_dao: '#B5577A'}
   than:
     nang_luc:
-    - {muc: gan_bo, id: thi_thu_phong_van, mo_ta: 'Thi thử phỏng vấn trước khi vào cấp mới (màn luyện, không tính điểm)', mo_ta_so_tay: "Được phỏng vấn thử trước khi lên cấp, không tính điểm"}
+    - {muc: than_thiet, id: thi_thu_phong_van, mo_ta: 'Thi thử phỏng vấn trước khi vào cấp mới (màn luyện, không tính điểm)', mo_ta_so_tay: "Được phỏng vấn thử trước khi lên cấp, không tính điểm"}
   nguoi:
     mo_ta_ngan: Đọc người nhanh, thẳng mà lịch sự.
     tinh_cach:
@@ -757,16 +757,16 @@
       tom_tat: Thảo làm tuyển dụng hơn mười năm, nổi tiếng là người luôn gửi thư nói rõ cho ứng viên bị loại.
       mo_theo_muc_than: {gap: 'Chị tuyển dụng lịch sự, hỏi câu nào trúng câu đó'}
     tuyen_truyen:
-    - {chuong: 1, mo_o: gap, len_muc: than, id: XX_ca_phe_sang, tom_tat: Cà phê sáng với Thảo sau hội thảo việc làm, cao_trao: Thảo kể chuyện trượt mười hai buổi phỏng vấn mà không ai
+    - {chuong: 1, mo_o: quen_biet, len_muc: ban_be, id: XX_ca_phe_sang, tom_tat: Cà phê sáng với Thảo sau hội thảo việc làm, cao_trao: Thảo kể chuyện trượt mười hai buổi phỏng vấn mà không ai
         nói lý do}
-    - {chuong: 2, mo_o: than, len_muc: gan_bo, id: XX_loai_ung_vien, tom_tat: Thảo phải loại một ứng viên mình rất thích, cao_trao: Thảo thừa nhận có lần loại một người rồi mất ngủ cả
+    - {chuong: 2, mo_o: ban_be, len_muc: than_thiet, id: XX_loai_ung_vien, tom_tat: Thảo phải loại một ứng viên mình rất thích, cao_trao: Thảo thừa nhận có lần loại một người rồi mất ngủ cả
         tuần}
-    - {chuong: 3, mo_o: gan_bo, len_muc: tri_ky, id: XX_ngoi_ghe_ung_vien, tom_tat: Thảo đi phỏng vấn cho vị trí mới của chính mình, cao_trao: 'Người chơi hỏi thử Thảo, Thảo trả lời
+    - {chuong: 3, mo_o: than_thiet, len_muc: tri_ky, id: XX_ngoi_ghe_ung_vien, tom_tat: Thảo đi phỏng vấn cho vị trí mới của chính mình, cao_trao: 'Người chơi hỏi thử Thảo, Thảo trả lời
         thật và tự tin, không xin lỗi câu nào'}
     cau_mau:
     - {quan_he: ngoai_gio, bieu_cam: cuoi_lon, text: 'Cái chén gốm đầu tay của chị méo như cái nón, mà chị vẫn xài hen.'}
     xung_ho:
-      tu_muc_than: {muc: gan_bo, goi: '{ten}'}
+      tu_muc_than: {muc: than_thiet, goi: '{ten}'}
       goi_du_phong: em
     hieu_biet: {nhan_su: 3}
     thoi_quen: Gõ nhẹ đầu bút lên mép hồ sơ
@@ -789,7 +789,7 @@
   ngoai_hinh: {dang: 'Cao, gầy, da sạm nắng, đi thong thả', toc: Tóc bạc trắng cắt ngắn, mau_chu_dao: '#2F6B4F'}
   than:
     nang_luc:
-    - {muc: gan_bo, id: canh_ket, mo_ta: Cảnh kết, mo_ta_so_tay: "Mở một cảnh kết riêng"}
+    - {muc: than_thiet, id: canh_ket, mo_ta: Cảnh kết, mo_ta_so_tay: "Mở một cảnh kết riêng"}
     - {muc: tri_ky, id: danh_hieu_trang_tri, mo_ta: Danh hiệu trang trí, mo_ta_so_tay: "Nhận một danh hiệu để trưng"}
   nguoi:
     mo_ta_ngan: Thong thả, hài hước kiểu xưa, kể chuyện có đầu có đuôi.
@@ -839,14 +839,14 @@
       tom_tat: Ngọc làm cả đời ở xưởng đóng tàu, từ thợ lên tới kỹ sư, giờ đã nghỉ hưu. Sáng Ngọc câu cá ở bờ kè, chiều rửa ảnh phim.
       mo_theo_muc_than: {gap: 'Ông chú câu cá vui tính, hay kể chuyện xưởng tàu'}
     tuyen_truyen:
-    - {chuong: 1, mo_o: gap, len_muc: than, id: XXI_cau_ca, tom_tat: Ngồi câu cá với chú Ngọc ở bờ kè một buổi chiều, cao_trao: Chú Ngọc kể con tàu đầu tiên chú hàn suýt bị trả về vì
+    - {chuong: 1, mo_o: quen_biet, len_muc: ban_be, id: XXI_cau_ca, tom_tat: Ngồi câu cá với chú Ngọc ở bờ kè một buổi chiều, cao_trao: Chú Ngọc kể con tàu đầu tiên chú hàn suýt bị trả về vì
         mối hàn hỏng}
-    - {chuong: 2, mo_o: than, len_muc: gan_bo, id: XXI_tu_anh, tom_tat: Phụ chú Ngọc xếp lại tủ ảnh phim cũ, cao_trao: Chú Ngọc thừa nhận tiếc nghề chụp ảnh bỏ dở}
-    - {chuong: 3, mo_o: gan_bo, len_muc: tri_ky, id: XXI_trien_lam, tom_tat: Chú Ngọc bày một góc ảnh nhỏ ở quán cà phê, cao_trao: 'Chú Ngọc nói đời chú vậy là trọn, cả phần đã lỡ'}
+    - {chuong: 2, mo_o: ban_be, len_muc: than_thiet, id: XXI_tu_anh, tom_tat: Phụ chú Ngọc xếp lại tủ ảnh phim cũ, cao_trao: Chú Ngọc thừa nhận tiếc nghề chụp ảnh bỏ dở}
+    - {chuong: 3, mo_o: than_thiet, len_muc: tri_ky, id: XXI_trien_lam, tom_tat: Chú Ngọc bày một góc ảnh nhỏ ở quán cà phê, cao_trao: 'Chú Ngọc nói đời chú vậy là trọn, cả phần đã lỡ'}
     cau_mau:
     - {quan_he: ngoai_gio, bieu_cam: cuoi_lon, text: 'Bữa hổm câu được con cá rô to bằng bàn tay, khoe cả xóm.'}
     xung_ho:
-      tu_muc_than: {muc: gan_bo, goi: '{ten}'}
+      tu_muc_than: {muc: than_thiet, goi: '{ten}'}
       goi_du_phong: con
     hieu_biet: {co_khi_dong_tau: 3, nhiep_anh: 2}
     thoi_quen: Gõ ngón tay lên chiếc máy ảnh phim đeo cổ

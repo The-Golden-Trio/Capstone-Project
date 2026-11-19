@@ -152,7 +152,7 @@ DIP = [
     # Cá nhân
     ('C01', 'Ngày đầu đi làm', 'Cá nhân', ('d', 11, 4, 0), 0, ALL, 'Tối đầu tiên ở phòng trọ, bạn cùng đợt (lá 0) rủ đi ăn', ''),
     ('C02', 'Sinh nhật người chơi', 'Cá nhân', None, 0, ALL, 'NPC đã Thân gửi lời chúc; bạn thân rủ đi ăn', 'Ngày của mình'),
-    ('C03', 'Sinh nhật NPC', 'Cá nhân', None, 0, ALL, 'Tặng quà đúng gu; NPC Gắn bó mời dự tiệc', ''),
+    ('C03', 'Sinh nhật NPC', 'Cá nhân', None, 0, ALL, 'Tặng quà đúng gu; NPC Thân thiết mời dự tiệc', ''),
 ]
 
 
