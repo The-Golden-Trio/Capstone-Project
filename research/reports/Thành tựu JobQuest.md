@@ -237,3 +237,21 @@ Bỏ ở bản 18/11 (không dùng lại mã cũ trong `lich_dip.py`): 20 ngày 
 | T5 | Icon | Thiết kế sau, mỗi huy hiệu một hình, màu theo loại |
 | T6 | Giữ cả 26 huy hiệu Dịp, hay chỉ giữ dịp lớn | 18/11 đã lọc từ 32 xuống 26 (Phúc duyệt danh sách 27 dịp). Còn phân vân Phật đản và Rằm tháng Giêng; đang giữ, vì Phật đản là một trong bốn dịp của nghề đầu |
 | T7 | Hồi tưởng dịp có mở huy hiệu không | Có, để không bỏ lỡ vĩnh viễn (luật 4); đổi lại tốn gấp đôi sức khoẻ |
+
+## Đề xuất 20/11: cắt còn 100 huy hiệu (chưa duyệt, để tuần 23/11)
+
+Phúc muốn bảng đúng 100 huy hiệu như yêu cầu 11/11. Đề xuất dưới đây **chưa áp vào các bảng ở trên**; Phúc dời việc duyệt sang tuần 23/11. Đời sống và Gắn kết giữ nguyên. Danh sách 27 dịp đã duyệt cũng giữ: dịp bỏ huy hiệu vẫn còn nhiệm vụ phụ trong lịch, chỉ không có huy hiệu riêng.
+
+| Loại | Trước → sau | Bớt gì |
+|---|---|---|
+| Dịp | 26 → 14 | Bỏ huy hiệu DP04 Phật đản, DP05 Thiếu nhi, DP06 Đoan Ngọ, DP10 khai giảng, DP12 mưa bão, DP13 mùa cưới, DP16 Noel, DP18 ông Táo, DP19 Tất niên, DP21 Rằm tháng Giêng, DP22 Valentine; gộp DP02 và DP03 (cùng tuần 3) thành "Kỳ nghỉ dài"; DP25 đếm số dịp đã chơi nhiệm vụ phụ, kể cả dịp không có huy hiệu |
+| Tiến bộ | 14 → 9 | Gộp TB08–TB14 thành "Bậc 5 đầu tiên" (một nhóm lên bậc 5) và "Đỉnh cả bảy" (cả 7 nhóm lên bậc 5); T3 không còn cần chốt |
+| Khám phá | 18 → 15 | Bỏ KP07 (trùng ý KP08) và KP17; gộp KP11 và KP12 thành "Giờ làm khác thường" |
+| Thành thạo | 16 → 14 | Bỏ TT05 (đã có TT04) và TT10 (trùng ý KP14) |
+| Kiên trì | 12 → 11 | Bỏ KT10 (đã có mốc 4, 26, 52 tuần) |
+| Tự soi | 12 → 11 | Bỏ TS07 (cày số lượng) |
+| **Tổng** | **124 → 100** | 15 + 14 + 9 + 11 + 11 + 15 + 11 + 14 |
+
+Độ khó sau khi cắt: 20 Dễ, 41 Vừa, 28 Khó, 11 Rất khó. Người mới vẫn có 14 huy hiệu Dễ trong giờ chơi đầu; nghề đầu chỉ còn 2 huy hiệu Dịp (Giỗ Tổ, Kỳ nghỉ dài).
+
+Sửa kèm khi duyệt: T1 ghi "tám loại, tám màu" thay "bảy màu"; GK02 đổi "Bạn bè thiết" thành "Thân thiết" (D-142); đoạn cuối mục Đời sống cập nhật theo mô phỏng bản 2.5 (nghề trồng trọt mua phòng riêng ở cấp 4); cập nhật D-136, 07 B36, báo cáo kinh tế B2.7. Bản thử trang hồ sơ ghi "/ 100" sẽ tự khớp.
