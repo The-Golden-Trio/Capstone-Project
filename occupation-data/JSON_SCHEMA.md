@@ -1361,6 +1361,7 @@ Danh mục Việt Nam không trùng ISCO-08 ở mọi chỗ: nhóm 0 (quân đ�
 | `datasets/vn/it_postings.json` | Số tin đang mở trên ITviec của 22 nghề IT, đếm cùng ngày 21/10/2026 | ✅ |
 | `datasets/vn/it_jd_tasks.json` | Task theo cấp tóm từ JD ở Việt Nam cho 6 nghề IT (Game, nhúng, Tech Lead, Cloud, ERP, Network), kèm link JD | ✅ |
 | `datasets/vn/salary_reference.json` | Lương tham khảo đã duyệt cho 96 nghề ngoài IT, kèm nguồn, ngày, chất lượng; mục `unverified` là số chưa xác nhận, script không dùng | ✅ |
+| `datasets/vn/salary_by_level.json` | Lương đã kiểm nguồn của từng cấp, 221 nghề, 1.318 cấp (D-147), kèm cách ra số và nguồn | ❌ `research/research_notes/Kinh tế và sức khoẻ/luong_quy_xu.py` sinh từ các file `kiem_luong_*.json` cùng thư mục |
 | `generated/occupation_profiles.md` | Bảng độ phủ từng mục | ❌ script sinh |
 | `generated/occupation_profiles_review.md` | Lý do của từng quyết định theo từng nghề, có ô đánh dấu để duyệt | ❌ script sinh |
 
@@ -1419,7 +1420,7 @@ Mục không có dữ liệu thì **không có mặt** trong hồ sơ (không đ
     "similar": [ { "role_code": "string", "role_name_vn": "string", "why": "string" } ]
   },
   "pay": {
-    "basis": "itviec | job_postings | public_scale | reference | group_average",
+    "basis": "itviec | job_postings | public_scale | reference | group_average | by_level",  // by_level: chỉ có số theo cấp (4 nghề IT)
     "source": "string",                      // Tên nguồn của số này (mọi basis)
     "data_year": "2026",                     // Năm của số liệu; VietJobs ghi "trước 3/2026 …", bài không ghi ngày ghi "không ghi năm"
     "collected": "2026-10-21",               // (reference) ngày nhóm đọc số
@@ -1432,7 +1433,10 @@ Mục không có dữ liệu thì **không có mặt** trong hồ sơ (không đ
     "by_years": [ { "years": "<1 năm", "median": 12400000 } ],  // (itviec) trung vị theo số năm kinh nghiệm của đúng vị trí; bỏ mốc trống
     "public_sector": { "label_vn": "string", "monthly_vnd": { "low": 0, "high": 0 }, "law": "string",
                        "status": "van_ban | bai_phan_tich", "excludes": "string", "allowance_note": "string" },
-    "note": "string"
+    "note": "string",
+    "by_level": [ { "level": 1, "monthly_vnd": 4300000, "training": true,     // (mọi nghề) lương đã kiểm của từng cấp, D-147
+                    "method": "intern_it", "note": "string" } ],              // method: phiên kiểm hoặc luật gộp; note: cách ra số
+    "by_level_sources": [ { "source": "string", "url": "string", "date": "2026-05-17", "kind": "string", "quality": "tot | vua | yeu" } ]
   },
   "outlook": {
     "open_postings": 91, "board": "ITviec", "keyword": "backend-developer", "measured_at": "2026-10-21",
@@ -1456,6 +1460,8 @@ Mục không có dữ liệu thì **không có mặt** trong hồ sơ (không đ
 Nghề có thang nhà nước nhưng đã dùng lương rao (ví dụ điều dưỡng) thì thêm `pay.public_sector`.
 
 **Lương nghề IT** (D-126): nghề có dòng trong bảng "IT POSITION / YEARS OF EXPERIENCE" của ITviec 2025–2026 (14 nghề) lấy trung vị chung (`monthly_vnd.median`) và trung vị theo số năm kinh nghiệm (`by_years`) của đúng dòng đó. Nghề không có dòng lấy số ở mục khác của báo cáo (`monthly_vnd.average`, 4 nghề) hoặc không có mục lương (UI/UX, DevOps, Cloud, Mạng). Không còn lương theo cấp của toàn ngành. Mốc năm kinh nghiệm không phải cấp bậc. Back-end có thêm `public_sector` theo thang viên chức công nghệ thông tin (Thông tư 08/2022/TT-BTTTT).
+
+**Lương theo cấp đã kiểm** (D-147, kiểm 19/11/2026): mọi nghề có `pay.by_level`, một dòng một cấp, lấy từ `datasets/vn/salary_by_level.json`. Đây là số game quy ra xu (`xu = max(30, 100 × (lương ÷ 13 triệu)^0,7)`); `monthly_vnd` ở trên giữ số của nguồn cho cả nghề. Luật ra số (cấp đào tạo, nghề theo hạng viên chức, lên cấp không giảm lương) ở `research/reports/Kinh tế và sức khoẻ JobQuest.md`, B2.12 mục 5. `method` là phiên kiểm cho số (`it`, `noi_suy`, `nguon_yeu`, `vien_chuc`, `dao_tao`) hoặc luật gộp (`thuc_hanh_y`, `intern_it`, `tam_4tr`, `tap_su_vien_chuc`, `noi_suy_kiem`, `neo_ti_le`, `giu`); hậu tố `+giu_thu_tu` là đã kẹp bằng cấp trước.
 
 **Nhu cầu tuyển nghề ngoài IT** là số tin của nghề trên 10.000 tin trong bộ VietJobs. `level` chia ba mức theo tam phân vị của các nghề có từ 5 tin. Nghề chủ yếu tuyển qua thi công chức, công an không có mục này. Bộ VietJobs không có ngày đăng của từng tin và chưa ghi giấy phép dữ liệu.
 

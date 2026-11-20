@@ -16,12 +16,20 @@ def yrs(s):
 # Kết quả kiểm lương 19/11 (kiem_luong_<nhóm>.json, mỗi số có nguồn): ghi đè lương từng cấp
 KIEM={k:json.load(open(NOTES+f'kiem_luong_{k}.json',encoding='utf-8')) for k in ('it','noi_suy','nguon_yeu','dao_tao','vien_chuc') if os.path.exists(NOTES+f'kiem_luong_{k}.json')}
 def urls(r): return ' '.join(n.get('url','') for n in r.get('nguon',[]) if n.get('url'))
-work_over={}
+work_over={}; CACH={}; NGUON={}
+for k,d in KIEM.items():
+    for r in d.get('roles',[]):
+        for n in r.get('nguon',[]):
+            e={x:n[x] for x in ('source','url','date','kind','quality') if n.get(x)}
+            if e not in NGUON.setdefault(r['role_code'],[]): NGUON[r['role_code']].append(e)
 for k in ('nguon_yeu','it','noi_suy','vien_chuc'):   # ghi sau thắng: noi_suy hơn nguon_yeu ở hai nghề trùng; vien_chuc (ngạch bậc + phụ cấp, Phúc chốt 19/11) đè tất cả
     for r in (KIEM.get(k) or {}).get('roles',[]):
         for l in r.get('by_level') or []:
-            if l.get('trieu') is not None: work_over[(r['role_code'],l['cap'])]=(l['trieu'],k,urls(r))
-train_over={(r['role_code'],l['cap']):(l['trieu'],'dao_tao',urls(r)) for r in (KIEM.get('dao_tao') or {}).get('roles',[]) for l in r.get('by_level') or [] if l.get('trieu') is not None}
+            if l.get('trieu') is not None: work_over[(r['role_code'],l['cap'])]=(l['trieu'],k,urls(r)); CACH[(r['role_code'],l['cap'],0)]=l.get('cach','')
+train_over={}
+for r in (KIEM.get('dao_tao') or {}).get('roles',[]):
+    for l in r.get('by_level') or []:
+        if l.get('trieu') is not None: train_over[(r['role_code'],l['cap'])]=(l['trieu'],'dao_tao',urls(r)); CACH[(r['role_code'],l['cap'],1)]=l.get('cach','')
 chung=' '.join(str(c.get('de_xuat','')) for c in (KIEM.get('dao_tao') or {}).get('chung',[]) if isinstance(c,dict) and 'thực hành' in str(c.get('viec','')))
 PRACTICE={(f'ONET-{a}.00',int(b)) for a,b in re.findall(r'(\d{2}-\d{4}) c(\d+)',chung)}   # cấp thực hành ngành y trước khi có giấy phép (Nghị định 96/2023)
 NOT_TRAIN={('ONET-21-1012.00',6),('ONET-39-5092.00',4)}   # bắt nhầm từ khoá
@@ -60,7 +68,7 @@ for r in pb:
         elif key in work_over: sk,hk,src=work_over[key]
         else: sk,hk,src=s_old,'giu',''
         coin25=None if sk is None else max(30,round(100*(sk*1e6/REF)**BETA))
-        out.append([r['role_code'],r['name_vn'],i+1,n,l['band_equivalent'],l['title_vn'],None if s is None else round(s/1e5)/10,how,coin,pay.get('basis'),coin2,train,
+        out.append([r['role_code'],r['name_vn'],i+1,n,l['band_equivalent'],l['title_vn'],None if s is None else round(s/1e5)/10,how,coin,pay.get('basis') if m else None,coin2,train,
                     None if sk is None else round(sk,1),hk,train_k,coin25,src])
 # Cấp làm việc còn giữ số cũ trong nghề đã có cấp được kiểm: nằm giữa hai cấp kiểm thì nội suy thẳng;
 # trên cấp kiểm cao nhất thì giữ tỉ lệ cũ, neo vào cấp đó. Dưới cấp kiểm thấp nhất giữ nguyên (phiên kiểm đã xét và giữ).
@@ -101,3 +109,28 @@ f=[o[8] for o in out if o[2]==1 and o[8]]; print('L1 coin P5/P50/P95',statistics
 v=[o[15] for o in out if o[15]]; q=statistics.quantiles(v,n=20)
 print('bản 2.5: kiểm lương', ', '.join(f'{k} {sum(o[13]==k for o in out)}' for k in sorted({o[13] for o in out})))
 print('bản 2.5: xu β',BETA,'min',min(v),'P5',q[0],'P50',statistics.median(v),'P95',q[-1],'max',max(v),'ở sàn 30',sum(x==30 for x in v))
+
+# Dữ liệu nghề (D-147): lương đã kiểm theo từng cấp, build_occupation_profiles.py đọc vào pay.by_level
+TEXT={'thuc_hanh_y':'Thực hành trước khi có giấy phép hành nghề (Nghị định 96/2023): thường không lương hoặc chỉ có hỗ trợ nhỏ; lấy 1 triệu (D-147)',
+      'intern_it':'Trợ cấp thực tập IT 4,3 triệu (kiem_luong_it.json, mục chung)',
+      'tam_4tr':'Cấp đào tạo chưa có nguồn: tạm 4 triệu (D-147)',
+      'giu':'Giữ số cũ của hồ sơ nghề (nội suy theo nguồn ở pay)',
+      'noi_suy_kiem':'Nội suy thẳng giữa hai cấp kề đã kiểm',
+      'neo_ti_le':'Giữ tỉ lệ cũ giữa các cấp, neo vào cấp đã kiểm cao nhất',
+      'tap_su_vien_chuc':'Tập sự viên chức hưởng 85% lương bậc 1 hạng III (Nghị định 115/2020 Điều 23): 0,85 × 2,34 × 2,53 triệu'}
+def cach_text(o):
+    base=o[13].split('+')[0]
+    t=CACH.get((o[0],o[2],o[14])) if base in ('it','noi_suy','nguon_yeu','vien_chuc','dao_tao') else TEXT[base]
+    if o[13].endswith('+giu_thu_tu'): t=(t or '')+'. Số nguồn thấp hơn cấp trước nên lấy bằng cấp trước (lên cấp không giảm lương, D-147)'
+    return t
+roles={}
+for o in out:
+    if o[12] is None: continue
+    roles.setdefault(o[0],{'levels':[],'nguon':NGUON.get(o[0],[])})['levels'].append(
+        {'cap':o[2],'title_vn':o[5],'trieu':o[12],'dao_tao':bool(o[14]),'cach_kiem':o[13],'cach':cach_text(o)})
+json.dump({'_meta':{'source':'Sinh bởi research/research_notes/Kinh tế và sức khoẻ/luong_quy_xu.py từ các file kiem_luong_*.json cùng thư mục (kiểm lương 19/11/2026). Đừng sửa tay: sửa file kiểm hoặc luật trong script rồi chạy lại.',
+                    'unit':'triệu đồng/tháng','decision':'D-147 (docs/project-hub/02-quyet-dinh.md)',
+                    'report':'research/reports/Kinh tế và sức khoẻ JobQuest.md, B2.12 mục 5',
+                    'cach_kiem':'Phiên kiểm cho số (it, noi_suy, nguon_yeu, vien_chuc, dao_tao) hoặc luật gộp (thuc_hanh_y, intern_it, tam_4tr, tap_su_vien_chuc, noi_suy_kiem, neo_ti_le, giu); hậu tố +giu_thu_tu là đã kẹp để lên cấp không giảm lương'},
+           'roles':roles},open('occupation-data/datasets/vn/salary_by_level.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+print('salary_by_level.json:',len(roles),'nghề,',sum(len(r['levels']) for r in roles.values()),'cấp; thiếu cách:',sum(1 for r in roles.values() for l in r['levels'] if not l['cach']))

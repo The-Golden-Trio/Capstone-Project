@@ -160,6 +160,7 @@ Quy định đã nói ở slide 5 thì về sau làm trái mới bị gắn cờ
 1. Đồng hồ nằm trong giờ làm của công ty được random. Màn ngoài giờ (sự cố 2 giờ sáng) thì khai `fits` là loại hình có trực on-call.
 2. Mọi con số và tên riêng trong `situation`, `stakes`, `honest_detail` phải có trong fact sheet. Máy kiểm.
 3. `difficulty` không đưa cho AI-4. Các màn cùng cấp phải có độ khó tương đương, và độ khó tăng dần theo cấp. AI-4 không được tự chỉnh khó dễ.
+4. **Sàn độ khó theo hạng k (D-148).** Nghề hạng khó và rất khó (k ≥ 1,75; 78 nghề) có ít nhất 2 trong 4 biến `difficulty` ở mức "vừa" trở lên ngay từ cấp 1. Cái giá của nghề khó là chính những màn khó, theo k, không theo lương. Máy kiểm: một luật của Lint seed khi Content lifecycle có bước lint; chưa có công cụ lint và chưa kiểm seed hiện có.
 
 ```jsonc
 "situation": "API xem lịch sử đơn chậm hẳn từ 8 giờ sáng: bình thường trả về trong 0,2 giây, giờ mất hơn 4 giây. Hệ thống chưa sập, nhưng app cứ quay mãi và bộ phận hỗ trợ bắt đầu nhận phàn nàn. API này do chính bạn viết ba tuần trước.",

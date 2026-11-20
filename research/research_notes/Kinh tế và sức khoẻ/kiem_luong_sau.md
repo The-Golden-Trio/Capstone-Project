@@ -56,7 +56,7 @@
 
 | Mã | Nghề | Cách | Chất lượng | Năm | Lương min · trung vị · max (triệu) | high/low | So với LFS | Nguồn |
 |---|---|---|---|---|---|---|---|---|
-| CLOUD_DEVOPS | Kỹ sư DevOps |  |  |  | 35.8 · 72.0 · 72.0 |  | 5.95 |  |
+| CLOUD_DEVOPS | Kỹ sư DevOps | by_level |  | 2023–2024 | 35.8 · 72.0 · 72.0 |  | 5.95 | Kiểm lương theo cấp 19/11/2026 (D-147), nguồn ở by_level_sou |
 | DATA_AI | Kỹ sư trí tuệ nhân tạo | itviec |  | 2025–2026 | 14.0 · 59.3 · 75.0 |  | 4.9 | Báo cáo ITviec Vietnam IT Salary & Recruitment Market Report |
 | DATA_DE | Kỹ sư dữ liệu | itviec |  | 2025–2026 | 28.8 · 52.0 · 52.0 |  | 4.3 | Báo cáo ITviec Vietnam IT Salary & Recruitment Market Report |
 | ONET-23-1011.00 | Luật sư | reference | vua | 2026 | 30.0 · 60.0 · 140.0 | 25.0 | 4.96 | CareerLink, "Mức lương ngành Luật" |

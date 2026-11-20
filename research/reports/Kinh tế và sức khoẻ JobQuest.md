@@ -250,7 +250,7 @@ Tính trên trung vị xu của các cấp làm việc trong từng nghề (221 
 **Phản biện "nghề lương cao đòi học vấn trước".** Bỏ ý thu chi phí học bằng xu, vì người mới vào game chưa có xu nào. Cái giá của học vấn đã nằm sẵn trong thang cấp:
 - Nghề cần học dài bắt đầu ở **cấp đào tạo**: sinh viên y thực tập, học viên phi công, luật sư tập sự. Lương thật của cấp này là trợ cấp thực tập, nên xu thấp. Lương cao chỉ đến sau vài cấp, tức sau vài năm trong lịch game.
 - 12 nghề cấp cao không mở sẵn cấp đầu (D-121).
-- **Lỗi dữ liệu cần sửa trước (K3).** 156 cấp có tên đào tạo (cờ `cap_dao_tao`), 150 cấp trong số đó là cấp 1. Lương của 36 cấp hiện trên 12 triệu, vì nội suy từ mức thấp của cả nghề. Ví dụ "Học viên phi công" 208 triệu (1.600 xu một màn), "Luật sư tập sự" 72 triệu, các cấp Intern của IT 15–20 triệu (lấy mức "dưới 1 năm" của ITviec). Đề xuất: cấp đào tạo dùng mức trợ cấp thực tập có nguồn; khi chưa có thì tạm 4 triệu (31 xu). **Đã sửa ở bản 2.5 (19/11, V3):** 114 cấp có trợ cấp từ nguồn, 14 cấp thực hành ngành y trước giấy phép 1 triệu, 12 cấp intern IT 4,3 triệu, 30 cấp còn tạm 4 triệu (B2.12 mục 5).
+- **Lỗi dữ liệu cần sửa trước (K3).** 156 cấp có tên đào tạo (cờ `cap_dao_tao`), 150 cấp trong số đó là cấp 1. Lương của 36 cấp hiện trên 12 triệu, vì nội suy từ mức thấp của cả nghề. Ví dụ "Học viên phi công" 208 triệu (1.600 xu một màn), "Luật sư tập sự" 72 triệu, các cấp Intern của IT 15–20 triệu (lấy mức "dưới 1 năm" của ITviec). Đề xuất: cấp đào tạo dùng mức trợ cấp thực tập có nguồn; khi chưa có thì tạm 4 triệu (31 xu). **Đã sửa ở bản 2.5 (19/11, V3):** 113 cấp có trợ cấp từ nguồn, 14 cấp thực hành ngành y trước giấy phép 1 triệu, 12 cấp intern IT 4,3 triệu, 30 cấp còn tạm 4 triệu (B2.12 mục 5).
 
 **Một bảng giá chung** (xu, mọi nghề như nhau). Bậc giá đổi từ "u" sang xu theo trung vị cũ, 1 u = 100 xu:
 
@@ -773,7 +773,7 @@ python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_c
 |---|---|---|
 | V1 | Phép quy lương | **Phúc chốt 19/11 (bản 2.5): xu = 100 × (lương ÷ 13 triệu)^0,7, sàn 30, không trần**, dùng lương đã kiểm (B2.12 mục 5). Thay tỉ lệ thẳng của bản 2. Lệch góp ý của cô (lương như thực tế dù chênh lớn), cần báo cô (07 B35) |
 | V2 | Lưới đỡ | **Phúc chốt 18/11: bỏ hẳn lưới đỡ.** Luật cũ: từ lần chơi lại thứ 3 liền, một vật phẩm vừa mỗi lần |
-| V3 | Lương cấp đào tạo | **Phúc chốt 19/11, đã sửa CSV:** trợ cấp có nguồn (114 cấp); thực hành ngành y trước giấy phép 1 triệu (14 cấp); intern IT 4,3 triệu (12 cấp); còn lại tạm 4 triệu (30 cấp); phóng viên tập sự 85% lương bậc 1 viên chức |
+| V3 | Lương cấp đào tạo | **Phúc chốt 19/11, đã sửa CSV:** trợ cấp có nguồn (113 cấp); thực hành ngành y trước giấy phép 1 triệu (14 cấp, Phúc duyệt 19/11); intern IT 4,3 triệu (12 cấp); còn lại tạm 4 triệu (30 cấp); phóng viên tập sự 85% lương bậc 1 viên chức |
 | V4 | Ngưỡng và tác động các mức | **Phúc chốt 19/11: bốn mức** Khoẻ mạnh +10%, Bình thường 0%, Mệt −10%, Kiệt sức −25%. Ngưỡng 85 / 70 / 35 (Phúc chốt 19/11). Lệch góp ý "ba mức" của cô, cần báo cô |
 | V5 | Nhiệm vụ phụ hồi phục khi Kiệt sức | **Phúc chốt 19/11:** +20, ngoại lệ duy nhất của D-135 (nhiệm vụ phụ luôn tốn sức) |
 | V6 | Ngưỡng điểm thân của ba chương | **Phúc chốt 19/11: 3 / 10 / 20.** Chơi lại màn không cộng thêm điểm thân |
@@ -929,7 +929,7 @@ a ∈ [0, 1], tính từ năm mục của O\*NET 31.0 `Work Context`, mỗi mụ
 **Luật gộp (Phúc chốt 19/11):**
 1. **Cấp đào tạo:** trợ cấp có nguồn. Thực hành ngành y trước giấy phép (Nghị định 96/2023) 1 triệu, intern IT 4,3 triệu, còn lại tạm 4 triệu (V3). Phóng viên tập sự 85% lương bậc 1 hạng III (Nghị định 115/2020 Điều 23), 5,0 triệu.
 2. **Nghề có cấp theo hạng viên chức** (nghiên cứu viên, bảo tàng, diễn viên, múa, lâm nghiệp, kiểm lâm, y tế cộng đồng, cấp cứu ngoại viện, quản lý giáo dục và y tế, HLV, phóng viên…): thu nhập = lương ngạch bậc (2,53 triệu × hệ số) + phụ cấp có văn bản 2025–2026 mà người ở cấp đó chắc chắn nhận (ưu đãi nghề, đặc thù). Không cộng thâm niên. Phụ cấp chức vụ chỉ cộng ở cấp có tên là chức vụ đó. Ví dụ: ưu đãi nghề y tế 30–80% (Nghị định 350/2026, thay Nghị định 56/2011), nghệ thuật biểu diễn 20–50% (Nghị định 261/2026). HLV viên chức lấy mức cao hơn giữa lương và tiền công tập luyện (Nghị định 349/2025). Nghiên cứu, bảo tàng, báo chí, vườn quốc gia, địa chất không có phụ cấp ưu đãi chắc chắn, nên chỉ có ngạch bậc.
-3. **Y tế cộng đồng cấp 1–2** dùng lương viên chức hạng IV thay khoản hỗ trợ 1,3–1,8 triệu của y tế thôn bản (Nghị định 192/2026). Tên hai cấp này nên đổi theo sau (việc của dữ liệu nghề).
+3. **Y tế cộng đồng cấp 1–2** dùng lương viên chức hạng IV thay khoản hỗ trợ 1,3–1,8 triệu của y tế thôn bản (Nghị định 192/2026). Tên hai cấp đã đổi theo (19/11, `thang_cap_nhom_B.csv`): "Nhân viên y tế hạng IV mới vào ở trạm y tế xã", "Nhân viên y tế hạng IV phụ trách y tế thôn, bản".
 4. **Cấp chưa có số trong nghề đã có cấp kiểm:** nằm giữa hai cấp kiểm thì nội suy thẳng (1 cấp); cao hơn cấp kiểm cao nhất thì giữ tỉ lệ cũ, neo vào cấp đó (3 cấp, nhà thiết kế sản phẩm công nghiệp cấp 5–7).
 5. **Lên cấp không giảm lương:** số nguồn thấp hơn cấp trước thì lấy bằng cấp trước, ghi `+giu_thu_tu` (6 cấp: trưởng phòng Sở GD&ĐT, giám đốc Sở Y tế, HLV hạng III, biên đạo múa, trưởng ban biên tập, chủ tiệm nail). Lý do: số thấp vì rời vị trí có phụ cấp ưu đãi hoặc vì hạng thấp hơn, nhưng trong game lên cấp không nên bị trừ lương.
 
@@ -950,12 +950,15 @@ a ∈ [0, 1], tính từ năm mục của O\*NET 31.0 `Work Context`, mỗi mụ
   - `dao_tao_cao` (1): KTV bảo dưỡng máy bay cấp đào tạo 17,5 triệu, có nguồn.
 - **Phi công cấp 3 (cơ phó nhiều năm) là ước lượng:** 0,6 × cơ trưởng, tỉ lệ cơ phó/cơ trưởng trong tin tuyển của Vietravel 2025 và Bamboo 2022.
 
+**Vào dữ liệu nghề (19/11).** `luong_quy_xu.py` ghi thêm `occupation-data/datasets/vn/salary_by_level.json` (221 nghề, 1.318 cấp, mỗi cấp có số, cách ra số và nguồn của nghề). `build_occupation_profiles.py` đọc file này vào `pay.by_level` của mọi hồ sơ nghề; 4 nghề IT trước chưa có lương (UI/UX, DevOps, Cloud, Mạng) nay có `pay` chỉ gồm số theo cấp. Khuôn ở `occupation-data/JSON_SCHEMA.md` mục 13.
+
+**Đã đối chiếu lại (19/11):**
+- Toàn văn Nghị định 350/2026 trên LuatVietnam: sáu mức 80–30%; trạm y tế xã 70% ở khu vực thường, 80% ở biên giới, hải đảo, xã khó khăn; hồi sức cấp cứu (gồm cấp cứu) 80%; viên chức không trực tiếp làm chuyên môn 30%. Mức đã dùng khớp, theo luật lấy mức thấp nhất chắc chắn nhận.
+- Câu trích CafeBiz (14/2/2025) của môi giới chứng khoán: đúng nguyên văn, lương cố định 22 triệu ở nơi làm mới. Đây là lời kể của một người, không phải số thống kê.
+
 **Giới hạn:**
-- Chưa sinh lại `occupation_profiles.json` theo số mới; số đã kiểm mới chỉ nằm ở `luong_quy_xu.csv`.
-- `salary_by_band` của các nghề IT trong `game-data.json` thuộc pipeline khác, chưa đổi.
-- Nghị định 350/2026 chỉ đọc qua LuatVietnam và báo, chưa có toàn văn.
-- Hạng viên chức của từng cấp và số năm lên hạng một phần là suy luận.
-- Câu trích ở nguồn thứ hai của môi giới chứng khoán (CafeBiz) cần đối lại nguyên văn.
+- `salary_by_band` của các nghề IT trong `game-data.json` (số app web đang hiện) vẫn lệch số đã kiểm, ví dụ Back-end L1 6,9 so với 4,3 triệu. Để sau khi các thay đổi khác của `game-data.json` đã commit (Phúc chọn 19/11).
+- Hạng viên chức của từng cấp và số năm lên hạng một phần là suy luận. Nhà nghiên cứu y sinh, dịch tễ lấy ưu đãi 30% là ước lượng; người làm chuyên môn ở viện y tế dự phòng được 70%.
 - 26 ngày tập trung mỗi tháng khi tính tiền công VĐV là giả định.
 
 ## Bức tranh chung

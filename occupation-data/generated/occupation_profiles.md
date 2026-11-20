@@ -25,13 +25,15 @@
 | Lộ trình | `career.path` | 13 | 130 |
 | Thăng tiến | `career.progresses_to` | 13 | 95 |
 | Nghề gần | `career.similar` | 22 | 199 |
-| Lương | `pay` | 18 | 199 |
+| Lương | `pay` | 22 | 199 |
+| Lương theo cấp đã kiểm (D-147) | `pay.by_level` | 22 | 199 |
 | Nhu cầu tuyển | `outlook` | 22 | 127 |
 
 ## Lương theo nguồn
 
 | Nguồn | Số nghề |
 |---|---|
+| by_level | 4 |
 | group_average | 11 |
 | itviec | 18 |
 | job_postings | 75 |

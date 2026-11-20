@@ -28056,7 +28056,7 @@
       "levels": [
         {
           "band": "L1",
-          "title_vn": "Cộng tác viên dân số – y tế ở thôn, tổ dân phố",
+          "title_vn": "Nhân viên y tế hạng IV mới vào ở trạm y tế xã",
           "entry": {},
           "output": {
             "http://data.europa.eu/esco/skill/09d6ed43-95a1-4492-8bd7-d01039285afa": 1,
@@ -28066,7 +28066,7 @@
         },
         {
           "band": "L2",
-          "title_vn": "Nhân viên y tế thôn, bản (đã qua đào tạo từ 3 tháng)",
+          "title_vn": "Nhân viên y tế hạng IV phụ trách y tế thôn, bản",
           "entry": {
             "http://data.europa.eu/esco/skill/09d6ed43-95a1-4492-8bd7-d01039285afa": 1,
             "http://data.europa.eu/esco/skill/2f8a2712-d20c-4e5f-b34a-738f55486aa0": 1,

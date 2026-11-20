@@ -93,7 +93,7 @@
 - [ ] Đã duyệt
 - **Mã O\*NET:** 15-1255.00. Gán theo `ROLES` trong build_onet_profiles.py: Web and Digital Interface Designers.
 - **Mã nghề Việt Nam:** 2166 Nhà thiết kế đồ họa và truyền thông đa phương tiện — giữ đề xuất tự động; mã ISCO 2166 chiếm 36% liên kết ESCO của mã O\*NET chính; độ tin cậy vừa.
-- **Lương:** báo cáo ITviec 2025–2026 không có số cho nghề này.
+- **Lương:** báo cáo ITviec 2025–2026, bảng vị trí không có dòng cho nghề này; dùng số ở mục khác: .
 - **Nhu cầu tuyển:** 12 tin trên ITviec, từ khoá `ui-ux-designer`, ngày 2026-10-21; mức thấp so với 22 nghề IT.
 - **Việc hằng ngày:** O*NET 31.0, dịch nháp (datasets/onet_vi/it.json).
 - **Nơi làm việc:** Văn phòng — luật khớp: WS_OFFICE (Work Context cao: sitting; không cao: outdoors).
@@ -212,7 +212,7 @@
 - [ ] Đã duyệt
 - **Mã O\*NET:** 15-1244.00, 15-1252.00. Gán theo `ROLES` trong build_onet_profiles.py: Không có mã riêng; ghép Network and Computer Systems Administrators và Software Developers.
 - **Mã nghề Việt Nam:** 2522 Nhà quản trị hệ thống — giữ đề xuất tự động; mã ISCO 2522 chiếm 36% liên kết ESCO của mã O\*NET chính; độ tin cậy vừa.
-- **Lương:** báo cáo ITviec 2025–2026 không có số cho nghề này.
+- **Lương:** báo cáo ITviec 2025–2026, bảng vị trí không có dòng cho nghề này; dùng số ở mục khác: .
 - **Nhu cầu tuyển:** 69 tin trên ITviec, từ khoá `devops-engineer`, ngày 2026-10-21; mức cao so với 22 nghề IT.
 - **Việc hằng ngày:** JD đã xác minh (datasets/78_roles_unmerged.json).
 - **Nơi làm việc:** Văn phòng — luật khớp: WS_OFFICE (Work Context cao: sitting; không cao: outdoors).
@@ -226,7 +226,7 @@
 - **Mã O\*NET:** 15-1299.08, 15-1244.00. Gán theo `ROLES` trong build_onet_profiles.py: Không có mã riêng; ghép Computer Systems Engineers/Architects và Network and Computer Systems Administrators.
   - Mã chính trùng với `SWE_ARCH_SOL` nên không dùng task O\*NET; task lấy từ JD nếu có.
 - **Mã nghề Việt Nam:** 2511 Nhà phân tích hệ thống — giữ đề xuất tự động; mã ISCO 2511 chiếm 46% liên kết ESCO của mã O\*NET chính; độ tin cậy vừa.
-- **Lương:** báo cáo ITviec 2025–2026 không có số cho nghề này.
+- **Lương:** báo cáo ITviec 2025–2026, bảng vị trí không có dòng cho nghề này; dùng số ở mục khác: .
 - **Nhu cầu tuyển:** 82 tin trên ITviec, từ khoá `cloud-engineer`, ngày 2026-10-21; mức cao so với 22 nghề IT.
 - **Việc hằng ngày:** 11 JD ở Việt Nam (datasets/vn/it_jd_tasks.json) (nháp).
 - **Nơi làm việc:** Văn phòng — luật khớp: WS_OFFICE (Work Context cao: sitting; không cao: outdoors).
@@ -319,7 +319,7 @@
 - **Mã O\*NET:** 15-1244.00, 15-1241.00. Gán theo `ROLES` trong build_onet_profiles.py: Ghép Network and Computer Systems Administrators và Computer Network Architects.
   - Mã chính trùng với `CLOUD_DEVOPS` nên không dùng task O\*NET; task lấy từ JD nếu có.
 - **Mã nghề Việt Nam:** 2522 Nhà quản trị hệ thống — giữ đề xuất tự động; mã ISCO 2522 chiếm 36% liên kết ESCO của mã O\*NET chính; độ tin cậy vừa.
-- **Lương:** báo cáo ITviec 2025–2026 không có số cho nghề này.
+- **Lương:** báo cáo ITviec 2025–2026, bảng vị trí không có dòng cho nghề này; dùng số ở mục khác: .
 - **Nhu cầu tuyển:** 14 tin trên ITviec, từ khoá `network-engineer`, ngày 2026-10-21; mức thấp so với 22 nghề IT.
 - **Việc hằng ngày:** 12 JD ở Việt Nam (datasets/vn/it_jd_tasks.json) (nháp).
 - **Nơi làm việc:** Văn phòng — luật khớp: WS_OFFICE (Work Context cao: sitting; không cao: outdoors).

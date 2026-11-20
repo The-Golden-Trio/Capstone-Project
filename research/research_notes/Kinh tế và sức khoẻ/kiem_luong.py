@@ -3,6 +3,7 @@
 Chạy từ gốc repo:
   python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/kiem_luong.py"
 Đọc occupation_profiles.json, luong_quy_xu.csv, lfs_2024.json; ghi kiem_luong.csv (một dòng một nghề, các cờ) và in bảng Markdown.
+kiem_luong.csv và kiem_luong.md đang lưu là bản trước khi kiểm (19/11); hồ sơ nghề nay đã có pay.by_level, chạy lại không đối số sẽ ra khác.
 Đối số `sau`: kiểm lương đã gộp kết quả kiểm (cột luong_kiem_trieu, cap_dao_tao_kiem của luong_quy_xu.csv, bản 2.5); ghi kiem_luong_sau.csv.
 Khi đó cờ nguồn (nguon_yeu, tb_nhom_nganh, noi_suy_lech) chỉ còn nếu phiên kiểm chưa kết luận (chua_ro hoặc chưa xét) và mọi cấp làm việc vẫn giữ số cũ.
 
