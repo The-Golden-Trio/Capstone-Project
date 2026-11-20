@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generated_at": "2026-09-25",
+    "generated_at": "2026-11-20",
     "source_dataset": "occupation-data/datasets/final_22_roles.json",
     "group": "Software Engineering & Architecture",
     "note": "SINH TU DONG. Sinh lai: node docs/data/build.mjs"
@@ -300,48 +300,48 @@
       "salary_by_band": [
         {
           "band": "L1",
-          "label": "Thực tập sinh",
-          "salary_avg": 6900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Frontend Engineer Intern",
+          "salary_avg": 4300000,
+          "evidence_level": "intern_it"
         },
         {
           "band": "L2",
-          "label": "Mới ra trường / dưới 1 năm",
-          "salary_avg": 14700000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Fresher Frontend Engineer",
+          "salary_avg": 8200000,
+          "evidence_level": "it"
         },
         {
           "band": "L3",
-          "label": "Junior 1-3 năm",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Junior Frontend Engineer",
+          "salary_avg": 19200000,
+          "evidence_level": "it"
         },
         {
           "band": "L4",
-          "label": "Junior cao / chuyển tiếp Senior",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Middle Frontend Engineer",
+          "salary_avg": 32600000,
+          "evidence_level": "it"
         },
         {
           "band": "L5",
-          "label": "Senior 3-5 năm",
-          "salary_avg": 31200000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior Frontend Engineer",
+          "salary_avg": 38100000,
+          "evidence_level": "it"
         },
         {
           "band": "L6",
-          "label": "Senior 5-8 năm / Lead",
-          "salary_avg": 41900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Lead Frontend Engineer",
+          "salary_avg": 44400000,
+          "evidence_level": "it"
         },
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Principal Frontend Engineer",
+          "salary_avg": 44400000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "Chiếm 31,3% tổng nhu cầu tuyển dụng",
+      "salary_note": "ITviec, Vietnam IT Salary & Recruitment Market Report 2025-2026, bảng MEDIAN SALARY (MILLION VND) (D-147)",
       "reasons_to_leave": [
         {
           "label": "Career transition to a startup, freelancing, or a new job direction",
@@ -594,48 +594,48 @@
       "salary_by_band": [
         {
           "band": "L1",
-          "label": "Thực tập sinh",
-          "salary_avg": 6900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Backend Engineer Intern",
+          "salary_avg": 4300000,
+          "evidence_level": "intern_it"
         },
         {
           "band": "L2",
-          "label": "Mới ra trường / dưới 1 năm",
-          "salary_avg": 14700000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Fresher Backend Engineer",
+          "salary_avg": 12400000,
+          "evidence_level": "it"
         },
         {
           "band": "L3",
-          "label": "Junior 1-3 năm",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Junior Backend Engineer",
+          "salary_avg": 25400000,
+          "evidence_level": "it"
         },
         {
           "band": "L4",
-          "label": "Junior cao / chuyển tiếp Senior",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Middle Backend Engineer",
+          "salary_avg": 28900000,
+          "evidence_level": "it"
         },
         {
           "band": "L5",
-          "label": "Senior 3-5 năm",
-          "salary_avg": 31200000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior Backend Engineer",
+          "salary_avg": 36600000,
+          "evidence_level": "it"
         },
         {
           "band": "L6",
-          "label": "Senior 5-8 năm / Lead",
-          "salary_avg": 41900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Lead Backend Engineer",
+          "salary_avg": 44200000,
+          "evidence_level": "it"
         },
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Principal Backend Engineer / Staff Engineer",
+          "salary_avg": 54900000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "Chiếm 54,2% tổng nhu cầu tuyển dụng — cao nhất thị trường",
+      "salary_note": "ITviec, Vietnam IT Salary & Recruitment Market Report 2025-2026, bảng MEDIAN SALARY (MILLION VND) (D-147)",
       "reasons_to_leave": [
         {
           "label": "The salary is less than expected",
@@ -898,48 +898,48 @@
       "salary_by_band": [
         {
           "band": "L1",
-          "label": "Thực tập sinh",
-          "salary_avg": 6900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Mobile Developer Intern (iOS/Android/Flutter)",
+          "salary_avg": 4300000,
+          "evidence_level": "intern_it"
         },
         {
           "band": "L2",
-          "label": "Mới ra trường / dưới 1 năm",
-          "salary_avg": 14700000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Fresher Mobile Developer",
+          "salary_avg": 14200000,
+          "evidence_level": "it"
         },
         {
           "band": "L3",
-          "label": "Junior 1-3 năm",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Junior Mobile Developer (iOS hoặc Android hoặc Flutter)",
+          "salary_avg": 28800000,
+          "evidence_level": "it"
         },
         {
           "band": "L4",
-          "label": "Junior cao / chuyển tiếp Senior",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Middle Mobile Developer",
+          "salary_avg": 29000000,
+          "evidence_level": "it"
         },
         {
           "band": "L5",
-          "label": "Senior 3-5 năm",
-          "salary_avg": 31200000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior Mobile Developer",
+          "salary_avg": 34600000,
+          "evidence_level": "it"
         },
         {
           "band": "L6",
-          "label": "Senior 5-8 năm / Lead",
-          "salary_avg": 41900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Lead Mobile Engineer",
+          "salary_avg": 39700000,
+          "evidence_level": "it"
         },
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Principal Mobile Engineer",
+          "salary_avg": 45700000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "Số cho Mobile Developer 1-2 năm kinh nghiệm",
+      "salary_note": "ITviec, Vietnam IT Salary & Recruitment Market Report 2025-2026, bảng MEDIAN SALARY (MILLION VND) (D-147)",
       "reasons_to_leave": [
         {
           "label": "Salary is lower than expected",
@@ -1183,48 +1183,48 @@
       "salary_by_band": [
         {
           "band": "L1",
-          "label": "Thực tập sinh",
-          "salary_avg": 6900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Game Developer Intern",
+          "salary_avg": 4300000,
+          "evidence_level": "intern_it"
         },
         {
           "band": "L2",
-          "label": "Mới ra trường / dưới 1 năm",
-          "salary_avg": 14700000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Fresher Game Developer",
+          "salary_avg": 17700000,
+          "evidence_level": "it"
         },
         {
           "band": "L3",
-          "label": "Junior 1-3 năm",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Junior Game Developer",
+          "salary_avg": 26500000,
+          "evidence_level": "it"
         },
         {
           "band": "L4",
-          "label": "Junior cao / chuyển tiếp Senior",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Middle Game Developer",
+          "salary_avg": 36900000,
+          "evidence_level": "it"
         },
         {
           "band": "L5",
-          "label": "Senior 3-5 năm",
-          "salary_avg": 31200000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior Game Developer",
+          "salary_avg": 52000000,
+          "evidence_level": "it"
         },
         {
           "band": "L6",
-          "label": "Senior 5-8 năm / Lead",
-          "salary_avg": 41900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Lead Game Developer",
+          "salary_avg": 57900000,
+          "evidence_level": "it"
         },
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Principal Game Engineer",
+          "salary_avg": 57900000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "Chưa có số riêng trong báo cáo",
+      "salary_note": "ITviec, Vietnam IT Salary & Recruitment Market Report 2025-2026, bảng MEDIAN SALARY (MILLION VND) (D-147)",
       "reasons_to_leave": [
         {
           "label": "Have better job opportunities",
@@ -1465,48 +1465,48 @@
       "salary_by_band": [
         {
           "band": "L1",
-          "label": "Thực tập sinh",
-          "salary_avg": 6900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "UI/UX Design Intern",
+          "salary_avg": 4300000,
+          "evidence_level": "intern_it"
         },
         {
           "band": "L2",
-          "label": "Mới ra trường / dưới 1 năm",
-          "salary_avg": 14700000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Fresher UI/UX Designer",
+          "salary_avg": 11000000,
+          "evidence_level": "it"
         },
         {
           "band": "L3",
-          "label": "Junior 1-3 năm",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Junior UI/UX Designer",
+          "salary_avg": 17900000,
+          "evidence_level": "it"
         },
         {
           "band": "L4",
-          "label": "Junior cao / chuyển tiếp Senior",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Middle UI/UX Designer",
+          "salary_avg": 24700000,
+          "evidence_level": "it"
         },
         {
           "band": "L5",
-          "label": "Senior 3-5 năm",
-          "salary_avg": 31200000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior UI/UX Designer",
+          "salary_avg": 35000000,
+          "evidence_level": "it"
         },
         {
           "band": "L6",
-          "label": "Senior 5-8 năm / Lead",
-          "salary_avg": 41900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Lead UI/UX Designer",
+          "salary_avg": 50000000,
+          "evidence_level": "it"
         },
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Principal UI/UX Designer / Head of Design",
+          "salary_avg": 77500000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "15,5 triệu (mới ra trường) đến 53 triệu (cấp quản lý). Chiếm 14,1% kế hoạch tuyển 2026",
+      "salary_note": "ITviec, Mức lương & mong đợi nghề nghiệp của các chuyên gia IT 2023-2024, tr.24 'Mức lương trung vị theo vị trí IT & khoảng năm kinh nghiệm' (gross, không gồm thưởng; năm ở vị trí tương ứng; khảo sát 19/9–10/10/2023, n=2.207) (D-147)",
       "reasons_to_leave": [],
       "work_life_evidence": "C_INFERRED",
       "similar_ranked": [
@@ -1736,48 +1736,48 @@
       "salary_by_band": [
         {
           "band": "L1",
-          "label": "Thực tập sinh",
-          "salary_avg": 6900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Embedded Software Engineer Intern",
+          "salary_avg": 4300000,
+          "evidence_level": "intern_it"
         },
         {
           "band": "L2",
-          "label": "Mới ra trường / dưới 1 năm",
-          "salary_avg": 14700000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Fresher Embedded Engineer",
+          "salary_avg": 21400000,
+          "evidence_level": "it"
         },
         {
           "band": "L3",
-          "label": "Junior 1-3 năm",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Junior Embedded Engineer",
+          "salary_avg": 23900000,
+          "evidence_level": "it"
         },
         {
           "band": "L4",
-          "label": "Junior cao / chuyển tiếp Senior",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Middle Embedded Engineer",
+          "salary_avg": 27300000,
+          "evidence_level": "it"
         },
         {
           "band": "L5",
-          "label": "Senior 3-5 năm",
-          "salary_avg": 31200000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior Embedded Engineer",
+          "salary_avg": 35700000,
+          "evidence_level": "it"
         },
         {
           "band": "L6",
-          "label": "Senior 5-8 năm / Lead",
-          "salary_avg": 41900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Lead Embedded Engineer",
+          "salary_avg": 45500000,
+          "evidence_level": "it"
         },
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Principal Embedded Engineer",
+          "salary_avg": 60600000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "Từ 21,4 triệu (dưới 1 năm) lên 60,65 triệu (chuyên viên). Lộ trình tăng lương rõ ràng nhất",
+      "salary_note": "ITviec, Vietnam IT Salary & Recruitment Market Report 2025-2026, bảng MEDIAN SALARY (MILLION VND) (D-147)",
       "reasons_to_leave": [],
       "work_life_evidence": "A_VERIFIED",
       "similar_ranked": [
@@ -1999,24 +1999,24 @@
       "salary_by_band": [
         {
           "band": "L6",
-          "label": "Senior 5-8 năm / Lead",
-          "salary_avg": 41900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Solution Architect",
+          "salary_avg": 50500000,
+          "evidence_level": "it"
         },
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior Solution Architect",
+          "salary_avg": 60000000,
+          "evidence_level": "it"
         },
         {
           "band": "L8",
-          "label": "Trên 8 năm / Senior Manager",
-          "salary_avg": 52400000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Principal / Lead Solution Architect",
+          "salary_avg": 85000000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "Trên 5 năm kinh nghiệm. Top 5 vị trí khó tuyển dụng",
+      "salary_note": "ITviec, Mức lương & mong đợi nghề nghiệp của các chuyên gia IT 2023-2024, tr.24 'Mức lương trung vị theo vị trí IT & khoảng năm kinh nghiệm' (gross, không gồm thưởng; năm ở vị trí tương ứng; khảo sát 19/9–10/10/2023, n=2.207) (D-147)",
       "reasons_to_leave": [
         {
           "label": "Career transition to a startup, freelancing, or a new job direction",
@@ -2269,18 +2269,18 @@
       "salary_by_band": [
         {
           "band": "L6",
-          "label": "Senior 5-8 năm / Lead",
-          "salary_avg": 41900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Tech Lead",
+          "salary_avg": 45300000,
+          "evidence_level": "it"
         },
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior Tech Lead",
+          "salary_avg": 51700000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "Số công bố trực tiếp cho Tech Lead",
+      "salary_note": "ITviec, Vietnam IT Salary & Recruitment Market Report 2025-2026, bảng MEDIAN SALARY (MILLION VND) (D-147)",
       "reasons_to_leave": [
         {
           "label": "Career transition to a startup, freelancing, or a new job direction",
@@ -2526,18 +2526,24 @@
       "salary_by_band": [
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Engineering Manager",
+          "salary_avg": 46600000,
+          "evidence_level": "it"
         },
         {
           "band": "L8",
-          "label": "Trên 8 năm / Senior Manager",
-          "salary_avg": 52400000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior Engineering Manager",
+          "salary_avg": 47800000,
+          "evidence_level": "it"
+        },
+        {
+          "band": "L9",
+          "label": "Head of Engineering / Director of Engineering",
+          "salary_avg": 101200000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "Số công bố cho IT Manager",
+      "salary_note": "ITviec, Vietnam IT Salary & Recruitment Market Report 2025-2026, bảng MEDIAN SALARY (MILLION VND) (D-147)",
       "reasons_to_leave": [
         {
           "label": "Career transition to a startup, freelancing, or a new job direction",

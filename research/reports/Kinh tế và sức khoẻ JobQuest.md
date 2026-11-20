@@ -957,7 +957,7 @@ a ∈ [0, 1], tính từ năm mục của O\*NET 31.0 `Work Context`, mỗi mụ
 - Câu trích CafeBiz (14/2/2025) của môi giới chứng khoán: đúng nguyên văn, lương cố định 22 triệu ở nơi làm mới. Đây là lời kể của một người, không phải số thống kê.
 
 **Giới hạn:**
-- `salary_by_band` của các nghề IT trong `game-data.json` (số app web đang hiện) vẫn lệch số đã kiểm, ví dụ Back-end L1 6,9 so với 4,3 triệu. Để sau khi các thay đổi khác của `game-data.json` đã commit (Phúc chọn 19/11).
+- `salary_by_band` của 9 nghề IT trong `game-data.json` (số app web đang hiện) đã đồng bộ ngày 20/11: `docs/data/build.mjs` đọc `occupation-data/datasets/vn/salary_by_level.json` thay cho `final_22_roles.json`. Ví dụ Back-end L1 từ 6,9 xuống 4,3 triệu; Engineering Manager có thêm L9 (101,2 triệu) mà số cũ không có.
 - Hạng viên chức của từng cấp và số năm lên hạng một phần là suy luận. Nhà nghiên cứu y sinh, dịch tễ lấy ưu đãi 30% là ước lượng; người làm chuyên môn ở viện y tế dự phòng được 70%.
 - 26 ngày tập trung mỗi tháng khi tính tiền công VĐV là giả định.
 

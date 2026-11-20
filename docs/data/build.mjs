@@ -2,7 +2,8 @@
 // Chay:  node docs/data/build.mjs
 //
 // Nguon:
-//   occupation-data/datasets/final_22_roles.json  — 22 role, su kien, luong, graph
+//   occupation-data/datasets/final_22_roles.json  — 22 role, su kien, graph
+//   occupation-data/datasets/vn/salary_by_level.json — luong moi cap da kiem nguon (D-147)
 //   occupation-data/datasets/DRAFT_fit_quiz.json               — 6 cau hoi buoc 2
 //   occupation-data/scenarios/**.json                  — kich ban sau
 //
@@ -14,6 +15,7 @@ import fs from 'fs';
 
 const DATASET  = 'occupation-data/datasets/final_22_roles.json';
 const QUIZ     = 'occupation-data/datasets/DRAFT_fit_quiz.json';
+const SALARY   = 'occupation-data/datasets/vn/salary_by_level.json';
 const GROUP    = 'Software Engineering & Architecture';
 
 const SCENARIOS = [
@@ -24,6 +26,7 @@ const SCENARIOS = [
 const read = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 const ds   = read(DATASET);
 const quiz = read(QUIZ);
+const salary = read(SALARY).roles;
 const DIMS = Object.keys(ds.fit_dimensions);
 
 /* ── ho so hop nghe: SUY RA tu chinh su kien cua nghe do ───────────────
@@ -41,10 +44,17 @@ function fitProfile(role) {
 }
 
 const roles = ds.roles.filter(r => r.role_group === GROUP).map(r => {
-  const byBand = (r.compensation?.by_band || []).map(b => ({
-    band: b.band, label: b.label, salary_avg: b.salary_avg, evidence_level: b.evidence_level,
-  }));
   const bands = String(r.bands).split('-');                    // "L1-L7" -> ["L1","L7"]
+  // luong da kiem: band thu i cua nghe ung voi cap i+1 trong salary_by_level.json
+  const sal = salary[r.role_code];
+  const first = Number(bands[0].slice(1)), last = Number(bands[bands.length - 1].slice(1));
+  const byBand = Array.from({ length: last - first + 1 }, (_, i) => {
+    const lv = sal?.levels.find(l => l.cap === i + 1);
+    return lv && {
+      band: `L${first + i}`, label: lv.title_vn,
+      salary_avg: Math.round(lv.trieu * 1e6), evidence_level: lv.cach_kiem,
+    };
+  });
   return {
     role_code: r.role_code,
     role_name: r.role_name,
@@ -56,7 +66,7 @@ const roles = ds.roles.filter(r => r.role_group === GROUP).map(r => {
     band_start: bands[0],
     band_end: bands[bands.length - 1],
     salary_by_band: byBand,
-    salary_note: r.compensation?.role_level_salary?.note || null,
+    salary_note: sal ? `${sal.nguon[0].source} (D-147)` : null,
     // chi lay top_reasons_to_leave: top_reasons_to_apply bi hong nhan trong dataset
     // (cac muc co dang {label:"55.6%", pct:36.6}) — da ghi vao ke hoach de sua sau
     reasons_to_leave: (r.work_life?.top_reasons_to_leave || []).slice(0, 4),
@@ -107,6 +117,9 @@ for (const r of roles) {
   if (nz < 3) prob.push(`${r.role_code}: ho so hop nghe chi co ${nz} chieu khac 0`);
   if (!r.events.length) prob.push(`${r.role_code}: khong co su kien nao`);
   if (!r.band_start) prob.push(`${r.role_code}: khong doc duoc cap bac mo dau`);
+  if (!salary[r.role_code]) prob.push(`${r.role_code}: khong co trong salary_by_level.json`);
+  else if (r.salary_by_band.some(b => !b) || salary[r.role_code].levels.length !== r.salary_by_band.length)
+    prob.push(`${r.role_code}: so band (${r.salary_by_band.length}) khac so cap luong (${salary[r.role_code].levels.length})`);
 }
 for (const [k, s] of Object.entries(out.scenarios))
   if (!codes.has(s.job.role_code)) prob.push(`${k}: role_code ngoai nhom ${GROUP}`);
