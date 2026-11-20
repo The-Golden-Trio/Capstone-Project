@@ -282,9 +282,9 @@ Với 33 xu một màn, một vật phẩm nhẹ ở nghề trồng trọt tốn
 5. **Q5. Chơi lại theo kiểu cỗ máy thời gian** (đủ luật ở B2.1 luật 3). Phần liên quan tới tiền: lượt chơi lại không tốn xu và không nhận xu; buff của lượt trước mất, muốn có buff thì **mua lại theo cách B, trừ vào ví xu hiện tại**, ví không được khôi phục. Nghĩa là người ít xu chơi lại ít buff hơn người nhiều xu, như ngoài đời.
 6. **Q6. Hai sổ điểm tách đôi.**
    - **Sổ có buff** (điểm gốc nhân buff, không vượt trần màn): biểu đồ 7 góc, điều kiện mở cấp, ô "bạn làm tốt" của gợi ý nghề (D-111).
-   - **Sổ gốc** (điểm gốc cao nhất qua các lượt, tính độc lập với sổ có buff): nhận xét cuối game, điểm mạnh, điểm cần luyện, hướng dẫn cải thiện (D-105).
+   - **Sổ gốc** (điểm gốc của nguyên lượt có tổng điểm gốc cao nhất, chọn độc lập với sổ có buff; **Phúc chốt 21/11 nguyên lượt**, giống Q3, không ghép nhóm tốt của các lượt khác nhau): nhận xét cuối game, điểm mạnh, điểm cần luyện, hướng dẫn cải thiện (D-105).
    - Lý do: nhận xét cuối game phải nói thật, nhất là khi đã bỏ lưới đỡ. Điểm gốc không phụ thuộc buff, nên chọn lượt theo tổng điểm có buff sẽ làm sổ gốc phụ thuộc vào chuyện người chơi có tiền mua buff hay không.
-   - Hệ quả cần theo dõi: ô "bạn làm tốt" của gợi ý nghề nay dùng điểm có buff, nên người mua nhiều buff có thể thấy "bạn làm tốt" ở nhóm mình chỉ làm tốt nhờ buff. Khối 2 "Chỗ căng" đã nêu rủi ro này theo hướng ngược lại (gợi ý dùng điểm gốc).
+   - Hệ quả cần theo dõi: ô "bạn làm tốt" của gợi ý nghề nay dùng điểm có buff, nên người mua nhiều buff có thể thấy "bạn làm tốt" ở nhóm mình chỉ làm tốt nhờ buff. Khối 2 "Chỗ căng" đã nêu rủi ro này theo hướng ngược lại (gợi ý dùng điểm gốc). **21/11 Phúc giữ** ô "bạn làm tốt" ở sổ có buff; rủi ro theo dõi ở 07 H17.
 7. **Q7. Bỏ lưới đỡ** (luật 4 ở trên). Lý do của Phúc: người chơi yếu phải tự chơi tốt hơn, vì cuối game đã có nhận xét và hướng dẫn cải thiện. Tuần ở lại có lương cũng bỏ (cỗ máy thời gian không chạy lịch). Nguyên tắc "Không ai bị khoá vì nghèo" ở đầu file cần viết lại; các mục có số đo khoá-vì-nghèo ở B2.8 (bản 2.3) cho thấy người yếu ở nghề nặng chạm trần chơi lại 14–25%, phần lớn do khôi phục sức khoẻ chứ không do lương (V14). Phúc chốt 19/11: màn hình chuẩn bị trước lượt chơi lại cho mua đồ hồi sức (V14); người yếu cân bằng kẹt còn 0–2%.
 
 ### B2.5 · Nhiệm vụ phụ bản 2
@@ -1105,7 +1105,7 @@ Thưởng công ty là sự kiện ở màn tổng kết hoặc thư trong lịc
 2. **Nhân điểm đã kiếm, chỉ phần dương.** Code nhân sau khi judge chấm (judge không biết có buff), giống buff chòm sao (D-113, D-116).
 3. **Trần chung của một nhóm trong một màn:** phần cộng thêm = chòm sao (12% nếu nhóm thuộc cung) + buff vĩnh viễn của cột mốc (5%, các mốc cùng nhóm không cộng dồn) + vật phẩm (10 / 20 / 30%, Vận may 50%), **tối đa +50%**. Tổ hợp mạnh nhất không dùng lá là 12 + 5 + 30 = 47%; có lá Vận may thì chạm trần 50%.
 4. **Điểm sau buff không vượt trần của nhóm trong màn** (phần hoạt động đã kịp làm). Buff giúp người chơi chưa hoàn hảo tới gần trần, không đẩy ai vượt điều một người chơi hoàn hảo có được. Luật này áp cho cả chòm sao: một người chơi đạt 100% không còn phần dư của chòm sao (sửa D-113, khối 7).
-5. **Hai sổ điểm.** Engine giữ **điểm** (có buff, dùng mở cấp, hiện trên biểu đồ 7 góc) và **điểm gốc** (không buff nào). Gợi ý "bạn làm tốt" (D-111), điểm mạnh và điểm cần luyện (D-105) tính trên điểm gốc. Ô thông tin của biểu đồ ghi *"+180 Giao tiếp · gồm +60 từ buff"*.
+5. **Hai sổ điểm.** Engine giữ **điểm** (có buff, dùng mở cấp, hiện trên biểu đồ 7 góc) và **điểm gốc** (không buff nào). Gợi ý "bạn làm tốt" (D-111), điểm mạnh và điểm cần luyện (D-105) tính trên điểm gốc (bản 2; D-141 chuyển ô "bạn làm tốt" sang sổ có buff, xem B2.4 Q6). Ô thông tin của biểu đồ ghi *"+180 Giao tiếp · gồm +60 từ buff"*.
 
 **Ví dụ.** Màn L3, trần Giao tiếp 240, người chơi cung Song Tử (chòm sao buff Giao tiếp), có chứng chỉ ngoại ngữ (cột mốc +5% Giao tiếp), dùng bình trà mời cả nhóm (+30%).
 - Phần cộng thêm là 12 + 5 + 30 = 47%.
@@ -1194,7 +1194,7 @@ Trung bình mỗi nhiệm vụ phụ trong mô phỏng tốn 0,2 u; mức này g
 | Chỗ căng | Bằng chứng | Cách xử lý |
 |---|---|---|
 | **Buff thổi phồng soft skill, mà soft skill mở cấp (D-114)** | Mua sức mạnh bằng tiền kiếm trong game được chấp nhận ở game một người chơi vì ai cũng đối mặt cùng một nền kinh tế; cảm giác bất công đến khi nguồn tiền không đều giữa người chơi ([Freeman và cộng sự 2022, tóm tắt](https://digitalcommons.njit.edu/fac_pubs/2577)) | Trần chung +50%; không vượt trần màn; món tiến độ theo u; mô phỏng: buff thêm khoảng 6 điểm % quỹ ở mọi mức chơi (khối 6) |
-| **Buff làm sai gợi ý nghề (D-111)** | Gợi ý "bạn làm tốt" là phép đo | Hai sổ điểm; gợi ý, điểm mạnh và điểm cần luyện dùng điểm gốc |
+| **Buff làm sai gợi ý nghề (D-111)** | Gợi ý "bạn làm tốt" là phép đo | Hai sổ điểm; điểm mạnh và điểm cần luyện dùng điểm gốc. Ô "bạn làm tốt" dùng sổ có buff theo D-141 (Phúc giữ 21/11), rủi ro còn mở ở 07 H17 |
 | **Chòm sao mất phần dư ở người chơi giỏi** | Trần màn áp cho mọi buff | Có chủ ý: chòm sao vẫn giúp người sát ngưỡng (đúng ý "lợi thế nhỏ" ở khối F · Hoàng đạo của `Hồ sơ JobQuest cơ chế game.md`), không còn đẩy ai quá điều chơi hoàn hảo có được |
 
 ### Cần chốt
@@ -1626,7 +1626,7 @@ Phúc đã đồng ý năm dòng này (4/11). Từ nay mọi lần chỉnh số 
 |---|---|---|---|
 | **D-110** | Không danh hiệu, cấp tài khoản, XP, chuỗi ngày, **máu**. Tiền tệ để sau, **nếu làm chỉ mua đồ trang trí** | Giữ: không danh hiệu, cấp tài khoản, XP, chuỗi ngày, **không có thanh làm thua**. Thêm: **sức khoẻ** 0–100 chỉ đổi lượt và lời dẫn. Tiền tệ là **xu** kiếm bằng việc chơi, mua sáu nhóm món của cửa hàng | Phúc đã chốt cửa hàng 6 nhóm; "chỉ trang trí" thì lương không có tác động nào |
 | **D-114** | Điểm chỉ đến từ việc chơi, **ngoại lệ duy nhất là buff chòm sao** | Thêm ngoại lệ: **vật phẩm buff và buff vĩnh viễn của cột mốc**. Một ô mỗi màn; trần chung +50%; không vượt trần màn; ngưỡng mở cấp giữ | Buff là chiến lược (Phúc chọn); mô phỏng: buff thêm khoảng 6 điểm %, không kiểu nào áp đảo |
-| **D-111** | "Bạn làm tốt" không tính buff chòm sao | **Không tính mọi buff**: dùng điểm gốc | Gợi ý nghề là phép đo |
+| **D-111** | "Bạn làm tốt" không tính buff chòm sao | **Không tính mọi buff**: dùng điểm gốc. ♻️ Thay bằng D-141: dùng sổ có buff (Phúc giữ 21/11) | Gợi ý nghề là phép đo |
 | **D-105** | Điểm mạnh và điểm cần luyện suy từ biến động điểm | Tính trên **điểm gốc** | Như trên |
 | **D-113** | Buff chòm sao +12%, nhân sau cùng | Chòm sao nằm trong **trần chung +50%** và **không vượt trần màn**; thứ tự: judge chấm → cộng mọi buff → cắt ở trần | Một luật cho mọi buff; người chơi hoàn hảo không vượt quỹ |
 | **D-119** | Nhiệm vụ phụ thiết kế sau, quỹ tối đa 10% | Nhiệm vụ phụ **mở qua NPC** (Bạn bè trở lên), một số cần vé, cột mốc hay dịp; nhiệm vụ phụ **không chấm**, xong thì cộng thưởng cố định, tổng không quá quỹ 10%; chơi lại màn được 100/50/25% xu | Nối nhiệm vụ phụ với NPC, cửa hàng, lịch |
