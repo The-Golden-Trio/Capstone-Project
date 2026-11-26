@@ -21,23 +21,30 @@ export function PatchEditor({
   selects,
 }: EditorLayoutProps<EditorView<'patch'>>) {
   return (
-    <div className="grid min-w-0 gap-px bg-[#454545] text-[#e5e5e5] @3xl:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)]">
-      <div className="flex min-w-0 bg-[#1e1e1e]">
+    <div className="grid min-w-0 bg-[#0f172a] text-slate-100 lg:grid-cols-[minmax(0,1.35fr)_minmax(17rem,1fr)]">
+      <div className="flex min-w-0 bg-[#0f172a]">
         <CodeEditor
           path={view.path}
           language={languageOf(view.path)}
           code={view.base}
         />
       </div>
-      <div className="flex min-w-0 flex-col gap-4 bg-[#252526] p-4">
+      <div className="flex min-w-0 flex-col gap-4 border-t border-slate-700/80 bg-[#131c31] p-4 text-slate-100 lg:border-t-0 lg:border-l">
         <EditorTicks
           ticks={form.ticks}
           draft={draft}
           busy={busy}
           legend="Thay đổi"
+          dark
         />
         {form.fields.map((field) => (
-          <EditorField key={field.id} field={field} draft={draft} busy={busy} />
+          <EditorField
+            key={field.id}
+            field={field}
+            draft={draft}
+            busy={busy}
+            dark
+          />
         ))}
         {selects}
       </div>

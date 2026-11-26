@@ -74,6 +74,7 @@ it('vào ca SWE_BACKEND.L3.m2, thao tác tới cuối, tự soi rồi xem điể
     }
   }
 
+  let checkedReopen = false;
   async function inspectDocument(action: SceneView['actions'][number]) {
     if (action.kind !== 'open' && action.kind !== 'run') return;
     const opened = (await api.play.scene(run.runId)).documents.find(
@@ -83,20 +84,34 @@ it('vào ca SWE_BACKEND.L3.m2, thao tác tới cuối, tự soi rồi xem điể
     const viewer = await screen.findByRole('region', { name: opened.title });
     fireEvent.keyDown(viewer, { key: 'Escape' });
 
-    // Tài liệu đã mở xem lại ở tab Tài liệu, không tốn lượt.
-    const count = turn.mock.calls.length;
+    // Tab Tài liệu chỉ giữ tài liệu đọc thuần (kind === 'document'); mở lại tốn đúng 1 lượt.
     fireEvent.click(
       await screen.findByRole('tab', {
         name: (name) => name.startsWith('Tài liệu'),
       }),
     );
-    const list = within(screen.getByRole('list', { name: 'Tài liệu đã mở' }));
-    fireEvent.click(list.getByRole('button', { name: opened.title }));
-    const reopened = await screen.findByRole('region', { name: opened.title });
-    expect(turn).toHaveBeenCalledTimes(count);
-    fireEvent.click(
-      within(reopened).getByRole('button', { name: /^Đóng, về/ }),
+    const docsPanel = within(screen.getByRole('tabpanel'));
+    if (opened.kind !== 'document') {
+      expect(
+        docsPanel.queryByRole('button', {
+          name: (name) => name.startsWith(opened.title),
+        }),
+      ).toBeNull();
+      return;
+    }
+    if (checkedReopen) return;
+    checkedReopen = true;
+    const count = turn.mock.calls.length;
+    await sendByUi(() =>
+      fireEvent.click(
+        docsPanel.getByRole('button', {
+          name: (name) => name.startsWith(opened.title),
+        }),
+      ),
     );
+    const reopened = await screen.findByRole('region', { name: opened.title });
+    expect(turn).toHaveBeenCalledTimes(count + 1);
+    fireEvent.click(within(reopened).getByRole('button', { name: /^Đóng/ }));
   }
 
   const used = new Set<string>();
@@ -109,20 +124,18 @@ it('vào ca SWE_BACKEND.L3.m2, thao tác tới cuối, tự soi rồi xem điể
       case 'node_reply':
       case 'probe_answer':
       case 'last_word':
-        fireEvent.change(
-          await within(screen.getByRole('main')).findByRole('textbox'),
-          { target: { value: reply } },
-        );
+        fireEvent.change(await screen.findByRole('textbox'), {
+          target: { value: reply },
+        });
         await sendByUi(() =>
           fireEvent.click(screen.getByRole('button', { name: 'Gửi' })),
         );
         break;
       case 'conversation':
         if (!conversationSpoke) {
-          fireEvent.change(
-            await within(screen.getByRole('main')).findByRole('textbox'),
-            { target: { value: reply } },
-          );
+          fireEvent.change(await screen.findByRole('textbox'), {
+            target: { value: reply },
+          });
           await sendByUi(() =>
             fireEvent.click(screen.getByRole('button', { name: 'Gửi' })),
           );

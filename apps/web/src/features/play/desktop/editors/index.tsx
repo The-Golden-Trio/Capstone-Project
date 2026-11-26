@@ -18,7 +18,13 @@ export function ArtefactEditor(props: ArtefactEditorProps) {
   switch (view?.type) {
     case 'patch':
       return (
-        <EditorForm key={form.id} {...props} view={view} Layout={PatchEditor} />
+        <EditorForm
+          key={form.id}
+          {...props}
+          view={view}
+          tone="dark"
+          Layout={PatchEditor}
+        />
       );
     case 'mail':
       return (

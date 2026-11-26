@@ -164,6 +164,7 @@ it('tab Tài liệu để tài liệu đã mở lên trước và đọc tên kh
   fireEvent.click(opened);
   expect(onOpen).toHaveBeenCalledWith('wiki');
   expect(screen.getByText('1 lượt')).toBeTruthy();
+  expect(screen.queryByRole('heading', { name: /Đã mở|Chưa mở/ })).toBeNull();
 });
 
 const lockedAll = (keys: Array<[string, string, string?]>) =>
@@ -322,4 +323,53 @@ it('tablist chuyển bằng mũi tên, Home và End, và huy hiệu có tên cho
   expect(
     within(tablist).getByRole('tab', { name: 'Sổ tay 3 dữ kiện' }),
   ).toBeTruthy();
+});
+
+it('tab Tài liệu chỉ giữ tài liệu đọc thuần, ẩn Ghi chú sự cố và kết quả tương tác', () => {
+  const onPick = vi.fn();
+  const onOpen = vi.fn();
+  const openLog = action({
+    key: 'open_log',
+    label: 'Mở log API',
+    kind: 'open',
+    target: 'log',
+    points: 1,
+  });
+  render(
+    <DocsPanel
+      {...panel}
+      onPick={onPick}
+      onOpen={onOpen}
+      scene={scene({
+        documents: [
+          {
+            id: 'log',
+            title: 'Log API',
+            kind: 'document',
+            view: { type: 'table' },
+          },
+          {
+            id: 'ghi_chu_su_co',
+            title: 'Ghi chú sự cố',
+            kind: 'form',
+            view: { type: 'note' },
+          },
+          {
+            id: 'run',
+            title: 'Kết quả chạy thử',
+            kind: 'result',
+            view: { type: 'terminal' },
+          },
+        ] as unknown as SceneView['documents'],
+        actions: [openLog],
+      })}
+    />,
+  );
+  expect(screen.queryByRole('button', { name: /Ghi chú sự cố/ })).toBeNull();
+  expect(screen.queryByRole('button', { name: /Kết quả chạy thử/ })).toBeNull();
+  const card = screen.getByRole('button', { name: /Log API/ });
+  expect(within(card).getByText('1 lượt')).toBeTruthy();
+  fireEvent.click(card);
+  expect(onPick).toHaveBeenCalledWith(openLog);
+  expect(onOpen).not.toHaveBeenCalled();
 });

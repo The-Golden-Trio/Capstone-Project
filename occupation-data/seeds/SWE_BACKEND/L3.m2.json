@@ -372,7 +372,7 @@
   "artefacts": [
     {
       "id": "wiki",
-      "title": "Wiki kỹ thuật Giao Nhanh",
+      "title": "Tài liệu kỹ thuật Giao Nhanh",
       "kind": "document",
       "view": {
         "type": "wiki",
@@ -580,15 +580,17 @@
         "path": "src/orders/order-history.js",
         "language": "js",
         "code": [
-          "// Lấy lịch sử đơn của một khách (PR #318, anh An review)",
+          "// Đoạn chương trình chạy khi khách bấm mở \"Lịch sử đơn\" (PR #318, anh An review)",
+          "// Đầu vào nhận từ app: mã khách (customerId) và số trang cần xem (page)",
           "async function getOrderHistory(customerId, page) {",
-          "  // Bước 1: lấy danh sách đơn của khách, mới nhất trước",
+          "  // Bước 1: vào CSDL hỏi 1 lần để lấy danh sách TẤT CẢ đơn của khách này, mới nhất xếp trước",
           "  const orders = await db.query(",
           "    'SELECT id, created_at FROM orders WHERE customer_id = ? ORDER BY created_at DESC',",
           "    [customerId]",
           "  );",
           "",
-          "  // Bước 2: với mỗi đơn, lấy các món trong đơn đó",
+          "  // Bước 2: vòng lặp đi qua TỪNG đơn vừa lấy (ví dụ khách có 900 đơn = lặp 900 lần)",
+          "  // Mỗi vòng lại vào CSDL hỏi riêng 1 lần nữa để lấy danh sách món của đúng đơn đó",
           "  for (const order of orders) {",
           "    order.items = await db.query(",
           "      'SELECT * FROM order_items WHERE order_id = ?',",
@@ -596,27 +598,42 @@
           "    );",
           "  }",
           "",
-          "  // TODO: dùng `page` để phân trang (app 3.x đã gửi page)",
+          "  // Bước 3: trả kết quả về cho app — biến `page` (số trang app 3.x gửi lên) chưa được dùng,",
+          "  // nên hiện đang trả nguyên toàn bộ danh sách đơn trong một lần",
           "  return orders;",
           "}"
         ],
         "hovers": [
           {
-            "token": "db.query",
-            "text": "một lần hỏi CSDL"
+            "token": "await db.query(...)",
+            "text": "Gửi 1 câu hỏi vào cơ sở dữ liệu (CSDL) và chờ lấy dữ liệu về."
+          },
+          {
+            "token": "for (const order of orders)",
+            "text": "Vòng lặp: danh sách có bao nhiêu đơn thì lặp lại lệnh bên trong bấy nhiêu lần."
+          },
+          {
+            "token": "SELECT ... FROM ...",
+            "text": "Lệnh tìm dòng dữ liệu khớp điều kiện trong bảng đơn (orders) hoặc bảng món (order_items)."
+          },
+          {
+            "token": "page",
+            "text": "Số trang app gửi lên để xin từng phần, nhưng đoạn code dưới đang bỏ trống chưa dùng."
           }
         ]
       },
       "body": [
-        "// Lấy lịch sử đơn của một khách (PR #318, anh An review)",
+        "// Đoạn chương trình chạy khi khách bấm mở \"Lịch sử đơn\" (PR #318, anh An review)",
+        "// Đầu vào nhận từ app: mã khách (customerId) và số trang cần xem (page)",
         "async function getOrderHistory(customerId, page) {",
-        "  // Bước 1: lấy danh sách đơn của khách, mới nhất trước",
+        "  // Bước 1: vào CSDL hỏi 1 lần để lấy danh sách TẤT CẢ đơn của khách này, mới nhất xếp trước",
         "  const orders = await db.query(",
         "    'SELECT id, created_at FROM orders WHERE customer_id = ? ORDER BY created_at DESC',",
         "    [customerId]",
         "  );",
         "",
-        "  // Bước 2: với mỗi đơn, lấy các món trong đơn đó",
+        "  // Bước 2: vòng lặp đi qua TỪNG đơn vừa lấy (ví dụ khách có 900 đơn = lặp 900 lần)",
+        "  // Mỗi vòng lại vào CSDL hỏi riêng 1 lần nữa để lấy danh sách món của đúng đơn đó",
         "  for (const order of orders) {",
         "    order.items = await db.query(",
         "      'SELECT * FROM order_items WHERE order_id = ?',",
@@ -624,7 +641,8 @@
         "    );",
         "  }",
         "",
-        "  // TODO: dùng `page` để phân trang (app 3.x đã gửi page)",
+        "  // Bước 3: trả kết quả về cho app — biến `page` (số trang app 3.x gửi lên) chưa được dùng,",
+        "  // nên hiện đang trả nguyên toàn bộ danh sách đơn trong một lần",
         "  return orders;",
         "}"
       ],
@@ -638,15 +656,17 @@
         "type": "patch",
         "path": "src/orders/order-history.js",
         "base": [
-          "// Lấy lịch sử đơn của một khách (PR #318, anh An review)",
+          "// Đoạn chương trình chạy khi khách bấm mở \"Lịch sử đơn\" (PR #318, anh An review)",
+          "// Đầu vào nhận từ app: mã khách (customerId) và số trang cần xem (page)",
           "async function getOrderHistory(customerId, page) {",
-          "  // Bước 1: lấy danh sách đơn của khách, mới nhất trước",
+          "  // Bước 1: vào CSDL hỏi 1 lần để lấy danh sách TẤT CẢ đơn của khách này, mới nhất xếp trước",
           "  const orders = await db.query(",
           "    'SELECT id, created_at FROM orders WHERE customer_id = ? ORDER BY created_at DESC',",
           "    [customerId]",
           "  );",
           "",
-          "  // Bước 2: với mỗi đơn, lấy các món trong đơn đó",
+          "  // Bước 2: vòng lặp đi qua TỪNG đơn vừa lấy (ví dụ khách có 900 đơn = lặp 900 lần)",
+          "  // Mỗi vòng lại vào CSDL hỏi riêng 1 lần nữa để lấy danh sách món của đúng đơn đó",
           "  for (const order of orders) {",
           "    order.items = await db.query(",
           "      'SELECT * FROM order_items WHERE order_id = ?',",
@@ -654,7 +674,8 @@
           "    );",
           "  }",
           "",
-          "  // TODO: dùng `page` để phân trang (app 3.x đã gửi page)",
+          "  // Bước 3: trả kết quả về cho app — biến `page` (số trang app 3.x gửi lên) chưa được dùng,",
+          "  // nên hiện đang trả nguyên toàn bộ danh sách đơn trong một lần",
           "  return orders;",
           "}"
         ]
@@ -1238,8 +1259,7 @@
       "points": 1,
       "kind": "open",
       "target": "log_api",
-      "sets": ["da_mo_log"],
-      "free_on_repeat": true
+      "sets": ["da_mo_log"]
     },
     {
       "key": "open_bang",
@@ -1247,16 +1267,14 @@
       "points": 1,
       "kind": "open",
       "target": "bang_so_lieu",
-      "sets": ["da_mo_bang"],
-      "free_on_repeat": true
+      "sets": ["da_mo_bang"]
     },
     {
       "key": "open_dashboard",
       "label": "Mở bảng theo dõi CSDL",
       "points": 1,
       "kind": "open",
-      "target": "bang_theo_doi_csdl",
-      "free_on_repeat": true
+      "target": "bang_theo_doi_csdl"
     },
     {
       "key": "open_code",
@@ -1264,17 +1282,15 @@
       "points": 1,
       "kind": "open",
       "target": "code_api",
-      "sets": ["da_mo_code"],
-      "free_on_repeat": true
+      "sets": ["da_mo_code"]
     },
     {
       "key": "open_wiki",
-      "label": "Mở Wiki kỹ thuật",
+      "label": "Mở tài liệu kỹ thuật",
       "points": 1,
       "kind": "open",
       "target": "wiki",
-      "sets": ["da_mo_wiki"],
-      "free_on_repeat": true
+      "sets": ["da_mo_wiki"]
     },
     {
       "key": "write_patch",

@@ -1,8 +1,17 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
+import { createPortal } from 'react-dom';
 
 export function TermTooltip({ token, text }: { token: string; text: string }) {
   const id = useId();
   const button = useRef<HTMLButtonElement>(null);
+  const tooltip = useRef<HTMLSpanElement>(null);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [pinned, setPinned] = useState(false);
@@ -20,6 +29,13 @@ export function TermTooltip({ token, text }: { token: string; text: string }) {
       above,
     });
   }, []);
+
+  useLayoutEffect(() => {
+    const element = tooltip.current;
+    if (!element || typeof element.showPopover !== 'function') return;
+    if (visible) element.showPopover();
+    else if (element.matches(':popover-open')) element.hidePopover();
+  }, [visible]);
 
   useEffect(() => {
     if (!visible) return;
@@ -68,18 +84,24 @@ export function TermTooltip({ token, text }: { token: string; text: string }) {
       >
         {token}
       </button>
-      <span
-        id={id}
-        role="tooltip"
-        hidden={!visible}
-        style={{
-          left: anchor.x,
-          top: anchor.y,
-          translate: anchor.above ? '0 -100%' : undefined,
-        }}
-      >
-        {text}
-      </span>
+      {createPortal(
+        <span
+          id={id}
+          ref={tooltip}
+          popover="manual"
+          className="term-tooltip-content"
+          role="tooltip"
+          hidden={!visible}
+          style={{
+            left: anchor.x,
+            top: anchor.y,
+            translate: anchor.above ? '0 -100%' : undefined,
+          }}
+        >
+          {text}
+        </span>,
+        document.body,
+      )}
     </span>
   );
 }

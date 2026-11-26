@@ -273,3 +273,145 @@ it('xem bản đã lưu bằng nhãn của tick, lựa chọn và lý do', () =>
   expect(screen.getByText('Loại')).toBeTruthy();
   expect(screen.getByText('Vì sao: CPU 24%')).toBeTruthy();
 });
+
+it('hiển thị Wiki không có thanh tiêu đề trùng và breadcrumb ngắn gọn', () => {
+  const { container } = render(
+    <DocumentViewer
+      document={{
+        id: 'wiki-1',
+        title: 'Giao Nhanh',
+        kind: 'doc',
+        view: {
+          type: 'wiki',
+          space: 'Giao Nhanh',
+          sections: [
+            {
+              id: 's3',
+              title: 'Các lỗi hay gặp',
+              body: [
+                '| Kiểu | Mô tả |',
+                '| --- | --- |',
+                '| Hỏi kho | Lặp N+1 |',
+              ],
+            },
+          ],
+        },
+      }}
+    />,
+  );
+
+  expect(container.querySelector('.wiki-header')).toBeNull();
+  expect(container.querySelector('.wiki-breadcrumb')?.textContent).toBe(
+    'Mục S3',
+  );
+  expect(screen.getByRole('heading', { name: 'Các lỗi hay gặp' })).toBeTruthy();
+});
+
+it('trích số liệu KPI từ mô tả dài và đặt nhãn trạng thái trên cùng hàng tiêu đề Dashboard', () => {
+  const { container } = render(
+    <DocumentViewer
+      document={{
+        id: 'dash-1',
+        title: 'Giám sát CSDL',
+        kind: 'doc',
+        view: {
+          type: 'dashboard',
+          caption: 'Cập nhật 09:00',
+          metrics: [
+            { label: 'CPU', value: '18–26%', tone: 'ok' },
+            {
+              label: 'Truy vấn / giây',
+              value: 'Thường 120–160; từ 08:00 có những đợt vọt lên khoảng 350',
+              tone: 'warn',
+              note: 'Tăng theo đợt',
+            },
+          ],
+        },
+      }}
+    />,
+  );
+
+  const cards = container.querySelectorAll('.dashboard-metric');
+  expect(cards).toHaveLength(2);
+  expect(
+    cards[0].querySelector('.metric-header .metric-tone')?.textContent,
+  ).toBe('Bình thường');
+  expect(
+    cards[1].querySelector('.metric-header .metric-tone')?.textContent,
+  ).toBe('Cần theo dõi');
+  expect(cards[1].querySelector('.metric-value')?.textContent).toBe('120–160');
+  expect(cards[1].querySelector('.metric-detail')?.textContent).toContain(
+    'vọt lên khoảng 350',
+  );
+});
+
+it('gắn thanh đếm dòng/chuyển dạng gốc vào thẻ bảng và tự căn cột mã/số', () => {
+  const { container } = render(
+    <DocumentViewer
+      document={{
+        id: 'log-1',
+        title: 'Log API',
+        kind: 'doc',
+        view: {
+          type: 'table',
+          columns: ['Mã đơn', 'Giờ', 'Trạng thái', 'Số truy vấn', 'Thời gian'],
+          rows: [
+            ['MP-0042', '09:12:04', '504', '901', '4,4 giây'],
+            ['C-0510', '09:13:01', '200', '240', '0,2 giây'],
+          ],
+          raw: ['09:12:04 MP-0042 504 901 4.4s'],
+        },
+      }}
+    />,
+  );
+
+  expect(container.querySelector('.tool-toolbar')).toBeNull();
+  expect(container.querySelector('.tool-table-card-header')).toBeTruthy();
+  const headers = Array.from(container.querySelectorAll('thead th'));
+  expect(headers.map((th) => th.getAttribute('data-kind'))).toEqual([
+    'code',
+    'code',
+    'code',
+    'num',
+    'num',
+  ]);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Xem dạng gốc' }));
+  expect(
+    container.querySelector('.tool-table-card')?.getAttribute('data-raw'),
+  ).toBe('true');
+  expect(screen.getByLabelText('Log dạng gốc').textContent).toContain(
+    'MP-0042',
+  );
+});
+
+it('hiển thị toàn bộ code và comment chỉ đọc, không gắn hộp chú thích hay nút tooltip ẩn', () => {
+  render(
+    <DocumentViewer
+      document={{
+        id: 'code-1',
+        title: 'Code API lịch sử đơn',
+        kind: 'document',
+        view: {
+          type: 'code',
+          path: 'src/orders/order-history.js',
+          language: 'js',
+          code: [
+            '// Bước 1: vào CSDL hỏi 1 lần',
+            'const orders = await db.query(sql);',
+          ],
+          hovers: [
+            {
+              token: 'await db.query(...)',
+              text: 'Gửi 1 câu hỏi vào cơ sở dữ liệu.',
+            },
+          ],
+        },
+      }}
+    />,
+  );
+
+  expect(screen.queryByLabelText('Chú thích đọc hiểu nhanh')).toBeNull();
+  expect(screen.getByText(/Bước 1: vào CSDL hỏi 1 lần/)).toBeTruthy();
+  expect(screen.queryByRole('button')).toBeNull();
+});

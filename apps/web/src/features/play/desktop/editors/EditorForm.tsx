@@ -41,7 +41,10 @@ export type EditorLayoutProps<View> = {
 };
 
 export const controlClass =
-  'w-full min-w-0 rounded-md border border-slate-400/60 bg-transparent px-3 py-2 text-sm placeholder:text-current/60 max-lg:text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500';
+  'w-full min-w-0 rounded-md border border-slate-400/60 bg-transparent px-3 py-2 text-sm placeholder:text-current/60 max-lg:text-base focus:outline-none focus-visible:outline-none';
+
+const darkControlClass =
+  'w-full min-w-0 rounded-md border border-slate-600 bg-[#0f172a] px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 max-lg:text-base focus:border-sky-400 focus:outline-none focus-visible:outline-none';
 
 const optionTick = (selectId: string, optionId: string) =>
   `${selectId}=${optionId}`;
@@ -63,9 +66,11 @@ export function EditorForm<View>({
   onSubmit,
   onCancel,
   onDraftChange,
+  tone = 'desktop',
   Layout,
 }: ArtefactEditorProps & {
   view: View;
+  tone?: 'desktop' | 'dark';
   Layout: (props: EditorLayoutProps<View>) => ReactNode;
 }) {
   const [{ fields, ticks }, setDraft] = useState<ArtefactDraft>(
@@ -151,13 +156,29 @@ export function EditorForm<View>({
         draft={draft}
         selects={
           selects.length > 0 && (
-            <EditorSelects selects={selects} draft={draft} busy={busy} />
+            <EditorSelects
+              selects={selects}
+              draft={draft}
+              busy={busy}
+              dark={tone === 'dark'}
+            />
           )
         }
       />
-      <div className="desktop-editor-footer">
+      <div
+        className={
+          tone === 'dark'
+            ? 'desktop-editor-footer border-slate-700 bg-[#131c31] text-slate-100'
+            : 'desktop-editor-footer'
+        }
+        data-tone={tone}
+      >
         {invalid && (
-          <p id={errorId} role="alert" className="text-sm">
+          <p
+            id={errorId}
+            role="alert"
+            className={tone === 'dark' ? 'text-sm text-rose-300' : 'text-sm'}
+          >
             Viết ít nhất một phần rồi gửi nhé.
           </p>
         )}
@@ -166,7 +187,11 @@ export function EditorForm<View>({
             type="button"
             onClick={onCancel}
             disabled={busy}
-            className="rounded-md px-3 py-2 text-sm font-medium hover:bg-slate-400/15 max-lg:min-h-11 disabled:opacity-60"
+            className={
+              tone === 'dark'
+                ? 'rounded-md border border-slate-600 px-3 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:bg-slate-800 hover:text-white max-lg:min-h-11 disabled:opacity-60'
+                : 'rounded-md px-3 py-2 text-sm font-medium hover:bg-slate-400/15 max-lg:min-h-11 disabled:opacity-60'
+            }
           >
             Để sau
           </button>
@@ -174,7 +199,11 @@ export function EditorForm<View>({
         <button
           type="submit"
           disabled={busy}
-          className="rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 max-lg:min-h-11 disabled:opacity-60"
+          className={
+            tone === 'dark'
+              ? 'rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500 max-lg:min-h-11 disabled:opacity-60'
+              : 'rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 max-lg:min-h-11 disabled:opacity-60'
+          }
         >
           {submitLabel}
         </button>
@@ -189,14 +218,20 @@ export function EditorField({
   busy,
   rows = 3,
   hideLabel = false,
+  id,
+  dark = false,
 }: {
   field: shift.ArtefactField;
   draft: Draft;
   busy: boolean;
   rows?: number;
   hideLabel?: boolean;
+  id?: string;
+  dark?: boolean;
 }) {
+  const inputClass = dark ? darkControlClass : controlClass;
   const props = {
+    id,
     name: field.id,
     value: draft.fields[field.id] ?? '',
     readOnly: busy,
@@ -211,18 +246,20 @@ export function EditorField({
   return (
     <label className="block min-w-0">
       <span
-        className={hideLabel ? 'sr-only' : 'mb-1.5 block text-sm font-semibold'}
+        className={
+          hideLabel
+            ? 'sr-only'
+            : dark
+              ? 'mb-1.5 block text-sm font-semibold text-slate-200'
+              : 'mb-1.5 block text-sm font-semibold'
+        }
       >
         {field.label}
       </span>
       {field.multiline === false ? (
-        <input type="text" className={controlClass} {...props} />
+        <input type="text" className={inputClass} {...props} />
       ) : (
-        <textarea
-          rows={rows}
-          className={`${controlClass} resize-y`}
-          {...props}
-        />
+        <textarea rows={rows} className={`${inputClass} resize-y`} {...props} />
       )}
     </label>
   );
@@ -233,23 +270,37 @@ export function EditorTicks({
   draft,
   busy,
   legend = 'Đánh dấu',
+  dark = false,
 }: {
   ticks: shift.ArtefactForm['ticks'];
   draft: Draft;
   busy: boolean;
   legend?: string;
+  dark?: boolean;
 }) {
   if (ticks.length === 0) return null;
 
   return (
     <fieldset className="space-y-2">
-      <legend className="mb-2 text-sm font-semibold">{legend}</legend>
+      <legend
+        className={
+          dark
+            ? 'mb-2 text-sm font-semibold text-slate-200'
+            : 'mb-2 text-sm font-semibold'
+        }
+      >
+        {legend}
+      </legend>
       {ticks.map(({ id, label }) => (
         <label key={id} className="flex items-start gap-2 text-sm">
           <input
             type="checkbox"
             data-tick-id={id}
-            className="mt-0.5 size-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+            className={
+              dark
+                ? 'mt-0.5 size-4 shrink-0 accent-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400'
+                : 'mt-0.5 size-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500'
+            }
             checked={draft.ticks.includes(id)}
             disabled={busy}
             onChange={(event) => draft.setTick(id, event.target.checked)}
@@ -265,12 +316,15 @@ function EditorSelects({
   selects,
   draft,
   busy,
+  dark = false,
 }: {
   selects: shift.ArtefactSelect[];
   draft: Draft;
   busy: boolean;
+  dark?: boolean;
 }) {
   const hasReason = selects.some(({ reason }) => reason);
+  const inputClass = dark ? darkControlClass : controlClass;
   return (
     <div className="overflow-x-auto">
       <table className="w-full border-collapse text-left text-sm @max-lg:block">
@@ -294,7 +348,11 @@ function EditorSelects({
           {selects.map((select) => (
             <tr
               key={select.id}
-              className="border-b border-slate-200 align-top @max-lg:block @max-lg:space-y-2 @max-lg:py-3"
+              className={
+                dark
+                  ? 'border-b border-slate-700 align-top @max-lg:block @max-lg:space-y-2 @max-lg:py-3'
+                  : 'border-b border-slate-200 align-top @max-lg:block @max-lg:space-y-2 @max-lg:py-3'
+              }
             >
               <th
                 scope="row"
@@ -306,7 +364,7 @@ function EditorSelects({
                 <select
                   aria-label={`Đánh giá: ${select.label}`}
                   data-select-id={select.id}
-                  className={controlClass}
+                  className={inputClass}
                   disabled={busy}
                   value={selectedOption(select, draft.ticks)}
                   onChange={(event) =>
@@ -334,6 +392,7 @@ function EditorSelects({
                       busy={busy}
                       rows={2}
                       hideLabel
+                      dark={dark}
                     />
                   )}
                 </td>

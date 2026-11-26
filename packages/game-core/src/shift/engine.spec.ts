@@ -545,7 +545,7 @@ describe('engine ca làm', () => {
     d.send({ type: 'HINT' });
     expect(d.state.hints[0]).toMatchObject({
       tier: 1,
-      text: 'Bạn chưa xem Wiki kỹ thuật Giao Nhanh.',
+      text: 'Bạn chưa xem Tài liệu kỹ thuật Giao Nhanh.',
     });
     expect(d.state.points).toBe(0);
     expect(d.state.await.kind).toBe('phase');
@@ -617,11 +617,11 @@ describe('sceneView', () => {
     expect(JSON.stringify(view)).not.toContain('resolve_when');
   });
 
-  it('hành động bị khoá có lý do; xem lại tài liệu không tốn điểm', () => {
+  it('hành động bị khoá có lý do; mở lại tài liệu cũng tốn điểm như lần đầu', () => {
     const d = new Driver().open().action('open_log');
     const view = sceneView(d.state, ctx);
     const byKey = Object.fromEntries(view.actions.map((a) => [a.key, a]));
-    expect(byKey.open_log).toMatchObject({ enabled: true, points: 0 });
+    expect(byKey.open_log).toMatchObject({ enabled: true, points: 1 });
     expect(byKey.chot_nguyen_nhan).toMatchObject({
       enabled: false,
       reason: 'Chưa tới lúc',

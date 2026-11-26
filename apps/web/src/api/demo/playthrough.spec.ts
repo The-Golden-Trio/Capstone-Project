@@ -160,7 +160,7 @@ describe('lượt chơi mẫu bản 5.2 (Lan) chạy qua PlayService', () => {
       ]),
     ).toEqual([
       ['9:40', 'n0', 0, 28],
-      ['9:40–9:45', 'Mở Wiki kỹ thuật', 1, 27],
+      ['9:40–9:45', 'Mở tài liệu kỹ thuật', 1, 27],
       ['9:45–9:50', 'Mở log API', 1, 26],
       ['9:50–9:55', 'Mở bảng theo dõi CSDL', 1, 25],
       ['9:55–10:00', 'Mở code API', 1, 24],

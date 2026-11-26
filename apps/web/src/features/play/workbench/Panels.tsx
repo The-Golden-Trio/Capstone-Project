@@ -7,6 +7,7 @@ import {
   Send,
   Target,
   Users,
+  Zap,
 } from 'lucide-react';
 import { cn } from '@datn/ui';
 import type { SceneView } from '../../../api/types';
@@ -227,7 +228,7 @@ export function PeoplePanel({ scene, blocked, busy, onPick }: PanelProps) {
 
 const DOC_TYPE_LABEL: Record<string, string> = {
   code: 'Code',
-  wiki: 'Wiki',
+  wiki: 'Tài liệu',
   table: 'Bảng số liệu',
   dashboard: 'Bảng theo dõi',
   terminal: 'Terminal',
@@ -249,12 +250,16 @@ export function DocsPanel({
   onOpen,
 }: PanelProps & { onOpen: (id: string) => void }) {
   const opened = new Set(scene.documents.map((d) => d.id));
+  // Tab Tài liệu chỉ chứa tài liệu đọc thuần (kind === 'document'); biểu mẫu và kết quả tương tác nằm bên Việc / Chat.
+  const docs = scene.documents.filter((d) => d.kind === 'document');
+  const openActionOf = (id: string) =>
+    scene.actions.find((a) => a.kind === 'open' && a.target === id);
   const unopened = scene.ended
     ? []
     : actionsIn(scene, 'docs').filter(
         (a) => !a.target || !opened.has(a.target),
       );
-  if (!scene.documents.length && !unopened.length)
+  if (!docs.length && !unopened.length)
     return (
       <div className="p-4">
         <Empty>
@@ -265,68 +270,80 @@ export function DocsPanel({
       </div>
     );
   return (
-    <div className="flex flex-col gap-5 p-4">
-      <Section title="Đã mở" hint="xem lại không tốn lượt">
-        {scene.documents.length > 0 ? (
-          <ul aria-label="Tài liệu đã mở" className="grid gap-2">
-            {scene.documents.map((doc) => {
-              const Icon = iconOf(doc.view?.type);
-              const type = DOC_TYPE_LABEL[doc.view?.type ?? ''];
-              const typeId = `doc-type-${doc.id}`;
-              return (
-                <li key={doc.id}>
-                  <button
-                    type="button"
-                    data-document-id={doc.id}
-                    aria-describedby={type ? typeId : undefined}
-                    onClick={() => onOpen(doc.id)}
-                    className="flex min-h-14 w-full items-center gap-3 rounded-2xl border-[2.5px] border-toon-ink bg-toon-paper px-2.5 py-2 text-left font-toon-body text-[15px] font-bold leading-snug text-toon-ink shadow-toon-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-toon focus-visible:outline-none focus-visible:shadow-toon-focus"
+    <div className="flex flex-col gap-2 p-4">
+      {!scene.ended && <Blocked reason={blocked} />}
+      {docs.length > 0 && (
+        <ul aria-label="Tài liệu" className="grid gap-2">
+          {docs.map((doc) => {
+            const Icon = iconOf(doc.view?.type);
+            const type = DOC_TYPE_LABEL[doc.view?.type ?? ''];
+            const typeId = `doc-type-${doc.id}`;
+            const paid = scene.ended ? undefined : openActionOf(doc.id);
+            const off =
+              paid !== undefined && (busy || !!blocked || !paid.enabled);
+            return (
+              <li key={doc.id}>
+                <button
+                  type="button"
+                  data-document-id={doc.id}
+                  aria-describedby={type ? typeId : undefined}
+                  disabled={off}
+                  onClick={() => (paid ? onPick(paid) : onOpen(doc.id))}
+                  className="flex min-h-14 w-full items-center gap-3 rounded-2xl border-[2.5px] border-toon-ink bg-toon-paper px-2.5 py-2 text-left font-toon-body text-[15px] font-bold leading-snug text-toon-ink shadow-toon-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-toon focus-visible:outline-none focus-visible:shadow-toon-focus disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none disabled:hover:translate-y-0"
+                >
+                  <span
+                    aria-hidden
+                    className="grid size-9 shrink-0 place-items-center rounded-xl border-[2.5px] border-toon-ink"
+                    style={{ backgroundColor: DOCS_COLOR }}
                   >
+                    <Icon size={17} strokeWidth={2.6} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block">{doc.title}</span>
+                    {type && (
+                      <span
+                        id={typeId}
+                        aria-hidden
+                        className="block text-xs font-semibold text-toon-ink-soft"
+                      >
+                        {type}
+                      </span>
+                    )}
+                  </span>
+                  {paid && paid.points > 0 && (
                     <span
-                      aria-hidden
-                      className="grid size-9 shrink-0 place-items-center rounded-xl border-[2.5px] border-toon-ink"
-                      style={{ backgroundColor: DOCS_COLOR }}
+                      className="tabular inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-toon-ink-soft"
+                      title={`Mất khoảng ${paid.points * scene.clock.minutesPerPoint} phút trong ca`}
                     >
-                      <Icon size={17} strokeWidth={2.6} />
+                      <Zap
+                        size={12}
+                        strokeWidth={2.6}
+                        aria-hidden
+                        className="fill-toon-mustard text-toon-ink"
+                      />
+                      {paid.points} lượt
                     </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block">{doc.title}</span>
-                      {type && (
-                        <span
-                          id={typeId}
-                          aria-hidden
-                          className="block text-xs font-semibold text-toon-ink-soft"
-                        >
-                          {type}
-                        </span>
-                      )}
-                    </span>
-                    <ChevronRight
-                      size={16}
-                      strokeWidth={2.6}
-                      aria-hidden
-                      className="shrink-0"
-                    />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <Empty>Bạn chưa mở tài liệu nào. Tài liệu đã mở sẽ nằm ở đây.</Empty>
-        )}
-      </Section>
+                  )}
+                  <ChevronRight
+                    size={16}
+                    strokeWidth={2.6}
+                    aria-hidden
+                    className="shrink-0"
+                  />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
       {unopened.length > 0 && (
-        <Section title="Chưa mở" hint="mở tốn lượt">
-          <Blocked reason={blocked} />
-          <ActionList
-            label="Tài liệu chưa mở"
-            actions={unopened}
-            minutesPerPoint={scene.clock.minutesPerPoint}
-            disabled={busy || !!blocked}
-            onPick={onPick}
-          />
-        </Section>
+        <ActionList
+          label="Mở tài liệu"
+          actions={unopened}
+          minutesPerPoint={scene.clock.minutesPerPoint}
+          disabled={busy || !!blocked}
+          onPick={onPick}
+        />
       )}
     </div>
   );

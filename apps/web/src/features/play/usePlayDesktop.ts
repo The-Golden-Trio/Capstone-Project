@@ -87,10 +87,9 @@ export function usePlayDesktop(
   };
 
   const show = useCallback((entry: Window) => {
-    setWindows((current) => {
-      if (current[current.length - 1]?.id === entry.id) return current;
-      return [...current.filter((item) => item.id !== entry.id), entry];
-    });
+    setWindows((current) =>
+      current.length === 1 && current[0]?.id === entry.id ? current : [entry],
+    );
   }, []);
 
   const close = (id: string) =>
@@ -191,7 +190,7 @@ export function usePlayDesktop(
         actionKey: action.key,
         before: scene,
       };
-      setPending((current) => [...current, request]);
+      setPending([request]);
     }
   };
 

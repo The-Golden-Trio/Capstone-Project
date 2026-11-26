@@ -7,19 +7,18 @@ import {
   type ReactNode,
 } from 'react';
 import {
-  ArrowLeft,
   BookOpen,
   FileCode2,
   FileSpreadsheet,
   FileText,
   LayoutDashboard,
   Mail,
-  Maximize2,
   MessageSquare,
-  Minimize2,
   Pencil,
+  Power,
   SquareTerminal,
   Table2,
+  X,
 } from 'lucide-react';
 import './desktop.css';
 
@@ -52,8 +51,6 @@ export const iconOf = (type?: string) =>
  */
 export function DocumentPane({
   entry,
-  expanded,
-  onToggleExpand,
   onClose,
   backLabel,
   mobileBackLabel = backLabel,
@@ -61,8 +58,8 @@ export function DocumentPane({
   children,
 }: {
   entry: DesktopEntry;
-  expanded: boolean;
-  onToggleExpand: () => void;
+  expanded?: boolean;
+  onToggleExpand?: () => void;
   onClose: () => void;
   /** Nơi nút đóng đưa người chơi về, ví dụ "Tài liệu". */
   backLabel: string;
@@ -75,6 +72,10 @@ export function DocumentPane({
   const titleId = useId();
   const frame = useRef<HTMLElement>(null);
   const Icon = iconOf(entry.type);
+  const dark =
+    entry.type === 'code' ||
+    entry.type === 'patch' ||
+    entry.type === 'terminal';
 
   const opener = useRef<Element | null>(document.activeElement);
   const closeRef = useRef(onClose);
@@ -131,45 +132,61 @@ export function DocumentPane({
       ref={frame}
       tabIndex={-1}
       data-active-window
+      data-variant="desktop"
+      data-dark={dark ? 'true' : undefined}
       aria-labelledby={titleId}
       className="desktop-window"
       onKeyDown={onKeyDown}
     >
-      <div className="desktop-titlebar">
-        <button type="button" className="desktop-close" onClick={onClose}>
-          <ArrowLeft size={15} aria-hidden />
-          <span className="sr-only">Đóng, về </span>
-          <span className="max-sm:sr-only lg:hidden">{mobileBackLabel}</span>
-          <span className="max-lg:hidden">{backLabel}</span>
-        </button>
-        <h2 id={titleId}>
-          <Icon size={15} aria-hidden />
-          <span>{entry.title}</span>
-        </h2>
-        <button
-          type="button"
-          className="desktop-maximize"
-          aria-pressed={expanded}
-          aria-label={expanded ? 'Thu gọn tài liệu' : 'Mở rộng tài liệu'}
-          onClick={onToggleExpand}
-        >
-          {expanded ? (
-            <Minimize2 size={14} aria-hidden />
-          ) : (
-            <Maximize2 size={14} aria-hidden />
-          )}
-        </button>
+      <div className="desktop-monitor-top" aria-hidden>
+        <span className="desktop-webcam" />
       </div>
-      {toolbar && (
-        <div
-          role="group"
-          aria-label="Việc gắn với tài liệu"
-          className="desktop-actions"
-        >
-          {toolbar}
+      <div className="desktop-screen">
+        <div className="desktop-titlebar">
+          <h2 id={titleId}>
+            <span
+              className="desktop-type-badge"
+              data-doc-type={entry.type ?? 'default'}
+              aria-hidden
+            >
+              <Icon size={15} strokeWidth={2.4} />
+            </span>
+            <span>{entry.title}</span>
+          </h2>
+          <button type="button" className="desktop-close" onClick={onClose}>
+            <span className="max-sm:sr-only lg:hidden">
+              {mobileBackLabel !== 'Đóng' && (
+                <span className="sr-only">Đóng, về </span>
+              )}
+              {mobileBackLabel}
+            </span>
+            <span className="max-lg:hidden">
+              {backLabel !== 'Đóng' && (
+                <span className="sr-only">Đóng, về </span>
+              )}
+              {backLabel}
+            </span>
+            <X size={15} strokeWidth={2.6} aria-hidden />
+          </button>
         </div>
-      )}
-      <div className="desktop-content">{children}</div>
+        {toolbar && (
+          <div
+            role="group"
+            aria-label="Việc gắn với tài liệu"
+            className="desktop-actions"
+          >
+            {toolbar}
+          </div>
+        )}
+        <div className="desktop-content">{children}</div>
+      </div>
+      <div className="desktop-monitor-chin" aria-hidden>
+        <span className="desktop-chin-brand">JOBQUEST · PC</span>
+        <span className="desktop-chin-controls">
+          <span className="desktop-power-led" />
+          <Power size={11} strokeWidth={2.6} />
+        </span>
+      </div>
     </section>
   );
 }

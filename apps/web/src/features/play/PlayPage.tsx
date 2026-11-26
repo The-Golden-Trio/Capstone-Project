@@ -205,7 +205,10 @@ function RunPlayPage({ runId }: { runId: string }) {
   const badges: TabBadges = {
     work: urgentPromises(scene),
   };
-  const showWorkbench = !mobileScene || !!viewing;
+  const channelEditor =
+    viewing?.kind === 'editor' && viewing.type === 'channel';
+  const desktopOverlay = Boolean(viewing && !channelEditor);
+  const showWorkbench = channelEditor || (!mobileScene && !desktopOverlay);
   const openTab = (next: WorkbenchTab) => {
     setTab(next);
     setMobileScene(false);
@@ -214,12 +217,13 @@ function RunPlayPage({ runId }: { runId: string }) {
     viewing?.kind === 'document'
       ? scene.documents.find((item) => item.id === viewing.id)
       : undefined;
-  // Việc nhắm thẳng vào tài liệu đang xem (chạy lại, sửa lại) gắn trên tài liệu đó.
-  const attached = viewingDocument
-    ? scene.actions.filter(
-        (a) => a.target === viewingDocument.id && a.kind !== 'open',
-      )
-    : [];
+  // Tài liệu thuần đọc (kind === 'document') chỉ để đọc; chỉ gắn việc lên cửa sổ kết quả/biểu mẫu nếu có.
+  const attached =
+    viewingDocument && viewingDocument.kind !== 'document'
+      ? scene.actions.filter(
+          (a) => a.target === viewingDocument.id && a.kind !== 'open',
+        )
+      : [];
 
   const viewer = viewing ? (
     <DocumentPane
@@ -227,8 +231,10 @@ function RunPlayPage({ runId }: { runId: string }) {
       expanded={expanded}
       onToggleExpand={() => setExpanded((value) => !value)}
       onClose={() => desktop.close(viewing.id)}
-      backLabel={tabLabel(tab)}
-      mobileBackLabel={mobileScene ? 'Cảnh' : tabLabel(tab)}
+      backLabel={desktopOverlay ? 'Đóng' : tabLabel(tab)}
+      mobileBackLabel={
+        desktopOverlay ? 'Đóng' : mobileScene ? 'Cảnh' : tabLabel(tab)
+      }
       toolbar={
         attached.length ? (
           <>
@@ -463,21 +469,21 @@ function RunPlayPage({ runId }: { runId: string }) {
               }
             />
             {scene.mode === 'confirm_end' && !s.paused && composer}
+            {desktopOverlay && (
+              <div className="absolute inset-0 z-40 flex flex-col bg-toon-ink/35 p-2 backdrop-blur-[2px] sm:p-3.5">
+                {viewer}
+              </div>
+            )}
           </main>
 
           <Workbench
             tab={tab}
             onTab={setTab}
             badges={badges}
-            viewer={viewer}
+            viewer={channelEditor ? viewer : null}
             className={cn(
-              'overflow-hidden bg-toon-cream max-lg:flex-1 lg:shrink-0 lg:rounded-[20px] lg:border-[3px] lg:border-toon-ink lg:shadow-toon',
+              'overflow-hidden bg-toon-cream max-lg:flex-1 lg:w-[360px] lg:shrink-0 lg:rounded-[20px] lg:border-[3px] lg:border-toon-ink lg:shadow-toon xl:w-[400px]',
               !showWorkbench && 'max-lg:hidden',
-              viewing
-                ? expanded
-                  ? 'lg:flex-1'
-                  : 'lg:w-[min(58%,880px)]'
-                : 'lg:w-[360px] xl:w-[400px]',
             )}
           >
             {tab === 'work' ? (
@@ -531,7 +537,6 @@ function RunPlayPage({ runId }: { runId: string }) {
           className="lg:hidden"
         />
       </div>
-
 
       {intro && (
         <IntroOverlay
@@ -783,7 +788,6 @@ function EndCard({ onNext }: { onNext: () => void }) {
     </div>
   );
 }
-
 
 /** Màn chờ hoặc báo lỗi của ca làm: thẻ giấy giữa bối cảnh văn phòng. */
 function ToonScreen({

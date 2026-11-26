@@ -1,5 +1,4 @@
-import { ChevronDown, FileCode2, Folder, Lock } from 'lucide-react';
-import { splitTerms, TermTooltip } from './TermTooltip';
+import { FileCode2, Lock } from 'lucide-react';
 
 type Language = 'js' | 'ts' | 'sql' | 'text';
 
@@ -18,7 +17,6 @@ export function CodeEditor({
   path,
   language,
   code,
-  hovers = [],
 }: {
   path: string;
   language: Language;
@@ -27,32 +25,9 @@ export function CodeEditor({
 }) {
   const parts = path.split('/');
   const file = parts[parts.length - 1] ?? path;
-  const hoversByToken = new Map(
-    hovers.map(({ token, text }) => [token.toLowerCase(), text]),
-  );
-  const tokens = hovers.map(({ token }) => token);
 
   return (
     <div className="tool-ide">
-      <aside className="ide-sidebar" aria-label="Cây thư mục">
-        <span className="ide-sidebar-label">Tệp</span>
-        {parts.slice(0, -1).map((part, index) => (
-          <div
-            key={index}
-            className="ide-tree-item"
-            style={{ paddingInlineStart: 10 + index * 9 }}
-          >
-            <ChevronDown size={12} aria-hidden />
-            <Folder size={14} aria-hidden /> {part}
-          </div>
-        ))}
-        <div
-          className="ide-tree-file"
-          style={{ paddingInlineStart: 12 + (parts.length - 1) * 9 }}
-        >
-          <FileCode2 size={14} aria-hidden /> {file}
-        </div>
-      </aside>
       <div className="ide-main">
         <div className="ide-tabbar">
           <span>
@@ -71,17 +46,7 @@ export function CodeEditor({
                 {row + 1}
               </span>
               <code>
-                {splitTerms(line, tokens).map((part, index) => {
-                  const tip =
-                    index % 2
-                      ? hoversByToken.get(part.toLowerCase())
-                      : undefined;
-                  return tip ? (
-                    <TermTooltip key={index} token={part} text={tip} />
-                  ) : (
-                    <Syntax key={index} text={part} language={language} />
-                  );
-                })}
+                <Syntax text={line} language={language} />
               </code>
             </div>
           ))}

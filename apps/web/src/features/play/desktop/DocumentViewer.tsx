@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import {
   Activity,
+  ArrowLeft,
+  ArrowRight,
   BookOpen,
-  ChevronRight,
   Code2,
   FileSpreadsheet,
   List,
@@ -67,18 +68,20 @@ export function DocumentViewer({ document: doc }: { document: Document }) {
 
   return (
     <div className="tool-paper">
-      {(doc.body ?? []).map((line, i) => (
-        <p key={i}>{line}</p>
-      ))}
-      {doc.lines && <pre>{doc.lines.join('\n')}</pre>}
-      {doc.saved && (
-        <>
-          <p className="file-status">
-            {doc.saved.status === 'draft' ? 'Bản nháp' : 'Đã lưu'}
-          </p>
-          <SavedForm form={doc.form} saved={doc.saved} />
-        </>
-      )}
+      <div className="tool-paper-card">
+        {(doc.body ?? []).map((line, i) => (
+          <p key={i}>{line}</p>
+        ))}
+        {doc.lines && <pre>{doc.lines.join('\n')}</pre>}
+        {doc.saved && (
+          <>
+            <p className="file-status" data-status={doc.saved.status}>
+              {doc.saved.status === 'draft' ? 'Bản nháp' : 'Đã lưu'}
+            </p>
+            <SavedForm form={doc.form} saved={doc.saved} />
+          </>
+        )}
+      </div>
     </div>
   );
 }
@@ -160,26 +163,51 @@ function LogTable({ view }: { view: Extract<View, { type: 'table' }> }) {
 
   return (
     <div className="tool-table">
-      <header className="tool-toolbar">
-        <span>
-          <List size={16} aria-hidden /> {view.rows.length} dòng
-        </span>
-        {!!view.raw?.length && (
-          <button type="button" onClick={() => setRaw((value) => !value)}>
-            <Code2 size={16} aria-hidden /> {raw ? 'Xem bảng' : 'Xem dạng gốc'}
-          </button>
-        )}
-      </header>
-      {view.caption && <p className="tool-table-caption">{view.caption}</p>}
-      {raw ? (
-        <pre className="table-raw" tabIndex={0} aria-label="Log dạng gốc">
-          {view.raw?.join('\n')}
-        </pre>
-      ) : (
-        <DataTable columns={view.columns} rows={view.rows} />
-      )}
+      <div className="tool-table-body">
+        {view.caption && <p className="tool-table-caption">{view.caption}</p>}
+        <div className="tool-table-card" data-raw={raw ? 'true' : undefined}>
+          <header className="tool-table-card-header">
+            <span className="tool-count-badge">
+              <List size={14} aria-hidden /> {view.rows.length} dòng
+            </span>
+            {!!view.raw?.length && (
+              <button
+                type="button"
+                className="tool-raw-toggle"
+                onClick={() => setRaw((value) => !value)}
+              >
+                <Code2 size={14} aria-hidden />{' '}
+                {raw ? 'Xem bảng' : 'Xem dạng gốc'}
+              </button>
+            )}
+          </header>
+          {raw ? (
+            <pre className="table-raw" tabIndex={0} aria-label="Log dạng gốc">
+              {view.raw?.join('\n')}
+            </pre>
+          ) : (
+            <DataTable columns={view.columns} rows={view.rows} />
+          )}
+        </div>
+      </div>
     </div>
   );
+}
+
+const CODE_CELL =
+  /^(?:[A-Z]{1,4}-\d{2,}|\d{1,2}:\d{2}(?::\d{2})?|[123]0\d|4\d{2}|50\d)$/;
+const NUM_CELL =
+  /^[~<>±+-]?\d+(?:[.,]\d+)?(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?(?:\s*(?:%|giây|s|ms|phút|giờ|lần|đơn|dòng|KB|MB|GB|req\/s))?$/i;
+
+function detectColumnKind(
+  rows: string[][],
+  colIndex: number,
+): 'code' | 'num' | undefined {
+  const values = rows.map((row) => row[colIndex]?.trim() ?? '').filter(Boolean);
+  if (!values.length) return undefined;
+  if (values.every((value) => CODE_CELL.test(value))) return 'code';
+  if (values.every((value) => NUM_CELL.test(value))) return 'num';
+  return undefined;
 }
 
 function DataTable({
@@ -191,6 +219,7 @@ function DataTable({
   rows: string[][];
   markdown?: boolean;
 }) {
+  const kinds = columns.map((_, i) => detectColumnKind(rows, i));
   const cell = (text: string) =>
     markdown ? <InlineMarkdown text={text} /> : text;
   return (
@@ -204,7 +233,7 @@ function DataTable({
         <thead>
           <tr>
             {columns.map((label, i) => (
-              <th key={i} scope="col">
+              <th key={i} scope="col" data-kind={kinds[i]}>
                 {cell(label)}
               </th>
             ))}
@@ -214,7 +243,7 @@ function DataTable({
           {rows.map((row, i) => (
             <tr key={i}>
               {row.map((value, j) => (
-                <td key={j} data-label={columns[j]}>
+                <td key={j} data-label={columns[j]} data-kind={kinds[j]}>
                   {cell(value)}
                 </td>
               ))}
@@ -228,29 +257,47 @@ function DataTable({
 
 const FIGURE_MAX = 14;
 const FIGURE_WITH_NOTE = new RegExp(`^(.{1,${FIGURE_MAX}}?)\\s*\\((.+)\\)$`);
+const DESCRIPTIVE_FIGURE =
+  /(\d[\d.,]*\s*[–-]\s*\d[\d.,]*(?:\s*%|(?:\s*\/\s*\d+))?|\d[\d.,]*\s*(?:%|giây|ms|lần))/;
 
-/** A short value is a KPI figure; a sentence stays body text. "18–26% (cao nhất…)" splits at the parenthesis. */
+/** A short value is a KPI figure; a descriptive value extracts a headline numeral when present. */
 function splitMetricValue(value: string): { figure?: string; detail?: string } {
   const text = value.trim();
   const withNote = text.match(FIGURE_WITH_NOTE);
   if (withNote) return { figure: withNote[1], detail: withNote[2] };
-  return text.length <= FIGURE_MAX ? { figure: text } : { detail: text };
+  if (text.length <= FIGURE_MAX) return { figure: text };
+  const match = text.match(DESCRIPTIVE_FIGURE);
+  if (match) return { figure: match[1], detail: text };
+  return { detail: text };
 }
 
 function Dashboard({ view }: { view: Extract<View, { type: 'dashboard' }> }) {
   const tones = { ok: 'Bình thường', warn: 'Cần theo dõi', bad: 'Cảnh báo' };
+  const hasAlert = view.metrics.some(
+    (metric) => metric.tone === 'bad' || metric.tone === 'warn',
+  );
   return (
     <div className="tool-dashboard">
       {view.caption && (
         <header>
-          <Activity size={19} aria-hidden />
-          {view.caption}
+          <span
+            className="dashboard-live-dot"
+            data-alert={hasAlert ? 'true' : 'false'}
+            aria-hidden
+          />
+          <Activity size={15} aria-hidden />
+          <span>{view.caption}</span>
         </header>
       )}
       <dl>
         {view.metrics.map((metric, i) => (
           <div key={i} className="dashboard-metric" data-tone={metric.tone}>
-            <dt>{metric.label}</dt>
+            <div className="metric-header">
+              <dt>{metric.label}</dt>
+              {metric.tone && (
+                <dd className="metric-tone">{tones[metric.tone]}</dd>
+              )}
+            </div>
             {(() => {
               const { figure, detail } = splitMetricValue(metric.value);
               return (
@@ -260,9 +307,6 @@ function Dashboard({ view }: { view: Extract<View, { type: 'dashboard' }> }) {
                 </>
               );
             })()}
-            {metric.tone && (
-              <dd className="metric-tone">{tones[metric.tone]}</dd>
-            )}
             {metric.note && <dd className="metric-note">{metric.note}</dd>}
           </div>
         ))}
@@ -274,24 +318,33 @@ function Dashboard({ view }: { view: Extract<View, { type: 'dashboard' }> }) {
 function Wiki({ view }: { view: Extract<View, { type: 'wiki' }> }) {
   const id = useId();
   const [sectionId, setSectionId] = useState(view.sections[0]?.id);
-  const section =
-    view.sections.find((item) => item.id === sectionId) ?? view.sections[0];
+  const currentIndex = Math.max(
+    0,
+    view.sections.findIndex((item) => item.id === sectionId),
+  );
+  const section = view.sections[currentIndex] ?? view.sections[0];
+  const prevSection = currentIndex > 0 ? view.sections[currentIndex - 1] : null;
+  const nextSection =
+    currentIndex < view.sections.length - 1
+      ? view.sections[currentIndex + 1]
+      : null;
   const nav = useRef<HTMLElement>(null);
+  const articleRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     nav.current
       ?.querySelector('[aria-current="page"]')
       ?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    articleRef.current?.scrollTo?.({ top: 0 });
   }, [section?.id]);
 
   return (
     <div className="tool-wiki">
-      <header className="wiki-header">
-        <BookOpen size={18} aria-hidden />
-        {view.space}
-      </header>
       <nav ref={nav} aria-label="Mục lục wiki">
-        <p>Mục lục</p>
+        <div className="wiki-nav-header">
+          <p>Mục lục</p>
+          <span>{view.sections.length} mục</span>
+        </div>
         {view.sections.map((item) => (
           <button
             key={item.id}
@@ -300,20 +353,71 @@ function Wiki({ view }: { view: Extract<View, { type: 'wiki' }> }) {
             aria-controls={id}
             onClick={() => setSectionId(item.id)}
           >
-            {item.id.toUpperCase()} · {item.title}
+            <span className="wiki-nav-code">{item.id.toUpperCase()}</span>
+            <span className="wiki-nav-title">{item.title}</span>
           </button>
         ))}
       </nav>
-      <article id={id}>
+      <article ref={articleRef} id={id}>
         {section && (
-          <>
-            <div className="wiki-breadcrumb">
-              {view.space} <ChevronRight size={13} aria-hidden />{' '}
-              {section.id.toUpperCase()}
+          <div className="wiki-article-inner">
+            <header className="wiki-article-header">
+              <div className="wiki-article-meta">
+                <span className="wiki-breadcrumb">
+                  <BookOpen size={13} strokeWidth={2.4} aria-hidden />
+                  Mục {section.id.toUpperCase()}
+                </span>
+                {view.sections.length > 1 && (
+                  <span className="wiki-section-counter">
+                    {currentIndex + 1} / {view.sections.length}
+                  </span>
+                )}
+              </div>
+              <h3>{section.title}</h3>
+            </header>
+            <div className="wiki-article-body">
+              <Markdown key={section.id} lines={section.body} />
             </div>
-            <h3>{section.title}</h3>
-            <Markdown key={section.id} lines={section.body} />
-          </>
+            {(prevSection || nextSection) && (
+              <footer className="wiki-pager">
+                {prevSection ? (
+                  <button
+                    type="button"
+                    className="wiki-pager-btn"
+                    onClick={() => setSectionId(prevSection.id)}
+                  >
+                    <span className="wiki-pager-hint">
+                      <ArrowLeft size={13} strokeWidth={2.5} aria-hidden /> Mục
+                      trước
+                    </span>
+                    <span className="wiki-pager-label">
+                      {prevSection.id.toUpperCase()} · {prevSection.title}
+                    </span>
+                  </button>
+                ) : (
+                  <span />
+                )}
+                {nextSection ? (
+                  <button
+                    type="button"
+                    className="wiki-pager-btn"
+                    data-align="end"
+                    onClick={() => setSectionId(nextSection.id)}
+                  >
+                    <span className="wiki-pager-hint">
+                      Mục tiếp theo{' '}
+                      <ArrowRight size={13} strokeWidth={2.5} aria-hidden />
+                    </span>
+                    <span className="wiki-pager-label">
+                      {nextSection.id.toUpperCase()} · {nextSection.title}
+                    </span>
+                  </button>
+                ) : (
+                  <span />
+                )}
+              </footer>
+            )}
+          </div>
         )}
       </article>
     </div>
@@ -324,6 +428,8 @@ const BULLET = /^\s*-\s+/;
 const ORDERED = /^\s*\d+\.\s+/;
 const TABLE = /^\s*\|/;
 const DIVIDER = /^:?-{3,}:?$/;
+const CALLOUT_LEAD =
+  /^(?:Lùi lại|Lưu ý|Chú ý|Quan trọng|Mẹo|Cảnh báo|Quy tắc)\s*:/i;
 
 function splitCells(row: string) {
   return row
@@ -369,7 +475,9 @@ function Markdown({ lines }: { lines: string[] }) {
         <ListTag key={start}>
           {items.map((item, j) => (
             <li key={j}>
-              <InlineMarkdown text={item} />
+              <span className="min-w-0">
+                <InlineMarkdown text={item} />
+              </span>
             </li>
           ))}
         </ListTag>,
@@ -377,7 +485,10 @@ function Markdown({ lines }: { lines: string[] }) {
       continue;
     }
     blocks.push(
-      <p key={start}>
+      <p
+        key={start}
+        data-callout={CALLOUT_LEAD.test(line) ? 'true' : undefined}
+      >
         <InlineMarkdown text={line} />
       </p>,
     );
