@@ -45,7 +45,32 @@ export const TurnSchema = z.discriminatedUnion('kind', [
 ]);
 export type TurnDto = z.infer<typeof TurnSchema>;
 
-export const NoteSchema = z.object({ text });
+export const NoteColorSchema = z.enum([
+  'yellow',
+  'sky',
+  'mint',
+  'rose',
+  'lilac',
+]);
+export type NoteColorDto = z.infer<typeof NoteColorSchema>;
+
+const noteText = z.string().trim().min(1).max(500);
+
+export const NoteSchema = z.object({
+  text: noteText,
+  color: NoteColorSchema.optional(),
+});
+export const UpdateNoteSchema = z
+  .object({
+    text: noteText.optional(),
+    color: NoteColorSchema.optional(),
+  })
+  .refine((v) => v.text !== undefined || v.color !== undefined, {
+    message: 'Cần có nội dung hoặc màu cần cập nhật.',
+  });
+export const DeleteNotesSchema = z.object({
+  ids: z.array(id).min(1).max(500),
+});
 export const ShiftFlagSchema = z.object({
   activityKey: id,
   reason: z.string().trim().min(1).max(1000),

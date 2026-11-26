@@ -30,6 +30,8 @@ export type ShiftRecordType =
   | 'RUN_PAUSED'
   | 'RUN_RESUMED'
   | 'NOTE_ADDED'
+  | 'NOTE_UPDATED'
+  | 'NOTES_DELETED'
   | 'CONTENT_FLAGGED';
 
 export interface ShiftRecord {
@@ -82,7 +84,11 @@ export function pendingTurn(
 ): { turnId: string; paused: boolean } | null {
   if (!state.pending) return null;
   const flow = records.filter(
-    (r) => r.type !== 'NOTE_ADDED' && r.type !== 'CONTENT_FLAGGED',
+    (r) =>
+      r.type !== 'NOTE_ADDED' &&
+      r.type !== 'NOTE_UPDATED' &&
+      r.type !== 'NOTES_DELETED' &&
+      r.type !== 'CONTENT_FLAGGED',
   );
   const turnId = [...flow]
     .reverse()

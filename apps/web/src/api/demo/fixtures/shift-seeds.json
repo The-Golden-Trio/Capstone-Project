@@ -153,6 +153,70 @@
         {
           "term": "rollback",
           "plain": "Quay về bản trước khi bản vừa đưa lên gây lỗi."
+        },
+        {
+          "term": "CSDL",
+          "plain": "Cơ sở dữ liệu, tức kho DB chứa khách, đơn và món trong đơn."
+        },
+        {
+          "term": "CPU",
+          "plain": "Bộ xử lý của máy chủ; mức CPU cao kéo dài nghĩa là máy đang làm việc quá sức."
+        },
+        {
+          "term": "kết nối",
+          "plain": "Đường mở từ API tới DB; có số lượng tối đa, gần đầy thì DB bị nghẽn."
+        },
+        {
+          "term": "app",
+          "plain": "Ứng dụng khách cài trên điện thoại để đặt món và xem lịch sử đơn."
+        },
+        {
+          "term": "Back-end",
+          "plain": "Phần chạy phía máy chủ, người dùng không thấy: xử lý yêu cầu, đọc ghi dữ liệu."
+        },
+        {
+          "term": "code",
+          "plain": "Các dòng lệnh lập trình tạo nên phần mềm."
+        },
+        {
+          "term": "module",
+          "plain": "Một khối chức năng riêng của phần mềm, ví dụ module thanh toán."
+        },
+        {
+          "term": "build",
+          "plain": "Bước đóng gói code thành bản chạy được; build nặng có thể làm máy chủ chậm."
+        },
+        {
+          "term": "deploy",
+          "plain": "Đưa phiên bản đã đóng gói lên hệ thống để chạy."
+        },
+        {
+          "term": "review",
+          "plain": "Đồng nghiệp đọc và duyệt code hoặc bản vá trước khi đưa lên."
+        },
+        {
+          "term": "bản vá",
+          "plain": "Phần thay đổi code nhỏ dùng để sửa một lỗi cụ thể."
+        },
+        {
+          "term": "query",
+          "plain": "Một câu lệnh hỏi hoặc lấy dữ liệu từ DB (truy vấn)."
+        },
+        {
+          "term": "vòng lặp",
+          "plain": "Đoạn code lặp lại cùng một việc cho từng phần tử trong danh sách."
+        },
+        {
+          "term": "page",
+          "plain": "Một trang kết quả khi danh sách được chia nhỏ (xem phân trang)."
+        },
+        {
+          "term": "wiki",
+          "plain": "Kho tài liệu nội bộ của đội, ghi quy định và cách làm."
+        },
+        {
+          "term": "trực sự cố",
+          "plain": "Phiên cầm máy, là người đầu tiên xử lý khi hệ thống báo lỗi."
         }
       ],
       "facts": [

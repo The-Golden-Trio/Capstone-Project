@@ -7,6 +7,7 @@ import type {
   Company,
   LikeLevel,
   Me,
+  NoteColor,
   QuizAnswers,
   QuizResult,
   RunSummary,
@@ -28,7 +29,7 @@ export interface SavedRun {
   stale?: true;
   enrolmentId: string | null;
   events: shift.ShiftInput[];
-  notes: Array<{ text: string; at: string }>;
+  notes: Array<{ id?: string; text: string; color?: NoteColor; at: string }>;
   flags: Array<{ activityKey: string; reason: string }>;
   reflection: Record<string, LikeLevel> | null;
   realism: number | null;

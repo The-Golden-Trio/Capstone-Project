@@ -1,6 +1,12 @@
 import { shift } from '@datn/game-core';
 import { ApiError, type PlayEvent, type PlayService } from '../port';
-import type { RunSummary, SceneView, ShiftRun, TurnInput } from '../types';
+import type {
+  RunNote,
+  RunSummary,
+  SceneView,
+  ShiftRun,
+  TurnInput,
+} from '../types';
 import { context, loadProfile } from './data';
 import { stateOf } from './rules';
 import {
@@ -258,6 +264,21 @@ export const startFreshRun = service(async (taskId: string) => {
   if (shift.pendingRequest(stateOf(r), context(taskId))) void drive(p, r);
   return runView(r);
 });
+function normalizeNotes(r: SavedRun): RunNote[] {
+  let mutated = false;
+  const normalized: RunNote[] = r.notes.map((n) => {
+    const id = n.id ?? uid();
+    const color = n.color ?? 'yellow';
+    if (!n.id || !n.color) mutated = true;
+    return { id, text: n.text, color, at: n.at };
+  });
+  if (mutated) {
+    r.notes = normalized;
+    save();
+  }
+  return r.notes as RunNote[];
+}
+
 export const play: PlayService = {
   start: service(async (taskId, enrolmentId) => {
     const p = player(),
@@ -339,13 +360,35 @@ export const play: PlayService = {
     save();
     void drive(player(), r);
   }),
-  addNote: service((id, text) => {
-    if (text.trim()) {
-      getRun(id).notes.push({ text: text.trim(), at: now() });
+  addNote: service((id, text, color = 'yellow') => {
+    const trimmed = text.trim().slice(0, 500);
+    if (trimmed) {
+      const r = getRun(id);
+      normalizeNotes(r);
+      r.notes.push({ id: uid(), text: trimmed, color, at: now() });
       save();
     }
   }),
-  notes: service((id) => getRun(id).notes),
+  updateNote: service((id, noteId, patch) => {
+    const r = getRun(id);
+    const list = normalizeNotes(r);
+    const item = list.find((n) => n.id === noteId);
+    if (!item) return;
+    if (patch.text !== undefined) {
+      const trimmed = patch.text.trim().slice(0, 500);
+      if (!trimmed) return;
+      item.text = trimmed;
+    }
+    if (patch.color !== undefined) item.color = patch.color;
+    save();
+  }),
+  deleteNotes: service((id, noteIds) => {
+    const r = getRun(id);
+    const remove = new Set(noteIds);
+    r.notes = normalizeNotes(r).filter((n) => !remove.has(n.id));
+    save();
+  }),
+  notes: service((id) => normalizeNotes(getRun(id))),
   flag: service((id, activityKey, reason) => {
     getRun(id).flags.push({ activityKey, reason });
     save();

@@ -16,22 +16,18 @@ import {
   ArrowLeft,
   ArrowRight,
   CirclePause,
-  Flag,
   PartyPopper,
   Play,
   Users,
 } from 'lucide-react';
 import {
   Character,
-  Dialog,
   SceneBackdrop,
   ToonButton,
-  ToonTextarea,
   cn,
   toonButtonClasses,
-  useToast,
 } from '@datn/ui';
-import { api, sourceOf } from '../../api';
+import { sourceOf } from '../../api';
 import { startFreshRun } from '../../api/demo';
 import { keys, useRun } from '../../api/hooks';
 import type { SceneView } from '../../api/types';
@@ -70,7 +66,6 @@ function RunPlayPage({ runId }: { runId: string }) {
   const s = usePlaySession(runId);
   const navigate = useNavigate();
   const qc = useQueryClient();
-  const { toast } = useToast();
   const [intro, setIntro] = useState(true);
   const desktop = usePlayDesktop(s, intro, runId);
   const viewing = desktop.windows[desktop.windows.length - 1] ?? null;
@@ -128,7 +123,6 @@ function RunPlayPage({ runId }: { runId: string }) {
     });
     return () => cancelAnimationFrame(id);
   }, [focusKey, intro, hasQueue, viewing]);
-  const [flagOpen, setFlagOpen] = useState(false);
 
   // Điện thoại: hết pha xử lý (vào trò chuyện, tình huống) thì về sân khấu.
   const mode = s.scene?.mode;
@@ -210,7 +204,6 @@ function RunPlayPage({ runId }: { runId: string }) {
     void desktop.pick(action);
   const badges: TabBadges = {
     work: urgentPromises(scene),
-    notebook: scene.notebook.facts.length,
   };
   const showWorkbench = !mobileScene || !!viewing;
   const openTab = (next: WorkbenchTab) => {
@@ -519,14 +512,6 @@ function RunPlayPage({ runId }: { runId: string }) {
                   onOpenDocument={desktop.openDocument}
                   className="min-h-0 flex-1"
                 />
-                <button
-                  type="button"
-                  onClick={() => setFlagOpen(true)}
-                  className="mx-3 mb-1 inline-flex min-h-11 items-center gap-1 self-start rounded-lg px-1 text-sm font-bold text-toon-ink-soft hover:text-toon-ink focus-visible:outline-none focus-visible:shadow-toon-focus"
-                >
-                  <Flag size={13} strokeWidth={2.6} aria-hidden /> Báo nội dung
-                  sai
-                </button>
               </div>
             )}
           </Workbench>
@@ -547,19 +532,6 @@ function RunPlayPage({ runId }: { runId: string }) {
         />
       </div>
 
-      <FlagDialog
-        open={flagOpen}
-        onClose={() => setFlagOpen(false)}
-        onSend={async (reason) => {
-          await api.play.flag(runId, scene.node?.id ?? scene.mode, reason);
-          setFlagOpen(false);
-          toast({
-            title: 'Đã gửi báo cáo',
-            description: 'Cảm ơn bạn, người duyệt nội dung sẽ xem lại.',
-            tone: 'success',
-          });
-        }}
-      />
 
       {intro && (
         <IntroOverlay
@@ -812,69 +784,6 @@ function EndCard({ onNext }: { onNext: () => void }) {
   );
 }
 
-function FlagDialog({
-  open,
-  onClose,
-  onSend,
-}: {
-  open: boolean;
-  onClose: () => void;
-  onSend: (reason: string) => Promise<void>;
-}) {
-  const [reason, setReason] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState<string | null>(null);
-  return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      theme="toon"
-      title="Báo nội dung sai"
-      description="Ví dụ: số liệu không khớp, nhân vật nói sai vai, lời lẽ không phù hợp."
-      footer={
-        <>
-          <ToonButton variant="ghost" onClick={onClose}>
-            Huỷ
-          </ToonButton>
-          <ToonButton
-            loading={busy}
-            disabled={!reason.trim()}
-            onClick={async () => {
-              setBusy(true);
-              setFailed(null);
-              try {
-                await onSend(reason.trim());
-                setReason('');
-              } catch (e) {
-                setFailed(
-                  e instanceof Error
-                    ? e.message
-                    : 'Chưa gửi được, bạn thử lại nhé.',
-                );
-              } finally {
-                setBusy(false);
-              }
-            }}
-          >
-            Gửi
-          </ToonButton>
-        </>
-      }
-    >
-      <ToonTextarea
-        value={reason}
-        onChange={(e) => setReason(e.target.value)}
-        maxLength={1000}
-        aria-label="Điều gì chưa đúng"
-      />
-      {failed && (
-        <p role="alert" className="mt-2 text-sm font-bold text-toon-maroon">
-          {failed}
-        </p>
-      )}
-    </Dialog>
-  );
-}
 
 /** Màn chờ hoặc báo lỗi của ca làm: thẻ giấy giữa bối cảnh văn phòng. */
 function ToonScreen({

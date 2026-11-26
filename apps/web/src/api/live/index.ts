@@ -13,6 +13,7 @@ import type {
 import { ApiError, createTurnId } from '../port';
 import type {
   Me,
+  NoteColor,
   RatingForm,
   SceneView,
   Session,
@@ -224,7 +225,7 @@ interface LiveRun {
 type LiveScene = SceneView & {
   paused: boolean;
   pendingTurnId: string | null;
-  notes: Array<{ text: string; at: string }>;
+  notes: Array<{ id?: string; text: string; color?: NoteColor; at: string }>;
 };
 
 /** `SWE_BACKEND.L3.m2` → nghề và số band, để quay lại bản đồ đảo. */
@@ -364,13 +365,30 @@ export const livePlay: PlayService = {
   },
   resume: (runId) =>
     http<void>(`/shift-runs/${runId}/resume`, { method: 'POST' }),
-  addNote: (runId, text) =>
+  addNote: (runId, text, color = 'yellow') =>
     http<void>(`/shift-runs/${runId}/notes`, {
       method: 'POST',
-      json: { text },
+      json: { text, color },
+    }),
+  updateNote: (runId, noteId, patch) =>
+    http<void>(`/shift-runs/${runId}/notes/${encodeURIComponent(noteId)}`, {
+      method: 'PATCH',
+      json: patch,
+    }),
+  deleteNotes: (runId, noteIds) =>
+    http<void>(`/shift-runs/${runId}/notes`, {
+      method: 'DELETE',
+      json: { ids: noteIds },
     }),
   notes: async (runId) =>
-    (await http<LiveScene>(`/shift-runs/${runId}/scene`)).notes ?? [],
+    ((await http<LiveScene>(`/shift-runs/${runId}/scene`)).notes ?? []).map(
+      (n, index) => ({
+        id: n.id ?? `legacy-${index}`,
+        text: n.text,
+        color: n.color ?? 'yellow',
+        at: n.at,
+      }),
+    ),
   flag: (runId, activityKey, reason) =>
     http<void>(`/shift-runs/${runId}/flags`, {
       method: 'POST',

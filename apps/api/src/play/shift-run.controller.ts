@@ -7,10 +7,12 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   Param,
   ParseIntPipe,
+  Patch,
   Post,
   Query,
   Res,
@@ -24,10 +26,13 @@ import {
 import { ZodValidationPipe } from '../common/zod-validation.pipe';
 import { ProblemFilter } from '../core/problem';
 import {
+  DeleteNotesSchema,
   NoteSchema,
   ShiftFlagSchema,
   StartShiftSchema,
   TurnSchema,
+  UpdateNoteSchema,
+  type NoteColorDto,
   type StartShiftDto,
   type TurnDto,
 } from './shift.dto';
@@ -99,9 +104,33 @@ export class ShiftRunController {
   note(
     @CurrentUser() user: AuthUser,
     @Param('runId') runId: string,
-    @Body(new ZodValidationPipe(NoteSchema)) dto: { text: string },
+    @Body(new ZodValidationPipe(NoteSchema))
+    dto: { text: string; color?: NoteColorDto },
   ) {
-    return this.runs.addNote(user.id, runId, dto.text);
+    return this.runs.addNote(user.id, runId, dto.text, dto.color);
+  }
+
+  @Patch(':runId/notes/:noteId')
+  @HttpCode(204)
+  async updateNote(
+    @CurrentUser() user: AuthUser,
+    @Param('runId') runId: string,
+    @Param('noteId') noteId: string,
+    @Body(new ZodValidationPipe(UpdateNoteSchema))
+    dto: { text?: string; color?: NoteColorDto },
+  ) {
+    await this.runs.updateNote(user.id, runId, noteId, dto);
+  }
+
+  @Delete(':runId/notes')
+  @HttpCode(204)
+  async deleteNotes(
+    @CurrentUser() user: AuthUser,
+    @Param('runId') runId: string,
+    @Body(new ZodValidationPipe(DeleteNotesSchema))
+    dto: { ids: string[] },
+  ) {
+    await this.runs.deleteNotes(user.id, runId, dto.ids);
   }
 
   @Post(':runId/flags')

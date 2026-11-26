@@ -162,7 +162,7 @@ export function ToonIconButton({
 const inputText = 'text-base sm:text-[15px]';
 
 const inputBase =
-  'w-full rounded-[12px] border-[3px] bg-toon-paper font-toon-body text-toon-ink placeholder:text-toon-ink-faint focus:outline-none focus-visible:shadow-toon-focus disabled:cursor-not-allowed disabled:bg-toon-shade disabled:text-toon-ink-faint';
+  'w-full rounded-[12px] border-[3px] bg-toon-paper font-toon-body text-toon-ink placeholder:text-toon-ink-faint focus:outline-none focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-toon-shade disabled:text-toon-ink-faint';
 
 export function ToonInput({
   invalid,

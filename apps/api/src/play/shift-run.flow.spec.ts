@@ -356,4 +356,41 @@ describe('luồng ca làm (API + worker)', () => {
       expect((await service.start(USER, { taskId: SEED })).created).toBe(true);
     },
   );
+
+  it('thêm ghi chú có màu, sửa nội dung/màu và xoá nhiều ghi chú trên sổ sự kiện', async () => {
+    const { service } = setup();
+    const { run } = await service.start(USER, { taskId: SEED });
+    const n1 = await service.addNote(
+      USER,
+      run.id,
+      'Giả thuyết DB quá tải',
+      'rose',
+    );
+    const n2 = await service.addNote(
+      USER,
+      run.id,
+      'Kiểm tra log lúc 8h',
+      'sky',
+    );
+    await service.updateNote(USER, run.id, n1.id, {
+      text: 'Loại giả thuyết DB quá tải',
+      color: 'mint',
+    });
+    expect((await service.scene(USER, run.id)).notes).toEqual([
+      expect.objectContaining({
+        id: n1.id,
+        text: 'Loại giả thuyết DB quá tải',
+        color: 'mint',
+      }),
+      expect.objectContaining({
+        id: n2.id,
+        text: 'Kiểm tra log lúc 8h',
+        color: 'sky',
+      }),
+    ]);
+    await service.deleteNotes(USER, run.id, [n1.id]);
+    expect((await service.scene(USER, run.id)).notes).toEqual([
+      expect.objectContaining({ id: n2.id, color: 'sky' }),
+    ]);
+  });
 });

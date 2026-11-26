@@ -3,6 +3,7 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { assert, expect, it, vi } from 'vitest';
 import { ArtefactForm } from './ArtefactForm';
 import { Composer } from './Composer';
+import { GlossaryText } from './stage/GlossaryText';
 import { Notebook } from './Notebook';
 import { Hud } from './Hud';
 import { WorkPanel } from './workbench/Panels';
@@ -59,7 +60,7 @@ it('không gửi lặp hoặc sửa bản nháp lúc biểu mẫu đang gửi', 
   expect(send).not.toHaveBeenCalled();
 });
 
-it('sổ tay báo không tìm thấy, tìm không dấu được và trả focus khi đóng tìm kiếm', async () => {
+it('sổ tay giữ thanh tab cố định, tìm lời thoại ở tab Dữ kiện và tìm thuật ngữ ở tab Wiki', async () => {
   await signInDemo();
   const run = await api.play.start('SWE_BACKEND.L3.m2', null);
   const scene = await api.play.scene(run.runId);
@@ -76,7 +77,7 @@ it('sổ tay báo không tìm thấy, tìm không dấu được và trả focus
   renderWithProviders(
     <Notebook run={run} scene={scene} lines={lines} onOpenDocument={vi.fn()} />,
   );
-  fireEvent.click(screen.getByRole('button', { name: /^Tìm lời thoại$/ }));
+  fireEvent.click(screen.getByRole('tab', { name: /^Dữ kiện/ }));
   const search = screen.getByRole('textbox', { name: /Tìm trong lời thoại/ });
   fireEvent.change(search, { target: { value: 'z' } });
   expect(screen.getByText(/Nhập ít nhất 2 ký tự/).textContent).toContain(
@@ -86,18 +87,18 @@ it('sổ tay báo không tìm thấy, tìm không dấu được và trả focus
   expect(screen.getByText(/Không tìm thấy lời thoại/).textContent).toContain(
     'Không tìm thấy',
   );
-  expect(screen.queryByRole('tablist')).toBeNull();
+  expect(screen.getByRole('tablist', { name: /Sổ tay/ })).toBeTruthy();
   fireEvent.change(search, { target: { value: 'nguyen nhan' } });
   expect(screen.getByText(/1 lời thoại khớp/).textContent).toContain(
     '1 lời thoại',
   );
   expect(screen.getByText(lines[0].text)).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: /^Đóng tìm kiếm$/ }));
-  await waitFor(() =>
-    expect(document.activeElement).toBe(
-      screen.getByRole('button', { name: /^Tìm lời thoại$/ }),
-    ),
-  );
+
+  fireEvent.click(screen.getByRole('tab', { name: /^Wiki/ }));
+  const wiki = screen.getByRole('textbox', { name: /Tìm trong wiki/ });
+  fireEvent.change(wiki, { target: { value: 'csdl' } });
+  expect(screen.getByText('CSDL')).toBeTruthy();
+  expect(screen.queryByText('rollback')).toBeNull();
   expect(screen.getByRole('tablist', { name: /Sổ tay/ })).toBeTruthy();
 });
 
@@ -251,4 +252,119 @@ it('không hủy xác nhận kết ca bằng Escape hoặc nút đóng khi đang
   );
   fireEvent.click(screen.getByRole('button', { name: 'Đóng' }));
   expect(send).not.toHaveBeenCalled();
+});
+
+it('sổ tay chỉ có 3 tab Dữ kiện, Ghi chú, Wiki và không còn Tài liệu hay Lời hứa', async () => {
+  await signInDemo();
+  const run = await api.play.start('SWE_BACKEND.L3.m2', null);
+  const scene = await api.play.scene(run.runId);
+  renderWithProviders(<Notebook run={run} scene={scene} lines={[]} />);
+  const tabs = screen
+    .getAllByRole('tab')
+    .map((t) => t.querySelector('span')?.textContent?.trim());
+  expect(tabs).toEqual(['Ghi chú', 'Dữ kiện', 'Wiki']);
+  expect(screen.queryByRole('tab', { name: /Tài liệu|Tra cứu/ })).toBeNull();
+  fireEvent.click(screen.getByRole('tab', { name: /^Wiki/ }));
+  expect(screen.queryByText('Lời hứa')).toBeNull();
+  expect(screen.getByText('Thuật ngữ')).toBeTruthy();
+  expect(screen.getByText('Người trong ca')).toBeTruthy();
+});
+
+it('GlossaryText hiển thị văn bản thuần không gắn tooltip thuật ngữ', () => {
+  renderWithProviders(
+    <p>
+      <GlossaryText
+        text="Kiểm tra truy vấn N+1 trên database"
+        glossary={[{ term: 'N+1', plain: 'Lặp nhiều câu query' }]}
+      />
+    </p>,
+  );
+  expect(screen.getByText('Kiểm tra truy vấn N+1 trên database')).toBeTruthy();
+  expect(screen.queryByRole('button')).toBeNull();
+});
+
+it('ghi chú mở thanh công cụ trước, tạo theo màu + đếm 500 ký tự, sửa trực tiếp và chọn xoá', async () => {
+  await signInDemo();
+  const run = await api.play.start('SWE_BACKEND.L3.m2', null);
+  const scene = await api.play.scene(run.runId);
+  renderWithProviders(<Notebook run={run} scene={scene} lines={[]} />);
+
+  // Ban đầu hiện thanh công cụ dưới cùng, không có nút chọn tất cả ở thanh dưới và chưa hiện ô nhập.
+  expect(screen.queryByLabelText('Ghi chú riêng')).toBeNull();
+  expect(screen.getByRole('button', { name: 'Bật chế độ chọn' })).toBeTruthy();
+  expect(
+    screen.queryByRole('button', { name: 'Chọn tất cả theo bộ lọc' }),
+  ).toBeNull();
+  expect(
+    screen.getByRole('button', { name: 'Xoá ghi chú đã chọn' }),
+  ).toBeTruthy();
+  expect(
+    screen.getByRole('button', { name: 'Tạo ghi chú' }).textContent?.trim(),
+  ).toBe('Tạo ghi chú');
+
+  // Nhấn Tạo ghi chú -> hiện ô nhập 1 dòng theo màu đang chọn, có Huỷ kế Ghi và đếm ký tự.
+  fireEvent.click(screen.getByRole('button', { name: 'Tạo ghi chú' }));
+  const input = screen.getByLabelText('Ghi chú riêng') as HTMLTextAreaElement;
+  expect(input.getAttribute('rows')).toBe('1');
+  expect(input.maxLength).toBe(500);
+  expect(screen.getByLabelText('Số ký tự đang nhập').textContent).toBe('0/500');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Ghi bằng màu hồng' }));
+  expect(input.style.backgroundColor).toBe('rgb(248, 198, 207)');
+
+  fireEvent.change(input, { target: { value: 'a'.repeat(520) } });
+  expect(input.value).toHaveLength(500);
+  expect(screen.getByLabelText('Số ký tự đang nhập').textContent).toBe(
+    '500/500',
+  );
+
+  // Huỷ đóng khung tạo về lại thanh công cụ.
+  fireEvent.click(screen.getByRole('button', { name: 'Huỷ' }));
+  expect(screen.queryByLabelText('Ghi chú riêng')).toBeNull();
+
+  // Tạo 2 ghi chú hai màu khác nhau.
+  fireEvent.click(screen.getByRole('button', { name: 'Tạo ghi chú' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Ghi bằng màu hồng' }));
+  fireEvent.change(screen.getByLabelText('Ghi chú riêng'), {
+    target: { value: 'Note hồng cần xoá' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Ghi' }));
+  await screen.findByRole('button', { name: 'Note hồng cần xoá' });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Tạo ghi chú' }));
+  fireEvent.click(
+    screen.getByRole('button', { name: 'Ghi bằng màu xanh dương' }),
+  );
+  fireEvent.change(screen.getByLabelText('Ghi chú riêng'), {
+    target: { value: 'Note xanh giữ lại' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Ghi' }));
+  const blueCard = await screen.findByRole('button', {
+    name: 'Note xanh giữ lại',
+  });
+
+  // Sửa trực tiếp trên card đã ghi.
+  fireEvent.click(blueCard);
+  const editBox = screen.getByLabelText('Sửa ghi chú');
+  fireEvent.change(editBox, {
+    target: { value: 'Note xanh đã chỉnh sửa' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Lưu' }));
+  await screen.findByRole('button', { name: 'Note xanh đã chỉnh sửa' });
+
+  // Bật chế độ chọn -> bấm chọn note hồng (chỉ viền ngoài, thùng rác không hiện số) -> xoá.
+  fireEvent.click(screen.getByRole('button', { name: 'Bật chế độ chọn' }));
+  const pinkCard = screen.getByRole('button', { name: 'Note hồng cần xoá' });
+  fireEvent.click(pinkCard);
+  expect(pinkCard.getAttribute('aria-pressed')).toBe('true');
+  const trashBtn = screen.getByRole('button', { name: 'Xoá ghi chú đã chọn' });
+  expect(trashBtn.textContent?.trim()).toBe('');
+  fireEvent.click(trashBtn);
+  await waitFor(() =>
+    expect(screen.queryByText('Note hồng cần xoá')).toBeNull(),
+  );
+
+  expect(
+    screen.getByRole('button', { name: 'Note xanh đã chỉnh sửa' }),
+  ).toBeTruthy();
 });

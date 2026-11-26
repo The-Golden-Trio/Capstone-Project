@@ -15,6 +15,7 @@ import type {
   IslandMap,
   LikeLevel,
   Me,
+  NoteColor,
   OccupationProfile,
   PlayerRecord,
   QuizAnswers,
@@ -22,6 +23,7 @@ import type {
   QuizResult,
   RatingForm,
   RegisterInput,
+  RunNote,
   RunSummary,
   SceneView,
   Session,
@@ -82,8 +84,14 @@ export interface PlayService {
   transcript(runId: string, after?: number): Promise<TranscriptLine[]>;
   turn(runId: string, input: TurnInput, turnId?: string): Promise<TurnResult>;
   resume(runId: string): Promise<void>;
-  addNote(runId: string, text: string): Promise<void>;
-  notes(runId: string): Promise<Array<{ text: string; at: string }>>;
+  addNote(runId: string, text: string, color?: NoteColor): Promise<void>;
+  updateNote(
+    runId: string,
+    noteId: string,
+    patch: { text?: string; color?: NoteColor },
+  ): Promise<void>;
+  deleteNotes(runId: string, noteIds: string[]): Promise<void>;
+  notes(runId: string): Promise<RunNote[]>;
   flag(runId: string, activityKey: string, reason: string): Promise<void>;
   /**
    * Đăng ký nhận tin của lượt (SSE `/stream` ở live). Trả hàm huỷ.

@@ -7,6 +7,7 @@
  * đẩy job, trả 202; phần còn lại về qua `/api/v1/stream` (SD-01). Không gọi
  * model trong request.
  */
+import { randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import { shift } from '@datn/game-core';
 import { ContentService } from '../content/content.service';
@@ -22,7 +23,7 @@ import {
   type ShiftRecord,
 } from '../core/shift-log.service';
 import { PrismaService } from '../prisma/prisma.service';
-import type { StartShiftDto, TurnDto } from './shift.dto';
+import type { NoteColorDto, StartShiftDto, TurnDto } from './shift.dto';
 
 export const SHIFT_JOB_KIND = 'SHIFT_TURN';
 
@@ -51,11 +52,56 @@ export interface ShiftTask {
   minutes: number;
 }
 
+export interface ShiftNoteView {
+  id: string;
+  text: string;
+  color: NoteColorDto;
+  at: string;
+}
+
 export type ShiftScene = shift.SceneView & {
   paused: boolean;
   pendingTurnId: string | null;
-  notes: Array<{ text: string; at: string }>;
+  notes: ShiftNoteView[];
 };
+
+const VALID_NOTE_COLORS = new Set<NoteColorDto>([
+  'yellow',
+  'sky',
+  'mint',
+  'rose',
+  'lilac',
+]);
+
+function foldNotes(records: readonly ShiftRecord[]): ShiftNoteView[] {
+  const byId = new Map<string, ShiftNoteView>();
+  records.forEach((r, index) => {
+    if (r.type === 'NOTE_ADDED') {
+      const id = String(r.data?.id ?? `legacy-${index}`);
+      const rawColor = String(r.data?.color ?? 'yellow') as NoteColorDto;
+      byId.set(id, {
+        id,
+        text: String(r.data?.text ?? ''),
+        color: VALID_NOTE_COLORS.has(rawColor) ? rawColor : 'yellow',
+        at: String(r.data?.at ?? ''),
+      });
+    } else if (r.type === 'NOTE_UPDATED') {
+      const id = String(r.data?.id ?? '');
+      const existing = byId.get(id);
+      if (!existing) return;
+      if (typeof r.data?.text === 'string') existing.text = r.data.text;
+      if (
+        typeof r.data?.color === 'string' &&
+        VALID_NOTE_COLORS.has(r.data.color as NoteColorDto)
+      ) {
+        existing.color = r.data.color as NoteColorDto;
+      }
+    } else if (r.type === 'NOTES_DELETED' && Array.isArray(r.data?.ids)) {
+      for (const id of r.data.ids) byId.delete(String(id));
+    }
+  });
+  return [...byId.values()];
+}
 
 export type TurnResponse =
   | {
@@ -252,12 +298,7 @@ export class ShiftRunService {
       ...shift.sceneView(loaded.state, loaded.ctx),
       paused: pending?.paused ?? false,
       pendingTurnId: pending?.turnId ?? null,
-      notes: loaded.records
-        .filter((r) => r.type === 'NOTE_ADDED')
-        .map((r) => ({
-          text: String(r.data?.text ?? ''),
-          at: String(r.data?.at ?? ''),
-        })),
+      notes: foldNotes(loaded.records),
     };
   }
 
@@ -425,17 +466,55 @@ export class ShiftRunService {
 
   /* ── Sổ tay, báo lỗi ── */
 
-  async addNote(userId: string, runId: string, text: string) {
+  async addNote(
+    userId: string,
+    runId: string,
+    text: string,
+    color: NoteColorDto = 'yellow',
+  ) {
+    const id = randomUUID();
     const at = new Date().toISOString();
     await this.log.update(
       runId,
       () => ({
-        append: [{ type: 'NOTE_ADDED', data: { text, at } }],
+        append: [{ type: 'NOTE_ADDED', data: { id, text, color, at } }],
         result: null,
       }),
       userId,
     );
-    return { text, at };
+    return { id, text, color, at };
+  }
+
+  async updateNote(
+    userId: string,
+    runId: string,
+    noteId: string,
+    patch: { text?: string; color?: NoteColorDto },
+  ): Promise<void> {
+    const at = new Date().toISOString();
+    await this.log.update(
+      runId,
+      () => ({
+        append: [{ type: 'NOTE_UPDATED', data: { id: noteId, ...patch, at } }],
+        result: null,
+      }),
+      userId,
+    );
+  }
+
+  async deleteNotes(
+    userId: string,
+    runId: string,
+    ids: string[],
+  ): Promise<void> {
+    await this.log.update(
+      runId,
+      () => ({
+        append: [{ type: 'NOTES_DELETED', data: { ids } }],
+        result: null,
+      }),
+      userId,
+    );
   }
 
   async flag(

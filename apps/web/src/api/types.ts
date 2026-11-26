@@ -299,6 +299,15 @@ export type TurnInput =
   | { kind: 'cancel_end' }
   | { kind: 'hint' };
 
+export type NoteColor = 'yellow' | 'sky' | 'mint' | 'rose' | 'lilac';
+
+export interface RunNote {
+  id: string;
+  text: string;
+  color: NoteColor;
+  at: string;
+}
+
 export interface TurnResult {
   turnId: string;
   lines: TranscriptLine[];

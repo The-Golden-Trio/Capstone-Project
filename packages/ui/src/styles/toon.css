@@ -171,8 +171,14 @@
     background: rgb(240 182 60 / 0.55);
     color: var(--color-toon-ink);
   }
-  /* Vòng focus mặc định của theme; component có vòng riêng thì tự tắt outline. */
-  & :focus-visible {
+  /* Vòng focus mặc định của theme; component có vòng riêng thì tự tắt outline, ô nhập văn bản không vẽ viền xanh. */
+  &
+    :where(
+      :not(
+        input:not([type='checkbox']):not([type='radio']),
+        textarea
+      ):focus-visible
+    ) {
     outline: 3px solid var(--color-toon-sky-deep);
     outline-offset: 3px;
   }
