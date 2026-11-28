@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Zap } from 'lucide-react';
 import { cn } from '../lib/cn';
 
 export interface ToonTurnsBarProps {
@@ -33,8 +34,8 @@ export function ToonTurnsBar({
   useEffect(() => {
     const cost = previous.current - left;
     previous.current = left;
+    setSpent(Math.max(0, cost));
     if (cost <= 0) return;
-    setSpent(cost);
     const id = window.setTimeout(() => setSpent(0), 1600);
     return () => window.clearTimeout(id);
   }, [left]);
@@ -43,36 +44,44 @@ export function ToonTurnsBar({
     <div
       className={cn('flex min-w-0 items-center gap-2 text-toon-ink', className)}
     >
-      <div
-        role="progressbar"
-        aria-label="Lượt còn lại"
-        aria-valuemin={0}
-        aria-valuemax={Math.max(1, total)}
-        aria-valuenow={left}
-        aria-valuetext={`còn ${left}/${total} lượt · 1 lượt khoảng ${minutesPerPoint} phút trong ca`}
-        data-state={ratio > 0.5 ? 'ok' : ratio >= 0.25 ? 'warn' : 'low'}
-        className="h-3.5 min-w-0 flex-1 overflow-hidden rounded-full border-[2.5px] border-toon-ink bg-toon-sand sm:min-w-28 sm:max-w-44"
-      >
+      <Zap
+        size={15}
+        strokeWidth={2.6}
+        aria-hidden
+        className="shrink-0 fill-toon-mustard text-toon-ink"
+      />
+      <div className="relative min-w-0 flex-1 sm:min-w-28 sm:max-w-44">
         <div
-          className={cn(
-            'h-full transition-[width,background-color] duration-500 ease-out motion-reduce:transition-none',
-            left > 0 && 'border-r-[2.5px] border-toon-ink',
-            tone,
-          )}
-          style={{ width: `${ratio * 100}%` }}
-        />
-      </div>
-      <span className="relative shrink-0 text-xs font-extrabold tabular-nums">
-        còn {left}/{total} lượt
+          role="progressbar"
+          aria-label="Lượt còn lại"
+          aria-valuemin={0}
+          aria-valuemax={Math.max(1, total)}
+          aria-valuenow={left}
+          aria-valuetext={`còn ${left}/${total} lượt · 1 lượt khoảng ${minutesPerPoint} phút trong ca`}
+          data-state={ratio > 0.5 ? 'ok' : ratio >= 0.25 ? 'warn' : 'low'}
+          className="h-3.5 w-full overflow-hidden rounded-full border-[2.5px] border-toon-ink bg-toon-sand"
+        >
+          <div
+            className={cn(
+              'h-full transition-[width,background-color] duration-500 ease-out motion-reduce:transition-none',
+              left > 0 && 'border-r-[2.5px] border-toon-ink',
+              tone,
+            )}
+            style={{ width: `${ratio * 100}%` }}
+          />
+        </div>
         {spent > 0 && (
           <span
             data-turns-spent=""
             aria-hidden="true"
-            className="absolute -top-4 right-0 animate-toon-pop rounded-full border-2 border-toon-ink bg-toon-paper px-1.5 text-[11px] leading-4 motion-reduce:animate-none"
+            className="pointer-events-none absolute top-1/2 left-1/2 grid h-5 min-w-8 -translate-x-1/2 -translate-y-1/2 animate-toon-pop place-items-center rounded-md border-2 border-toon-ink bg-toon-coral px-1.5 font-toon-body text-[11px] leading-none font-extrabold tabular-nums shadow-toon-sm motion-reduce:animate-none"
           >
             −{spent}
           </span>
         )}
+      </div>
+      <span className="shrink-0 text-xs font-extrabold tabular-nums">
+        còn {left}/{total} lượt
       </span>
     </div>
   );

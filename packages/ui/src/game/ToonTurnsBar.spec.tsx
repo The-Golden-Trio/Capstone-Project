@@ -68,6 +68,18 @@ describe('ToonTurnsBar', () => {
     expect(container.querySelector('[data-turns-spent]')).toBeNull();
   });
 
+  it('ẩn chi phí cũ ngay khi lượt tăng trở lại', () => {
+    const { rerender, container } = render(
+      <ToonTurnsBar {...props} remaining={18} />,
+    );
+    rerender(<ToonTurnsBar {...props} remaining={4} />);
+    expect(container.querySelector('[data-turns-spent]')?.textContent).toBe(
+      '−14',
+    );
+    rerender(<ToonTurnsBar {...props} remaining={26} />);
+    expect(container.querySelector('[data-turns-spent]')).toBeNull();
+  });
+
   it('không hiện chi phí khi lượt không giảm', () => {
     const { rerender, container } = render(
       <ToonTurnsBar {...props} remaining={17} />,
