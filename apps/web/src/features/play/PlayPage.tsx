@@ -17,7 +17,6 @@ import {
   ArrowRight,
   CirclePause,
   PartyPopper,
-  Play,
   Users,
 } from 'lucide-react';
 import {
@@ -88,6 +87,19 @@ function RunPlayPage({ runId }: { runId: string }) {
     },
   });
   const composerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const name = run.data?.taskId && scriptForTask(run.data.taskId);
+    if (!demo || script || !name) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.code === 'KeyA' && event.ctrlKey && event.altKey) {
+        event.preventDefault();
+        setParams({ autoplay: name }, { replace: true });
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [demo, script, run.data?.taskId, setParams]);
 
   // Nút hay ô nhập đang focus bị thay khi đổi pha (trả lời xong, kết thúc
   // trò chuyện, kết ca): đưa focus tới hộp thoại hoặc điều khiển mới, để
@@ -360,11 +372,7 @@ function RunPlayPage({ runId }: { runId: string }) {
           backTo={backTo}
           onHint={() => void s.send({ kind: 'hint' })}
           hintDisabled={locked || s.sending || !!s.paused || scene.ended}
-          aiLabel={
-            sourceOf('play') === 'demo'
-              ? 'AI giả (bản xem thử)'
-              : 'Lời nhân vật do AI dẫn dắt'
-          }
+          aiLabel={demo ? undefined : 'Lời nhân vật do AI dẫn dắt'}
           actions={triggers('max-lg:hidden')}
         />
 
@@ -539,20 +547,7 @@ function RunPlayPage({ runId }: { runId: string }) {
       </div>
 
       {intro && (
-        <IntroOverlay
-          run={r}
-          scene={scene}
-          onStart={() => setIntro(false)}
-          onAutoplay={
-            demo && !script && scriptForTask(r.taskId)
-              ? () =>
-                  setParams(
-                    { autoplay: scriptForTask(r.taskId) ?? '' },
-                    { replace: true },
-                  )
-              : undefined
-          }
-        />
+        <IntroOverlay run={r} scene={scene} onStart={() => setIntro(false)} />
       )}
     </div>
   );
@@ -600,13 +595,10 @@ function IntroOverlay({
   run,
   scene,
   onStart,
-  onAutoplay,
 }: {
   run: NonNullable<ReturnType<typeof useRun>['data']>;
   scene: SceneView;
   onStart: () => void;
-  /** Chỉ có ở demo khi ca có lượt chơi mẫu. */
-  onAutoplay?: () => void;
 }) {
   const [slideIndex, setSlideIndex] = useState(0);
   const slides = scene.introSlides ?? [];
@@ -733,16 +725,6 @@ function IntroOverlay({
                   {slideIndex + 1} / {slides.length}
                 </p>
               </>
-            )}
-            {onAutoplay && (
-              <ToonButton
-                size="sm"
-                variant="secondary"
-                leftIcon={<Play size={15} aria-hidden />}
-                onClick={onAutoplay}
-              >
-                Xem lượt chơi mẫu
-              </ToonButton>
             )}
             <ToonButton
               size="lg"

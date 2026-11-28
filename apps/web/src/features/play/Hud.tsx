@@ -24,10 +24,9 @@ export function Hud({
   onHint: () => void;
   hintDisabled: boolean;
   /** Nhãn thường trực: lời nhân vật do AI viết (NFR-07). */
-  aiLabel: string;
+  aiLabel?: string;
   actions?: ReactNode;
 }) {
-  const shortAi = aiLabel.startsWith('AI giả') ? 'AI giả' : 'AI';
   return (
     <header className="relative z-30 shrink-0 border-b-[3px] border-toon-ink bg-toon-paper">
       <div className="mx-auto flex h-14 max-w-[1600px] items-center gap-2 px-2 sm:gap-3 sm:px-4">
@@ -47,16 +46,18 @@ export function Hud({
           >
             {title}
           </h1>
-          <span
-            title={aiLabel}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border-2 border-toon-ink bg-toon-lilac px-2 py-0.5 text-[11px] font-extrabold text-toon-ink"
-          >
-            <Sparkles size={11} strokeWidth={2.6} aria-hidden />
-            <span aria-hidden className="xl:hidden">
-              {shortAi}
+          {aiLabel && (
+            <span
+              title={aiLabel}
+              className="inline-flex shrink-0 items-center gap-1 rounded-full border-2 border-toon-ink bg-toon-lilac px-2 py-0.5 text-[11px] font-extrabold text-toon-ink"
+            >
+              <Sparkles size={11} strokeWidth={2.6} aria-hidden />
+              <span aria-hidden className="xl:hidden">
+                AI
+              </span>
+              <span className="max-xl:sr-only">{aiLabel}</span>
             </span>
-            <span className="max-xl:sr-only">{aiLabel}</span>
-          </span>
+          )}
         </div>
         {scene && (
           <div

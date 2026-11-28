@@ -112,7 +112,7 @@ it('mục tiêu đọc được nguyên văn ở tab Việc và nhãn AI vẫn h
         backTo="/galaxy"
         onHint={vi.fn()}
         hintDisabled={false}
-        aiLabel="AI giả (bản xem thử)"
+        aiLabel="Lời nhân vật do AI dẫn dắt"
       />
       <WorkPanel
         scene={
@@ -131,7 +131,7 @@ it('mục tiêu đọc được nguyên văn ở tab Việc và nhãn AI vẫn h
     </>,
   );
   expect(screen.getByText(goal)).toBeTruthy();
-  expect(screen.getAllByText(/AI giả/).length).toBeGreaterThan(0);
+  expect(screen.getByTitle('Lời nhân vật do AI dẫn dắt')).toBeTruthy();
 });
 
 it('hết giờ gửi lỗi không tự spam và có thể gửi lại lượt timeout', async () => {
@@ -252,6 +252,19 @@ it('không hủy xác nhận kết ca bằng Escape hoặc nút đóng khi đang
   );
   fireEvent.click(screen.getByRole('button', { name: 'Đóng' }));
   expect(send).not.toHaveBeenCalled();
+});
+
+it('thanh trạng thái demo không hiện nhãn AI', () => {
+  renderWithProviders(
+    <Hud
+      title="Ca mẫu"
+      scene={null}
+      backTo="/galaxy"
+      onHint={vi.fn()}
+      hintDisabled={false}
+    />,
+  );
+  expect(screen.queryByText(/AI giả|Lời nhân vật do AI dẫn dắt/)).toBeNull();
 });
 
 it('sổ tay chỉ có 3 tab Dữ kiện, Ghi chú, Wiki và không còn Tài liệu hay Lời hứa', async () => {
