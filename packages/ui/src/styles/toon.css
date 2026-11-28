@@ -7,13 +7,9 @@
  * Token sinh utility Tailwind: `bg-toon-paper`, `text-toon-ink`,
  * `shadow-toon`, `font-toon`…
  */
-@import '@fontsource/baloo-2/vietnamese-600.css';
-@import '@fontsource/baloo-2/vietnamese-700.css';
-@import '@fontsource/baloo-2/vietnamese-800.css';
-@import '@fontsource/baloo-2/latin-600.css';
-@import '@fontsource/baloo-2/latin-700.css';
-@import '@fontsource/baloo-2/latin-800.css';
-@import '@fontsource/baloo-2/latin-ext-700.css';
+@import '@fontsource/baloo-2/600.css';
+@import '@fontsource/baloo-2/700.css';
+@import '@fontsource/baloo-2/800.css';
 @import '@fontsource-variable/nunito/wght.css';
 
 @theme {

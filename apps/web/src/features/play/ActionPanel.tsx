@@ -1,5 +1,6 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import {
+  ChevronRight,
   Clock3,
   FileText,
   Flag,
@@ -196,6 +197,14 @@ export function ActionButton({
           <Clock3 size={13} strokeWidth={2.6} aria-hidden />
           {a.points} lượt
         </span>
+      )}
+      {a.kind === 'open' && !compact && (
+        <ChevronRight
+          size={16}
+          strokeWidth={2.6}
+          aria-hidden
+          className="shrink-0"
+        />
       )}
     </button>
   );
