@@ -100,7 +100,7 @@ it('tab Người gom việc liên lạc vào thẻ của từng người, kênh 
   expect(cards.queryByRole('button', { name: /#su-co/ })).toBeNull();
 });
 
-it('tab Việc có ô trống cho lời hứa và xếp việc đang khoá xuống sau việc làm được', () => {
+it('tab Việc xếp việc đang khoá xuống sau việc làm được', () => {
   render(
     <WorkPanel
       {...panel}
@@ -118,7 +118,7 @@ it('tab Việc có ô trống cho lời hứa và xếp việc đang khoá xuố
       })}
     />,
   );
-  expect(screen.getByText(/Bạn chưa hẹn ai/)).toBeTruthy();
+  expect(screen.queryByRole('heading', { name: 'Đã hẹn' })).toBeNull();
   const rows = within(
     screen.getByRole('list', { name: 'Việc làm được' }),
   ).getAllByRole('button');
@@ -219,17 +219,7 @@ it('tab Việc khi ca đã khép giữ mục tiêu, báo bước tiếp theo và
   );
   expect(screen.getByText('Mục tiêu của ca')).toBeTruthy();
   expect(screen.getByRole('status').textContent).toMatch(/Tiếp tục/);
-  const promises = within(
-    screen.getByRole('list', { name: 'Lời đã hứa trong ca' }),
-  ).getAllByRole('listitem');
-  expect(promises.map((p) => p.getAttribute('data-promise-status'))).toEqual([
-    'kept',
-    'late',
-    'carried',
-  ]);
-  expect(within(promises[0]).getByText('Đã giữ')).toBeTruthy();
-  expect(within(promises[1]).getByText('Trễ hẹn')).toBeTruthy();
-  expect(within(promises[2]).getByText('Để lại cuối ca')).toBeTruthy();
+  expect(screen.queryByText(/Gọi chị Linh lúc 11:30/)).toBeNull();
   expect(document.querySelector('[data-action-key]')).toBeNull();
   expect(screen.queryByText(/Ca đã kết thúc/)).toBeNull();
   expect(screen.queryByText(/Đang dở/)).toBeNull();
@@ -321,7 +311,7 @@ it('tablist chuyển bằng mũi tên, Home và End, và huy hiệu có tên cho
   });
   expect(onTab).toHaveBeenLastCalledWith('notebook');
   expect(
-    within(tablist).getByRole('tab', { name: 'Sổ tay 3 dữ kiện' }),
+    within(tablist).getByRole('tab', { name: 'Sổ tay 3 hẹn cần chú ý' }),
   ).toBeTruthy();
 });
 

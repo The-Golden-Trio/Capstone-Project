@@ -16,7 +16,6 @@ export const WORKBENCH_TABS: Array<{
     label: 'Việc',
     icon: PenLine,
     color: '#eea7b4',
-    badgeNoun: 'hẹn sắp tới giờ',
   },
   {
     key: 'people',
@@ -31,7 +30,7 @@ export const WORKBENCH_TABS: Array<{
     label: 'Sổ tay',
     icon: BookOpen,
     color: '#f6b496',
-    badgeNoun: 'dữ kiện',
+    badgeNoun: 'hẹn cần chú ý',
   },
 ];
 

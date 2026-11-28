@@ -48,6 +48,7 @@ import { Avatar } from './Stage';
 import { TOON_BACKDROPS, castCharacters } from '../../lib/toon';
 import { tabLabel, type WorkbenchTab } from './workbench/model';
 import { urgentPromises } from './workbench/promises';
+import { useShiftReminders } from './workbench/useShiftReminders';
 import { DocsPanel, WorkPanel, blockedReason } from './workbench/Panels';
 import { Workbench, WorkbenchNav, type TabBadges } from './workbench/Workbench';
 import { PhonePanel } from './workbench/PhonePanel';
@@ -60,6 +61,7 @@ export default function PlayPage() {
 function RunPlayPage({ runId }: { runId: string }) {
   const run = useRun(runId);
   const s = usePlaySession(runId);
+  const reminders = useShiftReminders(runId, s.scene);
   const navigate = useNavigate();
   const qc = useQueryClient();
   const [intro, setIntro] = useState(true);
@@ -261,7 +263,7 @@ function RunPlayPage({ runId }: { runId: string }) {
   const pick = (action: SceneView['actions'][number]) =>
     void desktop.pick(action);
   const badges: TabBadges = {
-    work: urgentPromises(scene),
+    notebook: urgentPromises(scene) + reminders.dueCount,
     people: unreadPhone,
   };
   const phoneEditor = viewing?.kind === 'editor' && viewing.type === 'channel';
@@ -608,6 +610,7 @@ function RunPlayPage({ runId }: { runId: string }) {
             ) : (
               <div className="flex h-full flex-col">
                 <Notebook
+                  reminders={reminders}
                   run={r}
                   scene={scene}
                   lines={s.shown}

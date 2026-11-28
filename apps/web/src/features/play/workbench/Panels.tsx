@@ -19,7 +19,6 @@ import { ActionButton, ActionList, useTapGuard } from '../ActionPanel';
 import { iconOf } from '../desktop/Desktop';
 import { Avatar } from '../stage/Avatar';
 import { WORKBENCH_TABS, placeOf } from './model';
-import { FinalPromiseList, PromiseList, openPromises } from './promises';
 
 type Action = SceneView['actions'][number];
 
@@ -57,7 +56,6 @@ export function WorkPanel({
   busy,
   onPick,
 }: PanelProps & { goal: string }) {
-  const promises = openPromises(scene);
   const work = actionsIn(scene, 'work');
   const goalSection = (
     <Section title="Mục tiêu">
@@ -80,23 +78,11 @@ export function WorkPanel({
           Ca làm đã khép lại. Bước tiếp theo là kể vài cảm nhận: bấm Tiếp tục ở
           dưới màn cảnh.
         </EndedNote>
-        {scene.notebook.promises.length > 0 && (
-          <Section title="Lời đã hứa">
-            <FinalPromiseList scene={scene} />
-          </Section>
-        )}
       </div>
     );
   return (
     <div className="flex flex-col gap-5 p-4">
       {goalSection}
-      <Section title="Đã hẹn">
-        {promises.length ? (
-          <PromiseList scene={scene} />
-        ) : (
-          <Empty>Bạn chưa hẹn ai. Lời hứa chưa giữ sẽ hiện ở đây.</Empty>
-        )}
-      </Section>
       {scene.suspended && (
         <p className="flex items-center gap-2 rounded-xl border-2 border-toon-ink bg-[#ffe4a3] px-3 py-1.5 text-sm font-bold text-toon-ink">
           <Hourglass

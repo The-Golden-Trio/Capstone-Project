@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, expect, it } from 'vitest';
 import type { SceneView } from '../../../api/types';
-import { PromiseList } from './promises';
+import { PromiseSchedule } from './promises';
 
 afterEach(cleanup);
 
@@ -24,8 +24,8 @@ function scene(
   } as unknown as SceneView;
 }
 
-function renderHud(view: SceneView) {
-  render(<PromiseList scene={view} />);
+function renderSchedule(view: SceneView) {
+  render(<PromiseSchedule scene={view} />);
 }
 
 const promise = (id: string, label: string, status: string) => ({
@@ -34,33 +34,39 @@ const promise = (id: string, label: string, status: string) => ({
   status,
 });
 
-it('hiện lời hẹn đang mở ở tab Việc, giờ trước, việc sau', () => {
-  renderHud(scene('10:05', [promise('p1', 'Gọi chị Linh lúc 11:30', 'open')]));
-  const chip = screen.getByText('Hẹn 11:30 · gọi chị Linh').closest('li');
+it('hiện giờ và việc trong lịch nhắc', () => {
+  renderSchedule(
+    scene('10:05', [promise('p1', 'Gọi chị Linh lúc 11:30', 'open')]),
+  );
+  const chip = screen.getByText('Gọi chị Linh').closest('li');
   expect(chip?.getAttribute('data-promise-state')).toBe('open');
-  expect(chip?.textContent).not.toContain('tới giờ');
+  expect(chip?.querySelector('time')?.textContent).toBe('11:30');
+  expect(screen.getByText('Đang chờ')).toBeTruthy();
+  expect(screen.getByText('Còn 85 phút trong ca')).toBeTruthy();
 });
 
 it('báo sắp tới giờ trong cửa sổ giữ lời, và trễ hẹn bằng chữ chứ không chỉ màu', () => {
-  renderHud(
+  renderSchedule(
     scene('11:25', [
       promise('p1', 'Gọi chị Linh lúc 11:30', 'open'),
       promise('p2', 'Nhắn anh An lúc 10:00', 'late'),
     ]),
   );
-  expect(screen.getByText('· sắp tới giờ')).toBeTruthy();
-  expect(screen.getByText('· trễ hẹn')).toBeTruthy();
+  expect(screen.getByText('Sắp tới giờ')).toBeTruthy();
+  expect(screen.getByText('Trễ hẹn')).toBeTruthy();
 });
 
-it('hứa theo sự kiện không có giờ; lời đã giữ thì không hiện', () => {
-  renderHud(
+it('tách lời hẹn theo sự kiện và lịch sử đã giữ', () => {
+  renderSchedule(
     scene('10:05', [
       promise('p1', 'Báo chị Linh khi anh An duyệt bản sửa', 'open'),
       promise('p2', 'Gọi chị Linh lúc 10:00', 'kept'),
     ]),
   );
   expect(
-    screen.getByText('Hẹn · báo chị Linh khi anh An duyệt bản sửa'),
+    screen.getByText('Báo chị Linh khi anh An duyệt bản sửa'),
   ).toBeTruthy();
-  expect(screen.queryByText(/10:00/)).toBeNull();
+  expect(screen.getByText('Theo sự kiện')).toBeTruthy();
+  expect(screen.getByText('Đã xong')).toBeTruthy();
+  expect(screen.getByRole('list', { name: 'Lịch sử lời hẹn' })).toBeTruthy();
 });

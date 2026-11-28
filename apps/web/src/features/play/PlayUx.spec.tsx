@@ -298,7 +298,7 @@ it('keeps the phone reply visible and read-only while waiting', () => {
   expect(send).not.toHaveBeenCalled();
 });
 
-it('sổ tay chỉ có 3 tab Dữ kiện, Ghi chú, Wiki và không còn Tài liệu hay Lời hứa', async () => {
+it('sổ tay có mục Hẹn giờ riêng bên cạnh Ghi chú, Dữ kiện và Wiki', async () => {
   await signInDemo();
   const run = await api.play.start('SWE_BACKEND.L3.m2', null);
   const scene = await api.play.scene(run.runId);
@@ -306,7 +306,11 @@ it('sổ tay chỉ có 3 tab Dữ kiện, Ghi chú, Wiki và không còn Tài li
   const tabs = screen
     .getAllByRole('tab')
     .map((t) => t.querySelector('span')?.textContent?.trim());
-  expect(tabs).toEqual(['Ghi chú', 'Dữ kiện', 'Wiki']);
+  expect(tabs).toEqual(['Ghi chú', 'Dữ kiện', 'Hẹn giờ', 'Wiki']);
+  fireEvent.click(screen.getByRole('tab', { name: /^Hẹn giờ/ }));
+  expect(
+    screen.getByRole('heading', { name: 'Hẹn giờ trong ca' }),
+  ).toBeTruthy();
   expect(screen.queryByRole('tab', { name: /Tài liệu|Tra cứu/ })).toBeNull();
   fireEvent.click(screen.getByRole('tab', { name: /^Wiki/ }));
   expect(screen.queryByText('Lời hứa')).toBeNull();

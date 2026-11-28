@@ -28,8 +28,10 @@ import type {
 import { foldVi } from '../galaxy/layout';
 import { castCharacters } from '../../lib/toon';
 import { Avatar } from './Stage';
+import { PromiseSchedule, urgentPromises } from './workbench/promises';
+import type { ShiftReminders } from './workbench/useShiftReminders';
 
-type Tab = 'facts' | 'notes' | 'more';
+type Tab = 'facts' | 'notes' | 'more' | 'schedule';
 
 interface ActivityEntry {
   key: string;
@@ -59,12 +61,14 @@ export function Notebook({
   run,
   scene,
   lines,
+  reminders,
   className,
 }: {
   run: ShiftRun;
   scene: SceneView;
   lines: TranscriptLine[];
   onOpenDocument?: (id: string) => void;
+  reminders?: ShiftReminders;
   className?: string;
 }) {
   const [tab, setTab] = useState<Tab>('notes');
@@ -178,6 +182,11 @@ export function Notebook({
         items={[
           { key: 'notes', label: 'Ghi chú', count: notes.data?.length },
           { key: 'facts', label: 'Dữ kiện', count: activityLog.length },
+          {
+            key: 'schedule',
+            label: 'Hẹn giờ',
+            count: urgentPromises(scene) + (reminders?.dueCount ?? 0),
+          },
           { key: 'more', label: 'Wiki', count: scene.glossary.length },
         ]}
       />
@@ -300,6 +309,10 @@ export function Notebook({
           </>
         )}
 
+        {tab === 'schedule' && (
+          <PromiseSchedule scene={scene} reminders={reminders} />
+        )}
+
         {tab === 'more' && (
           <>
             <SearchRow
@@ -410,7 +423,7 @@ function NotebookTabs<K extends string>({
     <div
       role="tablist"
       aria-label="Sổ tay"
-      className="mx-3 mt-3 grid shrink-0 grid-cols-3 gap-2"
+      className="mx-3 mt-3 grid shrink-0 grid-cols-4 gap-1.5"
     >
       {items.map((item, index) => {
         const active = item.key === value;
