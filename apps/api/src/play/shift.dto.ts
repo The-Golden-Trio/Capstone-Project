@@ -26,6 +26,11 @@ export const TurnSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('say'), turnId: z.uuid(), text }),
   z.object({ kind: z.literal('end_conversation'), turnId: z.uuid() }),
   z.object({
+    kind: z.literal('switch_channel'),
+    turnId: z.uuid(),
+    channel: z.enum(['chat', 'call']),
+  }),
+  z.object({
     kind: z.literal('choose'),
     turnId: z.uuid(),
     option: id,

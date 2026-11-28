@@ -4,6 +4,7 @@ import type { ShiftContext } from './context.js';
 import { initialState, step, ShiftRuleError } from './engine.js';
 import { fold } from './fold.js';
 import { lintSeed } from './lint.js';
+import { ActionSchema } from './schema.js';
 import { sceneView } from './view.js';
 import { shiftSummary } from './summary.js';
 import { fakeChecks, fakeNarration } from './testing/fakes.js';
@@ -521,6 +522,76 @@ describe('engine ca làm', () => {
     expect(d.state.points).toBe(1);
     d.say('Bốn.');
     expect(d.state.points).toBe(2);
+  });
+
+  it('SWITCH_CHANNEL đổi qua lại giữa chat và call trong cuộc trò chuyện 1-1 không tốn điểm', () => {
+    const context: ShiftContext = {
+      ...ctx,
+      seed: {
+        ...ctx.seed,
+        cast: ctx.seed.cast.map((slot) =>
+          slot.slot === 'support'
+            ? { ...slot, default_channel: 'chat' }
+            : slot,
+        ),
+        actions: [
+          ...ctx.seed.actions.filter((action) => action.key !== 'meeting'),
+          ActionSchema.parse({
+            key: 'meeting',
+            label: 'Gọi họp nhanh',
+            points: 3,
+            kind: 'meeting',
+            slots: ['mentor', 'support'],
+          }),
+        ],
+      },
+    };
+    const d = new Driver(context).open();
+    expect(() => d.send({ type: 'SWITCH_CHANNEL', channel: 'call' })).toThrow(
+      expect.objectContaining({ code: 'TURN_INVALID' }),
+    );
+
+    d.action('talk_support');
+    expect(d.state.conversation).toMatchObject({
+      slots: ['support'],
+      channel: 'chat',
+    });
+    expect(d.state.points).toBe(1);
+
+    const beforeNoop = d.state.transcript.length;
+    d.send({ type: 'SWITCH_CHANNEL', channel: 'chat' });
+    expect(d.state.conversation?.channel).toBe('chat');
+    expect(d.state.transcript).toHaveLength(beforeNoop);
+    expect(d.state.points).toBe(1);
+
+    d.send({ type: 'SWITCH_CHANNEL', channel: 'call' });
+    expect(d.state.conversation?.channel).toBe('call');
+    expect(d.state.points).toBe(1);
+    expect(d.state.await).toEqual({
+      kind: 'conversation',
+      conversation: d.state.conversation!.id,
+    });
+    expect(d.state.contacts).toContainEqual({
+      slot: 'support',
+      at: 1,
+      channel: 'call',
+    });
+    expect(d.lines.at(-1)).toBe('Bạn gọi chị Linh.');
+
+    d.send({ type: 'SWITCH_CHANNEL', channel: 'chat' });
+    expect(d.state.conversation?.channel).toBe('chat');
+    expect(d.state.points).toBe(1);
+    expect(d.state.await).toEqual({
+      kind: 'conversation',
+      conversation: d.state.conversation!.id,
+    });
+    expect(d.lines.at(-1)).toBe('Bạn chuyển sang nhắn chị Linh.');
+
+    d.action('meeting');
+    expect(d.state.conversation?.channel).toBe('meet');
+    expect(() => d.send({ type: 'SWITCH_CHANNEL', channel: 'call' })).toThrow(
+      expect.objectContaining({ code: 'TURN_INVALID' }),
+    );
   });
 
   it('từ chối thao tác sai lúc và lượt đang chờ AI', () => {

@@ -7,10 +7,12 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  ArrowLeft,
   BookOpen,
   FileCode2,
   FileSpreadsheet,
   FileText,
+  Hash,
   LayoutDashboard,
   Mail,
   MessageSquare,
@@ -51,6 +53,8 @@ export const iconOf = (type?: string) =>
  */
 export function DocumentPane({
   entry,
+  variant = 'desktop',
+  subtitle,
   onClose,
   backLabel,
   mobileBackLabel = backLabel,
@@ -58,6 +62,8 @@ export function DocumentPane({
   children,
 }: {
   entry: DesktopEntry;
+  variant?: 'desktop' | 'phone';
+  subtitle?: string;
   expanded?: boolean;
   onToggleExpand?: () => void;
   onClose: () => void;
@@ -72,10 +78,14 @@ export function DocumentPane({
   const titleId = useId();
   const frame = useRef<HTMLElement>(null);
   const Icon = iconOf(entry.type);
+  const PhoneIcon = entry.type === 'channel' ? Hash : Icon;
+  const phoneSubtitle =
+    subtitle ?? (entry.type === 'channel' ? 'Kênh nội bộ' : undefined);
   const dark =
-    entry.type === 'code' ||
-    entry.type === 'patch' ||
-    entry.type === 'terminal';
+    variant === 'desktop' &&
+    (entry.type === 'code' ||
+      entry.type === 'patch' ||
+      entry.type === 'terminal');
 
   const opener = useRef<Element | null>(document.activeElement);
   const closeRef = useRef(onClose);
@@ -132,61 +142,104 @@ export function DocumentPane({
       ref={frame}
       tabIndex={-1}
       data-active-window
-      data-variant="desktop"
+      data-variant={variant}
       data-dark={dark ? 'true' : undefined}
       aria-labelledby={titleId}
       className="desktop-window"
       onKeyDown={onKeyDown}
     >
-      <div className="desktop-monitor-top" aria-hidden>
-        <span className="desktop-webcam" />
-      </div>
-      <div className="desktop-screen">
-        <div className="desktop-titlebar">
-          <h2 id={titleId}>
-            <span
-              className="desktop-type-badge"
-              data-doc-type={entry.type ?? 'default'}
-              aria-hidden
+      {variant === 'phone' ? (
+        <>
+          <header className="phone-titlebar flex flex-none items-center gap-2 border-b-[2.5px] border-toon-ink px-3 py-2">
+            <button
+              type="button"
+              className="desktop-close size-9 max-lg:size-10"
+              onClick={onClose}
             >
-              <Icon size={15} strokeWidth={2.4} />
+              <ArrowLeft size={16} strokeWidth={2.6} aria-hidden />
+              <span className="sr-only">Đóng, về {backLabel}</span>
+            </button>
+            <span
+              aria-hidden
+              className="grid size-[34px] shrink-0 place-items-center rounded-xl border-2 border-toon-ink bg-toon-paper text-toon-ink shadow-toon-sm"
+            >
+              <PhoneIcon size={16} strokeWidth={2.8} />
             </span>
-            <span>{entry.title}</span>
-          </h2>
-          <button type="button" className="desktop-close" onClick={onClose}>
-            <span className="max-sm:sr-only lg:hidden">
-              {mobileBackLabel !== 'Đóng' && (
-                <span className="sr-only">Đóng, về </span>
+            <div className="min-w-0 flex-1">
+              <h2 id={titleId} className="text-[15px]">
+                {entry.title}
+              </h2>
+              {phoneSubtitle && (
+                <p className="truncate text-xs font-semibold text-toon-ink/75">
+                  {phoneSubtitle}
+                </p>
               )}
-              {mobileBackLabel}
-            </span>
-            <span className="max-lg:hidden">
-              {backLabel !== 'Đóng' && (
-                <span className="sr-only">Đóng, về </span>
-              )}
-              {backLabel}
-            </span>
-            <X size={15} strokeWidth={2.6} aria-hidden />
-          </button>
-        </div>
-        {toolbar && (
-          <div
-            role="group"
-            aria-label="Việc gắn với tài liệu"
-            className="desktop-actions"
-          >
-            {toolbar}
+            </div>
+          </header>
+          {toolbar && (
+            <div
+              role="group"
+              aria-label="Việc gắn với tài liệu"
+              className="desktop-actions"
+            >
+              {toolbar}
+            </div>
+          )}
+          <div className="desktop-content">{children}</div>
+        </>
+      ) : (
+        <>
+          <div className="desktop-monitor-top" aria-hidden>
+            <span className="desktop-webcam" />
           </div>
-        )}
-        <div className="desktop-content">{children}</div>
-      </div>
-      <div className="desktop-monitor-chin" aria-hidden>
-        <span className="desktop-chin-brand">JOBQUEST · PC</span>
-        <span className="desktop-chin-controls">
-          <span className="desktop-power-led" />
-          <Power size={11} strokeWidth={2.6} />
-        </span>
-      </div>
+          <div className="desktop-screen">
+            <div className="desktop-titlebar">
+              <h2 id={titleId}>
+                <span
+                  className="desktop-type-badge"
+                  data-doc-type={entry.type ?? 'default'}
+                  aria-hidden
+                >
+                  <Icon size={15} strokeWidth={2.4} />
+                </span>
+                <span>{entry.title}</span>
+              </h2>
+              <button type="button" className="desktop-close" onClick={onClose}>
+                <span className="max-sm:sr-only lg:hidden">
+                  {mobileBackLabel !== 'Đóng' && (
+                    <span className="sr-only">Đóng, về </span>
+                  )}
+                  {mobileBackLabel}
+                </span>
+                <span className="max-lg:hidden">
+                  {backLabel !== 'Đóng' && (
+                    <span className="sr-only">Đóng, về </span>
+                  )}
+                  {backLabel}
+                </span>
+                <X size={15} strokeWidth={2.6} aria-hidden />
+              </button>
+            </div>
+            {toolbar && (
+              <div
+                role="group"
+                aria-label="Việc gắn với tài liệu"
+                className="desktop-actions"
+              >
+                {toolbar}
+              </div>
+            )}
+            <div className="desktop-content">{children}</div>
+          </div>
+          <div className="desktop-monitor-chin" aria-hidden>
+            <span className="desktop-chin-brand">JOBQUEST · PC</span>
+            <span className="desktop-chin-controls">
+              <span className="desktop-power-led" />
+              <Power size={11} strokeWidth={2.6} />
+            </span>
+          </div>
+        </>
+      )}
     </section>
   );
 }

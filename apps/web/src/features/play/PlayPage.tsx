@@ -32,12 +32,13 @@ import { keys, useRun } from '../../api/hooks';
 import type { SceneView } from '../../api/types';
 import { DocumentPane } from './desktop/Desktop';
 import { DocumentViewer, InlineMarkdown } from './desktop/DocumentViewer';
-import { ArtefactEditor } from './desktop/editors';
+import { ArtefactEditor, type ChannelFeed } from './desktop/editors';
 import { AutoplayBar } from './autoplay/AutoplayBar';
 import { autoplayScript, scriptForTask } from '../../api/demo/playthroughs';
 import { useAutoplay } from './autoplay/useAutoplay';
 import { ActionButton, TriggerButtons } from './ActionPanel';
 import { Composer } from './Composer';
+import { useLiveReplyClock } from './LiveReplyTimer';
 import { Hud } from './Hud';
 import { Notebook } from './Notebook';
 import { Stage } from './Stage';
@@ -47,13 +48,9 @@ import { Avatar } from './Stage';
 import { TOON_BACKDROPS, castCharacters } from '../../lib/toon';
 import { tabLabel, type WorkbenchTab } from './workbench/model';
 import { urgentPromises } from './workbench/promises';
-import {
-  DocsPanel,
-  PeoplePanel,
-  WorkPanel,
-  blockedReason,
-} from './workbench/Panels';
+import { DocsPanel, WorkPanel, blockedReason } from './workbench/Panels';
 import { Workbench, WorkbenchNav, type TabBadges } from './workbench/Workbench';
+import { PhonePanel } from './workbench/PhonePanel';
 
 export default function PlayPage() {
   const { runId = '' } = useParams();
@@ -87,6 +84,20 @@ function RunPlayPage({ runId }: { runId: string }) {
     },
   });
   const composerRef = useRef<HTMLDivElement>(null);
+  const liveReplySeconds = useLiveReplyClock({
+    conversation: s.scene?.conversation,
+    turn: 0,
+    running:
+      s.ready &&
+      s.scene?.await.kind === 'conversation' &&
+      !intro &&
+      !s.queued &&
+      !s.waiting &&
+      !s.sending &&
+      !s.paused &&
+      !autoplay.holdsClock,
+    onExpire: () => void s.send({ kind: 'end_conversation' }),
+  });
 
   useEffect(() => {
     const name = run.data?.taskId && scriptForTask(run.data.taskId);
@@ -135,12 +146,47 @@ function RunPlayPage({ runId }: { runId: string }) {
     });
     return () => cancelAnimationFrame(id);
   }, [focusKey, intro, hasQueue, viewing]);
+  const phoneChannel = s.scene?.conversation?.channel ?? s.scene?.node?.channel;
+  const phoneActive =
+    phoneChannel === 'chat' ||
+    phoneChannel === 'group' ||
+    phoneChannel === 'call';
+  const phoneKey = phoneActive
+    ? (s.scene?.conversation?.id ?? s.scene?.node?.id)
+    : null;
+  const openedPhoneKey = useRef<string | null>(null);
+  useEffect(() => {
+    if (!phoneKey) {
+      openedPhoneKey.current = null;
+      return;
+    }
+    if (openedPhoneKey.current === phoneKey) return;
+    openedPhoneKey.current = phoneKey;
+    if (viewing) desktop.close(viewing.id);
+    setTab('people');
+    setMobileScene(false);
+  }, [phoneKey, viewing, desktop]);
+  const [unreadPhone, setUnreadPhone] = useState(0);
+  const lastPhoneLine = useRef(0);
+  useEffect(() => {
+    if (!phoneActive) {
+      lastPhoneLine.current = s.shown.length;
+      return;
+    }
+    if (tab === 'people' && !viewing && !mobileScene) {
+      lastPhoneLine.current = s.shown.length;
+      setUnreadPhone(0);
+    } else if (s.shown.length > lastPhoneLine.current) {
+      setUnreadPhone((count) => count + s.shown.length - lastPhoneLine.current);
+      lastPhoneLine.current = s.shown.length;
+    }
+  }, [phoneActive, tab, viewing, mobileScene, s.shown.length]);
 
   // Điện thoại: hết pha xử lý (vào trò chuyện, tình huống) thì về sân khấu.
   const mode = s.scene?.mode;
   useEffect(() => {
-    if (mode && mode !== 'phase') setMobileScene(true);
-  }, [mode]);
+    if (mode && mode !== 'phase' && !phoneActive) setMobileScene(true);
+  }, [mode, phoneActive]);
 
   useEffect(() => {
     if (!viewing) setExpanded(false);
@@ -216,11 +262,11 @@ function RunPlayPage({ runId }: { runId: string }) {
     void desktop.pick(action);
   const badges: TabBadges = {
     work: urgentPromises(scene),
+    people: unreadPhone,
   };
-  const channelEditor =
-    viewing?.kind === 'editor' && viewing.type === 'channel';
-  const desktopOverlay = Boolean(viewing && !channelEditor);
-  const showWorkbench = channelEditor || (!mobileScene && !desktopOverlay);
+  const phoneEditor = viewing?.kind === 'editor' && viewing.type === 'channel';
+  const desktopOverlay = Boolean(viewing && !phoneEditor);
+  const showWorkbench = phoneEditor || (!mobileScene && !desktopOverlay);
   const openTab = (next: WorkbenchTab) => {
     setTab(next);
     setMobileScene(false);
@@ -237,9 +283,31 @@ function RunPlayPage({ runId }: { runId: string }) {
         )
       : [];
 
+  const capitalize = (text: string) =>
+    text ? text[0].toUpperCase() + text.slice(1) : text;
+  const channelSubtitle =
+    [
+      ...scene.cast.map((p) => capitalize(p.name)),
+      ...scene.bots.map((b) => capitalize(b.name)),
+    ].join(', ') || 'Kênh nội bộ';
+  const channelFeed: ChannelFeed | undefined = phoneEditor
+    ? {
+        lines: s.shown.filter(
+          (line) =>
+            line.kind === 'system' ||
+            (line.kind === 'player' && line.channel === 'group'),
+        ),
+        botNames: new Map(scene.bots.map((b) => [b.id, b.name])),
+        glossary: scene.glossary,
+        clock: scene.clock,
+      }
+    : undefined;
+
   const viewer = viewing ? (
     <DocumentPane
       entry={viewing}
+      variant={phoneEditor ? 'phone' : 'desktop'}
+      subtitle={phoneEditor ? channelSubtitle : undefined}
       expanded={expanded}
       onToggleExpand={() => setExpanded((value) => !value)}
       onClose={() => desktop.close(viewing.id)}
@@ -291,6 +359,7 @@ function RunPlayPage({ runId }: { runId: string }) {
             submitLabel={viewing.submitLabel}
             onSubmit={(fields, ticks) => desktop.submit(viewing, fields, ticks)}
             onCancel={() => desktop.close(viewing.id)}
+            channelFeed={channelFeed}
           />
         </>
       )}
@@ -315,7 +384,9 @@ function RunPlayPage({ runId }: { runId: string }) {
       onSend={s.send}
       onOpenNode={desktop.openNode}
       spoken={s.current?.text ?? null}
+      liveReplySeconds={liveReplySeconds}
       clockHeld={autoplay.holdsClock}
+      phone={phoneActive}
     />
   );
   const reply = s.paused ? (
@@ -336,7 +407,8 @@ function RunPlayPage({ runId }: { runId: string }) {
         Thử tiếp tục
       </ToonButton>
     </div>
-  ) : locked || scene.mode === 'confirm_end' ? null : scene.ended ? (
+  ) : (locked && !(phoneActive && scene.mode === 'conversation')) ||
+    scene.mode === 'confirm_end' ? null : scene.ended ? (
     <EndCard onNext={() => navigate(`/play/${runId}/reflect`)} />
   ) : scene.mode === 'phase' ? (
     <PhaseCard onTab={openTab}>{triggers('lg:hidden')}</PhaseCard>
@@ -384,8 +456,8 @@ function RunPlayPage({ runId }: { runId: string }) {
               viewing && expanded && 'lg:hidden',
             )}
           >
-            {scene.conversation && (
-              <div className="pointer-events-none absolute inset-x-0 top-3 z-30 flex px-3 pr-24 @md:px-5 @xl:pr-56">
+            {scene.conversation && !phoneActive && (
+              <div className="pointer-events-none absolute inset-x-0 top-3 z-30 flex justify-end pl-44 pr-3 @md:pl-56 @md:pr-5">
                 <p className="inline-flex max-w-full items-center gap-2 rounded-full border-[2.5px] border-toon-ink bg-toon-paper py-1 pl-1.5 pr-3.5 text-sm font-bold text-toon-ink shadow-toon-sm">
                   <span className="flex -space-x-2">
                     {scene.conversation.people.map((p) => {
@@ -419,6 +491,7 @@ function RunPlayPage({ runId }: { runId: string }) {
             )}
             <Stage
               run={r}
+              phone={phoneActive}
               lines={s.shown}
               bots={scene.bots}
               castStatus={scene.cast}
@@ -447,6 +520,7 @@ function RunPlayPage({ runId }: { runId: string }) {
               onAdvance={s.advance}
               clockHeld={autoplay.holdsClock}
               footer={
+                !phoneActive &&
                 trayOpen && (
                   <div ref={composerRef} className="flex flex-col gap-2.5">
                     {s.error && (
@@ -488,7 +562,7 @@ function RunPlayPage({ runId }: { runId: string }) {
             tab={tab}
             onTab={setTab}
             badges={badges}
-            viewer={channelEditor ? viewer : null}
+            viewer={null}
             className={cn(
               'overflow-hidden bg-toon-cream max-lg:flex-1 lg:w-[360px] lg:shrink-0 lg:rounded-[20px] lg:border-[3px] lg:border-toon-ink lg:shadow-toon xl:w-[400px]',
               !showWorkbench && 'max-lg:hidden',
@@ -503,11 +577,25 @@ function RunPlayPage({ runId }: { runId: string }) {
                 onPick={pick}
               />
             ) : tab === 'people' ? (
-              <PeoplePanel
+              <PhonePanel
+                run={r}
                 scene={scene}
+                lines={s.shown}
+                current={s.current}
+                queued={s.queued}
+                waiting={waitingLabel}
+                busy={busy || locked}
                 blocked={blocked}
-                busy={busy}
+                clockHeld={autoplay.holdsClock}
+                liveReplySeconds={liveReplySeconds}
+                footer={reply}
+                editor={phoneEditor ? viewer : null}
+                onAdvance={s.advance}
+                onEnd={() => void s.send({ kind: 'end_conversation' })}
                 onPick={pick}
+                onSwitchChannel={(channel) =>
+                  void s.send({ kind: 'switch_channel', channel })
+                }
               />
             ) : tab === 'docs' ? (
               <DocsPanel

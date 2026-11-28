@@ -1,0 +1,242 @@
+import { type ReactNode, useEffect, useMemo, useState } from 'react';
+import { PhoneOff, Zap } from 'lucide-react';
+import { castCharacters } from '../../../lib/toon';
+import type { SceneView, ShiftRun, TranscriptLine } from '../../../api/types';
+import { LiveReplyTimer } from '../LiveReplyTimer';
+import { CallCard } from '../stage/CallCard';
+import { ChatThread } from '../stage/ChatThread';
+import { GlossaryText } from '../stage/GlossaryText';
+import {
+  conversationBeat,
+  partnerThreadLines,
+  threadLines,
+} from '../stage/form';
+import { PeoplePanel } from './Panels';
+
+export function PhonePanel({
+  run,
+  scene,
+  lines,
+  current,
+  queued,
+  waiting,
+  busy,
+  blocked,
+  clockHeld,
+  liveReplySeconds,
+  footer,
+  editor,
+  onAdvance,
+  onEnd,
+  onPick,
+  onSwitchChannel,
+}: {
+  run: ShiftRun;
+  scene: SceneView;
+  lines: TranscriptLine[];
+  current: TranscriptLine | null;
+  queued: number;
+  waiting: string | null;
+  busy: boolean;
+  blocked: string | null;
+  clockHeld: boolean;
+  liveReplySeconds?: number | null;
+  footer: ReactNode;
+  editor?: ReactNode;
+  onAdvance: () => void;
+  onEnd: () => void;
+  onPick: (action: SceneView['actions'][number]) => void;
+  onSwitchChannel?: (channel: 'chat' | 'call') => void;
+}) {
+  const cast = useMemo(() => castCharacters(run.cast), [run.cast]);
+  const botNames = useMemo(
+    () => new Map(scene.bots.map((bot) => [bot.id, bot.name])),
+    [scene.bots],
+  );
+  const botIds = useMemo(() => new Set(botNames.keys()), [botNames]);
+  const conversation = scene.conversation;
+  const channel = conversation?.channel ?? scene.node?.channel;
+  const callContext = conversation
+    ? conversation.id.startsWith('conv:')
+      ? conversation.id
+      : 'conv:' + conversation.id
+    : 'node:' + scene.node?.id;
+  const beat = conversationBeat(lines, current, botIds);
+  const callBeat =
+    channel === 'call' && beat?.context === callContext ? beat : null;
+  const [visibleChars, setVisibleChars] = useState(0);
+  useEffect(() => {
+    const text = callBeat?.text ?? '';
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setVisibleChars(text.length);
+      return;
+    }
+    setVisibleChars(0);
+    const timer = window.setInterval(() => {
+      setVisibleChars((count) => {
+        if (count + 2 >= text.length) {
+          window.clearInterval(timer);
+          return text.length;
+        }
+        return count + 2;
+      });
+    }, 16);
+    return () => window.clearInterval(timer);
+  }, [callBeat?.seq, callBeat?.text]);
+  const phone = channel === 'chat' || channel === 'group' || channel === 'call';
+  const nameOf = (slot: string) =>
+    run.cast.find((person) => person.slot === slot)?.name ?? slot;
+  const partner =
+    scene.conversation?.people[0]?.slot ??
+    scene.node?.speaker.slot ??
+    beat?.speaker ??
+    '';
+  const end = scene.conversation ? onEnd : undefined;
+  return (
+    <section
+      aria-label="Chat"
+      className="flex h-full min-h-0 flex-col bg-toon-paper"
+    >
+      {editor ? (
+        editor
+      ) : !phone ? (
+        <>
+          <div className="min-h-0 flex-1 overflow-y-auto bg-toon-paper">
+            <PeoplePanel
+              scene={scene}
+              lines={lines}
+              blocked={blocked}
+              busy={busy}
+              onPick={onPick}
+            />
+          </div>
+          <footer className="shrink-0 border-t border-toon-ink/15 bg-toon-cream/60 px-3 py-2 text-center text-xs font-bold text-toon-ink-soft">
+            <span className="inline-flex items-center justify-center gap-1">
+              3 tin nhắn / 1 lượt
+              <Zap
+                size={12}
+                strokeWidth={2.6}
+                aria-hidden
+                className="fill-toon-mustard text-toon-ink"
+              />
+            </span>
+          </footer>
+        </>
+      ) : channel === 'call' ? (
+        <div className="flex min-h-0 flex-1 flex-col bg-toon-cream/60">
+          {!busy && queued === 0 && liveReplySeconds != null && (
+            <div className="shrink-0 border-b border-toon-ink/15 bg-toon-paper px-2.5 py-2">
+              <LiveReplyTimer seconds={liveReplySeconds} />
+            </div>
+          )}
+          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-3 sm:px-4">
+            <div className="my-auto grid gap-3 pb-1">
+              <CallCard
+                look={cast.get(partner)}
+                name={nameOf(partner)}
+                callKey={scene.conversation?.id ?? beat?.context ?? partner}
+                live
+                held={clockHeld}
+                variant="phone"
+                expression={
+                  callBeat?.kind === 'npc' ? callBeat.expression : undefined
+                }
+              />
+            </div>
+          </div>
+          {(callBeat || queued > 0 || footer || end) && (
+            <div className="flex shrink-0 flex-col gap-2 border-t-2 border-toon-ink bg-toon-paper px-2.5 py-2">
+              {callBeat && (
+                <p
+                  aria-live="polite"
+                  className="rounded-[18px] border-2 border-toon-ink bg-toon-paper px-3.5 py-2.5 text-sm font-semibold leading-relaxed text-toon-ink shadow-toon-sm max-h-[min(24dvh,11rem)] overflow-y-auto"
+                >
+                  <GlossaryText
+                    text={callBeat.text}
+                    visible={visibleChars}
+                    glossary={scene.glossary}
+                  />
+                </p>
+              )}
+              {queued > 0 && (
+                <button
+                  id="stage-dialog"
+                  type="button"
+                  onClick={() => {
+                    if (callBeat && visibleChars < callBeat.text.length)
+                      setVisibleChars(callBeat.text.length);
+                    else onAdvance();
+                  }}
+                  className="min-h-10 justify-self-end rounded-xl border-2 border-toon-ink bg-toon-mustard px-3 font-toon text-sm font-extrabold text-toon-ink shadow-toon-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus"
+                >
+                  Nghe tiếp
+                </button>
+              )}
+              {footer}
+              {end && (
+                <button
+                  type="button"
+                  onClick={end}
+                  disabled={busy || queued > 0}
+                  aria-label="Kết thúc trò chuyện"
+                  data-autoplay="end-conversation"
+                  className="inline-flex min-h-10 items-center justify-center gap-2 self-center rounded-full border-2 border-toon-ink bg-toon-coral px-5 font-toon text-sm font-extrabold text-toon-ink shadow-toon-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+                >
+                  <PhoneOff size={15} strokeWidth={2.7} aria-hidden />
+                  Cúp máy
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      ) : (
+        <ChatThread
+          embedded
+          lines={
+            channel === 'group'
+              ? threadLines(lines, botIds, null)
+              : partnerThreadLines(
+                  lines,
+                  partner,
+                  scene.conversation
+                    ? scene.conversation.id.startsWith('conv:')
+                      ? scene.conversation.id
+                      : `conv:${scene.conversation.id}`
+                    : null,
+                )
+          }
+          clock={scene.clock}
+          group={channel === 'group'}
+          partner={partner}
+          members={(scene.conversation?.people ?? []).map(
+            (person) => person.name,
+          )}
+          memberSlots={(scene.conversation?.people ?? []).map(
+            (person) => person.slot,
+          )}
+          nameOf={nameOf}
+          cast={cast}
+          botNames={botNames}
+          glossary={scene.glossary}
+          more={queued > 0}
+          waiting={waiting}
+          quiet={false}
+          onTap={onAdvance}
+          onEnd={end}
+          endDisabled={busy || queued > 0}
+          onCall={
+            scene.conversation && channel === 'chat' && onSwitchChannel
+              ? () => onSwitchChannel('call')
+              : undefined
+          }
+          callDisabled={busy || queued > 0}
+        />
+      )}
+      {!editor && phone && channel !== 'call' && footer && (
+        <div className="shrink-0 border-t-2 border-toon-ink bg-toon-paper px-2.5 py-2">
+          {footer}
+        </div>
+      )}
+    </section>
+  );
+}

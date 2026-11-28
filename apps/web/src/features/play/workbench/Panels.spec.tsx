@@ -78,7 +78,7 @@ it('tab Người gom việc liên lạc vào thẻ của từng người, kênh 
       })}
     />,
   );
-  const cards = within(screen.getByRole('list', { name: 'Người trong ca' }));
+  const cards = within(screen.getByRole('list', { name: 'Mọi người' }));
   const mentor = within(cards.getAllByRole('listitem')[0]);
   expect(mentor.getByText('anh An')).toBeTruthy();
   expect(mentor.getByText('đang họp')).toBeTruthy();
@@ -249,7 +249,7 @@ it('tab Người khi ca đã khép giữ thẻ người nhưng bỏ nút liên l
       scene={endedScene()}
     />,
   );
-  const cards = within(screen.getByRole('list', { name: 'Người trong ca' }));
+  const cards = within(screen.getByRole('list', { name: 'Mọi người' }));
   expect(cards.getByText('anh An')).toBeTruthy();
   expect(document.querySelector('[data-action-key]')).toBeNull();
   expect(screen.queryByRole('heading', { name: 'Kênh' })).toBeNull();

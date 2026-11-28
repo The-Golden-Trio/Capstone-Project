@@ -3,7 +3,7 @@ import { expect, it, vi } from 'vitest';
 import type { ShiftRun, TranscriptLine } from '../../../api/types';
 import { renderWithProviders } from '../../../test/renderWithProviders';
 import { Stage } from '../Stage';
-import { stageForm, threadLines } from './form';
+import { partnerThreadLines, threadLines } from './form';
 
 const line = (
   seq: number,
@@ -21,15 +21,6 @@ const line = (
 });
 
 const bots = new Set(['bot_deploy']);
-
-it('chọn hình thức sân khấu theo kênh của nhịp', () => {
-  expect(stageForm(line(1, 'npc', 'a', { channel: 'chat' }))).toBe('thread');
-  expect(stageForm(line(1, 'npc', 'a', { channel: 'group' }))).toBe('thread');
-  expect(stageForm(line(1, 'npc', 'a', { channel: 'call' }))).toBe('call');
-  expect(stageForm(line(1, 'npc', 'a', { channel: 'meet' }))).toBe('scene');
-  expect(stageForm(line(1, 'scene', '', { channel: 'chat' }))).toBe('scene');
-  expect(stageForm(null)).toBe('scene');
-});
 
 it('khung tin nhắn gồm lời hai bên và tin bot, dừng ở lời dẫn cảnh', () => {
   const shown = [
@@ -84,6 +75,25 @@ it('một nút trong kênh chat giữ lời dẫn, câu trả lời và phản �
   expect(threadLines(shown, bots, null).map((l) => l.seq)).toEqual([2, 3, 4]);
 });
 
+it('partnerThreadLines giữ trọn lịch sử chat 1-1 qua nhiều cuộc trò chuyện và loại trừ người khác / nhóm', () => {
+  const shown = [
+    line(1, 'npc', 'an', { channel: 'chat', context: 'node:n0' }),
+    line(2, 'npc', 'an', { channel: 'chat', context: 'conv:c1' }),
+    line(3, 'player', 'player', { channel: 'chat', context: 'conv:c1' }),
+    line(4, 'scene', '', { context: 'action:open_log' }),
+    line(5, 'npc', 'linh', { channel: 'chat', context: 'conv:linh1' }),
+    line(6, 'player', 'player', { channel: 'chat', context: 'conv:linh1' }),
+    line(7, 'npc', 'an', { channel: 'group', context: 'conv:g1' }),
+    line(8, 'player', 'player', { channel: 'group', context: 'conv:g1' }),
+    line(9, 'npc', 'an', { channel: 'chat', context: 'conv:c2' }),
+    line(10, 'player', 'player', { channel: 'chat', context: 'conv:c2' }),
+    line(11, 'player', 'player', { channel: 'chat', context: 'conv:c3' }),
+  ];
+  expect(partnerThreadLines(shown, 'an', 'conv:c3').map((l) => l.seq)).toEqual([
+    1, 2, 3, 9, 10, 11,
+  ]);
+});
+
 const run: ShiftRun = {
   runId: 'run-1',
   taskId: 'SWE_BACKEND.L3.m2',
@@ -127,34 +137,24 @@ it('lời dẫn cảnh không có bảng tên "Cảnh"', () => {
   expect(screen.queryByText('Cảnh')).toBeNull();
 });
 
-it('chat hiện khung tin nhắn thay nhân vật đứng', () => {
-  renderStage((slot) => {
-    const chat = line(1, 'npc', slot, { channel: 'chat', text: 'Chào em.' });
-    return { lines: [chat], current: chat };
-  });
-  expect(screen.getByRole('list', { name: 'Tin nhắn' })).toBeTruthy();
-  expect(screen.getByLabelText('Nghe nhịp tiếp theo').id).toBe('stage-dialog');
-});
+it.each(['chat', 'call', 'group'] as const)(
+  'không hiện %s trên sân khấu',
+  (channel) => {
+    renderStage((slot) => {
+      const remote = line(1, 'npc', slot, { channel, text: 'Chào em.' });
+      return { lines: [remote], current: remote, phone: true };
+    });
+    expect(screen.getByText('Đang trò chuyện ở Chat.')).toBeTruthy();
+    expect(screen.queryByRole('list', { name: 'Tin nhắn' })).toBeNull();
+  },
+);
 
-it('cuộc gọi hiện màn gọi, và báo kết thúc khi hết người nói', () => {
+it('không giữ khung chat trên sân khấu khi cuộc trò chuyện đã kết thúc', () => {
   renderStage((slot) => {
-    const call = line(1, 'npc', slot, { channel: 'call', text: 'Alo em.' });
-    return {
-      lines: [call],
-      current: call,
-      talking: { channel: 'call', slots: [slot] },
-    };
+    const remote = line(1, 'npc', slot, { channel: 'chat', text: 'Chào em.' });
+    return { lines: [remote], current: remote };
   });
-  expect(screen.getByText('Đang gọi')).toBeTruthy();
-  expect(screen.getByLabelText('Nghe nhịp tiếp theo').id).toBe('stage-dialog');
-});
-
-it('cuộc gọi xong thì hiện trạng thái đã kết thúc', () => {
-  renderStage((slot) => {
-    const call = line(1, 'npc', slot, { channel: 'call', text: 'Alo em.' });
-    return { lines: [call], current: call };
-  });
-  expect(screen.getByText('Cuộc gọi đã kết thúc')).toBeTruthy();
+  expect(screen.queryByRole('list', { name: 'Tin nhắn' })).toBeNull();
 });
 
 it('tin bot thành thẻ thông báo, hộp thoại giữ nhịp trò chuyện trước nó', () => {

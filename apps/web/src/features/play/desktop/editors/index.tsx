@@ -5,14 +5,17 @@ import {
   EditorForm,
   EditorTicks,
   type ArtefactEditorProps,
+  type ChannelFeed,
   type EditorLayoutProps,
 } from './EditorForm';
 import { IncidentNote } from './IncidentNote';
 import { MailComposer } from './MailComposer';
 import { PatchEditor } from './PatchEditor';
 
+export type { ChannelFeed };
+
 export function ArtefactEditor(props: ArtefactEditorProps) {
-  const { form } = props;
+  const { form, channelFeed, ...rest } = props;
   const view = form.view;
 
   switch (view?.type) {
@@ -20,7 +23,8 @@ export function ArtefactEditor(props: ArtefactEditorProps) {
       return (
         <EditorForm
           key={form.id}
-          {...props}
+          form={form}
+          {...rest}
           view={view}
           tone="dark"
           Layout={PatchEditor}
@@ -30,7 +34,8 @@ export function ArtefactEditor(props: ArtefactEditorProps) {
       return (
         <EditorForm
           key={form.id}
-          {...props}
+          form={form}
+          {...rest}
           view={view}
           Layout={MailComposer}
         />
@@ -39,31 +44,41 @@ export function ArtefactEditor(props: ArtefactEditorProps) {
       return (
         <EditorForm
           key={form.id}
-          {...props}
+          form={form}
+          {...rest}
           view={view}
           Layout={IncidentNote}
         />
       );
-    case 'channel':
+    case 'channel': {
+      const channelName = view.channel.startsWith('#')
+        ? view.channel
+        : `#${view.channel}`;
       return (
         <EditorForm
           key={form.id}
-          {...props}
+          form={form}
+          {...rest}
+          channelFeed={channelFeed}
           view={view}
+          tone="channel"
+          inlinePlaceholder={`Nhắn vào ${channelName}`}
           Layout={ChannelComposer}
         />
       );
+    }
     default:
       if (form.selects?.length)
         return (
           <EditorForm
             key={form.id}
-            {...props}
+            form={form}
+            {...rest}
             view={view}
             Layout={GenericEditor}
           />
         );
-      return <ArtefactForm key={form.id} {...props} />;
+      return <ArtefactForm key={form.id} form={form} {...rest} />;
   }
 }
 

@@ -136,6 +136,8 @@ export function toPlayerInput(dto: TurnDto): shift.PlayerInput {
       return { type: 'SAY', text: dto.text };
     case 'end_conversation':
       return { type: 'END_CONVERSATION' };
+    case 'switch_channel':
+      return { type: 'SWITCH_CHANNEL', channel: dto.channel };
     case 'choose':
       return { type: 'CHOOSE', option: dto.option, elapsedMs: dto.elapsedMs };
     case 'timeout':

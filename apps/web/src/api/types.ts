@@ -287,6 +287,7 @@ export type TurnInput =
     }
   | { kind: 'say'; text: string }
   | { kind: 'end_conversation' }
+  | { kind: 'switch_channel'; channel: 'chat' | 'call' }
   | { kind: 'choose'; option: string; elapsedMs?: number }
   | { kind: 'timeout' }
   | {

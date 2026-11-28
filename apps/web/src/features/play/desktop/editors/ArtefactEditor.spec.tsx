@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import type { shift } from '@datn/game-core';
 import { expect, it, vi } from 'vitest';
+import { DocumentPane } from '../Desktop';
 import { ArtefactEditor } from './index';
 import { DocumentViewer } from '../DocumentViewer';
 
@@ -180,7 +181,7 @@ it('giữ nguyên tin nhắn để gửi lại sau khi yêu cầu thất bại',
   });
   const button = screen.getByRole<HTMLButtonElement>('button', { name: 'Gửi' });
 
-  expect(screen.getByRole('heading', { name: '#su-co' })).toBeTruthy();
+  expect(screen.getByText('Bắt đầu tin nhắn trong #su-co')).toBeTruthy();
   fireEvent.change(message, {
     target: { value: ' Đã chạy thử trên staging. ' },
   });
@@ -272,6 +273,189 @@ it('xem bản đã lưu bằng nhãn của tick, lựa chọn và lý do', () =>
   expect(screen.getByText('CSDL quá tải')).toBeTruthy();
   expect(screen.getByText('Loại')).toBeTruthy();
   expect(screen.getByText('Vì sao: CPU 24%')).toBeTruthy();
+});
+
+it('hiển thị kênh #su-co với #composer và gửi tin nhắn trong khung điện thoại', () => {
+  const submit = vi.fn();
+  const close = vi.fn();
+  const { container } = render(
+    <DocumentPane
+      entry={{ id: 'ch1', title: 'Báo cáo sự cố', type: 'channel' }}
+      variant="phone"
+      expanded={false}
+      onToggleExpand={vi.fn()}
+      onClose={close}
+      backLabel="Người"
+    >
+      <ArtefactEditor
+        form={{
+          ...baseForm,
+          title: 'Cập nhật tình trạng sự cố',
+          view: { type: 'channel', channel: 'su-co' },
+          fields: [{ id: 'noi_dung', label: 'Tin nhắn', multiline: true }],
+        }}
+        busy={false}
+        submitLabel="Gửi"
+        onSubmit={submit}
+        onCancel={close}
+      />
+    </DocumentPane>,
+  );
+
+  const windowEl = container.querySelector<HTMLElement>(
+    '.desktop-window[data-active-window][data-variant="phone"]',
+  );
+  expect(windowEl).toBeTruthy();
+  expect(container.querySelector('.desktop-close')).toBeTruthy();
+  expect(container.querySelector('.desktop-maximize')).toBeNull();
+  expect(screen.getByRole('region', { name: 'Báo cáo sự cố' })).toBeTruthy();
+  expect(screen.getAllByRole('heading')).toHaveLength(1);
+  expect(screen.getByRole('heading', { name: 'Báo cáo sự cố' })).toBeTruthy();
+  expect(screen.getByText('Kênh nội bộ')).toBeTruthy();
+  expect(screen.getByText('Bắt đầu tin nhắn trong #su-co')).toBeTruthy();
+
+  const composer = container.querySelector<HTMLTextAreaElement>('#composer');
+  expect(composer).toBeTruthy();
+  if (!composer) throw new Error('Expected #composer');
+  expect(composer.placeholder).toBe('Nhắn vào #su-co');
+  expect(composer.rows).toBe(1);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Gửi' }));
+  expect(screen.getByRole('alert')).toBeTruthy();
+  expect(submit).not.toHaveBeenCalled();
+
+  fireEvent.change(composer, {
+    target: { value: '  Đã xác định nguyên nhân N+1  ' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Gửi' }));
+  expect(submit).toHaveBeenCalledWith(
+    { noi_dung: 'Đã xác định nguyên nhân N+1' },
+    [],
+  );
+
+  expect(screen.queryByRole('button', { name: 'Để sau' })).toBeNull();
+  expect(screen.queryByText(/Enter để gửi/)).toBeNull();
+
+  const closeButton = container.querySelector<HTMLElement>('.desktop-close');
+  if (!closeButton) throw new Error('Expected .desktop-close');
+  fireEvent.click(closeButton);
+  expect(close).toHaveBeenCalledTimes(1);
+});
+
+it('hiển thị cảnh báo bot và tin nhắn người chơi trong luồng kênh #su-co', () => {
+  render(
+    <DocumentPane
+      entry={{ id: 'ch2', title: '#su-co', type: 'channel' }}
+      variant="phone"
+      subtitle="Anh An, Chị Linh, Bot giám sát"
+      expanded={false}
+      onToggleExpand={vi.fn()}
+      onClose={vi.fn()}
+      backLabel="Người"
+    >
+      <ArtefactEditor
+        form={{
+          ...baseForm,
+          title: 'Cập nhật tình trạng sự cố',
+          view: { type: 'channel', channel: '#su-co' },
+          fields: [{ id: 'noi_dung', label: 'Tin nhắn', multiline: true }],
+        }}
+        busy={false}
+        submitLabel="Gửi"
+        onSubmit={vi.fn()}
+        channelFeed={{
+          lines: [
+            {
+              seq: 1,
+              kind: 'system',
+              speaker: 'monitor_bot',
+              text: 'Cảnh báo: GET /api/orders p95 vượt 2.5s.',
+              at: 0,
+              context: 'timeline',
+            },
+            {
+              seq: 2,
+              kind: 'player',
+              speaker: 'player',
+              channel: 'group',
+              text: 'Em đang kiểm tra truy vấn đơn hàng và sẽ cập nhật sau 10 phút.',
+              at: 1,
+              context: 'action:message_su_co',
+            },
+          ],
+          botNames: new Map([['monitor_bot', 'Bot giám sát']]),
+          glossary: [],
+        }}
+      />
+    </DocumentPane>,
+  );
+
+  expect(screen.getByText('Anh An, Chị Linh, Bot giám sát')).toBeTruthy();
+  const feed = screen.getByRole('list', { name: 'Tin nhắn #su-co' });
+  expect(within(feed).getByText('Bot giám sát')).toBeTruthy();
+  expect(
+    within(feed).getByText('Cảnh báo: GET /api/orders p95 vượt 2.5s.'),
+  ).toBeTruthy();
+  expect(
+    within(feed).getByText(
+      'Em đang kiểm tra truy vấn đơn hàng và sẽ cập nhật sau 10 phút.',
+    ),
+  ).toBeTruthy();
+  expect(within(feed).getByText('Bạn')).toBeTruthy();
+});
+
+it('hiển thị mốc giờ HH:MM cho cảnh báo bot và tin người chơi trong #su-co khi có clock', () => {
+  render(
+    <ArtefactEditor
+      form={{
+        ...baseForm,
+        title: 'Cập nhật tình trạng sự cố',
+        view: { type: 'channel', channel: '#su-co' },
+        fields: [{ id: 'noi_dung', label: 'Tin nhắn', multiline: true }],
+      }}
+      busy={false}
+      submitLabel="Gửi"
+      onSubmit={vi.fn()}
+      channelFeed={{
+        lines: [
+          {
+            seq: 1,
+            kind: 'system',
+            speaker: 'monitor_bot',
+            text: 'Cảnh báo: GET /api/orders p95 vượt 2.5s.',
+            at: 0,
+            context: 'timeline',
+          },
+          {
+            seq: 2,
+            kind: 'player',
+            speaker: 'player',
+            channel: 'group',
+            text: 'Em đang kiểm tra truy vấn đơn hàng.',
+            at: 2,
+            context: 'action:message_su_co',
+          },
+        ],
+        botNames: new Map([['monitor_bot', 'Bot giám sát']]),
+        glossary: [],
+        clock: {
+          time: '09:10',
+          start: '09:00',
+          deadline: '12:00',
+          pointsUsed: 2,
+          budget: 36,
+          remaining: 34,
+          minutesPerPoint: 5,
+        },
+      }}
+    />,
+  );
+
+  const feed = screen.getByRole('list', { name: 'Tin nhắn #su-co' });
+  const times = Array.from(feed.querySelectorAll('time')).map(
+    (el) => el.textContent,
+  );
+  expect(times).toEqual(['09:00', '09:10']);
 });
 
 it('hiển thị Wiki không có thanh tiêu đề trùng và breadcrumb ngắn gọn', () => {

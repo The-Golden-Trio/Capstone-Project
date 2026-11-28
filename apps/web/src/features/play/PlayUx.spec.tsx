@@ -267,6 +267,37 @@ it('thanh trạng thái demo không hiện nhãn AI', () => {
   expect(screen.queryByText(/AI giả|Lời nhân vật do AI dẫn dắt/)).toBeNull();
 });
 
+it('keeps the phone reply visible and read-only while waiting', () => {
+  const send = vi.fn();
+  const scene = {
+    mode: 'conversation',
+    await: { kind: 'conversation', conversation: 'c1' },
+    conversation: {
+      id: 'c1',
+      channel: 'chat',
+      people: [{ slot: 'support', name: 'chị Linh' }],
+      turns: 0,
+      turnsLeftInPoint: 3,
+    },
+    node: null,
+  } as SceneView;
+  renderWithProviders(
+    <Composer
+      scene={scene}
+      phone
+      busy={false}
+      locked
+      onSend={send}
+      onOpenNode={vi.fn()}
+    />,
+  );
+  expect(screen.getByRole('textbox').hasAttribute('readonly')).toBe(true);
+  expect(
+    screen.getByRole('button', { name: 'Gửi' }).hasAttribute('disabled'),
+  ).toBe(true);
+  expect(send).not.toHaveBeenCalled();
+});
+
 it('sổ tay chỉ có 3 tab Dữ kiện, Ghi chú, Wiki và không còn Tài liệu hay Lời hứa', async () => {
   await signInDemo();
   const run = await api.play.start('SWE_BACKEND.L3.m2', null);

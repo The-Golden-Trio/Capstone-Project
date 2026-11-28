@@ -18,7 +18,13 @@ export const WORKBENCH_TABS: Array<{
     color: '#eea7b4',
     badgeNoun: 'hẹn sắp tới giờ',
   },
-  { key: 'people', label: 'Người', icon: MessageCircle, color: '#a6d2ea' },
+  {
+    key: 'people',
+    label: 'Chat',
+    icon: MessageCircle,
+    color: '#a6d2ea',
+    badgeNoun: 'tin mới',
+  },
   { key: 'docs', label: 'Tài liệu', icon: FileText, color: '#a8dbb9' },
   {
     key: 'notebook',

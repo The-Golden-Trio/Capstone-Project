@@ -91,7 +91,7 @@ export function Workbench({
                       ?.focus();
                   }}
                   className={cn(
-                    'relative inline-flex min-h-10 min-w-0 flex-1 items-center justify-center gap-1 rounded-full border-[2.5px] px-1.5 font-toon text-sm font-bold focus-visible:outline-none focus-visible:shadow-toon-focus',
+                    'relative inline-flex min-h-10 min-w-0 flex-auto items-center justify-center gap-1 rounded-full border-[2.5px] px-1.5 font-toon text-[13px] font-bold focus-visible:outline-none focus-visible:shadow-toon-focus xl:px-2 xl:text-sm',
                     active
                       ? 'border-toon-ink bg-toon-mustard text-toon-ink shadow-toon-sm'
                       : 'border-transparent text-toon-ink-soft hover:bg-toon-sand/70 hover:text-toon-ink',
@@ -119,7 +119,10 @@ export function Workbench({
             role="tabpanel"
             id={`${idBase}-panel`}
             aria-labelledby={`${idBase}-tab-${tab}`}
-            className="min-h-0 flex-1 overflow-y-auto bg-toon-cream"
+            className={cn(
+              'min-h-0 flex-1 bg-toon-cream',
+              tab === 'people' ? 'overflow-hidden' : 'overflow-y-auto',
+            )}
           >
             {children}
           </div>

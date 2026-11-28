@@ -1,7 +1,14 @@
-import { act, cleanup, render, screen } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  render,
+  renderHook,
+  screen,
+} from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { SceneView } from '../../api/types';
 import { Composer } from './Composer';
+import { LIVE_REPLY_SECONDS, useLiveReplyClock } from './LiveReplyTimer';
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => {
@@ -79,4 +86,59 @@ it('thả đồng hồ thì chạy tiếp từ chỗ đã dừng, thời gian d�
   expect(call.kind).toBe('choose');
   expect(call.elapsedMs).toBeGreaterThanOrEqual(5000);
   expect(call.elapsedMs).toBeLessThan(5500);
+});
+
+it.each(['call', 'meet'] as const)(
+  'counts down for %s only when ready, resets on a new reply and expires once',
+  async (channel) => {
+    const onExpire = vi.fn();
+    const conversation = {
+      id: 'live-1',
+      channel,
+      people: [],
+      turns: 0,
+      turnsLeftInPoint: 3,
+    };
+    const { result, rerender } = renderHook(
+      ({ running, turn }) =>
+        useLiveReplyClock({ conversation, turn, running, onExpire }),
+      { initialProps: { running: false, turn: 0 } },
+    );
+    await advance(45_000);
+    expect(result.current).toBe(LIVE_REPLY_SECONDS);
+    rerender({ running: true, turn: 0 });
+    await advance(5000);
+    expect(result.current).toBe(LIVE_REPLY_SECONDS - 5);
+    rerender({ running: false, turn: 0 });
+    await advance(45_000);
+    expect(result.current).toBe(LIVE_REPLY_SECONDS - 5);
+    rerender({ running: true, turn: 1 });
+    expect(result.current).toBe(LIVE_REPLY_SECONDS);
+    await advance(LIVE_REPLY_SECONDS * 1000);
+    expect(result.current).toBe(0);
+    expect(onExpire).toHaveBeenCalledOnce();
+    await advance(5000);
+    expect(onExpire).toHaveBeenCalledOnce();
+  },
+);
+
+it('has no reply deadline for chat messages', async () => {
+  const onExpire = vi.fn();
+  const { result } = renderHook(() =>
+    useLiveReplyClock({
+      conversation: {
+        id: 'chat-1',
+        channel: 'chat',
+        people: [],
+        turns: 0,
+        turnsLeftInPoint: 3,
+      },
+      turn: 0,
+      running: true,
+      onExpire,
+    }),
+  );
+  await advance(45_000);
+  expect(result.current).toBeNull();
+  expect(onExpire).not.toHaveBeenCalled();
 });

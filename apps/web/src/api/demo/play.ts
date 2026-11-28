@@ -146,6 +146,8 @@ function playerInput(input: TurnInput): shift.PlayerInput {
       return { type: 'SAY', text: input.text };
     case 'end_conversation':
       return { type: 'END_CONVERSATION' };
+    case 'switch_channel':
+      return { type: 'SWITCH_CHANNEL', channel: input.channel };
     case 'choose':
       return {
         type: 'CHOOSE',

@@ -168,8 +168,12 @@ export function useAutoplay({
       const now = snap.current;
       if (now.settled && now.queued > 0 && !now.intro) {
         await sleep(readMs(now.spoken), ctx);
-        if (snap.current.queued > 0)
-          query<HTMLElement>('#stage-dialog')?.click();
+        if (snap.current.queued > 0) {
+          const dialog = query<HTMLElement>('#stage-dialog');
+          if (dialog) dialog.click();
+          else
+            visibleQuery<HTMLElement>('[data-workbench-tab="people"]')?.click();
+        }
         await sleep(120, ctx);
         continue;
       }
@@ -206,7 +210,10 @@ export function useAutoplay({
             // Khay việc chỉ hiện khi hết trò chuyện: người chơi phải bấm kết thúc trước.
             const end = await waitFor(
               'nút kết thúc trò chuyện',
-              () => buttonByText('form button', 'Kết thúc trò chuyện'),
+              () =>
+                query<HTMLButtonElement>(
+                  '[data-autoplay="end-conversation"]:not(:disabled)',
+                ) ?? buttonByText('button', 'Kết thúc trò chuyện'),
               ctx,
             );
             await pulse(end, 600, ctx);
@@ -337,7 +344,10 @@ export function useAutoplay({
           const button = await waitFor(
             'nút kết thúc trò chuyện',
             () =>
-              buttonByText('form button', 'Kết thúc trò chuyện') ??
+              query<HTMLButtonElement>(
+                '[data-autoplay="end-conversation"]:not(:disabled)',
+              ) ??
+              buttonByText('button', 'Kết thúc trò chuyện') ??
               buttonByText('form button', 'Bỏ qua'),
             ctx,
           );

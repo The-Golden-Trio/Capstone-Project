@@ -67,10 +67,14 @@ it('vào ca SWE_BACKEND.L3.m2, thao tác tới cuối, tự soi rồi xem điể
   function revealBeats() {
     for (
       let beat = 0;
-      beat < 25 && screen.queryByText(/Bấm vào hộp thoại hoặc nhấn Space/);
+      beat < 25 &&
+      (screen.queryByText(/Bấm vào hộp thoại hoặc nhấn Space/) ||
+        screen.queryByText('Đọc tin tiếp') ||
+        screen.queryByText('Nghe tiếp'));
       beat++
     ) {
-      fireEvent.keyDown(document.body, { key: ' ' });
+      const next = document.getElementById('stage-dialog');
+      if (next) fireEvent.click(next);
     }
   }
 

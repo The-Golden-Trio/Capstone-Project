@@ -4,15 +4,8 @@
  * ký thoại dạng bong bóng bên phải, hộp thoại có bảng tên ở dưới. Bấm hộp
  * thoại (hay Space/Enter) để qua nhịp (seed khối C3).
  */
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import {
-  Bot,
-  History,
-  MessageCircle,
-  Phone,
-  Users,
-  UserRound,
-} from 'lucide-react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Bot, UserRound } from 'lucide-react';
 import {
   CaptionStrip,
   Character,
@@ -21,7 +14,6 @@ import {
   Emote,
   NameTag,
   SceneBackdrop,
-  Sheet,
   SpeechBubble,
   ToonBadge,
   cn,
@@ -36,24 +28,10 @@ import {
 import { botArt, sceneBackdrop } from '../../lib/presentation';
 import { Avatar, BotAvatar } from './stage/Avatar';
 import { BotNotice } from './stage/BotNotice';
-import { CallCard } from './stage/CallCard';
-import { ChatThread } from './stage/ChatThread';
-import {
-  conversationBeat,
-  isBotLine,
-  stageForm,
-  threadLines,
-} from './stage/form';
+import { conversationBeat, isBotLine } from './stage/form';
 import { GlossaryText } from './stage/GlossaryText';
 
 export { Avatar };
-
-const CHANNEL = {
-  chat: { label: 'Tin nhắn', icon: MessageCircle },
-  call: { label: 'Cuộc gọi', icon: Phone },
-  meet: { label: 'Gặp trực tiếp', icon: UserRound },
-  group: { label: 'Nhóm chat', icon: Users },
-} as const;
 
 /** Chữ hiện dần như đang nói; giảm chuyển động thì hiện ngay. */
 function useTypewriter(text: string, key: number) {
@@ -98,9 +76,9 @@ export function Stage({
   bots = [],
   castStatus = [],
   glossary = [],
-  clockHeld = false,
   footer,
   onAdvance,
+  phone = false,
 }: {
   run: ShiftRun;
   lines: TranscriptLine[];
@@ -122,6 +100,7 @@ export function Stage({
   /** Khung trả lời gắn liền dưới hộp thoại, thành một khối với nó. */
   footer?: ReactNode;
   onAdvance: () => void;
+  phone?: boolean;
 }) {
   const cast = useMemo(() => castCharacters(run.cast), [run.cast]);
   const nameOf = useMemo(() => {
@@ -150,8 +129,13 @@ export function Stage({
   const botIds = useMemo(() => new Set(bots.map(({ id }) => id)), [bots]);
   // Tin bot hiện thành thẻ thông báo; hộp thoại giữ nhịp trò chuyện trước nó.
   const notice = current && isBotLine(current, botIds) ? current : null;
-  const beat = conversationBeat(lines, current, botIds);
-  const form = stageForm(beat);
+  const latestBeat = conversationBeat(lines, current, botIds);
+  const beat =
+    latestBeat?.channel === 'chat' ||
+    latestBeat?.channel === 'group' ||
+    latestBeat?.channel === 'call'
+      ? null
+      : latestBeat;
   const speaking = beat?.kind === 'npc' ? beat : null;
   const currentName = beat?.kind === 'scene' ? '' : nameOf(beat?.speaker ?? '');
   const actor = onStage ? cast.get(onStage.speaker) : undefined;
@@ -160,8 +144,11 @@ export function Stage({
 
   const tw = useTypewriter(beat?.text ?? '', beat?.seq ?? -1);
   // Khung tin nhắn hiện nguyên tin, không chạy chữ.
-  const done = form === 'thread' || tw.done;
-  const ch = beat?.channel ? CHANNEL[beat.channel] : null;
+  const done = tw.done;
+  const ch =
+    beat?.channel === 'meet'
+      ? { label: 'Gặp trực tiếp', icon: UserRound }
+      : null;
   const backdrop = sceneBackdrop({
     seedId: run.taskId,
     channel: conversationChannel,
@@ -197,16 +184,16 @@ export function Stage({
 
   const joined = !!footer;
   const past = lines.filter((l) => l !== beat && l !== notice);
-  const thread = form === 'thread';
-  const call = form === 'call';
-  // Cuộc gọi chỉ coi là xong khi không còn cuộc trò chuyện qua điện thoại và hết nhịp chờ đọc.
-  const callLive = talking?.channel === 'call' || queued > 0;
-  const group = beat?.channel === 'group';
+  const phoneContexts = new Set(
+    lines
+      .filter((line) => ['chat', 'group', 'call'].includes(line.channel ?? ''))
+      .map((line) => line.context),
+  );
   const dialogueTag =
     beat?.kind === 'scene' ? undefined : (
       <span className="flex items-end gap-2">
         {/* Điện thoại không có nhân vật đứng: mặt và emote đi cùng bảng tên. */}
-        {speakerLook && !call && (
+        {speakerLook && (
           <span className="relative -translate-y-3 @3xl:hidden">
             <Avatar
               src={characterArt(speakerLook, speaking?.expression)}
@@ -232,6 +219,32 @@ export function Stage({
         <Presence text={statuses.get(beat?.speaker ?? '')} />
       </span>
     );
+
+  if (phone) {
+    return (
+      <section
+        aria-label="Diễn biến ca làm"
+        className="@container relative flex min-h-0 flex-1 flex-col"
+      >
+        <SceneBackdrop
+          src={sceneBackdrop({ seedId: run.taskId, channel: null, lines: [] })}
+          dim={0.6}
+          className="flex min-h-0 flex-1 flex-col"
+        >
+          {notice && !talking && (
+            <BotNotice
+              name={botNames.get(notice.speaker) ?? notice.speaker}
+              text={notice.text}
+              art={botArt(notice.speaker)}
+            />
+          )}
+          <p className="m-auto rounded-xl border-2 border-toon-ink bg-toon-paper px-4 py-2 text-sm font-bold text-toon-ink">
+            Đang trò chuyện ở Chat.
+          </p>
+        </SceneBackdrop>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -259,169 +272,111 @@ export function Stage({
               : `${currentName}: ${beat.text}`
             : ''}
         </p>
-        {past.length > 0 && (
-          <HistoryButton
-            lines={past}
-            nameOf={nameOf}
-            cast={cast}
-            botNames={botNames}
-            statuses={statuses}
-            glossary={glossary}
-          />
-        )}
-        {thread ? (
-          <div
-            className={cn(
-              'relative flex min-h-0 flex-1 justify-center px-3 pb-3 @md:px-5',
-              notice ? 'pt-3' : 'pt-14',
+        <>
+          <div className="relative flex min-h-0 flex-1">
+            {/* Nhân vật: lớn trên màn rộng, ẩn trên điện thoại để nhường chỗ chữ. */}
+            {actor && onStage && (
+              <div className="pointer-events-none absolute -bottom-14 left-[2%] z-10 hidden h-[min(88%,560px)] @3xl:block">
+                <Character
+                  src={characterArt(actor, speaking?.expression)}
+                  name={nameOf(onStage.speaker)}
+                  height="100%"
+                  dimmed={!speaking}
+                  flip={actor.facing === 'left'}
+                  motion={speaking ? EXPRESSION_MOTION[expression] : 'none'}
+                  beat={speaking?.seq}
+                  emote={
+                    speaking && expression !== 'binh_thuong' ? (
+                      <Emote expression={expression} size={64} />
+                    ) : null
+                  }
+                />
+              </div>
             )}
-          >
-            <div className="relative z-10 flex min-h-0 w-full max-w-xl flex-col self-end rounded-[22px] shadow-toon-lg max-h-full @3xl:max-h-[min(100%,36rem)] @3xl:self-center">
-              <ChatThread
-                lines={threadLines(lines, botIds, notice)}
-                group={group}
-                partner={beat?.speaker ?? ''}
-                members={(talking?.slots ?? []).map(nameOf)}
-                nameOf={nameOf}
-                cast={cast}
-                botNames={botNames}
-                glossary={glossary}
-                more={queued > 0}
-                waiting={queued ? null : waitingLabel}
-                quiet={quiet}
-                joined={joined}
-                onTap={tap}
-              />
+            <Backlog
+              past={past.filter((line) => !phoneContexts.has(line.context))}
+              quiet={quiet}
+              nameOf={nameOf}
+              cast={cast}
+              botNames={botNames}
+              statuses={statuses}
+              glossary={glossary}
+            />
+          </div>
+
+          {/* Hộp thoại và khung trả lời: một khối ở chân sân khấu */}
+          <div className="relative z-20 px-3 pb-3 pt-5 @md:px-5 @md:pb-4 [@media(max-height:760px)]:pb-2 [@media(max-height:760px)]:pt-2 [@media(max-height:760px)]:@md:pb-2">
+            <div className="relative rounded-[22px] shadow-toon-lg">
+              <div className="relative">
+                <button
+                  id="stage-dialog"
+                  type="button"
+                  onClick={tap}
+                  aria-label={done ? 'Nghe nhịp tiếp theo' : 'Hiện trọn câu'}
+                  className={cn(
+                    'absolute inset-0 z-[1] rounded-[22px] focus-visible:outline-none focus-visible:shadow-toon-focus',
+                    joined && 'rounded-b-none',
+                  )}
+                />
+                {beat ? (
+                  <DialogueBox
+                    narration={beat.kind === 'scene'}
+                    more={done && queued > 0}
+                    tag={dialogueTag}
+                    meta={
+                      ch && (
+                        <ToonBadge tone="paper" icon={<ch.icon size={12} />}>
+                          {ch.label}
+                        </ToonBadge>
+                      )
+                    }
+                    className={cn(
+                      'min-h-20 shadow-none! @md:min-h-28 [@media(max-height:760px)]:min-h-16! [@media(max-height:760px)]:@md:min-h-20!',
+                      joined && 'rounded-b-none!',
+                    )}
+                  >
+                    <p className="stage-dialogue-text max-h-[26dvh] [@media(max-height:760px)]:max-h-[18dvh] overflow-y-auto break-words pr-6">
+                      {speaking ? (
+                        <GlossaryText
+                          text={speaking.text}
+                          visible={tw.visible.length}
+                          glossary={glossary}
+                        />
+                      ) : (
+                        tw.visible
+                      )}
+                      {!tw.done && (
+                        <span
+                          aria-hidden
+                          className="ml-0.5 inline-block w-2 animate-pulse bg-toon-ink/70"
+                        >
+                          &nbsp;
+                        </span>
+                      )}
+                    </p>
+                    {waitingLabel && !queued && (
+                      <WaitingNote label={waitingLabel} />
+                    )}
+                  </DialogueBox>
+                ) : (
+                  <DialogueBox
+                    narration
+                    more={queued > 0}
+                    className={cn('shadow-none!', joined && 'rounded-b-none!')}
+                  >
+                    {notice
+                      ? 'Có thông báo mới.'
+                      : footer
+                        ? 'Bạn có thể tiếp tục.'
+                        : 'Ca làm sắp bắt đầu.'}
+                    {waitingLabel && <WaitingNote label={waitingLabel} />}
+                  </DialogueBox>
+                )}
+              </div>
               {joined && <Tray>{footer}</Tray>}
             </div>
           </div>
-        ) : (
-          <>
-            <div
-              className={cn(
-                'relative flex min-h-0 flex-1',
-                call && '@max-3xl:flex-col',
-              )}
-            >
-              {call && beat && (
-                <CallCard
-                  look={speakerLook}
-                  name={currentName}
-                  callKey={beat.context}
-                  live={callLive}
-                  held={clockHeld}
-                  compact={quiet}
-                  expression={speaking?.expression}
-                  className={cn(
-                    '@max-3xl:mx-3 @3xl:absolute @3xl:left-[4%] @3xl:top-[max(3.5rem,calc(50%-7.5rem))]',
-                    notice ? '@max-3xl:mt-3' : '@max-3xl:mt-14',
-                  )}
-                />
-              )}
-              {/* Nhân vật: lớn trên màn rộng, ẩn trên điện thoại để nhường chỗ chữ. */}
-              {!call && actor && onStage && (
-                <div className="pointer-events-none absolute -bottom-14 left-[2%] z-10 hidden h-[min(88%,560px)] @3xl:block">
-                  <Character
-                    src={characterArt(actor, speaking?.expression)}
-                    name={nameOf(onStage.speaker)}
-                    height="100%"
-                    dimmed={!speaking}
-                    flip={actor.facing === 'left'}
-                    motion={speaking ? EXPRESSION_MOTION[expression] : 'none'}
-                    beat={speaking?.seq}
-                    emote={
-                      speaking && expression !== 'binh_thuong' ? (
-                        <Emote expression={expression} size={64} />
-                      ) : null
-                    }
-                  />
-                </div>
-              )}
-              <Backlog
-                past={past}
-                tightTop={call}
-                quiet={quiet}
-                nameOf={nameOf}
-                cast={cast}
-                botNames={botNames}
-                statuses={statuses}
-                glossary={glossary}
-              />
-            </div>
-
-            {/* Hộp thoại và khung trả lời: một khối ở chân sân khấu */}
-            <div className="relative z-20 px-3 pb-3 pt-5 @md:px-5 @md:pb-4 [@media(max-height:760px)]:pb-2 [@media(max-height:760px)]:pt-2 [@media(max-height:760px)]:@md:pb-2">
-              <div className="relative rounded-[22px] shadow-toon-lg">
-                <div className="relative">
-                  <button
-                    id="stage-dialog"
-                    type="button"
-                    onClick={tap}
-                    aria-label={done ? 'Nghe nhịp tiếp theo' : 'Hiện trọn câu'}
-                    className={cn(
-                      'absolute inset-0 z-[1] rounded-[22px] focus-visible:outline-none focus-visible:shadow-toon-focus',
-                      joined && 'rounded-b-none',
-                    )}
-                  />
-                  {beat ? (
-                    <DialogueBox
-                      narration={beat.kind === 'scene'}
-                      more={done && queued > 0}
-                      tag={dialogueTag}
-                      meta={
-                        ch && (
-                          <ToonBadge tone="paper" icon={<ch.icon size={12} />}>
-                            {ch.label}
-                          </ToonBadge>
-                        )
-                      }
-                      className={cn(
-                        'min-h-20 shadow-none! @md:min-h-28 [@media(max-height:760px)]:min-h-16! [@media(max-height:760px)]:@md:min-h-20!',
-                        joined && 'rounded-b-none!',
-                      )}
-                    >
-                      <p className="stage-dialogue-text max-h-[26dvh] [@media(max-height:760px)]:max-h-[18dvh] overflow-y-auto break-words pr-6">
-                        {speaking ? (
-                          <GlossaryText
-                            text={speaking.text}
-                            visible={tw.visible.length}
-                            glossary={glossary}
-                          />
-                        ) : (
-                          tw.visible
-                        )}
-                        {!tw.done && (
-                          <span
-                            aria-hidden
-                            className="ml-0.5 inline-block w-2 animate-pulse bg-toon-ink/70"
-                          >
-                            &nbsp;
-                          </span>
-                        )}
-                      </p>
-                      {waitingLabel && !queued && (
-                        <WaitingNote label={waitingLabel} />
-                      )}
-                    </DialogueBox>
-                  ) : (
-                    <DialogueBox
-                      narration
-                      more={queued > 0}
-                      className={cn(
-                        'shadow-none!',
-                        joined && 'rounded-b-none!',
-                      )}
-                    >
-                      {notice ? 'Có thông báo mới.' : 'Ca làm sắp bắt đầu.'}
-                      {waitingLabel && <WaitingNote label={waitingLabel} />}
-                    </DialogueBox>
-                  )}
-                </div>
-                {joined && <Tray>{footer}</Tray>}
-              </div>
-            </div>
-          </>
-        )}
+        </>
       </SceneBackdrop>
     </section>
   );
@@ -461,96 +416,11 @@ function TypingDots() {
   );
 }
 
-/** Số câu đã qua để lại trên sân khấu; phần còn lại xem trong nhật ký. */
+/** Số câu đã qua để lại trên sân khấu; phần còn lại xem trong sổ tay. */
 const BACKLOG_VISIBLE = 2;
 /** Lời người chơi cũ hơn số câu này thì không còn giữ trên điện thoại. */
 const MOBILE_PLAYER_WINDOW = 4;
 
-function Transcript({
-  lines,
-  nameOf,
-  cast,
-  botNames,
-  statuses,
-  glossary,
-}: {
-  lines: TranscriptLine[];
-  nameOf: (slot: string) => string;
-  cast: Map<string, ToonCharacter>;
-  botNames: Map<string, string>;
-  statuses: Map<string, string | undefined>;
-  glossary: SceneView['glossary'];
-}) {
-  return (
-    <ol className="flex flex-col gap-4" aria-label="Lịch sử hội thoại">
-      {lines.map((l) => (
-        <li key={l.seq}>
-          <Line
-            line={l}
-            name={l.kind === 'npc' ? nameOf(l.speaker) : ''}
-            look={l.kind === 'npc' ? cast.get(l.speaker) : undefined}
-            bot={l.kind === 'system' ? botNames.get(l.speaker) : undefined}
-            status={statuses.get(l.speaker)}
-            glossary={glossary}
-          />
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-/**
- * Nút "Xem lại hội thoại" và tấm trượt chứa toàn bộ hội thoại. Đặt ở gốc sân
- * khấu để luôn nằm ở góc trên, kể cả khi thẻ thông báo bot đẩy cảnh xuống.
- */
-function HistoryButton({
-  lines,
-  ...transcript
-}: {
-  lines: TranscriptLine[];
-  nameOf: (slot: string) => string;
-  cast: Map<string, ToonCharacter>;
-  botNames: Map<string, string>;
-  statuses: Map<string, string | undefined>;
-  glossary: SceneView['glossary'];
-}) {
-  const [open, setOpen] = useState(false);
-  const end = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    end.current?.scrollIntoView({ block: 'end' });
-  }, [open, lines.length]);
-  return (
-    <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="absolute right-3 top-3 z-40 inline-flex items-center gap-1.5 rounded-full border-[2.5px] border-toon-ink bg-toon-paper px-3 py-1 font-toon text-sm font-bold text-toon-ink shadow-toon-sm transition-transform hover:-translate-y-px focus-visible:outline-none focus-visible:shadow-toon-focus @md:right-5"
-      >
-        <History size={15} strokeWidth={2.6} aria-hidden />
-        <span className="sr-only @xl:not-sr-only">Xem lại hội thoại</span>
-        <span className="tabular rounded-full bg-toon-cream px-1.5 text-xs">
-          {lines.length}
-        </span>
-      </button>
-      <Sheet
-        open={open}
-        onClose={() => setOpen(false)}
-        side="right"
-        theme="toon"
-        title="Hội thoại trong ca"
-      >
-        <Transcript lines={lines} {...transcript} />
-        <div ref={end} />
-      </Sheet>
-    </>
-  );
-}
-
-/**
- * Lời thoại gần nhất trên sân khấu: chỉ hai câu cuối (mờ dần ở màn rộng) để
- * người chơi không bị một mớ chữ đập vào mắt.
- */
 function Backlog({
   past,
   quiet,

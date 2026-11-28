@@ -9,10 +9,12 @@ import {
   useRef,
   useState,
   type FormEvent,
+  type ReactNode,
 } from 'react';
 import { DoorClosed, FilePenLine, Send, Timer } from 'lucide-react';
 import { ConfirmDialog, ToonButton, ToonTextarea, cn } from '@datn/ui';
 import type { SceneView, TurnInput } from '../../api/types';
+import { LiveReplyTimer } from './LiveReplyTimer';
 
 export function Composer({
   scene,
@@ -21,7 +23,9 @@ export function Composer({
   onSend,
   onOpenNode,
   spoken,
+  liveReplySeconds,
   clockHeld = false,
+  phone = false,
 }: {
   scene: SceneView;
   busy: boolean;
@@ -31,8 +35,10 @@ export function Composer({
   onOpenNode: (node: NonNullable<SceneView['node']>) => void;
   /** Câu nhân vật vừa nói: câu hỏi trùng nguyên văn thì không lặp lại. */
   spoken?: string | null;
+  liveReplySeconds?: number | null;
   /** Lượt mẫu đang chờ người trình bày: đồng hồ chọn phương án đứng yên. */
   clockHeld?: boolean;
+  phone?: boolean;
 }) {
   const norm = (t: string) => t.replace(/\s+/g, ' ').trim().toLowerCase();
   const fresh = (prompt?: string) =>
@@ -60,7 +66,7 @@ export function Composer({
     );
   }
 
-  if (locked) return null;
+  if (locked && (!phone || scene.mode !== 'conversation')) return null;
 
   if (scene.mode === 'conversation' && scene.conversation) {
     const c = scene.conversation;
@@ -68,19 +74,26 @@ export function Composer({
       <TextReply
         key={`conv-${c.id}`}
         placeholder={`Nói với ${c.people.map((p) => p.name).join(', ')}…`}
-        busy={busy}
-        note={`Còn ${c.turnsLeftInPoint} câu nói trước khi tốn thêm 1 lượt.`}
+        busy={busy || locked}
+        phone={phone}
+        timer={
+          !phone && !locked && liveReplySeconds != null ? (
+            <LiveReplyTimer seconds={liveReplySeconds} />
+          ) : undefined
+        }
         onSend={(text) => onSend({ kind: 'say', text })}
         extra={
-          <ToonButton
-            variant="secondary"
-            size="sm"
-            leftIcon={<DoorClosed size={15} strokeWidth={2.6} />}
-            onClick={() => onSend({ kind: 'end_conversation' })}
-            disabled={busy}
-          >
-            Kết thúc trò chuyện
-          </ToonButton>
+          !phone && (
+            <ToonButton
+              variant="secondary"
+              size="sm"
+              leftIcon={<DoorClosed size={15} strokeWidth={2.6} />}
+              onClick={() => onSend({ kind: 'end_conversation' })}
+              disabled={busy}
+            >
+              Kết thúc trò chuyện
+            </ToonButton>
+          )
         }
       />
     );
@@ -125,6 +138,7 @@ export function Composer({
         label={w.prompt}
         placeholder="Viết lời nhắn…"
         busy={busy}
+        phone={phone}
         onSend={(text) => onSend({ kind: 'say', text })}
         extra={
           <ToonButton
@@ -158,6 +172,7 @@ export function Composer({
         }
         placeholder={review ? 'Trả lời người hỏi…' : 'Bạn trả lời thế nào?'}
         busy={busy}
+        phone={phone}
         onSend={(text) => onSend({ kind: 'say', text })}
       />
     );
@@ -170,16 +185,20 @@ function TextReply({
   label,
   placeholder,
   note,
+  timer,
   busy,
+  phone = false,
   onSend,
   extra,
 }: {
   label?: string;
   placeholder: string;
-  note?: string;
+  note?: ReactNode;
+  timer?: ReactNode;
   busy: boolean;
+  phone?: boolean;
   onSend: (text: string) => Promise<boolean>;
-  extra?: React.ReactNode;
+  extra?: ReactNode;
 }) {
   const [text, setText] = useState('');
   const ref = useRef<HTMLTextAreaElement>(null);
@@ -193,10 +212,16 @@ function TextReply({
   return (
     <form
       onSubmit={submit}
-      className="flex flex-col gap-2 [@media(max-height:760px)]:gap-1"
+      className={cn(
+        'flex flex-col',
+        phone ? 'gap-1' : 'gap-2 [@media(max-height:760px)]:gap-1',
+      )}
     >
       {label && <Prompt>{label}</Prompt>}
-      <div className="flex items-end gap-3">
+      {timer}
+      <div
+        className={cn('flex gap-2', phone ? 'items-center' : 'items-stretch')}
+      >
         <label className="visually-hidden" htmlFor="composer">
           {label ?? 'Câu trả lời'}
         </label>
@@ -220,24 +245,57 @@ function TextReply({
           }}
           size="sm"
           resizable={false}
-          className="flex-1 py-3 [@media(max-height:760px)]:py-1.5"
-          rows={2}
+          className={cn(
+            'min-w-0 flex-1',
+            phone
+              ? 'h-10! min-h-10! rounded-2xl! border-2! px-3! py-2! text-sm! leading-5!'
+              : 'min-h-11 py-2',
+          )}
+          rows={phone ? 1 : 2}
         />
-        <ToonButton
-          type="submit"
-          size="lg"
-          loading={busy}
-          disabled={!text.trim()}
-          aria-label="Gửi"
-          rightIcon={<Send size={18} strokeWidth={2.6} />}
+        {phone ? (
+          <button
+            type="submit"
+            disabled={!text.trim() || busy}
+            aria-busy={busy || undefined}
+            aria-label="Gửi"
+            className="grid size-10 shrink-0 place-items-center rounded-full border-2 border-toon-ink bg-toon-mustard text-toon-ink shadow-toon-sm transition-[transform,box-shadow,background-color] duration-150 hover:-translate-y-0.5 hover:shadow-toon active:translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus disabled:pointer-events-none disabled:bg-toon-shade disabled:text-toon-ink-faint disabled:shadow-none"
+          >
+            {busy ? (
+              <span
+                aria-hidden
+                className="size-4 animate-spin rounded-full border-2 border-toon-ink border-t-transparent motion-reduce:animate-none"
+              />
+            ) : (
+              <Send size={16} strokeWidth={2.6} aria-hidden />
+            )}
+            <span className="sr-only">Gửi</span>
+          </button>
+        ) : (
+          <ToonButton
+            type="submit"
+            size="lg"
+            className="min-h-11 self-stretch"
+            loading={busy}
+            disabled={!text.trim()}
+            aria-label="Gửi"
+            rightIcon={<Send size={18} strokeWidth={2.6} />}
+          >
+            <span className="hidden @md:inline">Gửi</span>
+          </ToonButton>
+        )}
+      </div>
+      {(note || extra) && (
+        <div
+          className={cn(
+            'flex flex-wrap items-center justify-between gap-2 font-semibold text-toon-ink-faint',
+            phone ? 'px-1 text-[11px] leading-tight' : 'text-xs',
+          )}
         >
-          <span className="hidden @md:inline">Gửi</span>
-        </ToonButton>
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-toon-ink-faint">
-        {note ? <span>{note}</span> : <span />}
-        {extra}
-      </div>
+          {note ?? <span />}
+          {extra}
+        </div>
+      )}
     </form>
   );
 }

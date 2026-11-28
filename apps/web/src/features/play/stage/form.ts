@@ -1,15 +1,30 @@
-import type { TranscriptLine } from '../../../api/types';
-
-/**
- * Hình thức sân khấu theo kênh đang trò chuyện. `scene` là cảnh visual novel
- * (gặp trực tiếp, lời dẫn); `call` giữ hộp thoại như `scene` nhưng thay nhân
- * vật đứng bằng màn cuộc gọi; `thread` là khung tin nhắn cho chat 1-1 và
- * nhóm chat.
- */
-export type StageForm = 'scene' | 'call' | 'thread';
+import type { SceneView, TranscriptLine } from '../../../api/types';
 
 /** Số tin tối đa hiện trong khung tin nhắn; phần cũ hơn xem ở tấm "Xem lại". */
 const THREAD_MAX = 8;
+
+function minutesOf(time: string) {
+  const match = /^(\d{1,2}):([0-5]\d)$/.exec(time);
+  return match ? (Number(match[1]) % 24) * 60 + Number(match[2]) : 0;
+}
+
+function formatClock(totalMinutes: number) {
+  const wrapped = ((Math.round(totalMinutes) % 1440) + 1440) % 1440;
+  const hours = Math.floor(wrapped / 60);
+  const mins = wrapped % 60;
+  return `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
+}
+
+/** Tính mốc giờ HH:MM cho một nhịp dựa trên đồng hồ hiện tại của ca làm. */
+export function clockTimeOf(
+  clock: SceneView['clock'] | undefined,
+  at: number,
+): string | undefined {
+  if (!clock) return undefined;
+  const elapsed = Math.max(0, clock.budget - clock.remaining);
+  const startMinutes = minutesOf(clock.time) - elapsed * clock.minutesPerPoint;
+  return formatClock(startMinutes + at * clock.minutesPerPoint);
+}
 
 export const isThreadChannel = (channel: TranscriptLine['channel']) =>
   channel === 'chat' || channel === 'group';
@@ -29,12 +44,6 @@ export function conversationBeat(
     if (line.kind === 'npc' || line.kind === 'scene') return line;
   }
   return null;
-}
-
-export function stageForm(beat: TranscriptLine | null): StageForm {
-  if (beat?.kind !== 'npc') return 'scene';
-  if (isThreadChannel(beat.channel)) return 'thread';
-  return beat.channel === 'call' ? 'call' : 'scene';
 }
 
 /**
@@ -67,4 +76,35 @@ export function threadLines(
     out.unshift(line);
   }
   return out;
+}
+
+/**
+ * Toàn bộ lịch sử chat 1-1 với một người trong ca, giữ nguyên theo thứ tự
+ * thời gian qua nhiều lần mở lại trò chuyện (không cắt ở `THREAD_MAX`).
+ */
+export function partnerThreadLines(
+  shown: readonly TranscriptLine[],
+  partner: string,
+  currentContext?: string | null,
+): TranscriptLine[] {
+  const partnerContexts = new Set<string>();
+  if (currentContext) partnerContexts.add(currentContext);
+  for (const line of shown) {
+    if (
+      line.kind === 'npc' &&
+      line.speaker === partner &&
+      (line.channel === 'chat' || line.channel === 'call')
+    ) {
+      partnerContexts.add(line.context);
+    }
+  }
+  return shown.filter(
+    (line) =>
+      (line.kind === 'npc' &&
+        line.speaker === partner &&
+        (line.channel === 'chat' || line.channel === 'call')) ||
+      (line.kind === 'player' &&
+        line.channel !== 'group' &&
+        partnerContexts.has(line.context)),
+  );
 }

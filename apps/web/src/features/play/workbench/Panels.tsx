@@ -1,16 +1,19 @@
-import { useMemo, type ReactNode } from 'react';
+import { useMemo, type MouseEvent, type ReactNode } from 'react';
 import {
   ChevronRight,
   Flag,
+  Hash,
   Hourglass,
   Info,
-  Send,
+  Lock,
+  MessageCircle,
+  Phone,
   Target,
   Users,
   Zap,
 } from 'lucide-react';
 import { cn } from '@datn/ui';
-import type { SceneView } from '../../../api/types';
+import type { SceneView, TranscriptLine } from '../../../api/types';
 import { castCharacters } from '../../../lib/toon';
 import { ActionButton, ActionList, useTapGuard } from '../ActionPanel';
 import { iconOf } from '../desktop/Desktop';
@@ -126,8 +129,275 @@ export function WorkPanel({
   );
 }
 
-export function PeoplePanel({ scene, blocked, busy, onPick }: PanelProps) {
+function isTouchTap(event: MouseEvent) {
+  const type = (event.nativeEvent as { pointerType?: string }).pointerType;
+  return (
+    type === 'touch' ||
+    type === 'pen' ||
+    (type === undefined &&
+      window.matchMedia?.('(pointer: coarse)').matches === true)
+  );
+}
+
+function isCallAction(label: string) {
+  return /^gọi\b/i.test(label.trim());
+}
+
+function ChatSection({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section>
+      <h3 className="px-3.5 pb-1 pt-3 font-toon text-xs font-extrabold uppercase tracking-wide text-toon-ink-soft">
+        {title}
+      </h3>
+      {children}
+    </section>
+  );
+}
+
+function DirectoryEntryRow({
+  action: a,
+  variant,
+  subtitle: customSubtitle,
+  lastTime,
+  disabled,
+  guarded,
+  onPick,
+}: {
+  action: Action;
+  variant: 'channel' | 'group';
+  subtitle?: string;
+  lastTime?: string | null;
+  disabled: boolean;
+  guarded: boolean;
+  onPick: (a: Action) => void;
+}) {
+  const off = disabled || !a.enabled;
+  const why = !a.enabled && a.reason ? `why-${a.key}` : undefined;
+  const badgeBg = variant === 'channel' ? '#e3dcf8' : '#ffe4a3';
+  const Icon = variant === 'channel' ? Hash : Users;
+  const subtitle =
+    customSubtitle ??
+    (variant === 'channel' ? 'Kênh nội bộ' : 'Nhóm chat · cả nhóm');
+  return (
+    <button
+      type="button"
+      disabled={off}
+      aria-label={a.label}
+      onClick={(event) => {
+        if (guarded && isTouchTap(event)) return;
+        onPick(a);
+      }}
+      data-action-key={a.key}
+      data-tap-guard={guarded || undefined}
+      title={!a.enabled ? a.reason : undefined}
+      aria-describedby={why}
+      className={cn(
+        'flex w-full items-center gap-3 border-b border-toon-ink/12 px-3.5 py-2.5 text-left transition-colors duration-150 last:border-b-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-toon-ink',
+        off
+          ? 'cursor-not-allowed bg-toon-paper/60 text-toon-ink-soft opacity-65'
+          : 'bg-toon-paper text-toon-ink hover:bg-toon-cream/80 active:bg-toon-sand/70',
+      )}
+    >
+      <span
+        aria-hidden
+        className={cn(
+          'grid size-[42px] shrink-0 place-items-center rounded-full border-2',
+          off ? 'border-toon-ink/40 opacity-70' : 'border-toon-ink',
+        )}
+        style={{ backgroundColor: badgeBg }}
+      >
+        {!a.enabled ? (
+          <Lock size={16} strokeWidth={2.5} />
+        ) : (
+          <Icon size={18} strokeWidth={2.6} />
+        )}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate font-toon text-[15px] font-extrabold leading-tight text-toon-ink">
+          {a.label}
+        </span>
+        {why ? (
+          <span
+            id={why}
+            className="mt-0.5 block truncate text-xs font-semibold text-toon-ink-soft"
+          >
+            {a.reason}
+          </span>
+        ) : (
+          <span className="mt-0.5 block truncate text-xs font-semibold text-toon-ink-soft">
+            {subtitle}
+          </span>
+        )}
+      </span>
+      <span className="flex shrink-0 items-center gap-1.5 text-toon-ink-soft">
+        {!a.enabled ? (
+          <Lock size={14} strokeWidth={2.5} aria-hidden />
+        ) : lastTime ? (
+          <time className="tabular text-xs font-bold text-toon-ink-soft">
+            {lastTime}
+          </time>
+        ) : null}
+      </span>
+    </button>
+  );
+}
+
+function ContactAvatar({
+  look,
+  status,
+}: {
+  look: ReturnType<typeof castCharacters> extends Map<string, infer V>
+    ? V | undefined
+    : never;
+  status?: string;
+}) {
+  if (!look) return null;
+  return (
+    <span className="relative shrink-0">
+      <Avatar src={look.src} color={look.color} size={42} />
+      <span
+        aria-hidden
+        className={cn(
+          'absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-toon-ink',
+          status ? 'bg-toon-mustard' : 'bg-[#55c57a]',
+        )}
+      />
+    </span>
+  );
+}
+
+function InlineActionPill({
+  action: a,
+  minutesPerPoint,
+  disabled,
+  guarded,
+  onPick,
+}: {
+  action: Action;
+  minutesPerPoint: number;
+  disabled: boolean;
+  guarded: boolean;
+  onPick: (a: Action) => void;
+}) {
+  const off = disabled || !a.enabled;
+  const why = !a.enabled && a.reason ? `why-${a.key}` : undefined;
+  const ChannelIcon = isCallAction(a.label) ? Phone : MessageCircle;
+  return (
+    <button
+      type="button"
+      disabled={off}
+      aria-label={a.label}
+      onClick={(event) => {
+        if (guarded && isTouchTap(event)) return;
+        onPick(a);
+      }}
+      data-action-key={a.key}
+      data-tap-guard={guarded || undefined}
+      title={!a.enabled ? a.reason : undefined}
+      aria-describedby={why}
+      className={cn(
+        'inline-flex min-h-8 items-center gap-1.5 rounded-full border border-toon-ink/35 px-2.5 py-1 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-toon-ink',
+        off
+          ? 'cursor-not-allowed bg-toon-sand/50 text-toon-ink-soft opacity-65'
+          : 'bg-toon-cream/80 text-toon-ink hover:bg-toon-mustard/60 active:bg-toon-mustard',
+      )}
+    >
+      {!a.enabled ? (
+        <Lock size={12} strokeWidth={2.5} aria-hidden />
+      ) : (
+        <ChannelIcon size={12} strokeWidth={2.5} aria-hidden />
+      )}
+      <span>{a.label}</span>
+      {a.enabled && a.points > 0 && (
+        <span
+          className="tabular inline-flex items-center gap-0.5 text-[11px] font-extrabold text-toon-ink-soft"
+          title={`Mất khoảng ${a.points * minutesPerPoint} phút trong ca`}
+        >
+          ·{' '}
+          <Zap
+            size={12}
+            strokeWidth={2.6}
+            aria-hidden
+            className="fill-toon-mustard text-toon-ink"
+          />
+          {a.points} lượt
+        </span>
+      )}
+      {why && (
+        <span id={why} className="sr-only">
+          {a.reason}
+        </span>
+      )}
+    </button>
+  );
+}
+
+function minutesOf(time: string) {
+  const match = /^(\d{1,2}):([0-5]\d)$/.exec(time);
+  return match ? (Number(match[1]) % 24) * 60 + Number(match[2]) : 0;
+}
+
+function formatClock(totalMinutes: number) {
+  const normalized = ((Math.round(totalMinutes) % 1440) + 1440) % 1440;
+  const hours = Math.floor(normalized / 60);
+  const mins = normalized % 60;
+  return `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
+}
+
+export function PeoplePanel({
+  scene,
+  lines = [],
+  blocked,
+  busy,
+  onPick,
+}: PanelProps & { lines?: TranscriptLine[] }) {
   const looks = useMemo(() => castCharacters(scene.cast), [scene.cast]);
+  const { personLastTime, channelLastTime } = useMemo(() => {
+    const elapsed = Math.max(0, scene.clock.budget - scene.clock.remaining);
+    const startMinutes =
+      minutesOf(scene.clock.time) - elapsed * scene.clock.minutesPerPoint;
+    const contextSpeakers = new Map<string, Set<string>>();
+    for (const line of lines) {
+      if (line.kind === 'npc' && line.speaker) {
+        const set = contextSpeakers.get(line.context) ?? new Set<string>();
+        set.add(line.speaker);
+        contextSpeakers.set(line.context, set);
+      }
+    }
+    const personAt = new Map<string, number>();
+    let channelAt: number | null = null;
+    for (const line of lines) {
+      if (line.kind === 'npc' && line.speaker) {
+        personAt.set(line.speaker, line.at);
+      } else if (line.kind === 'player') {
+        if (line.channel === 'group') {
+          channelAt = line.at;
+        } else {
+          const speakers = contextSpeakers.get(line.context);
+          if (speakers && speakers.size === 1) {
+            const [slot] = speakers;
+            personAt.set(slot, line.at);
+          }
+        }
+      } else if (line.kind === 'system') {
+        channelAt = line.at;
+      }
+    }
+    const toTime = (at: number) =>
+      formatClock(startMinutes + at * scene.clock.minutesPerPoint);
+    return {
+      personLastTime: new Map(
+        Array.from(personAt.entries()).map(([slot, at]) => [slot, toTime(at)]),
+      ),
+      channelLastTime: channelAt !== null ? toTime(channelAt) : null,
+    };
+  }, [lines, scene.clock]);
   const off = busy || !!blocked;
   const guarded = useTapGuard(off);
   const contacts = scene.ended ? [] : actionsIn(scene, 'people');
@@ -151,12 +421,6 @@ export function PeoplePanel({ scene, blocked, busy, onPick }: PanelProps) {
       onPick={onPick}
     />
   );
-  const group = (title: string, icon: ReactNode, list: Action[]) =>
-    list.length > 0 && (
-      <Section title={title} icon={icon}>
-        <div className="grid gap-2">{list.map(button)}</div>
-      </Section>
-    );
 
   if (!scene.cast.length && !contacts.length)
     return (
@@ -170,58 +434,175 @@ export function PeoplePanel({ scene, blocked, busy, onPick }: PanelProps) {
     );
 
   return (
-    <div className="flex flex-col gap-5 p-4">
-      <Blocked reason={scene.ended ? null : blocked} className="-mb-3" />
+    <div className="flex flex-col pb-3">
+      {!scene.ended && blocked && (
+        <div className="px-3 pt-2.5">
+          <Blocked reason={blocked} className="mb-0" />
+        </div>
+      )}
       {scene.cast.length > 0 && (
-        <Section title="Người trong ca">
-          <ul aria-label="Người trong ca" className="grid gap-2.5">
+        <ChatSection title="Mọi người">
+          <ul aria-label="Mọi người">
             {scene.cast.map((person) => {
               const look = looks.get(person.slot);
               const mine = talk(person.slot);
+
+              if (mine.length === 1) {
+                const a = mine[0];
+                const rowOff = off || !a.enabled;
+                const why = !a.enabled && a.reason ? `why-${a.key}` : undefined;
+                const lastTime = personLastTime.get(person.slot) ?? null;
+                return (
+                  <li
+                    key={person.slot}
+                    data-person={person.slot}
+                    className="border-b border-toon-ink/12 last:border-b-0"
+                  >
+                    <button
+                      type="button"
+                      disabled={rowOff}
+                      aria-label={a.label}
+                      onClick={(event) => {
+                        if (guarded && isTouchTap(event)) return;
+                        onPick(a);
+                      }}
+                      data-action-key={a.key}
+                      data-tap-guard={guarded || undefined}
+                      title={!a.enabled ? a.reason : undefined}
+                      aria-describedby={why}
+                      className={cn(
+                        'flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-toon-ink',
+                        rowOff
+                          ? 'cursor-not-allowed bg-toon-paper/60 text-toon-ink-soft opacity-65'
+                          : 'bg-toon-paper text-toon-ink hover:bg-toon-cream/80 active:bg-toon-sand/70',
+                      )}
+                    >
+                      <ContactAvatar look={look} status={person.status} />
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-center gap-1.5">
+                          <span className="truncate font-toon text-[15px] font-extrabold capitalize leading-tight text-toon-ink">
+                            {person.name}
+                          </span>
+                          {person.status && (
+                            <span className="shrink-0 rounded-full border border-toon-ink/40 bg-[#ffe4a3] px-1.5 py-0.5 text-[10px] font-bold leading-none text-toon-ink">
+                              {person.status}
+                            </span>
+                          )}
+                        </span>
+                        {why ? (
+                          <span
+                            id={why}
+                            className="mt-0.5 block truncate text-xs font-semibold text-toon-ink-soft"
+                          >
+                            {a.reason}
+                          </span>
+                        ) : (
+                          <span className="mt-0.5 block truncate text-xs font-semibold text-toon-ink-soft">
+                            {a.label} · {person.relation}
+                          </span>
+                        )}
+                      </span>
+                      <span className="flex shrink-0 items-center gap-1.5 text-toon-ink-soft">
+                        {!a.enabled ? (
+                          <Lock size={14} strokeWidth={2.5} aria-hidden />
+                        ) : lastTime ? (
+                          <time className="tabular text-xs font-bold text-toon-ink-soft">
+                            {lastTime}
+                          </time>
+                        ) : null}
+                      </span>
+                    </button>
+                  </li>
+                );
+              }
+
               return (
                 <li
                   key={person.slot}
                   data-person={person.slot}
-                  className="rounded-2xl border-[2.5px] border-toon-ink bg-toon-paper p-2.5 shadow-toon-sm"
+                  className="border-b border-toon-ink/12 bg-toon-paper px-3.5 py-2.5 last:border-b-0"
                 >
                   <div className="flex items-center gap-3">
-                    {look && (
-                      <Avatar src={look.src} color={look.color} size={44} />
-                    )}
+                    <ContactAvatar look={look} status={person.status} />
                     <div className="min-w-0 flex-1">
-                      <p className="font-toon text-base font-extrabold capitalize leading-tight text-toon-ink">
-                        {person.name}
-                      </p>
-                      <p className="text-xs font-semibold leading-snug text-toon-ink-soft">
+                      <div className="flex items-center gap-1.5">
+                        <p className="truncate font-toon text-[15px] font-extrabold capitalize leading-tight text-toon-ink">
+                          {person.name}
+                        </p>
+                        {person.status && (
+                          <span className="shrink-0 rounded-full border border-toon-ink/40 bg-[#ffe4a3] px-1.5 py-0.5 text-[10px] font-bold leading-none text-toon-ink">
+                            {person.status}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-0.5 truncate text-xs font-semibold leading-snug text-toon-ink-soft">
                         {person.relation}
                       </p>
                     </div>
-                    {person.status && (
-                      <span className="shrink-0 self-start rounded-full border-2 border-toon-ink bg-[#ffe4a3] px-2 py-0.5 text-xs font-bold text-toon-ink">
-                        {person.status}
-                      </span>
-                    )}
                   </div>
-                  {mine.length > 0 && (
-                    <div className="mt-2.5 grid gap-2">{mine.map(button)}</div>
+                  {mine.length > 1 && (
+                    <div className="mt-2 flex flex-wrap gap-1.5 pl-[54px]">
+                      {mine.map((a) => (
+                        <InlineActionPill
+                          key={a.key}
+                          action={a}
+                          minutesPerPoint={scene.clock.minutesPerPoint}
+                          disabled={off}
+                          guarded={guarded}
+                          onPick={onPick}
+                        />
+                      ))}
+                    </div>
                   )}
                 </li>
               );
             })}
           </ul>
-        </Section>
+        </ChatSection>
       )}
-      {group(
-        'Kênh',
-        <Send size={13} strokeWidth={2.6} aria-hidden />,
-        channels,
+      {channels.length > 0 && (
+        <ChatSection title="Kênh">
+          <div>
+            {channels.map((a) => (
+              <DirectoryEntryRow
+                key={a.key}
+                action={a}
+                variant="channel"
+                lastTime={channelLastTime}
+                disabled={off}
+                guarded={guarded}
+                onPick={onPick}
+              />
+            ))}
+          </div>
+        </ChatSection>
       )}
-      {group(
-        'Cả nhóm',
-        <Users size={13} strokeWidth={2.6} aria-hidden />,
-        groups,
+      {groups.length > 0 && (
+        <ChatSection title="Cả nhóm">
+          <div>
+            {groups.map((a) => (
+              <DirectoryEntryRow
+                key={a.key}
+                action={a}
+                variant="group"
+                subtitle={
+                  scene.cast.length > 0
+                    ? `Trao đổi chung với ${scene.cast.map((p) => p.name).join(', ')}`
+                    : 'Nhóm chat · cả nhóm'
+                }
+                disabled={off}
+                guarded={guarded}
+                onPick={onPick}
+              />
+            ))}
+          </div>
+        </ChatSection>
       )}
-      {group('Khác', null, others)}
+      {others.length > 0 && (
+        <ChatSection title="Khác">
+          <div className="grid gap-2 px-3.5 pt-1">{others.map(button)}</div>
+        </ChatSection>
+      )}
     </div>
   );
 }

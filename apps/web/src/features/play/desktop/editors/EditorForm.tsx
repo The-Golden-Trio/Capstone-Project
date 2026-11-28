@@ -5,7 +5,16 @@ import {
   type FormEvent,
   type ReactNode,
 } from 'react';
+import { Send } from 'lucide-react';
 import type { shift } from '@datn/game-core';
+import type { SceneView, TranscriptLine } from '../../../../api/types';
+
+export type ChannelFeed = {
+  lines: TranscriptLine[];
+  botNames: Map<string, string>;
+  glossary: SceneView['glossary'];
+  clock?: SceneView['clock'];
+};
 
 export type ArtefactEditorProps = {
   form: shift.ArtefactForm;
@@ -14,6 +23,7 @@ export type ArtefactEditorProps = {
   onSubmit: (fields: Record<string, string>, ticks: string[]) => void;
   onCancel?: () => void;
   onDraftChange?: (draft: ArtefactDraft) => void;
+  channelFeed?: ChannelFeed;
 };
 
 export type ArtefactDraft = NonNullable<shift.ArtefactForm['prefill']>;
@@ -38,6 +48,7 @@ export type EditorLayoutProps<View> = {
   busy: boolean;
   draft: Draft;
   selects: ReactNode;
+  channelFeed?: ChannelFeed;
 };
 
 export const controlClass =
@@ -45,6 +56,9 @@ export const controlClass =
 
 const darkControlClass =
   'w-full min-w-0 rounded-md border border-slate-600 bg-[#0f172a] px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 max-lg:text-base focus:border-sky-400 focus:outline-none focus-visible:outline-none';
+
+const channelInputClass =
+  'block h-10 min-h-10 w-full min-w-0 rounded-2xl border-2 border-toon-ink bg-toon-paper px-3 py-2 text-sm font-semibold leading-5 text-toon-ink placeholder:text-toon-ink-faint focus:outline-none focus-visible:outline-none read-only:opacity-60';
 
 const optionTick = (selectId: string, optionId: string) =>
   `${selectId}=${optionId}`;
@@ -66,11 +80,14 @@ export function EditorForm<View>({
   onSubmit,
   onCancel,
   onDraftChange,
+  channelFeed,
   tone = 'desktop',
+  inlinePlaceholder,
   Layout,
 }: ArtefactEditorProps & {
   view: View;
-  tone?: 'desktop' | 'dark';
+  tone?: 'desktop' | 'channel' | 'dark';
+  inlinePlaceholder?: string;
   Layout: (props: EditorLayoutProps<View>) => ReactNode;
 }) {
   const [{ fields, ticks }, setDraft] = useState<ArtefactDraft>(
@@ -142,9 +159,16 @@ export function EditorForm<View>({
     errorId: invalid ? errorId : undefined,
   };
 
+  const singleChannelField =
+    tone === 'channel' && form.fields.length === 1 ? form.fields[0] : null;
+
   return (
     <form
-      className="desktop-editor-form @container"
+      className={
+        tone === 'channel'
+          ? 'desktop-editor-form @container flex h-full min-h-0 flex-col'
+          : 'desktop-editor-form @container'
+      }
       onSubmit={submit}
       aria-label={form.title}
       aria-busy={busy || undefined}
@@ -154,6 +178,7 @@ export function EditorForm<View>({
         view={view}
         busy={busy}
         draft={draft}
+        channelFeed={channelFeed}
         selects={
           selects.length > 0 && (
             <EditorSelects
@@ -165,49 +190,143 @@ export function EditorForm<View>({
           )
         }
       />
-      <div
-        className={
-          tone === 'dark'
-            ? 'desktop-editor-footer border-slate-700 bg-[#131c31] text-slate-100'
-            : 'desktop-editor-footer'
-        }
-        data-tone={tone}
-      >
-        {invalid && (
-          <p
-            id={errorId}
-            role="alert"
-            className={tone === 'dark' ? 'text-sm text-rose-300' : 'text-sm'}
-          >
-            Viết ít nhất một phần rồi gửi nhé.
-          </p>
-        )}
-        {onCancel && (
+      {tone === 'channel' ? (
+        <div className="desktop-editor-footer" data-tone="channel">
+          {invalid && (
+            <p id={errorId} role="alert" className="px-1 text-xs font-bold">
+              Viết ít nhất một phần rồi gửi nhé.
+            </p>
+          )}
+          {singleChannelField ? (
+            <div className="flex items-center gap-2">
+              <label className="min-w-0 flex-1">
+                <span className="sr-only">{singleChannelField.label}</span>
+                {singleChannelField.multiline === false ? (
+                  <input
+                    type="text"
+                    id="composer"
+                    name={singleChannelField.id}
+                    value={draft.fields[singleChannelField.id] ?? ''}
+                    readOnly={busy}
+                    placeholder={
+                      singleChannelField.placeholder ?? inlinePlaceholder
+                    }
+                    maxLength={4000}
+                    aria-invalid={draft.errorId ? true : undefined}
+                    aria-describedby={draft.errorId}
+                    onChange={(event) =>
+                      draft.setField(singleChannelField.id, event.target.value)
+                    }
+                    className={channelInputClass}
+                  />
+                ) : (
+                  <textarea
+                    id="composer"
+                    name={singleChannelField.id}
+                    rows={1}
+                    value={draft.fields[singleChannelField.id] ?? ''}
+                    readOnly={busy}
+                    placeholder={
+                      singleChannelField.placeholder ?? inlinePlaceholder
+                    }
+                    maxLength={4000}
+                    aria-invalid={draft.errorId ? true : undefined}
+                    aria-describedby={draft.errorId}
+                    onChange={(event) =>
+                      draft.setField(singleChannelField.id, event.target.value)
+                    }
+                    onKeyDown={(event) => {
+                      if (
+                        event.key === 'Enter' &&
+                        !event.shiftKey &&
+                        !event.nativeEvent.isComposing
+                      ) {
+                        event.preventDefault();
+                        event.currentTarget.form?.requestSubmit();
+                      }
+                    }}
+                    className={`${channelInputClass} resize-none`}
+                  />
+                )}
+              </label>
+              <button
+                type="submit"
+                disabled={busy}
+                aria-label={submitLabel}
+                className="grid size-10 shrink-0 place-items-center rounded-full border-2 border-toon-ink bg-toon-mustard text-toon-ink shadow-toon-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-toon active:translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+              >
+                <Send size={16} strokeWidth={2.6} aria-hidden />
+                <span className="sr-only">{submitLabel}</span>
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center justify-end gap-2">
+              {onCancel && (
+                <button
+                  type="button"
+                  onClick={onCancel}
+                  disabled={busy}
+                  className="rounded-md px-2 py-1 text-xs font-bold text-toon-ink-soft transition hover:bg-toon-ink/5 hover:text-toon-ink focus-visible:outline-none focus-visible:shadow-toon-focus disabled:opacity-60"
+                >
+                  Để sau
+                </button>
+              )}
+              <button
+                type="submit"
+                disabled={busy}
+                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-2xl border-2 border-toon-ink bg-toon-mustard px-3.5 py-2 font-toon text-xs font-extrabold text-toon-ink shadow-toon-sm transition hover:-translate-y-px active:translate-y-px focus-visible:outline-none focus-visible:shadow-toon-focus disabled:opacity-60"
+              >
+                <span>{submitLabel}</span>
+                <Send size={15} strokeWidth={2.6} aria-hidden />
+              </button>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div
+          className={
+            tone === 'dark'
+              ? 'desktop-editor-footer border-slate-700 bg-[#131c31] text-slate-100'
+              : 'desktop-editor-footer'
+          }
+          data-tone={tone}
+        >
+          {invalid && (
+            <p
+              id={errorId}
+              role="alert"
+              className={tone === 'dark' ? 'text-sm text-rose-300' : 'text-sm'}
+            >
+              Viết ít nhất một phần rồi gửi nhé.
+            </p>
+          )}
+          {onCancel && (
+            <button
+              type="button"
+              onClick={onCancel}
+              disabled={busy}
+              className={
+                tone === 'dark'
+                  ? 'rounded-md border border-slate-600 px-3 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:bg-slate-800 hover:text-white max-lg:min-h-11 disabled:opacity-60'
+                  : 'rounded-md px-3 py-2 text-sm font-medium hover:bg-slate-400/15 max-lg:min-h-11 disabled:opacity-60'
+              }
+            >
+              Để sau
+            </button>
+          )}
           <button
-            type="button"
-            onClick={onCancel}
+            type="submit"
             disabled={busy}
             className={
               tone === 'dark'
-                ? 'rounded-md border border-slate-600 px-3 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:bg-slate-800 hover:text-white max-lg:min-h-11 disabled:opacity-60'
-                : 'rounded-md px-3 py-2 text-sm font-medium hover:bg-slate-400/15 max-lg:min-h-11 disabled:opacity-60'
+                ? 'rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500 max-lg:min-h-11 disabled:opacity-60'
+                : 'rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 max-lg:min-h-11 disabled:opacity-60'
             }
           >
-            Để sau
+            {submitLabel}
           </button>
-        )}
-        <button
-          type="submit"
-          disabled={busy}
-          className={
-            tone === 'dark'
-              ? 'rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500 max-lg:min-h-11 disabled:opacity-60'
-              : 'rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 max-lg:min-h-11 disabled:opacity-60'
-          }
-        >
-          {submitLabel}
-        </button>
-      </div>
+        </div>
+      )}
     </form>
   );
 }

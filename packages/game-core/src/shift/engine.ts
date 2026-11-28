@@ -264,6 +264,11 @@ class Runner {
           this.push({ op: 'close_conversation' });
           return;
         }
+        if (input.type === 'SWITCH_CHANNEL') {
+          if (wait.kind !== 'conversation')
+            throw invalid('Không thể đổi kênh lúc này');
+          return this.switchChannel(input.channel);
+        }
         throw invalid('Thao tác này không dùng được lúc này');
 
       case 'node_reply':
@@ -1095,6 +1100,27 @@ class Runner {
           ? `Bạn gọi họp nhanh với ${names}`
           : `Bạn nhắn ${names}`;
     this.line('scene', SCENE_SPEAKER, `${verb}.`, `conv:${s.conversation.id}`);
+  }
+
+  private switchChannel(channel: 'chat' | 'call'): void {
+    const { s } = this;
+    const conv = s.conversation;
+    if (
+      !conv ||
+      conv.slots.length !== 1 ||
+      (conv.channel !== 'chat' && conv.channel !== 'call')
+    )
+      throw new ShiftRuleError('TURN_INVALID', 'Không thể đổi kênh lúc này');
+    if (conv.channel === channel) return;
+    conv.channel = channel;
+    if (channel === 'call')
+      s.contacts.push({ slot: conv.slots[0], at: s.points, channel: 'call' });
+    const names = conv.slots.map((sl) => slotOf(this.ctx, sl).name).join(', ');
+    const text =
+      channel === 'call'
+        ? `Bạn gọi ${names}.`
+        : `Bạn chuyển sang nhắn ${names}.`;
+    this.line('scene', SCENE_SPEAKER, text, `conv:${conv.id}`);
   }
 
   private say(text: string): void {

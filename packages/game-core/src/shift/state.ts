@@ -21,6 +21,7 @@ export type PlayerInput =
     }
   | { type: 'SAY'; text: string }
   | { type: 'END_CONVERSATION' }
+  | { type: 'SWITCH_CHANNEL'; channel: 'chat' | 'call' }
   | { type: 'CHOOSE'; option: string; elapsedMs?: number }
   | { type: 'TIMEOUT' }
   | {

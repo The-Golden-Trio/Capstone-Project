@@ -52,6 +52,7 @@ export function CallCard({
   live,
   held = false,
   compact = false,
+  variant = 'card',
   expression,
   className,
 }: {
@@ -64,11 +65,66 @@ export function CallCard({
   held?: boolean;
   /** Hẹp chỗ: thu thẻ lại một hàng gọn (đang chọn phương án dưới hộp thoại). */
   compact?: boolean;
+  /** 'phone': bố cục trung tâm gọn trong màn cuộc gọi điện thoại. */
+  variant?: 'card' | 'phone';
   expression?: string | null;
   className?: string;
 }) {
   const seconds = useCallSeconds(callKey, live, held);
   const Icon = live ? Phone : PhoneOff;
+  if (variant === 'phone') {
+    return (
+      <div
+        className={cn(
+          'flex flex-col items-center gap-2 px-4 py-2 text-center',
+          className,
+        )}
+      >
+        <div className="relative size-18 shrink-0 sm:size-20">
+          {live && (
+            <>
+              <span
+                aria-hidden
+                className="absolute -inset-2 rounded-full border-2 border-toon-ink/25 motion-safe:animate-pulse"
+              />
+              <span
+                aria-hidden
+                className="absolute -inset-1 rounded-full border-[2.5px] border-[#55c57a] motion-safe:animate-pulse"
+              />
+            </>
+          )}
+          {look && (
+            <Avatar
+              src={characterArt(look, expression)}
+              color={look.color}
+              size={64}
+              className={cn('size-full!', !live && 'grayscale')}
+            />
+          )}
+        </div>
+        <div className="min-w-0 max-w-full">
+          <p className="truncate font-toon text-lg font-extrabold leading-tight text-toon-ink first-letter:uppercase">
+            {name}
+          </p>
+          <p className="mt-1 inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-toon-ink bg-toon-paper px-2.5 py-0.5 text-xs font-bold text-toon-ink-soft shadow-toon-sm">
+            <span
+              className={cn(
+                'grid size-4 shrink-0 place-items-center rounded-full border-[1.5px] border-toon-ink',
+                live ? 'bg-[#a8dbb9]' : 'bg-toon-sand',
+              )}
+            >
+              <Icon size={10} strokeWidth={2.8} aria-hidden />
+            </span>
+            <span>{live ? 'Đang gọi' : 'Cuộc gọi đã kết thúc'}</span>
+            <span aria-hidden className="tabular font-extrabold text-toon-ink">
+              {clock(seconds)}
+            </span>
+            <span className="sr-only">{`, ${seconds} giây`}</span>
+          </p>
+        </div>
+      </div>
+    );
+  }
   return (
     <div
       className={cn(
