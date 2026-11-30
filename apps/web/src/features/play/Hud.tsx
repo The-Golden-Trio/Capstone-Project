@@ -34,7 +34,7 @@ export function Hud({
           <Link
             to={backTo}
             aria-label="Thoát ca làm, tiến độ được lưu"
-            className="grid size-11 shrink-0 place-items-center rounded-full border-[2.5px] border-toon-ink bg-toon-cream text-toon-ink shadow-toon-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus"
+            className="grid size-11 shrink-0 place-items-center rounded-full border-[2.5px] border-toon-ink bg-toon-cream text-toon-ink shadow-toon-sm transition-shadow hover:shadow-toon focus-visible:outline-none focus-visible:shadow-toon-focus"
           >
             <ArrowLeft size={19} strokeWidth={2.8} />
           </Link>

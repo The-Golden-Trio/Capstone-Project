@@ -122,7 +122,7 @@ export function ToonLikeScale({
               'flex min-h-24 flex-col items-center justify-center gap-1.5 rounded-2xl border-[3px] border-toon-ink px-2 py-3 font-toon text-sm font-extrabold text-toon-ink transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-none focus-visible:shadow-toon-focus',
               active
                 ? '-translate-y-1 shadow-toon'
-                : 'bg-toon-paper shadow-toon-sm hover:-translate-y-0.5',
+                : 'bg-toon-paper shadow-toon-sm hover:shadow-toon',
             )}
             style={active ? { backgroundColor: o.fill } : undefined}
           >

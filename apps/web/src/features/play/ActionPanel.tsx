@@ -149,7 +149,7 @@ export function ActionButton({
         !off && (a.kind === 'trigger' ? 'bg-[#ffe4a3]' : 'bg-toon-paper'),
         off
           ? 'cursor-not-allowed border-toon-ink/40 bg-toon-sand/70 text-toon-ink-soft shadow-none'
-          : 'border-toon-ink text-toon-ink shadow-toon-sm hover:-translate-y-0.5 hover:shadow-toon active:translate-y-0.5 active:shadow-toon-press',
+          : 'border-toon-ink text-toon-ink shadow-toon-sm hover:shadow-toon active:translate-y-0.5 active:shadow-toon-press',
       )}
     >
       {compact ? (
@@ -248,7 +248,7 @@ export function TriggerButtons({
               'inline-flex min-h-11 items-center gap-1.5 rounded-full border-[2.5px] px-3.5 py-1 font-toon text-sm font-extrabold transition-[transform,box-shadow] duration-150 focus-visible:outline-none focus-visible:shadow-toon-focus',
               off
                 ? 'cursor-not-allowed border-toon-ink/40 bg-toon-sand/70 text-toon-ink-faint'
-                : 'border-toon-ink bg-toon-mustard text-toon-ink shadow-toon-sm hover:-translate-y-0.5 hover:shadow-toon active:translate-y-0.5 active:shadow-toon-press',
+                : 'border-toon-ink bg-toon-mustard text-toon-ink shadow-toon-sm hover:shadow-toon active:translate-y-0.5 active:shadow-toon-press',
             )}
           >
             {a.enabled ? (

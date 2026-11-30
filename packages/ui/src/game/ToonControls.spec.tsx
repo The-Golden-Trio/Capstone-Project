@@ -103,7 +103,8 @@ describe('Nút cartoon', () => {
     const link = screen.getByRole('link');
     expect(link.className).toContain('min-h-9');
     expect(link.className).toContain('mt-2');
-    expect(link.className).toContain('hover:-translate-y-px');
+    expect(link.className).toContain('hover:shadow-toon-lg');
+    expect(link.className).not.toMatch(/hover:-translate-/);
   });
 
   it('icon button có tên truy cập, cỡ 44px và cỡ nhỏ 36px', () => {

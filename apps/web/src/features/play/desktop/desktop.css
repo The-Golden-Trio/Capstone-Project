@@ -213,7 +213,6 @@
 .desktop-close:hover {
   background: #f8c6cf;
   color: #1e1b18;
-  transform: translateY(-1px);
 }
 
 .desktop-close:active {
@@ -776,14 +775,12 @@
   transition:
     background-color 140ms ease,
     border-color 140ms ease,
-    color 140ms ease,
-    transform 120ms ease;
+    color 140ms ease;
 }
 
 .tool-raw-toggle:hover {
   background: #fff1a8;
   color: #1e1b18;
-  transform: translateY(-1px);
 }
 
 .tool-table-card[data-raw='true'] .tool-raw-toggle {
@@ -1447,7 +1444,6 @@
   transition:
     background-color 120ms ease,
     border-color 120ms ease,
-    transform 120ms ease,
     box-shadow 120ms ease;
 }
 
@@ -1459,7 +1455,6 @@
 .wiki-pager-btn:hover {
   border-color: #1e1b18;
   background: #fff5d6;
-  transform: translateY(-1px);
   box-shadow: 2px 2px 0 #1e1b18;
 }
 

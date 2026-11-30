@@ -253,7 +253,7 @@ export function EditorForm<View>({
                 type="submit"
                 disabled={busy}
                 aria-label={submitLabel}
-                className="grid size-10 shrink-0 place-items-center rounded-full border-2 border-toon-ink bg-toon-mustard text-toon-ink shadow-toon-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-toon active:translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+                className="grid size-10 shrink-0 place-items-center rounded-full border-2 border-toon-ink bg-toon-mustard text-toon-ink shadow-toon-sm transition-[translate,box-shadow] duration-150 hover:shadow-toon active:translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
               >
                 <Send size={16} strokeWidth={2.6} aria-hidden />
                 <span className="sr-only">{submitLabel}</span>
@@ -274,7 +274,7 @@ export function EditorForm<View>({
               <button
                 type="submit"
                 disabled={busy}
-                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-2xl border-2 border-toon-ink bg-toon-mustard px-3.5 py-2 font-toon text-xs font-extrabold text-toon-ink shadow-toon-sm transition hover:-translate-y-px active:translate-y-px focus-visible:outline-none focus-visible:shadow-toon-focus disabled:opacity-60"
+                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-2xl border-2 border-toon-ink bg-toon-mustard px-3.5 py-2 font-toon text-xs font-extrabold text-toon-ink shadow-toon-sm transition hover:shadow-toon active:translate-y-px focus-visible:outline-none focus-visible:shadow-toon-focus disabled:opacity-60"
               >
                 <span>{submitLabel}</span>
                 <Send size={15} strokeWidth={2.6} aria-hidden />

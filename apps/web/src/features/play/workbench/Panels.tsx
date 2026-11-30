@@ -656,7 +656,7 @@ export function DocsPanel({
                   aria-describedby={type ? typeId : undefined}
                   disabled={off}
                   onClick={() => (paid ? onPick(paid) : onOpen(doc.id))}
-                  className="flex min-h-14 w-full items-center gap-3 rounded-2xl border-[2.5px] border-toon-ink bg-toon-paper px-2.5 py-2 text-left font-toon-body text-[15px] font-bold leading-snug text-toon-ink shadow-toon-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-toon focus-visible:outline-none focus-visible:shadow-toon-focus disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none disabled:hover:translate-y-0"
+                  className="flex min-h-14 w-full items-center gap-3 rounded-2xl border-[2.5px] border-toon-ink bg-toon-paper px-2.5 py-2 text-left font-toon-body text-[15px] font-bold leading-snug text-toon-ink shadow-toon-sm transition-[box-shadow] duration-150 hover:shadow-toon focus-visible:outline-none focus-visible:shadow-toon-focus disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
                 >
                   <span
                     aria-hidden

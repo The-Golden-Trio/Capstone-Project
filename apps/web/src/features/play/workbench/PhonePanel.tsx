@@ -167,7 +167,7 @@ export function PhonePanel({
                       setVisibleChars(callBeat.text.length);
                     else onAdvance();
                   }}
-                  className="min-h-10 justify-self-end rounded-xl border-2 border-toon-ink bg-toon-mustard px-3 font-toon text-sm font-extrabold text-toon-ink shadow-toon-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus"
+                  className="min-h-10 justify-self-end rounded-xl border-2 border-toon-ink bg-toon-mustard px-3 font-toon text-sm font-extrabold text-toon-ink shadow-toon-sm transition-shadow hover:shadow-toon focus-visible:outline-none focus-visible:shadow-toon-focus"
                 >
                   Nghe tiếp
                 </button>
@@ -180,7 +180,7 @@ export function PhonePanel({
                   disabled={busy || queued > 0}
                   aria-label="Kết thúc trò chuyện"
                   data-autoplay="end-conversation"
-                  className="inline-flex min-h-10 items-center justify-center gap-2 self-center rounded-full border-2 border-toon-ink bg-toon-coral px-5 font-toon text-sm font-extrabold text-toon-ink shadow-toon-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+                  className="inline-flex min-h-10 items-center justify-center gap-2 self-center rounded-full border-2 border-toon-ink bg-toon-coral px-5 font-toon text-sm font-extrabold text-toon-ink shadow-toon-sm transition-shadow hover:shadow-toon focus-visible:outline-none focus-visible:shadow-toon-focus disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
                 >
                   <PhoneOff size={15} strokeWidth={2.7} aria-hidden />
                   Cúp máy

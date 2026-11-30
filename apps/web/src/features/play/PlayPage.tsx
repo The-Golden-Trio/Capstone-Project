@@ -541,7 +541,7 @@ function RunPlayPage({ runId }: { runId: string }) {
                           <button
                             type="button"
                             onClick={s.revealAll}
-                            className="rounded-full border-[2.5px] border-toon-ink bg-toon-paper px-3 py-0.5 font-toon text-sm font-bold text-toon-ink shadow-toon-sm hover:-translate-y-px focus-visible:outline-none focus-visible:shadow-toon-focus"
+                            className="rounded-full border-[2.5px] border-toon-ink bg-toon-paper px-3 py-0.5 font-toon text-sm font-bold text-toon-ink shadow-toon-sm hover:shadow-toon focus-visible:outline-none focus-visible:shadow-toon-focus"
                           >
                             Hiện hết ({s.queued})
                           </button>

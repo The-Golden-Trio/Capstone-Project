@@ -903,7 +903,7 @@ function Notes({
                   onClick={() => startEdit(n)}
                   title="Nhấn để chỉnh sửa ghi chú"
                   style={{ backgroundColor: colorHex(n.color) }}
-                  className="block w-full cursor-text whitespace-pre-wrap break-words rounded-lg border-2 border-toon-ink px-3 py-2 text-left text-sm font-semibold leading-snug text-toon-ink shadow-toon-sm transition-transform hover:-translate-y-px focus-visible:outline-none focus-visible:shadow-toon-focus"
+                  className="block w-full cursor-text whitespace-pre-wrap break-words rounded-lg border-2 border-toon-ink px-3 py-2 text-left text-sm font-semibold leading-snug text-toon-ink shadow-toon-sm transition-shadow hover:shadow-toon focus-visible:outline-none focus-visible:shadow-toon-focus"
                 >
                   {n.text}
                 </button>

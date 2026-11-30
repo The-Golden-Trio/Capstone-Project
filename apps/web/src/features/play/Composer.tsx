@@ -259,7 +259,7 @@ function TextReply({
             disabled={!text.trim() || busy}
             aria-busy={busy || undefined}
             aria-label="Gửi"
-            className="grid size-10 shrink-0 place-items-center rounded-full border-2 border-toon-ink bg-toon-mustard text-toon-ink shadow-toon-sm transition-[transform,box-shadow,background-color] duration-150 hover:-translate-y-0.5 hover:shadow-toon active:translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus disabled:pointer-events-none disabled:bg-toon-shade disabled:text-toon-ink-faint disabled:shadow-none"
+            className="grid size-10 shrink-0 place-items-center rounded-full border-2 border-toon-ink bg-toon-mustard text-toon-ink shadow-toon-sm transition-[translate,box-shadow,background-color] duration-150 hover:shadow-toon active:translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus disabled:pointer-events-none disabled:bg-toon-shade disabled:text-toon-ink-faint disabled:shadow-none"
           >
             {busy ? (
               <span
@@ -432,7 +432,7 @@ function Choices({
               disabled={busy || (limit !== null && left <= 0)}
               data-option-key={o.key}
               onClick={() => choose(o.key)}
-              className="group flex size-full items-start gap-3 rounded-2xl border-[3px] border-toon-ink bg-toon-paper p-3 text-left font-toon-body text-[15px] font-bold leading-snug text-toon-ink shadow-toon transition-[transform,box-shadow,background-color] duration-150 hover:-translate-y-0.5 hover:bg-[#fff1c9] hover:shadow-toon-lg active:translate-y-0.5 active:shadow-toon-press focus-visible:outline-none focus-visible:shadow-toon-focus disabled:opacity-60"
+              className="group flex size-full items-start gap-3 rounded-2xl border-[3px] border-toon-ink bg-toon-paper p-3 text-left font-toon-body text-[15px] font-bold leading-snug text-toon-ink shadow-toon transition-[translate,box-shadow,background-color] duration-150 hover:bg-[#fff1c9] hover:shadow-toon-lg active:translate-y-0.5 active:shadow-toon-press focus-visible:outline-none focus-visible:shadow-toon-focus disabled:opacity-60"
             >
               <span
                 aria-hidden

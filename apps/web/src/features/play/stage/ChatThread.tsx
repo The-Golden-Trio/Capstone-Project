@@ -131,7 +131,7 @@ export function ChatThread({
             onClick={onEnd}
             disabled={endDisabled}
             title="Quay về"
-            className="grid size-9 shrink-0 place-items-center rounded-xl border-2 border-toon-ink bg-toon-paper text-toon-ink shadow-toon-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-toon active:translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none max-lg:size-10"
+            className="grid size-9 shrink-0 place-items-center rounded-xl border-2 border-toon-ink bg-toon-paper text-toon-ink shadow-toon-sm transition-[translate,box-shadow] duration-150 hover:shadow-toon active:translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none max-lg:size-10"
           >
             <ArrowLeft size={17} strokeWidth={2.6} aria-hidden />
             <span className="sr-only">Kết thúc trò chuyện</span>
@@ -193,7 +193,7 @@ export function ChatThread({
             disabled={callDisabled}
             aria-label="Gọi điện"
             title="Gọi điện"
-            className="grid size-9 shrink-0 place-items-center rounded-xl border-2 border-toon-ink bg-toon-paper text-toon-ink shadow-toon-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-toon active:translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none max-lg:size-10"
+            className="grid size-9 shrink-0 place-items-center rounded-xl border-2 border-toon-ink bg-toon-paper text-toon-ink shadow-toon-sm transition-[translate,box-shadow] duration-150 hover:shadow-toon active:translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none max-lg:size-10"
           >
             <Phone size={16} strokeWidth={2.6} aria-hidden />
           </button>
@@ -307,7 +307,7 @@ export function ChatThread({
               type="button"
               onClick={onTap}
               aria-label="Nghe nhịp tiếp theo"
-              className="pointer-events-auto inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border-2 border-toon-ink bg-toon-mustard px-4 py-1.5 font-toon text-xs font-extrabold text-toon-ink shadow-toon-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-toon active:translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus"
+              className="pointer-events-auto inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border-2 border-toon-ink bg-toon-mustard px-4 py-1.5 font-toon text-xs font-extrabold text-toon-ink shadow-toon-sm transition-[translate,box-shadow] duration-150 hover:shadow-toon active:translate-y-0.5 focus-visible:outline-none focus-visible:shadow-toon-focus"
             >
               Đọc tin tiếp
               <ChevronsDown

@@ -29,7 +29,7 @@ const buttonVariants: Record<ToonButtonVariant, string> = {
     'border-0 bg-transparent text-toon-ink shadow-none hover:underline underline-offset-4',
 };
 const buttonFrame =
-  'border-[3px] border-toon-ink shadow-toon motion-safe:hover:-translate-y-px hover:shadow-toon-lg motion-safe:active:translate-y-[3px] active:shadow-toon-press';
+  'border-[3px] border-toon-ink shadow-toon hover:shadow-toon-lg motion-safe:active:translate-y-[3px] active:shadow-toon-press';
 const buttonSizes: Record<ToonButtonSize, string> = {
   sm: 'min-h-9 px-3 py-1 text-sm',
   md: 'min-h-11 px-4 py-2 text-base',

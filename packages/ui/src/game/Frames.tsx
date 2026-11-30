@@ -161,7 +161,7 @@ export function PillTabs<K extends string>({
               refs.current[next]?.focus();
             }}
             className={cn(
-              'inline-flex min-h-11 max-w-full items-center gap-2 rounded-t-2xl rounded-b-lg border-[3px] border-toon-night-deep px-4 py-2 font-toon text-base font-bold shadow-toon-sm focus-visible:outline-none focus-visible:shadow-toon-focus motion-safe:transition-transform motion-safe:hover:-translate-y-0.5',
+              'inline-flex min-h-11 max-w-full items-center gap-2 rounded-t-2xl rounded-b-lg border-[3px] border-toon-night-deep px-4 py-2 font-toon text-base font-bold shadow-toon-sm focus-visible:outline-none focus-visible:shadow-toon-focus transition-shadow hover:shadow-toon',
               active
                 ? 'bg-toon-star text-toon-ink'
                 : 'bg-toon-night-soft text-toon-paper hover:bg-toon-night',
