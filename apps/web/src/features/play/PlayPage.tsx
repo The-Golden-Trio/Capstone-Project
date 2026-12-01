@@ -1,3 +1,4 @@
+import { OrderExport } from './desktop/OrderExport';
 /**
  * Màn chơi một ca làm (Luật dẫn truyện bản 3, seed v2). Bố cục: thanh trạng
  * thái một hàng; trái là sân khấu (D-05) với khung trả lời ngay dưới lời
@@ -32,11 +33,13 @@ import { keys, useRun } from '../../api/hooks';
 import type { SceneView } from '../../api/types';
 import { DocumentPane } from './desktop/Desktop';
 import { DocumentViewer, InlineMarkdown } from './desktop/DocumentViewer';
+import { MailReceipt } from './desktop/editors/MailComposer';
+import { productionTarget, TerminalLauncher } from './desktop/Terminal';
 import { ArtefactEditor, type ChannelFeed } from './desktop/editors';
 import { AutoplayBar } from './autoplay/AutoplayBar';
 import { autoplayScript, scriptForTask } from '../../api/demo/playthroughs';
 import { useAutoplay } from './autoplay/useAutoplay';
-import { ActionButton, TriggerButtons } from './ActionPanel';
+import { ActionButton } from './ActionPanel';
 import { Composer } from './Composer';
 import { useLiveReplyClock } from './LiveReplyTimer';
 import { Hud } from './Hud';
@@ -46,6 +49,7 @@ import { usePlaySession } from './usePlaySession';
 import { usePlayDesktop } from './usePlayDesktop';
 import { Avatar } from './Stage';
 import { TOON_BACKDROPS, castCharacters } from '../../lib/toon';
+import { shiftDisplayTitle } from '../../lib/presentation';
 import { tabLabel, type WorkbenchTab } from './workbench/model';
 import { urgentPromises } from './workbench/promises';
 import { useShiftReminders } from './workbench/useShiftReminders';
@@ -76,6 +80,7 @@ function RunPlayPage({ runId }: { runId: string }) {
   const script = autoplayScript(autoplayName, run.data?.taskId);
   const autoplay = useAutoplay({
     script,
+    advanceTime: (key) => s.send({ kind: 'action', key }),
     snapshot: {
       scene: s.scene,
       settled: s.ready && !s.sending && !s.waiting && !s.paused,
@@ -305,6 +310,19 @@ function RunPlayPage({ runId }: { runId: string }) {
       }
     : undefined;
 
+  const exportAction =
+    viewing?.kind === 'order-export'
+      ? scene.actions.find(({ key }) => key === viewing.actionKey)
+      : undefined;
+  const terminalAction =
+    viewing?.kind === 'terminal'
+      ? scene.actions.find(({ key }) => key === viewing.actionKey)
+      : undefined;
+
+  const productionAction = scene.actions.find(
+    ({ target, kind }) => kind === 'run' && target === productionTarget,
+  );
+
   const viewer = viewing ? (
     <DocumentPane
       entry={viewing}
@@ -334,8 +352,75 @@ function RunPlayPage({ runId }: { runId: string }) {
         ) : undefined
       }
     >
-      {viewing.kind === 'document' ? (
-        viewingDocument && <DocumentViewer document={viewingDocument} />
+      {viewing.kind === 'terminal' ? (
+        <>
+          {(s.error || s.paused) && (
+            <p role="alert" className="desktop-error">
+              {s.error ?? s.paused}
+              {s.paused && (
+                <button
+                  type="button"
+                  className="ml-2 underline"
+                  onClick={() => void s.resume()}
+                >
+                  Thử tiếp tục
+                </button>
+              )}
+            </p>
+          )}
+          <TerminalLauncher
+            busy={s.sending || s.waiting}
+            reason={
+              s.paused ||
+              blocked ||
+              (!terminalAction?.enabled
+                ? (terminalAction?.reason ?? 'Lệnh chưa chạy được ở bước này.')
+                : undefined)
+            }
+            result={viewing.result}
+            deployed={scene.documents.some(({ id }) => id === productionTarget)}
+            deployment={{
+              points: productionAction?.points ?? 0,
+              enabled: Boolean(
+                productionAction?.enabled && !blocked && !s.paused,
+              ),
+              onRun: () => {
+                if (productionAction?.enabled)
+                  void desktop.runTerminal(productionAction);
+              },
+            }}
+            points={terminalAction?.points ?? 0}
+            onRun={() =>
+              terminalAction && void desktop.runTerminal(terminalAction)
+            }
+          />
+        </>
+      ) : viewing.kind === 'order-export' ? (
+        <OrderExport
+          sent={Boolean(viewing.sent)}
+          busy={s.sending || s.waiting}
+          error={s.error}
+          reason={
+            s.paused ??
+            blocked ??
+            (exportAction?.enabled
+              ? undefined
+              : (exportAction?.reason ?? 'Chưa thể xuất danh sách ở bước này.'))
+          }
+          points={exportAction?.points ?? 0}
+          onExport={() =>
+            exportAction && void desktop.exportOrders(exportAction)
+          }
+        />
+      ) : viewing.kind === 'sent-mail' ? (
+        <MailReceipt
+          mail={viewing.mail}
+          onClose={() => desktop.close(viewing.id)}
+        />
+      ) : viewing.kind === 'document' ? (
+        viewingDocument && (
+          <DocumentViewer key={viewing.id} document={viewingDocument} />
+        )
       ) : (
         <>
           {(s.error || s.paused) && (
@@ -367,16 +452,6 @@ function RunPlayPage({ runId }: { runId: string }) {
       )}
     </DocumentPane>
   ) : null;
-
-  const triggers = (className: string) => (
-    <TriggerButtons
-      actions={scene.actions}
-      ended={scene.ended}
-      disabled={busy || !!blocked}
-      onPick={pick}
-      className={className}
-    />
-  );
 
   const composer = (
     <Composer
@@ -413,7 +488,7 @@ function RunPlayPage({ runId }: { runId: string }) {
     scene.mode === 'confirm_end' ? null : scene.ended ? (
     <EndCard onNext={() => navigate(`/play/${runId}/reflect`)} />
   ) : scene.mode === 'phase' ? (
-    <PhaseCard onTab={openTab}>{triggers('lg:hidden')}</PhaseCard>
+    <PhaseCard onTab={openTab} />
   ) : (
     composer
   );
@@ -441,13 +516,13 @@ function RunPlayPage({ runId }: { runId: string }) {
       )}
       <div className="contents" inert={intro || undefined}>
         <Hud
-          title={r.title}
+          goal={r.goal}
+          title={shiftDisplayTitle(r.taskId, r.title)}
           scene={scene}
           backTo={backTo}
           onHint={() => void s.send({ kind: 'hint' })}
           hintDisabled={locked || s.sending || !!s.paused || scene.ended}
           aiLabel={demo ? undefined : 'Lời nhân vật do AI dẫn dắt'}
-          actions={triggers('max-lg:hidden')}
         />
 
         <div className="relative mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 lg:gap-3 lg:p-3">
@@ -455,7 +530,6 @@ function RunPlayPage({ runId }: { runId: string }) {
             className={cn(
               '@container relative flex min-w-0 flex-1 flex-col overflow-hidden bg-toon-cream lg:rounded-[20px] lg:border-[3px] lg:border-toon-ink lg:shadow-toon',
               showWorkbench && 'max-lg:hidden',
-              viewing && expanded && 'lg:hidden',
             )}
           >
             {scene.conversation && !phoneActive && (
@@ -493,6 +567,7 @@ function RunPlayPage({ runId }: { runId: string }) {
             )}
             <Stage
               run={r}
+              clock={scene.clock}
               phone={phoneActive}
               lines={s.shown}
               bots={scene.bots}
@@ -572,8 +647,23 @@ function RunPlayPage({ runId }: { runId: string }) {
           >
             {tab === 'work' ? (
               <WorkPanel
+                activeKey={
+                  viewing?.kind === 'terminal' ||
+                  viewing?.kind === 'order-export'
+                    ? viewing.actionKey
+                    : viewing?.kind === 'editor' &&
+                        viewing.target.kind === 'action'
+                      ? viewing.target.key
+                      : viewing?.kind === 'editor' &&
+                          viewing.id.startsWith('node:')
+                        ? scene.actions.find(
+                            (a) =>
+                              a.kind === 'trigger' &&
+                              a.target === viewing.id.slice(5),
+                          )?.key
+                        : undefined
+                }
                 scene={scene}
-                goal={r.goal}
                 blocked={blocked}
                 busy={busy}
                 onPick={pick}
@@ -645,13 +735,7 @@ function RunPlayPage({ runId }: { runId: string }) {
 }
 
 /** Pha xử lý: chọn việc ở bàn làm việc; điện thoại có lối tắt tới từng tab. */
-function PhaseCard({
-  onTab,
-  children,
-}: {
-  onTab: (tab: WorkbenchTab) => void;
-  children: React.ReactNode;
-}) {
+export function PhaseCard({ onTab }: { onTab: (tab: WorkbenchTab) => void }) {
   const shortcuts: WorkbenchTab[] = ['people', 'docs', 'work'];
   return (
     <div className="flex flex-col gap-3 @xl:flex-row @xl:items-center">
@@ -676,13 +760,12 @@ function PhaseCard({
           </ToonButton>
         ))}
       </div>
-      {children}
     </div>
   );
 }
 
 /** Giới thiệu trước khi vào ca (FR-03): vai, bối cảnh, người sẽ gặp. */
-function IntroOverlay({
+export function IntroOverlay({
   run,
   scene,
   onStart,
@@ -729,7 +812,7 @@ function IntroOverlay({
             id="intro-title"
             className="font-toon text-3xl font-extrabold leading-tight text-toon-ink sm:text-4xl"
           >
-            {run.title}
+            {shiftDisplayTitle(run.taskId, run.title)}
           </h2>
           {slide ? (
             <section
@@ -838,7 +921,7 @@ function IntroOverlay({
   );
 }
 
-function EndCard({ onNext }: { onNext: () => void }) {
+export function EndCard({ onNext }: { onNext: () => void }) {
   return (
     <div className="flex flex-col items-center gap-3 text-center @xl:flex-row @xl:text-left">
       <span

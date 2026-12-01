@@ -7,15 +7,21 @@ import {
   Code2,
   FileSpreadsheet,
   List,
-  SquareTerminal,
 } from 'lucide-react';
 import type { SceneView } from '../../../api/types';
 import { CodeEditor } from './CodeEditor';
+import { TerminalOutput } from './Terminal';
 
 type Document = SceneView['documents'][number];
 type View = NonNullable<Document['view']>;
 
-export function DocumentViewer({ document: doc }: { document: Document }) {
+export function DocumentViewer({
+  document: doc,
+  animateTerminal,
+}: {
+  document: Document;
+  animateTerminal?: boolean;
+}) {
   const view = doc.kind === 'form' && doc.saved ? undefined : doc.view;
   if (view?.type === 'code') return <CodeEditor {...view} />;
   if (view?.type === 'wiki') return <Wiki view={view} />;
@@ -23,22 +29,11 @@ export function DocumentViewer({ document: doc }: { document: Document }) {
   if (view?.type === 'dashboard') return <Dashboard view={view} />;
   if (view?.type === 'terminal') {
     return (
-      <div className="tool-terminal">
-        {view.command && (
-          <header>
-            <SquareTerminal size={16} aria-hidden />
-            <code>{view.command}</code>
-          </header>
-        )}
-        <pre tabIndex={0} aria-label="Kết quả lệnh">
-          {doc.lines?.map((line, i) => (
-            <span key={i} data-warning={line.includes('⚠')}>
-              {line}
-              {'\n'}
-            </span>
-          ))}
-        </pre>
-      </div>
+      <TerminalOutput
+        command={view.command}
+        lines={doc.lines}
+        animate={animateTerminal}
+      />
     );
   }
   if (view?.type === 'file') {
@@ -54,11 +49,23 @@ export function DocumentViewer({ document: doc }: { document: Document }) {
           <div className="file-icon">
             <FileSpreadsheet size={34} aria-hidden />
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="file-status">Đã xuất file</p>
             <h3>{view.filename}</h3>
             {lines?.filter(Boolean).map((line, i) => (
-              <p key={i}>{line}</p>
+              <div
+                key={i}
+                className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm text-toon-ink-soft"
+              >
+                {line.split(' · ').map((part, index) => (
+                  <span
+                    key={index}
+                    className="break-words rounded-md bg-toon-cream px-2 py-1"
+                  >
+                    {part}
+                  </span>
+                ))}
+              </div>
             ))}
           </div>
         </article>

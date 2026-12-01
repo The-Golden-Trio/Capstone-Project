@@ -1,3 +1,4 @@
+import { restoreMailFields } from './mailBody';
 import {
   useId,
   useState,
@@ -86,13 +87,14 @@ export function EditorForm<View>({
   Layout,
 }: ArtefactEditorProps & {
   view: View;
-  tone?: 'desktop' | 'channel' | 'dark';
+  tone?: 'desktop' | 'channel' | 'dark' | 'mail';
   inlinePlaceholder?: string;
   Layout: (props: EditorLayoutProps<View>) => ReactNode;
 }) {
-  const [{ fields, ticks }, setDraft] = useState<ArtefactDraft>(
-    () => form.prefill ?? { fields: {}, ticks: [] },
-  );
+  const [{ fields, ticks }, setDraft] = useState<ArtefactDraft>(() => ({
+    fields: restoreMailFields(form, form.prefill?.fields ?? {}),
+    ticks: form.prefill?.ticks ?? [],
+  }));
   const updateDraft = (next: ArtefactDraft) => {
     setDraft(next);
     onDraftChange?.(next);
@@ -186,6 +188,12 @@ export function EditorForm<View>({
               draft={draft}
               busy={busy}
               dark={tone === 'dark'}
+              stacked={
+                view != null &&
+                typeof view === 'object' &&
+                'type' in view &&
+                view.type === 'note'
+              }
             />
           )
         }
@@ -320,9 +328,14 @@ export function EditorForm<View>({
             className={
               tone === 'dark'
                 ? 'rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500 max-lg:min-h-11 disabled:opacity-60'
-                : 'rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 max-lg:min-h-11 disabled:opacity-60'
+                : tone === 'mail'
+                  ? 'inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-toon-ink bg-toon-mustard px-4 py-2 text-sm font-extrabold shadow-toon-sm hover:bg-toon-mustard-deep focus-visible:outline-none focus-visible:shadow-toon-focus disabled:opacity-60'
+                  : 'rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 max-lg:min-h-11 disabled:opacity-60'
             }
           >
+            {tone === 'mail' && (
+              <Send size={15} strokeWidth={2.5} aria-hidden />
+            )}
             {submitLabel}
           </button>
         </div>
@@ -339,6 +352,7 @@ export function EditorField({
   hideLabel = false,
   id,
   dark = false,
+  controlClassName,
 }: {
   field: shift.ArtefactField;
   draft: Draft;
@@ -347,8 +361,10 @@ export function EditorField({
   hideLabel?: boolean;
   id?: string;
   dark?: boolean;
+  controlClassName?: string;
 }) {
-  const inputClass = dark ? darkControlClass : controlClass;
+  const inputClass =
+    controlClassName ?? (dark ? darkControlClass : controlClass);
   const props = {
     id,
     name: field.id,
@@ -390,12 +406,14 @@ export function EditorTicks({
   busy,
   legend = 'Đánh dấu',
   dark = false,
+  showTick,
 }: {
   ticks: shift.ArtefactForm['ticks'];
   draft: Draft;
   busy: boolean;
   legend?: string;
   dark?: boolean;
+  showTick?: (id: string) => boolean;
 }) {
   if (ticks.length === 0) return null;
 
@@ -411,7 +429,11 @@ export function EditorTicks({
         {legend}
       </legend>
       {ticks.map(({ id, label }) => (
-        <label key={id} className="flex items-start gap-2 text-sm">
+        <label
+          key={id}
+          hidden={showTick && !showTick(id)}
+          className="items-start gap-2 text-sm [&:not([hidden])]:flex"
+        >
           <input
             type="checkbox"
             data-tick-id={id}
@@ -431,17 +453,71 @@ export function EditorTicks({
   );
 }
 
+const incidentAssessments: Record<string, string> = {
+  loai: 'Dữ kiện bác bỏ',
+  giu: 'Dữ kiện ủng hộ',
+  chua_ro: 'Chưa đủ dữ kiện',
+};
+
 function EditorSelects({
   selects,
   draft,
   busy,
   dark = false,
+  stacked = false,
 }: {
   selects: shift.ArtefactSelect[];
   draft: Draft;
   busy: boolean;
   dark?: boolean;
+  stacked?: boolean;
 }) {
+  if (stacked) {
+    return (
+      <ul className="mt-3 divide-y divide-toon-ink/15 rounded-xl border border-toon-ink/20">
+        {selects.map((select) => {
+          const choice = selectedOption(select, draft.ticks);
+          return (
+            <li key={select.id} className="space-y-2 p-3">
+              <label className="flex flex-wrap items-center justify-between gap-2 text-sm font-bold">
+                {select.label}
+                <select
+                  aria-label={'Đánh giá: ' + select.label}
+                  data-select-id={select.id}
+                  className="min-h-10 max-w-full rounded-md border border-toon-ink/30 bg-toon-cream px-2 focus-visible:outline-2"
+                  disabled={busy}
+                  value={choice}
+                  onChange={(event) =>
+                    draft.setSelection(select.id, event.target.value)
+                  }
+                >
+                  <option value="">Chọn đánh giá…</option>
+                  {select.options.map(({ id, label }) => (
+                    <option key={id} value={id}>
+                      {incidentAssessments[id] ?? label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {select.reason && choice && (
+                <EditorField
+                  field={{
+                    id: reasonFieldId(select.id),
+                    label: 'Vì sao: ' + select.label,
+                    multiline: true,
+                  }}
+                  draft={draft}
+                  busy={busy}
+                  rows={2}
+                  controlClassName="work-paragraph"
+                />
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    );
+  }
   const hasReason = selects.some(({ reason }) => reason);
   const inputClass = dark ? darkControlClass : controlClass;
   return (

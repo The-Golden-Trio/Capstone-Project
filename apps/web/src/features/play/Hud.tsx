@@ -1,16 +1,12 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Clock3, Lightbulb, Sparkles } from 'lucide-react';
+import { ArrowLeft, Lightbulb, Sparkles, Target, Zap } from 'lucide-react';
 import { ToonIconButton, ToonTurnsBar, Tooltip } from '@datn/ui';
 import type { SceneView } from '../../api/types';
 
-/**
- * Thanh trạng thái một hàng của ca: thoát, tên ca, nhãn AI thường trực
- * (NFR-07), lượt còn lại kèm giờ trong truyện, gợi ý, và nút chốt (`actions`).
- * Mục tiêu và lời hứa ở tab Việc của bàn làm việc.
- */
 export function Hud({
   title,
+  goal,
   scene,
   backTo,
   onHint,
@@ -19,6 +15,7 @@ export function Hud({
   actions,
 }: {
   title: string;
+  goal?: string;
   scene: SceneView | null;
   backTo: string;
   onHint: () => void;
@@ -29,7 +26,7 @@ export function Hud({
 }) {
   return (
     <header className="relative z-30 shrink-0 border-b-[3px] border-toon-ink bg-toon-paper">
-      <div className="mx-auto flex h-14 max-w-[1600px] items-center gap-2 px-2 sm:gap-3 sm:px-4">
+      <div className="mx-auto flex max-w-[1600px] items-center gap-2.5 px-2.5 pt-2 pb-3 sm:gap-3.5 sm:px-4">
         <Tooltip content="Thoát. Tiến độ được lưu, quay lại chơi tiếp lúc nào cũng được.">
           <Link
             to={backTo}
@@ -39,65 +36,80 @@ export function Hud({
             <ArrowLeft size={19} strokeWidth={2.8} />
           </Link>
         </Tooltip>
-        <div className="flex min-w-0 flex-1 items-center gap-2">
-          <h1
-            title={title}
-            className="line-clamp-2 min-w-0 font-toon text-sm font-extrabold leading-tight text-toon-ink sm:truncate sm:text-lg"
-          >
-            {title}
-          </h1>
-          {aiLabel && (
-            <span
-              title={aiLabel}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full border-2 border-toon-ink bg-toon-lilac px-2 py-0.5 text-[11px] font-extrabold text-toon-ink"
+        <div className="flex min-w-0 flex-1 flex-col justify-center gap-0.5">
+          <div className="flex min-w-0 items-center gap-2">
+            <h1
+              title={title}
+              className="truncate font-toon text-base font-extrabold leading-tight text-toon-ink sm:text-lg"
             >
-              <Sparkles size={11} strokeWidth={2.6} aria-hidden />
-              <span aria-hidden className="xl:hidden">
-                AI
+              {title}
+            </h1>
+            {aiLabel && (
+              <span
+                title={aiLabel}
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border-2 border-toon-ink bg-toon-lilac px-2 py-0.5 text-[11px] font-extrabold text-toon-ink"
+              >
+                <Sparkles size={11} strokeWidth={2.6} aria-hidden />
+                <span aria-hidden className="xl:hidden">
+                  AI
+                </span>
+                <span className="max-xl:sr-only">{aiLabel}</span>
               </span>
-              <span className="max-xl:sr-only">{aiLabel}</span>
-            </span>
+            )}
+          </div>
+          {goal && (
+            <p
+              title={goal}
+              className="flex min-w-0 items-start gap-1.5 text-xs font-semibold leading-snug text-toon-ink-soft sm:items-center sm:text-[13px]"
+            >
+              <Target
+                size={13}
+                strokeWidth={2.6}
+                aria-hidden
+                className="mt-0.5 shrink-0 text-toon-coral sm:mt-0"
+              />
+              <strong className="shrink-0 font-toon font-extrabold text-toon-ink">
+                Mục tiêu
+              </strong>
+              <span className="line-clamp-2 min-w-0 sm:truncate">{goal}</span>
+            </p>
           )}
         </div>
-        {scene && (
-          <div
-            role="group"
-            aria-label={`Bây giờ ${scene.clock.time}, hạn ${scene.clock.deadline}`}
-            className="flex shrink-0 items-center gap-2 sm:gap-3"
-          >
-            <p className="text-xs font-extrabold tabular-nums text-toon-ink sm:hidden">
-              <span className="sr-only">còn </span>
-              {scene.clock.remaining}/{scene.clock.budget}
-              <span className="sr-only"> lượt</span>
-              <span className="font-bold text-toon-ink-soft">
-                {' '}
-                · {scene.clock.time}
-              </span>
-            </p>
-            <ToonTurnsBar
-              remaining={scene.clock.remaining}
-              budget={scene.clock.budget}
-              minutesPerPoint={scene.clock.minutesPerPoint}
-              className="max-sm:hidden"
-            />
-            <p className="flex items-center gap-1 text-xs font-bold tabular-nums text-toon-ink-soft max-sm:hidden">
-              <Clock3 size={12} strokeWidth={2.6} aria-hidden />
-              {scene.clock.time}
-              <span className="max-md:hidden">
-                {' '}
-                · hạn {scene.clock.deadline}
-              </span>
-            </p>
-          </div>
-        )}
-        <ToonIconButton
-          label={`Gợi ý (không tốn thời gian, đã dùng ${scene?.hintsUsed ?? 0})`}
-          icon={<Lightbulb size={19} strokeWidth={2.6} />}
-          onClick={onHint}
-          disabled={hintDisabled}
-          variant="secondary"
-        />
-        {actions}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {scene && (
+            <div
+              role="group"
+              aria-label={`còn ${scene.clock.remaining}/${scene.clock.budget} lượt`}
+              className="flex shrink-0 items-center gap-2 sm:gap-3"
+            >
+              <p className="inline-flex items-center gap-1 rounded-full border-2 border-toon-ink bg-toon-cream px-2 py-0.5 text-xs font-extrabold tabular-nums text-toon-ink sm:hidden">
+                <Zap
+                  size={13}
+                  strokeWidth={2.6}
+                  className="fill-toon-mustard text-toon-ink"
+                  aria-hidden
+                />
+                <span className="sr-only">còn </span>
+                {scene.clock.remaining}/{scene.clock.budget}
+                <span className="sr-only"> lượt</span>
+              </p>
+              <ToonTurnsBar
+                remaining={scene.clock.remaining}
+                budget={scene.clock.budget}
+                minutesPerPoint={scene.clock.minutesPerPoint}
+                className="max-sm:hidden"
+              />
+            </div>
+          )}
+          <ToonIconButton
+            label={`Gợi ý (không tốn thời gian, đã dùng ${scene?.hintsUsed ?? 0})`}
+            icon={<Lightbulb size={19} strokeWidth={2.6} />}
+            onClick={onHint}
+            disabled={hintDisabled}
+            variant="secondary"
+          />
+          {actions}
+        </div>
       </div>
     </header>
   );

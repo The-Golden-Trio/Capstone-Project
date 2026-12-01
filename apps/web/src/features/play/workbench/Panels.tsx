@@ -1,4 +1,4 @@
-import { useMemo, type MouseEvent, type ReactNode } from 'react';
+import { useId, useMemo, type MouseEvent, type ReactNode } from 'react';
 import {
   ChevronRight,
   Flag,
@@ -8,7 +8,6 @@ import {
   Lock,
   MessageCircle,
   Phone,
-  Target,
   Users,
   Zap,
 } from 'lucide-react';
@@ -17,6 +16,7 @@ import type { SceneView, TranscriptLine } from '../../../api/types';
 import { castCharacters } from '../../../lib/toon';
 import { ActionButton, ActionList, useTapGuard } from '../ActionPanel';
 import { iconOf } from '../desktop/Desktop';
+import { productionTarget } from '../desktop/Terminal';
 import { Avatar } from '../stage/Avatar';
 import { WORKBENCH_TABS, placeOf } from './model';
 
@@ -33,16 +33,16 @@ interface PanelProps {
 /** Vì sao các việc đang tạm khoá; null khi đang ở pha xử lý. */
 export function blockedReason(scene: SceneView, locked: boolean) {
   if (scene.ended) return 'Ca làm đã khép lại.';
-  if (locked) return 'Nghe hết lời nhân vật rồi mới làm việc khác.';
+  if (locked) return 'Đang phát lời thoại.';
   switch (scene.mode) {
     case 'phase':
       return null;
     case 'conversation':
-      return 'Đang trò chuyện. Kết thúc cuộc trò chuyện để làm việc khác.';
+      return 'Đang trò chuyện.';
     case 'review':
       return 'Đang nhìn lại ca với người hỏi.';
     default:
-      return 'Trả lời tình huống đang mở trước đã.';
+      return 'Đang xử lý tình huống.';
   }
 }
 
@@ -51,29 +51,26 @@ const actionsIn = (scene: SceneView, place: ReturnType<typeof placeOf>) =>
 
 export function WorkPanel({
   scene,
-  goal,
   blocked,
   busy,
   onPick,
-}: PanelProps & { goal: string }) {
-  const work = actionsIn(scene, 'work');
-  const goalSection = (
-    <Section title="Mục tiêu">
-      <p className="flex gap-2 rounded-xl border-2 border-toon-ink bg-[#ffe4a3] px-3 py-2 text-sm font-semibold leading-relaxed text-toon-ink">
-        <Target
-          size={15}
-          strokeWidth={2.6}
-          aria-hidden
-          className="mt-0.5 shrink-0"
-        />
-        {goal}
-      </p>
-    </Section>
-  );
+  activeKey,
+}: PanelProps & { activeKey?: string }) {
+  const work = actionsIn(scene, 'work')
+    .filter(
+      ({ kind, target }) => kind !== 'wait' && target !== productionTarget,
+    )
+    .map((action) => {
+      if (action.enabled) return action;
+      const reason = action.reason?.split('. ')[0];
+      return {
+        ...action,
+        reason: reason?.startsWith('Cần') ? 'Chưa khả dụng.' : reason,
+      };
+    });
   if (scene.ended)
     return (
       <div className="flex flex-col gap-5 p-4">
-        {goalSection}
         <EndedNote>
           Ca làm đã khép lại. Bước tiếp theo là kể vài cảm nhận: bấm Tiếp tục ở
           dưới màn cảnh.
@@ -82,7 +79,6 @@ export function WorkPanel({
     );
   return (
     <div className="flex flex-col gap-5 p-4">
-      {goalSection}
       {scene.suspended && (
         <p className="flex items-center gap-2 rounded-xl border-2 border-toon-ink bg-[#ffe4a3] px-3 py-1.5 text-sm font-bold text-toon-ink">
           <Hourglass
@@ -95,11 +91,12 @@ export function WorkPanel({
           lượt)
         </p>
       )}
-      <Section title="Làm việc">
+      <Section title="Việc trong ca">
         <Blocked reason={blocked} />
         {work.length ? (
           <ActionList
             label="Việc làm được"
+            activeKey={activeKey}
             actions={work}
             minutesPerPoint={scene.clock.minutesPerPoint}
             disabled={busy || !!blocked}
@@ -609,13 +606,86 @@ const DOC_TYPE_LABEL: Record<string, string> = {
 const DOCS_COLOR =
   WORKBENCH_TABS.find((tab) => tab.key === 'docs')?.color ?? '#a8dbb9';
 
+export function DocumentRow({
+  documentId,
+  title,
+  type,
+  Icon,
+  disabled,
+  cost,
+  onClick,
+}: {
+  documentId?: string;
+  title: string;
+  type?: string;
+  Icon: ReturnType<typeof iconOf>;
+  disabled?: boolean;
+  cost?: { points: number; minutesPerPoint: number };
+  onClick: (event: MouseEvent<HTMLButtonElement>) => void;
+}) {
+  const typeId = useId();
+  return (
+    <li>
+      <button
+        type="button"
+        data-document-id={documentId}
+        aria-describedby={type ? typeId : undefined}
+        disabled={disabled}
+        onClick={onClick}
+        className="flex min-h-14 w-full items-center gap-3 rounded-2xl border-[2.5px] border-toon-ink bg-toon-paper px-2.5 py-2 text-left font-toon-body text-[15px] font-bold leading-snug text-toon-ink shadow-toon-sm transition-[box-shadow] duration-150 hover:shadow-toon focus-visible:outline-none focus-visible:shadow-toon-focus disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
+      >
+        <span
+          aria-hidden
+          className="grid size-9 shrink-0 place-items-center rounded-xl border-[2.5px] border-toon-ink"
+          style={{ backgroundColor: DOCS_COLOR }}
+        >
+          <Icon size={17} strokeWidth={2.6} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block">{title}</span>
+          {type && (
+            <span
+              id={typeId}
+              aria-hidden
+              className="block text-xs font-semibold text-toon-ink-soft"
+            >
+              {type}
+            </span>
+          )}
+        </span>
+        {cost && cost.points > 0 && (
+          <span
+            className="tabular inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-toon-ink-soft"
+            title={`Mất khoảng ${cost.points * cost.minutesPerPoint} phút trong ca`}
+          >
+            <Zap
+              size={12}
+              strokeWidth={2.6}
+              aria-hidden
+              className="fill-toon-mustard text-toon-ink"
+            />
+            {cost.points} lượt
+          </span>
+        )}
+        <ChevronRight
+          size={16}
+          strokeWidth={2.6}
+          aria-hidden
+          className="shrink-0"
+        />
+      </button>
+    </li>
+  );
+}
+
 export function DocsPanel({
   scene,
   blocked,
   busy,
   onPick,
   onOpen,
-}: PanelProps & { onOpen: (id: string) => void }) {
+  extraDocuments,
+}: PanelProps & { onOpen: (id: string) => void; extraDocuments?: ReactNode }) {
   const opened = new Set(scene.documents.map((d) => d.id));
   // Tab Tài liệu chỉ chứa tài liệu đọc thuần (kind === 'document'); biểu mẫu và kết quả tương tác nằm bên Việc / Chat.
   const docs = scene.documents.filter((d) => d.kind === 'document');
@@ -626,7 +696,7 @@ export function DocsPanel({
     : actionsIn(scene, 'docs').filter(
         (a) => !a.target || !opened.has(a.target),
       );
-  if (!docs.length && !unopened.length)
+  if (!docs.length && !unopened.length && !extraDocuments)
     return (
       <div className="p-4">
         <Empty>
@@ -644,61 +714,25 @@ export function DocsPanel({
           {docs.map((doc) => {
             const Icon = iconOf(doc.view?.type);
             const type = DOC_TYPE_LABEL[doc.view?.type ?? ''];
-            const typeId = `doc-type-${doc.id}`;
             const paid = scene.ended ? undefined : openActionOf(doc.id);
             const off =
               paid !== undefined && (busy || !!blocked || !paid.enabled);
             return (
-              <li key={doc.id}>
-                <button
-                  type="button"
-                  data-document-id={doc.id}
-                  aria-describedby={type ? typeId : undefined}
-                  disabled={off}
-                  onClick={() => (paid ? onPick(paid) : onOpen(doc.id))}
-                  className="flex min-h-14 w-full items-center gap-3 rounded-2xl border-[2.5px] border-toon-ink bg-toon-paper px-2.5 py-2 text-left font-toon-body text-[15px] font-bold leading-snug text-toon-ink shadow-toon-sm transition-[box-shadow] duration-150 hover:shadow-toon focus-visible:outline-none focus-visible:shadow-toon-focus disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
-                >
-                  <span
-                    aria-hidden
-                    className="grid size-9 shrink-0 place-items-center rounded-xl border-[2.5px] border-toon-ink"
-                    style={{ backgroundColor: DOCS_COLOR }}
-                  >
-                    <Icon size={17} strokeWidth={2.6} />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block">{doc.title}</span>
-                    {type && (
-                      <span
-                        id={typeId}
-                        aria-hidden
-                        className="block text-xs font-semibold text-toon-ink-soft"
-                      >
-                        {type}
-                      </span>
-                    )}
-                  </span>
-                  {paid && paid.points > 0 && (
-                    <span
-                      className="tabular inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-toon-ink-soft"
-                      title={`Mất khoảng ${paid.points * scene.clock.minutesPerPoint} phút trong ca`}
-                    >
-                      <Zap
-                        size={12}
-                        strokeWidth={2.6}
-                        aria-hidden
-                        className="fill-toon-mustard text-toon-ink"
-                      />
-                      {paid.points} lượt
-                    </span>
-                  )}
-                  <ChevronRight
-                    size={16}
-                    strokeWidth={2.6}
-                    aria-hidden
-                    className="shrink-0"
-                  />
-                </button>
-              </li>
+              <DocumentRow
+                key={doc.id}
+                documentId={doc.id}
+                title={doc.title}
+                type={type}
+                Icon={Icon}
+                disabled={off}
+                cost={
+                  paid && {
+                    points: paid.points,
+                    minutesPerPoint: scene.clock.minutesPerPoint,
+                  }
+                }
+                onClick={() => (paid ? onPick(paid) : onOpen(doc.id))}
+              />
             );
           })}
         </ul>
@@ -712,6 +746,7 @@ export function DocsPanel({
           onPick={onPick}
         />
       )}
+      {extraDocuments}
     </div>
   );
 }

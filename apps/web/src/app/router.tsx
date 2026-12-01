@@ -45,6 +45,10 @@ export const router = createBrowserRouter([
         element: page(() => import('../features/design/DesignSystemPage')),
       },
       {
+        path: '/ui-lab',
+        element: page(() => import('../features/design/UiLabPage')),
+      },
+      {
         element: <RedirectIfSignedIn />,
         children: [
           {

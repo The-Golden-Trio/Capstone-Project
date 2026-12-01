@@ -156,6 +156,17 @@ export async function fillEditor(
     'input[type="checkbox"][data-tick-id]',
   )) {
     if (box.checked === ticks.includes(box.dataset.tickId ?? '')) continue;
+    if (box.closest('[hidden]')) {
+      const slot = Array.from(
+        form.querySelectorAll<HTMLButtonElement>('[data-patch-ticks]'),
+      ).find((button) =>
+        button.dataset.patchTicks
+          ?.split(' ')
+          .includes(box.dataset.tickId ?? ''),
+      );
+      if (slot) click(slot);
+    }
+    box.scrollIntoView?.({ block: 'nearest' });
     await pulse(box, 450, ctx);
     click(box);
     await sleep(250, ctx);
@@ -194,4 +205,10 @@ export async function fillEditor(
   await pulse(submit, 700, ctx);
   click(submit);
   await waitFor('cửa sổ soạn đóng lại', () => !form.isConnected, ctx);
+  const receipt = query<HTMLElement>('[data-mail-receipt]');
+  if (receipt) {
+    await sleep(850, ctx);
+    const close = receipt.querySelector<HTMLButtonElement>('button');
+    if (close) click(close);
+  }
 }

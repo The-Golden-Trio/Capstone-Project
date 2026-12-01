@@ -1,3 +1,4 @@
+import { exportTarget } from '../desktop/OrderExport';
 /**
  * Điều khiển lượt chơi mẫu (chỉ demo): đọc kịch bản của game-core rồi làm lần
  * lượt từng việc trên giao diện thật. Hai chế độ: bấm "Tiếp" để chạy một việc,
@@ -6,6 +7,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { shift } from '@datn/game-core';
 import type { SceneView } from '../../../api/types';
+import { productionTarget, stagingTarget } from '../desktop/Terminal';
 import { placeOf } from '../workbench/model';
 import {
   AutoplayAbort,
@@ -74,6 +76,11 @@ export function describeStep(step: PlanStep, scene: SceneView | null): string {
       case 'intro':
         return 'Giới thiệu ca';
       case 'action':
+        if (
+          scene?.actions.find((action) => action.key === step.key)?.kind ===
+          'wait'
+        )
+          return 'Chờ diễn biến trong ca';
         return (
           scene?.actions.find((a) => a.key === step.key)?.label ??
           `Việc ${step.key}`
@@ -113,12 +120,14 @@ export function useAutoplay({
   script,
   snapshot,
   timeScale = 1,
+  advanceTime,
 }: {
   /** `null` là tắt: không chạy gì, không chiếm phím. */
   script: shift.Playthrough | null;
   snapshot: AutoplaySnapshot;
   /** Chia mọi thời gian chờ (test dùng số lớn để chạy nhanh). */
   timeScale?: number;
+  advanceTime?: (key: string) => Promise<boolean>;
 }): Autoplay {
   const plan = useMemo(() => (script ? planOf(script) : []), [script]);
   const [index, setIndex] = useState(0);
@@ -222,11 +231,24 @@ export function useAutoplay({
           }
           const action = scene()?.actions.find((a) => a.key === step.key);
           if (!action) throw new Error(`Không thấy việc "${step.key}".`);
+
+          if (action.kind === 'wait') {
+            if (!(await advanceTime?.(action.key)))
+              throw new Error('Không thể chuyển thời gian trong lượt mẫu.');
+            return;
+          }
+          const deploy =
+            action.kind === 'run' && action.target === productionTarget;
+          const openerKey = deploy
+            ? scene()?.actions.find(
+                ({ target, kind }) =>
+                  kind === 'run' && target === stagingTarget,
+              )?.key
+            : step.key;
           const find = () =>
-            visibleQuery<HTMLButtonElement>(`[data-action-key="${step.key}"]`);
+            visibleQuery<HTMLButtonElement>(`[data-action-key="${openerKey}"]`);
           if (!find()) {
-            const place = placeOf(action.kind);
-            const tab = place === 'trigger' ? 'scene' : place;
+            const tab = placeOf(action.kind);
             const opener = visibleQuery<HTMLElement>(
               `[data-workbench-tab="${tab}"]`,
             );
@@ -250,6 +272,34 @@ export function useAutoplay({
           if (action.form) {
             await fillEditor(step.fields ?? {}, step.ticks ?? [], ctx);
             return;
+          }
+          if (
+            deploy ||
+            (action.kind === 'run' && action.target === stagingTarget)
+          ) {
+            const control = deploy ? 'terminal-deploy' : 'terminal-run';
+            const run = await waitFor(
+              deploy ? 'nút Triển khai production' : 'nút Chạy staging',
+              () =>
+                visibleQuery<HTMLButtonElement>(
+                  `[data-autoplay="${control}"]:not(:disabled)`,
+                ),
+              ctx,
+            );
+            await pulse(run, 580, ctx);
+            click(run);
+          }
+          if (action.kind === 'run' && action.target === exportTarget) {
+            const sendExport = await waitFor(
+              'nút xuất danh sách',
+              () =>
+                visibleQuery<HTMLButtonElement>(
+                  '[data-autoplay="export-orders"]:not(:disabled)',
+                ),
+              ctx,
+            );
+            await pulse(sendExport, 550, ctx);
+            click(sendExport);
           }
           if (action.target && ['open', 'run'].includes(action.kind)) {
             await sleep(250, ctx);
@@ -377,7 +427,7 @@ export function useAutoplay({
         }
       }
     },
-    [settle],
+    [advanceTime, settle],
   );
 
   const runOne = useCallback(async () => {

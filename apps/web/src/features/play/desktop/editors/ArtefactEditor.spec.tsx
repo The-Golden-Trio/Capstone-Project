@@ -50,7 +50,9 @@ it('lưu các thay đổi của bản vá ngay cả khi không có ghi chú', ()
   const source = screen.getByLabelText('Mã nguồn orders.sql');
   expect(within(source).getByText('2')).toBeTruthy();
   expect(source.textContent).toContain('FROM orders;');
-  expect(screen.getByRole('group', { name: 'Thay đổi' })).toBeTruthy();
+  expect(
+    screen.getByRole('group', { name: 'Thay đổi trong bản vá' }),
+  ).toBeTruthy();
   fireEvent.click(screen.getByRole('checkbox', { name: 'Phân trang' }));
   fireEvent.click(screen.getByRole('checkbox', { name: 'Giữ cách trả cũ' }));
   fireEvent.click(screen.getByRole('button', { name: 'Lưu bản vá' }));
@@ -101,7 +103,7 @@ it('đọc lại lựa chọn, thay tick cũ và gửi lý do theo ID giả thuy
   });
   expect(load.value).toBe('giu');
   expect(reason.value).toBe('Bằng chứng cũ');
-  expect(screen.getByPlaceholderText('Từ mấy giờ?')).toBeTruthy();
+  expect(screen.queryByPlaceholderText('Từ mấy giờ?')).toBeNull();
   expect(
     screen.queryByRole('textbox', { name: /Vì sao.*Mạng chậm/ }),
   ).toBeNull();
@@ -119,12 +121,13 @@ it('đọc lại lựa chọn, thay tick cũ và gửi lý do theo ID giả thuy
   );
 });
 
-it('soạn tiêu đề một dòng, đưa focus về tiêu đề khi thư trống và giữ đoạn thân thư', () => {
+it('soạn email theo từng mục và giữ nhiều đoạn trong cùng một mục', () => {
   const submit = vi.fn();
   render(
     <ArtefactEditor
       form={{
         ...baseForm,
+        id: 'email_an',
         view: { type: 'mail', to: 'anh An', subject_field: 'tieu_de' },
         fields: [
           {
@@ -132,6 +135,11 @@ it('soạn tiêu đề một dòng, đưa focus về tiêu đề khi thư trốn
             label: 'Nguyên nhân',
             multiline: true,
             placeholder: 'Em thấy nguyên nhân là…',
+          },
+          {
+            id: 'huong_xu_ly',
+            label: 'Hướng xử lý',
+            placeholder: 'Em đề xuất…',
           },
           { id: 'tieu_de', label: 'Tiêu đề', multiline: false },
         ],
@@ -143,10 +151,18 @@ it('soạn tiêu đề một dòng, đưa focus về tiêu đề khi thư trốn
   );
 
   const subject = screen.getByRole('textbox', { name: 'Tiêu đề' });
-  const body = screen.getByPlaceholderText('Em thấy nguyên nhân là…');
-  expect(screen.getByText('anh An')).toBeTruthy();
+  const cause = screen.getByRole('textbox', {
+    name: '1. Hiện trạng và nguyên nhân',
+  });
+  const proposal = screen.getByRole('textbox', {
+    name: '2. Bản sửa đề xuất và kết quả chạy thử',
+  });
+  expect(screen.getByText('Kính gửi anh An,')).toBeTruthy();
+  expect(screen.getByText(/Kính mong anh phê duyệt/)).toBeTruthy();
+  expect(screen.getByText('Trân trọng,')).toBeTruthy();
+  expect(screen.getByText('Lan')).toBeTruthy();
   expect(subject.tagName).toBe('INPUT');
-  expect(body.tagName).toBe('TEXTAREA');
+  expect(proposal.tagName).toBe('TEXTAREA');
 
   const send = screen.getByRole('button', { name: 'Gửi' });
   fireEvent.click(send);
@@ -155,13 +171,49 @@ it('soạn tiêu đề một dòng, đưa focus về tiêu đề khi thư trốn
   expect(submit).not.toHaveBeenCalled();
 
   fireEvent.change(subject, { target: { value: ' Sự cố API ' } });
-  fireEvent.change(body, { target: { value: '900 đơn\n901 lần hỏi' } });
+  fireEvent.change(cause, { target: { value: '900 đơn\n\n901 lần hỏi' } });
+  fireEvent.change(proposal, { target: { value: 'Gom lượt hỏi CSDL.' } });
   fireEvent.click(send);
 
   expect(submit).toHaveBeenCalledWith(
-    { tieu_de: 'Sự cố API', nguyen_nhan: '900 đơn\n901 lần hỏi' },
+    {
+      tieu_de: 'Sự cố API',
+      nguyen_nhan: '900 đơn\n\n901 lần hỏi',
+      huong_xu_ly: 'Gom lượt hỏi CSDL.',
+    },
     [],
   );
+});
+
+it('khôi phục cả phần cuối của bản nháp email cũ', () => {
+  render(
+    <ArtefactEditor
+      form={{
+        ...baseForm,
+        view: { type: 'mail', to: 'anh An', subject_field: 'tieu_de' },
+        fields: [
+          { id: 'tieu_de', label: 'Tiêu đề', multiline: false },
+          { id: 'nguyen_nhan', label: 'Nguyên nhân' },
+          { id: 'huong_xu_ly', label: 'Hướng xử lý' },
+        ],
+        prefill: {
+          fields: {
+            tieu_de: 'Sự cố API',
+            __mail_body: '900 đơn\n\nGom lượt hỏi.\n\nKiểm log sau khi lên.',
+          },
+          ticks: [],
+        },
+      }}
+      busy={false}
+      submitLabel="Gửi"
+      onSubmit={vi.fn()}
+    />,
+  );
+
+  expect(screen.getByDisplayValue('900 đơn')).toBeTruthy();
+  expect(
+    screen.getByDisplayValue('Gom lượt hỏi. Kiểm log sau khi lên.'),
+  ).toBeTruthy();
 });
 
 it('giữ nguyên tin nhắn để gửi lại sau khi yêu cầu thất bại', () => {

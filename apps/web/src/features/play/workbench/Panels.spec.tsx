@@ -104,7 +104,6 @@ it('tab Việc xếp việc đang khoá xuống sau việc làm được', () =>
   render(
     <WorkPanel
       {...panel}
-      goal="Mục tiêu"
       scene={scene({
         actions: [
           action({
@@ -126,7 +125,7 @@ it('tab Việc xếp việc đang khoá xuống sau việc làm được', () =>
     'b',
     'a',
   ]);
-  expect(screen.getByText('Cần làm trước: “Viết bản vá”')).toBeTruthy();
+  expect(screen.getByText('Chưa khả dụng.')).toBeTruthy();
 });
 
 it('tab Tài liệu báo trống khi ca chưa có tài liệu nào', () => {
@@ -203,7 +202,6 @@ it('tab Việc khi ca đã khép giữ mục tiêu, báo bước tiếp theo và
     <WorkPanel
       {...panel}
       blocked="Ca làm đã khép lại."
-      goal="Mục tiêu của ca"
       scene={endedScene({
         suspended: { key: 'run_tests', label: 'Chạy test', remaining: 1 },
         notebook: {
@@ -217,7 +215,6 @@ it('tab Việc khi ca đã khép giữ mục tiêu, báo bước tiếp theo và
       })}
     />,
   );
-  expect(screen.getByText('Mục tiêu của ca')).toBeTruthy();
   expect(screen.getByRole('status').textContent).toMatch(/Tiếp tục/);
   expect(screen.queryByText(/Gọi chị Linh lúc 11:30/)).toBeNull();
   expect(document.querySelector('[data-action-key]')).toBeNull();
@@ -227,7 +224,7 @@ it('tab Việc khi ca đã khép giữ mục tiêu, báo bước tiếp theo và
 });
 
 it('tab Việc khi ca đã khép không dựng mục lời hứa nếu ca không có lời hứa', () => {
-  render(<WorkPanel {...panel} goal="Mục tiêu" scene={endedScene()} />);
+  render(<WorkPanel {...panel} scene={endedScene()} />);
   expect(screen.queryByRole('heading', { name: 'Lời đã hứa' })).toBeNull();
 });
 

@@ -1,16 +1,18 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import {
   ChevronRight,
-  Clock3,
   FileText,
   Flag,
   Hourglass,
   Lock,
+  Mail,
+  SquareTerminal,
   MessageCircle,
   PenLine,
   Play,
   Send,
   Users,
+  Zap,
   type LucideIcon,
 } from 'lucide-react';
 import { cn } from '@datn/ui';
@@ -31,9 +33,32 @@ const ICON: Record<string, LucideIcon> = {
   trigger: Flag,
 };
 
+const workTools: Record<
+  string,
+  { label?: string; detail: string; Icon?: LucideIcon }
+> = {
+  write_patch: { detail: 'Mở trình soạn bản vá' },
+  rewrite_patch: { detail: 'Mở lại trình soạn bản vá' },
+  run_staging: {
+    label: 'Terminal',
+    detail: 'Staging và production',
+    Icon: SquareTerminal,
+  },
+  xuat_file_action: { detail: 'Tạo tệp bảng tính từ dữ liệu khách' },
+  chot_nguyen_nhan: {
+    label: 'Cập nhật sự cố',
+    detail: 'Ghi ảnh hưởng, bằng chứng và việc đã làm',
+  },
+  gui_anh_an: {
+    label: 'Soạn email',
+    detail: 'Email gửi anh An',
+    Icon: Mail,
+  },
+};
+
 const colorOf = (kind: string) => {
   const place = placeOf(kind);
-  return place === 'trigger'
+  return kind === 'trigger'
     ? '#f0b63c'
     : (WORKBENCH_TABS.find((tab) => tab.key === place)?.color ?? '#eea7b4');
 };
@@ -75,12 +100,14 @@ export function ActionList({
   disabled,
   onPick,
   label,
+  activeKey,
 }: {
   actions: Action[];
   minutesPerPoint: number;
   disabled: boolean;
   onPick: (a: Action) => void;
   label: string;
+  activeKey?: string;
 }) {
   const guarded = useTapGuard(disabled);
   if (!actions.length) return null;
@@ -97,6 +124,7 @@ export function ActionList({
             minutesPerPoint={minutesPerPoint}
             disabled={disabled}
             guarded={guarded}
+            active={activeKey === a.key}
             compact={!a.enabled}
             showReason
             onPick={onPick}
@@ -115,6 +143,7 @@ export function ActionButton({
   onPick,
   compact = false,
   showReason = false,
+  active = false,
 }: {
   action: Action;
   minutesPerPoint: number;
@@ -125,8 +154,10 @@ export function ActionButton({
   compact?: boolean;
   /** Hiện lý do khoá thành chữ thay vì chỉ đọc cho trình đọc màn hình. */
   showReason?: boolean;
+  active?: boolean;
 }) {
-  const Icon = ICON[a.kind] ?? Play;
+  const tool = workTools[a.key];
+  const Icon = tool?.Icon ?? ICON[a.kind] ?? Play;
   const off = disabled || !a.enabled;
   const why = !a.enabled && a.reason ? `why-${a.key}` : undefined;
   return (
@@ -141,12 +172,14 @@ export function ActionButton({
       data-tap-guard={guarded || undefined}
       title={!a.enabled ? a.reason : undefined}
       aria-describedby={why}
+      aria-current={active || undefined}
       className={cn(
         'group flex w-full items-center text-left font-toon-body font-bold leading-snug transition-[transform,box-shadow,background-color] duration-150 focus-visible:outline-none focus-visible:shadow-toon-focus',
+
         compact
           ? 'min-h-11 gap-2 rounded-xl border-2 px-2.5 py-1.5 text-sm'
           : 'min-h-14 gap-3 rounded-2xl border-[2.5px] px-2.5 py-2 text-[15px]',
-        !off && (a.kind === 'trigger' ? 'bg-[#ffe4a3]' : 'bg-toon-paper'),
+        !off && (active ? 'bg-toon-mustard/25' : 'bg-toon-paper'),
         off
           ? 'cursor-not-allowed border-toon-ink/40 bg-toon-sand/70 text-toon-ink-soft shadow-none'
           : 'border-toon-ink text-toon-ink shadow-toon-sm hover:shadow-toon active:translate-y-0.5 active:shadow-toon-press',
@@ -175,7 +208,15 @@ export function ActionButton({
         </span>
       )}
       <span className="min-w-0 flex-1">
-        <span className="block">{a.label}</span>
+        <span className="block">{tool?.label ?? a.label}</span>
+        {tool && !compact && !why && (
+          <span
+            aria-hidden
+            className="mt-0.5 block text-xs font-medium text-toon-ink-soft"
+          >
+            {tool.detail}
+          </span>
+        )}
         {why && (
           <span
             id={why}
@@ -189,16 +230,21 @@ export function ActionButton({
           </span>
         )}
       </span>
-      {a.enabled && a.points > 0 && (
+      {a.enabled && a.points > 0 && a.key !== 'run_staging' && (
         <span
           className="tabular inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-toon-ink-soft"
           title={`Mất khoảng ${a.points * minutesPerPoint} phút trong ca`}
         >
-          <Clock3 size={13} strokeWidth={2.6} aria-hidden />
+          <Zap
+            size={12}
+            strokeWidth={2.6}
+            aria-hidden
+            className="fill-toon-mustard text-toon-ink"
+          />
           {a.points} lượt
         </span>
       )}
-      {a.kind === 'open' && !compact && (
+      {(a.kind === 'open' || tool) && !compact && (
         <ChevronRight
           size={16}
           strokeWidth={2.6}
@@ -207,62 +253,5 @@ export function ActionButton({
         />
       )}
     </button>
-  );
-}
-
-/**
- * Nút chốt của ca (seed D1: người chơi tự chốt để sang nút tiếp). Hiện việc
- * chốt đang mở; chưa mở được thì hiện việc chốt đầu tiên kèm lý do.
- */
-export function TriggerButtons({
-  actions,
-  ended,
-  disabled,
-  onPick,
-  className,
-}: {
-  actions: Action[];
-  ended: boolean;
-  disabled: boolean;
-  onPick: (a: Action) => void;
-  className?: string;
-}) {
-  if (ended) return null;
-  const triggers = actions.filter((a) => a.kind === 'trigger');
-  const open = triggers.filter((a) => a.enabled);
-  const shown = open.length ? open : triggers.slice(0, 1);
-  if (!shown.length) return null;
-  return (
-    <div className={cn('flex shrink-0 items-center gap-2', className)}>
-      {shown.map((a) => {
-        const off = disabled || !a.enabled;
-        return (
-          <button
-            key={a.key}
-            type="button"
-            disabled={off}
-            data-action-key={a.key}
-            title={!a.enabled ? a.reason : undefined}
-            onClick={() => onPick(a)}
-            className={cn(
-              'inline-flex min-h-11 items-center gap-1.5 rounded-full border-[2.5px] px-3.5 py-1 font-toon text-sm font-extrabold transition-[transform,box-shadow] duration-150 focus-visible:outline-none focus-visible:shadow-toon-focus',
-              off
-                ? 'cursor-not-allowed border-toon-ink/40 bg-toon-sand/70 text-toon-ink-faint'
-                : 'border-toon-ink bg-toon-mustard text-toon-ink shadow-toon-sm hover:shadow-toon active:translate-y-0.5 active:shadow-toon-press',
-            )}
-          >
-            {a.enabled ? (
-              <Flag size={15} strokeWidth={2.6} aria-hidden />
-            ) : (
-              <Lock size={14} strokeWidth={2.6} aria-hidden />
-            )}
-            {a.label}
-            {!a.enabled && a.reason && (
-              <span className="sr-only">: {a.reason}</span>
-            )}
-          </button>
-        );
-      })}
-    </div>
   );
 }

@@ -37,13 +37,20 @@ export interface PlaySession {
   resume: () => Promise<void>;
 }
 
+function isDeploymentLog(line: TranscriptLine) {
+  return (
+    line.context === 'action:deploy_prod_action' &&
+    (line.kind === 'scene' || line.kind === 'system')
+  );
+}
+
 function mergeLines(
   prev: TranscriptLine[],
   next: TranscriptLine[],
 ): TranscriptLine[] {
   if (!next.length) return prev;
   const seen = new Set(prev.map((l) => l.seq));
-  const added = next.filter((l) => !seen.has(l.seq));
+  const added = next.filter((l) => !seen.has(l.seq) && !isDeploymentLog(l));
   if (!added.length) return prev;
   return [...prev, ...added].sort((a, b) => a.seq - b.seq);
 }
@@ -126,7 +133,9 @@ export function usePlaySession(runId: string): PlaySession {
         setLines((current) => mergeLines(current, t));
         // Ca mới (chưa có lời người chơi): đọc lại từng nhịp mở đầu.
         // Ca mở lại: mọi dòng cũ đã xem rồi, hiện hết.
-        setRevealed(isFresh(s, t) ? 0 : t.length);
+        setRevealed(
+          isFresh(s, t) ? 0 : t.filter((l) => !isDeploymentLog(l)).length,
+        );
         setReady(true);
       })
       .catch((e: unknown) => {

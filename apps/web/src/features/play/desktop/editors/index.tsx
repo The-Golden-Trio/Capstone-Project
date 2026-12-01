@@ -10,6 +10,7 @@ import {
 } from './EditorForm';
 import { IncidentNote } from './IncidentNote';
 import { MailComposer } from './MailComposer';
+import { OrderHistoryPatch } from './OrderHistoryPatch';
 import { PatchEditor } from './PatchEditor';
 
 export type { ChannelFeed };
@@ -27,7 +28,11 @@ export function ArtefactEditor(props: ArtefactEditorProps) {
           {...rest}
           view={view}
           tone="dark"
-          Layout={PatchEditor}
+          Layout={
+            form.id === 'ban_va' && view.path === 'src/orders/order-history.js'
+              ? OrderHistoryPatch
+              : PatchEditor
+          }
         />
       );
     case 'mail':
@@ -37,6 +42,7 @@ export function ArtefactEditor(props: ArtefactEditorProps) {
           form={form}
           {...rest}
           view={view}
+          tone="mail"
           Layout={MailComposer}
         />
       );

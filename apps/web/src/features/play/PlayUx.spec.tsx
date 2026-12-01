@@ -1,12 +1,17 @@
 import { renderWithProviders } from '../../test/renderWithProviders';
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { assert, expect, it, vi } from 'vitest';
 import { ArtefactForm } from './ArtefactForm';
 import { Composer } from './Composer';
 import { GlossaryText } from './stage/GlossaryText';
 import { Notebook } from './Notebook';
 import { Hud } from './Hud';
-import { WorkPanel } from './workbench/Panels';
 import { api } from '../../api';
 import { signInDemo } from '../../test/renderWithProviders';
 import type { SceneView } from '../../api/types';
@@ -102,36 +107,22 @@ it('sổ tay giữ thanh tab cố định, tìm lời thoại ở tab Dữ kiệ
   expect(screen.getByRole('tablist', { name: /Sổ tay/ })).toBeTruthy();
 });
 
-it('mục tiêu đọc được nguyên văn ở tab Việc và nhãn AI vẫn hiện trên thanh trạng thái', () => {
+it('mục tiêu và nhãn AI đều đọc được trên thanh trạng thái', () => {
   const goal = 'Tìm ra vì sao API chậm và báo anh An hướng xử lý trước 12:00.';
   renderWithProviders(
-    <>
-      <Hud
-        title="Ca mẫu"
-        scene={null}
-        backTo="/galaxy"
-        onHint={vi.fn()}
-        hintDisabled={false}
-        aiLabel="Lời nhân vật do AI dẫn dắt"
-      />
-      <WorkPanel
-        scene={
-          {
-            actions: [],
-            clock: { minutesPerPoint: 5 },
-            notebook: { facts: [], promises: [] },
-            suspended: null,
-          } as unknown as SceneView
-        }
-        goal={goal}
-        blocked={null}
-        busy={false}
-        onPick={vi.fn()}
-      />
-    </>,
+    <Hud
+      title="Ca mẫu"
+      goal={goal}
+      scene={null}
+      backTo="/galaxy"
+      onHint={vi.fn()}
+      hintDisabled={false}
+      aiLabel="Lời nhân vật do AI dẫn dắt"
+    />,
   );
-  expect(screen.getByText(goal)).toBeTruthy();
-  expect(screen.getByTitle('Lời nhân vật do AI dẫn dắt')).toBeTruthy();
+  const header = within(screen.getByRole('banner'));
+  expect(header.getByText(goal)).toBeTruthy();
+  expect(header.getByTitle('Lời nhân vật do AI dẫn dắt')).toBeTruthy();
 });
 
 it('hết giờ gửi lỗi không tự spam và có thể gửi lại lượt timeout', async () => {

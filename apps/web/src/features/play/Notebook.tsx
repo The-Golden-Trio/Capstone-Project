@@ -57,10 +57,25 @@ function formatClock(totalMinutes: number) {
   return `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
 }
 
+export interface NotebookNotesAdapter {
+  data: RunNote[];
+  isLoading?: boolean;
+  isError?: boolean;
+  error?: unknown;
+  refetch?: () => unknown;
+  add: (text: string, color: NoteColor) => Promise<void> | void;
+  update: (
+    id: string,
+    patch: { text: string; color: NoteColor },
+  ) => Promise<void> | void;
+  remove: (ids: string[]) => Promise<void> | void;
+}
+
 export function Notebook({
   run,
   scene,
   lines,
+  notesAdapter,
   reminders,
   className,
 }: {
@@ -68,12 +83,14 @@ export function Notebook({
   scene: SceneView;
   lines: TranscriptLine[];
   onOpenDocument?: (id: string) => void;
+  notesAdapter?: NotebookNotesAdapter;
   reminders?: ShiftReminders;
   className?: string;
 }) {
   const [tab, setTab] = useState<Tab>('notes');
   const idBase = useId();
-  const notes = useNotes(run.runId);
+  const queryNotes = useNotes(run.runId, !notesAdapter);
+  const notesData = notesAdapter ? notesAdapter.data : queryNotes.data;
   const [factsQuery, setFactsQuery] = useState('');
   const [wikiQuery, setWikiQuery] = useState('');
   const showingResults =
@@ -180,7 +197,7 @@ export function Notebook({
         value={tab}
         onChange={setTab}
         items={[
-          { key: 'notes', label: 'Ghi chú', count: notes.data?.length },
+          { key: 'notes', label: 'Ghi chú', count: notesData?.length },
           { key: 'facts', label: 'Dữ kiện', count: activityLog.length },
           {
             key: 'schedule',
@@ -196,7 +213,9 @@ export function Notebook({
         active
         className="mt-3 flex min-h-0 flex-1 flex-col border-t-2 border-toon-ink text-sm font-semibold break-words text-toon-ink"
       >
-        {tab === 'notes' && <Notes runId={run.runId} notes={notes} />}
+        {tab === 'notes' && (
+          <Notes runId={run.runId} notes={queryNotes} adapter={notesAdapter} />
+        )}
 
         {tab === 'facts' && (
           <>
@@ -599,9 +618,11 @@ function AutoNoteTextarea({
 function Notes({
   runId,
   notes,
+  adapter,
 }: {
   runId: string;
   notes: ReturnType<typeof useNotes>;
+  adapter?: NotebookNotesAdapter;
 }) {
   const qc = useQueryClient();
   const [creating, setCreating] = useState(false);
@@ -615,17 +636,25 @@ function Notes({
   const [editText, setEditText] = useState('');
   const [editColor, setEditColor] = useState<NoteColor>('yellow');
 
+  const activeData = adapter ? adapter.data : notes.data;
+  const isLoading = adapter ? Boolean(adapter.isLoading) : notes.isLoading;
+  const isError = adapter ? Boolean(adapter.isError) : notes.isError;
   const listEnd = useRef<HTMLDivElement>(null);
-  const prevTotal = useRef(notes.data?.length ?? 0);
-  const allNotes = notes.data ?? [];
+  const prevTotal = useRef(activeData?.length ?? 0);
+  const allNotes = useMemo(() => activeData ?? [], [activeData]);
   const total = allNotes.length;
 
-  const invalidate = () =>
-    void qc.invalidateQueries({ queryKey: keys.notes(runId) });
+  const invalidate = () => {
+    if (!adapter) {
+      void qc.invalidateQueries({ queryKey: keys.notes(runId) });
+    }
+  };
 
   const add = useMutation({
-    mutationFn: (payload: { text: string; color: NoteColor }) =>
-      api.play.addNote(runId, payload.text, payload.color),
+    mutationFn: async (payload: { text: string; color: NoteColor }) =>
+      adapter
+        ? adapter.add(payload.text, payload.color)
+        : api.play.addNote(runId, payload.text, payload.color),
     onSuccess: () => {
       setText('');
       setCreating(false);
@@ -634,11 +663,20 @@ function Notes({
   });
 
   const update = useMutation({
-    mutationFn: (payload: { id: string; text: string; color: NoteColor }) =>
-      api.play.updateNote(runId, payload.id, {
-        text: payload.text,
-        color: payload.color,
-      }),
+    mutationFn: async (payload: {
+      id: string;
+      text: string;
+      color: NoteColor;
+    }) =>
+      adapter
+        ? adapter.update(payload.id, {
+            text: payload.text,
+            color: payload.color,
+          })
+        : api.play.updateNote(runId, payload.id, {
+            text: payload.text,
+            color: payload.color,
+          }),
     onSuccess: () => {
       setEditingId(null);
       invalidate();
@@ -646,7 +684,8 @@ function Notes({
   });
 
   const remove = useMutation({
-    mutationFn: (ids: string[]) => api.play.deleteNotes(runId, ids),
+    mutationFn: async (ids: string[]) =>
+      adapter ? adapter.remove(ids) : api.play.deleteNotes(runId, ids),
     onSuccess: () => {
       setSelectedIds(new Set());
       setSelecting(false);
@@ -781,22 +820,24 @@ function Notes({
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto p-3">
-        {notes.isLoading && (
+        {isLoading && (
           <p className="text-xs text-toon-ink-faint">Đang mở ghi chú…</p>
         )}
-        {notes.isError && (
+        {isError && (
           <p className="text-xs font-bold text-toon-maroon">
             Chưa tải được ghi chú.{' '}
             <button
               type="button"
               className="underline"
-              onClick={() => void notes.refetch()}
+              onClick={() =>
+                void (adapter ? adapter.refetch?.() : notes.refetch())
+              }
             >
               Thử lại
             </button>
           </p>
         )}
-        {notes.data && total === 0 && (
+        {activeData && total === 0 && (
           <Empty text="Chưa có ghi chú nào. Ghi lại giả thuyết, việc cần hỏi, giờ đã hẹn…" />
         )}
         {total > 0 && visible.length === 0 && (
@@ -1053,9 +1094,10 @@ function Notes({
   );
 }
 
-function useNotes(runId: string) {
+function useNotes(runId: string, enabled = true) {
   return useQuery({
     queryKey: keys.notes(runId),
     queryFn: () => api.play.notes(runId),
+    enabled,
   });
 }

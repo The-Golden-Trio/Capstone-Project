@@ -81,11 +81,33 @@ it('vào ca SWE_BACKEND.L3.m2, thao tác tới cuối, tự soi rồi xem điể
   let checkedReopen = false;
   async function inspectDocument(action: SceneView['actions'][number]) {
     if (action.kind !== 'open' && action.kind !== 'run') return;
-    const opened = (await api.play.scene(run.runId)).documents.find(
+    const actionScene = await api.play.scene(run.runId);
+    const opened = actionScene.documents.find(
       (doc) => doc.id === action.target,
     );
     if (!opened) return;
-    const viewer = await screen.findByRole('region', { name: opened.title });
+    const isDeployment = action.key === 'deploy_prod_action';
+    if (
+      isDeployment &&
+      actionScene.await.kind !== 'phase' &&
+      !screen.queryByRole('region', { name: 'Terminal' })
+    ) {
+      expect(actionScene.documents.some(({ id }) => id === 'log_staging')).toBe(
+        true,
+      );
+      covered.add('production');
+      return;
+    }
+    const viewer = await screen.findByRole('region', {
+      name: isDeployment ? 'Terminal' : opened.title,
+    });
+    if (isDeployment) {
+      expect(
+        await within(viewer).findByText('Đã triển khai bản sửa'),
+      ).toBeTruthy();
+      expect(within(viewer).getByLabelText('Kết quả lệnh')).toBeTruthy();
+      covered.add('production');
+    }
     fireEvent.keyDown(viewer, { key: 'Escape' });
 
     // Tab Tài liệu chỉ giữ tài liệu đọc thuần (kind === 'document'); mở lại tốn đúng 1 lượt.
@@ -127,14 +149,25 @@ it('vào ca SWE_BACKEND.L3.m2, thao tác tới cuối, tự soi rồi xem điể
     switch (scene.await.kind) {
       case 'node_reply':
       case 'probe_answer':
-      case 'last_word':
-        fireEvent.change(await screen.findByRole('textbox'), {
-          target: { value: reply },
-        });
+      case 'last_word': {
+        if (scene.node?.channel === 'chat' || scene.node?.channel === 'call') {
+          const chat = screen.queryByRole('tab', { name: /^Chat/ });
+          if (chat && chat.getAttribute('aria-selected') === 'false')
+            fireEvent.click(chat);
+        }
+        const replyBox = await waitFor(
+          () => {
+            revealBeats();
+            return screen.getByRole('textbox');
+          },
+          { timeout: 5000 },
+        );
+        fireEvent.change(replyBox, { target: { value: reply } });
         await sendByUi(() =>
           fireEvent.click(screen.getByRole('button', { name: 'Gửi' })),
         );
         break;
+      }
       case 'conversation':
         if (!conversationSpoke) {
           fireEvent.change(await screen.findByRole('textbox'), {
@@ -170,13 +203,26 @@ it('vào ca SWE_BACKEND.L3.m2, thao tác tới cuối, tự soi rồi xem điể
       case 'node_artefact': {
         assert(scene.node?.form);
         const editor = await screen.findByRole('region', {
-          name: scene.node.form.title,
+          name:
+            scene.node.form.view?.type === 'mail'
+              ? 'Soạn email'
+              : scene.node.form.title,
         });
-        const submit = within(editor).getByRole('button', { name: /^Gửi/ });
+        const submit = within(editor).getByRole('button', {
+          name: /^(Gửi|Lưu cập nhật)/,
+        });
         const form = submit.closest('form');
         assert(form);
         fillForm(form);
         await sendByUi(() => fireEvent.click(submit));
+        if (scene.node.form.view?.type === 'mail') {
+          const receipt = await screen.findByRole('region', {
+            name: 'Email đã gửi',
+          });
+          fireEvent.click(
+            within(receipt).getByRole('button', { name: 'Về danh sách việc' }),
+          );
+        }
         covered.add('artefact');
         break;
       }
@@ -191,8 +237,16 @@ it('vào ca SWE_BACKEND.L3.m2, thao tác tới cuối, tự soi rồi xem điể
         covered.add('confirm_end');
         break;
       case 'phase': {
-        const available = scene.actions.filter((a) => a.enabled);
+        const available = scene.actions.filter(
+          (a) => a.enabled && a.kind !== 'wait',
+        );
         const action =
+          (covered.has('timed_choice') &&
+            !covered.has('terminal') &&
+            available.find((a) => a.key === 'run_staging')) ||
+          (covered.has('terminal') &&
+            !used.has('deploy_prod_action') &&
+            available.find((a) => a.key === 'deploy_prod_action')) ||
           (covered.has('timed_choice') &&
             available.find((a) => a.kind === 'trigger')) ||
           available.find((a) => a.kind === 'talk' && !used.has(a.key)) ||
@@ -202,23 +256,28 @@ it('vào ca SWE_BACKEND.L3.m2, thao tác tới cuối, tự soi rồi xem điể
         assert(action, `Có việc làm ở ${scene.clock.time}`);
         used.add(action.key);
         conversationSpoke = false;
-        // Bàn làm việc: mở tab của việc rồi bấm việc trong tab đó; chốt ở thanh trạng thái.
         const place = placeOf(action.kind);
-        let button: HTMLElement;
-        if (place === 'trigger') {
-          button = screen.getAllByRole('button', {
-            name: (name) => name.startsWith(action.label),
-          })[0];
-        } else {
-          fireEvent.click(
-            await screen.findByRole('tab', {
-              name: (name) => name.startsWith(tabLabel(place)),
-            }),
-          );
-          button = within(screen.getByRole('tabpanel')).getByRole('button', {
-            name: (name) => name.startsWith(action.label),
-          });
-        }
+        fireEvent.click(
+          await screen.findByRole('tab', {
+            name: (name) => name.startsWith(tabLabel(place)),
+          }),
+        );
+        const button = within(screen.getByRole('tabpanel')).getByRole(
+          'button',
+          {
+            name: (name) =>
+              name.startsWith(
+                action.key === 'gui_anh_an'
+                  ? 'Soạn email'
+                  : action.key === 'chot_nguyen_nhan'
+                    ? 'Cập nhật sự cố'
+                    : action.key === 'run_staging' ||
+                        action.key === 'deploy_prod_action'
+                      ? 'Terminal'
+                      : action.label,
+              ),
+          },
+        );
         if (action.form) {
           fireEvent.click(button);
           const dialog = await screen.findByRole('region', {
@@ -238,8 +297,58 @@ it('vào ca SWE_BACKEND.L3.m2, thao tác tới cuối, tự soi rồi xem điể
             ),
           );
         } else {
-          await sendByUi(() => fireEvent.click(button));
-          await inspectDocument(action);
+          if (action.key === 'run_staging') {
+            const before = turn.mock.calls.length;
+            fireEvent.click(button);
+            const terminal = await screen.findByRole('region', {
+              name: 'Terminal',
+            });
+            expect(turn).toHaveBeenCalledTimes(before);
+            await sendByUi(() =>
+              fireEvent.click(
+                within(terminal).getByRole('button', {
+                  name: /^Chạy (lại )?staging/,
+                }),
+              ),
+            );
+            expect(
+              await within(terminal).findByLabelText('Kết quả lệnh'),
+            ).toBeTruthy();
+            fireEvent.keyDown(terminal, { key: 'Escape' });
+            covered.add('terminal');
+          } else if (action.key === 'deploy_prod_action') {
+            const before = turn.mock.calls.length;
+            fireEvent.click(button);
+            const terminal = await screen.findByRole('region', {
+              name: 'Terminal',
+            });
+            expect(turn).toHaveBeenCalledTimes(before);
+            await sendByUi(() =>
+              fireEvent.click(
+                within(terminal).getByRole('button', {
+                  name: /^Triển khai production/,
+                }),
+              ),
+            );
+            await inspectDocument(action);
+          } else if (action.key === 'xuat_file_action') {
+            fireEvent.click(button);
+            const workbook = await screen.findByRole('region', {
+              name: 'Xuất danh sách đơn',
+            });
+            await sendByUi(() =>
+              fireEvent.click(
+                within(workbook).getByRole('button', { name: /^Xuất và gửi/ }),
+              ),
+            );
+            expect(
+              await within(workbook).findByText('Đã gửi trong ca'),
+            ).toBeTruthy();
+            fireEvent.keyDown(workbook, { key: 'Escape' });
+          } else {
+            await sendByUi(() => fireEvent.click(button));
+            await inspectDocument(action);
+          }
         }
         covered.add('action');
         break;
@@ -262,6 +371,8 @@ it('vào ca SWE_BACKEND.L3.m2, thao tác tới cuối, tự soi rồi xem điể
       'end_conversation',
       'timed_choice',
       'artefact',
+      'terminal',
+      'production',
       'confirm_end',
     ]),
   );
@@ -281,7 +392,7 @@ it('vào ca SWE_BACKEND.L3.m2, thao tác tới cuối, tự soi rồi xem điể
   }
   fireEvent.click(screen.getByRole('radio', { name: 'Khá giống' }));
   fireEvent.click(screen.getByRole('button', { name: 'Xem kết quả ca làm' }));
-  await screen.findByRole('heading', { name: 'Nhận xét' });
+  await screen.findByRole('heading', { name: 'Nhận xét' }, { timeout: 5000 });
   const summary = await act(async () => api.play.summary(run.runId));
   expect(screen.getByLabelText('Đường dẫn').textContent).toBe(
     `/play/${run.runId}/summary`,

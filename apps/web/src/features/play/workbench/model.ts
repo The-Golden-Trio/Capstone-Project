@@ -37,11 +37,8 @@ export const WORKBENCH_TABS: Array<{
 export const tabLabel = (key: WorkbenchTab) =>
   WORKBENCH_TABS.find((tab) => tab.key === key)?.label ?? key;
 
-/** Chốt không nằm trong tab: nó là nút chính của ca, ở thanh trạng thái. */
-export type ActionPlace = WorkbenchTab | 'trigger';
-
 /** Liên lạc với người thuộc tab Người; mở tài liệu thuộc tab Tài liệu. */
-export function placeOf(kind: string): ActionPlace {
+export function placeOf(kind: string): WorkbenchTab {
   switch (kind) {
     case 'talk':
     case 'meeting':
@@ -49,8 +46,6 @@ export function placeOf(kind: string): ActionPlace {
       return 'people';
     case 'open':
       return 'docs';
-    case 'trigger':
-      return 'trigger';
     default:
       return 'work';
   }

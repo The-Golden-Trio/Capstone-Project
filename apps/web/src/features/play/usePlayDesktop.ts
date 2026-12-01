@@ -1,6 +1,14 @@
+import { exportTarget, exportWindow } from './desktop/OrderExport';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { SceneView, TurnInput } from '../../api/types';
 import type { DesktopEntry } from './desktop/Desktop';
+import {
+  productionTarget,
+  stagingTarget,
+  stagingTerminal,
+  type StagingResult,
+} from './desktop/Terminal';
+import { toSentMail, type SentMail } from './desktop/editors/MailComposer';
 import type { ArtefactDraft } from './desktop/editors/EditorForm';
 import type { PlaySession } from './usePlaySession';
 
@@ -21,12 +29,18 @@ interface EditorWindow extends DesktopEntry {
     | Pick<Extract<TurnInput, { kind: 'save_artefact' }>, 'kind' | 'artefact'>;
 }
 
-type Window = DocumentWindow | EditorWindow;
+type Window =
+  | DocumentWindow
+  | EditorWindow
+  | (DesktopEntry & { kind: 'sent-mail'; mail: SentMail })
+  | (typeof exportWindow & { actionKey: string; sent?: boolean })
+  | (typeof stagingTerminal & { actionKey: string; result?: StagingResult });
 
 interface PendingDocument {
   target: string;
   actionKey: string;
   before: SceneView;
+  launcherId?: string;
 }
 
 function documentEntry(doc: SceneView['documents'][number]): DocumentWindow {
@@ -38,13 +52,32 @@ function documentEntry(doc: SceneView['documents'][number]): DocumentWindow {
   };
 }
 
+function terminalEntry(scene: SceneView, actionKey?: string): Window {
+  const lines = scene.documents.find(({ id }) => id === stagingTarget)?.lines;
+  return {
+    ...stagingTerminal,
+    actionKey:
+      actionKey ??
+      scene.actions.find(
+        ({ target, kind }) => kind === 'run' && target === stagingTarget,
+      )?.key ??
+      '',
+    result: lines ? { lines, revision: 0 } : undefined,
+  };
+}
+
 function submitLabel(form: Form, node?: Node) {
   switch (form.view?.type) {
     case 'patch':
       return 'Lưu bản vá';
     case 'note':
-      return node ? `Gửi ${node.speaker.name}` : 'Gửi';
+      return form.id === 'ghi_chu_su_co'
+        ? 'Lưu cập nhật'
+        : node
+          ? `Gửi ${node.speaker.name}`
+          : 'Gửi';
     case 'mail':
+      return 'Gửi email';
     case 'channel':
       return 'Gửi';
     default:
@@ -96,6 +129,10 @@ export function usePlayDesktop(
     setWindows((current) => current.filter((entry) => entry.id !== id));
 
   const openDocument = (id: string) => {
+    if (scene && (id === productionTarget || id === stagingTarget)) {
+      show(terminalEntry(scene));
+      return;
+    }
     const doc = scene?.documents.find((item) => item.id === id);
     if (doc) show(documentEntry(doc));
   };
@@ -112,7 +149,7 @@ export function usePlayDesktop(
       show({
         id: `node:${node.id}`,
         kind: 'editor',
-        title: form.title,
+        title: form.view?.type === 'mail' ? 'Soạn email' : form.title,
         type: form.view?.type,
         form,
         target: { kind: 'save_artefact', artefact: form.id },
@@ -134,7 +171,33 @@ export function usePlayDesktop(
     );
     for (const request of completed) {
       const doc = scene.documents.find((item) => item.id === request.target);
-      if (doc) show(documentEntry(doc));
+      if (!doc) continue;
+      const launcherId = request.launcherId;
+      if (launcherId) {
+        setWindows((current) =>
+          current.map((entry) =>
+            entry.kind === 'terminal' &&
+            entry.id === launcherId &&
+            doc.id === stagingTarget
+              ? {
+                  ...entry,
+                  result: {
+                    lines: doc.lines ?? [],
+                    revision: (entry.result?.revision ?? 0) + 1,
+                  },
+                }
+              : entry.kind === 'order-export' && entry.id === launcherId
+                ? { ...entry, sent: true }
+                : entry,
+          ),
+        );
+      } else {
+        show(
+          doc.id === productionTarget
+            ? terminalEntry(scene)
+            : documentEntry(doc),
+        );
+      }
     }
   }, [scene, sending, waiting, paused, pending, show]);
 
@@ -164,12 +227,47 @@ export function usePlayDesktop(
     });
   }, [activeNodeId]);
 
+  const performAction = async (action: Action, launcherId?: string) => {
+    const accepted = await send({ kind: 'action', key: action.key });
+    if (
+      accepted &&
+      scene &&
+      action.target &&
+      ['open', 'run'].includes(action.kind)
+    ) {
+      setPending([
+        {
+          target: action.target,
+          actionKey: action.key,
+          before: scene,
+          launcherId,
+        },
+      ]);
+    }
+  };
+
   const pick = async (action: Action) => {
+    if (
+      action.kind === 'run' &&
+      action.target === stagingTarget &&
+      !action.form
+    ) {
+      if (scene) show(terminalEntry(scene, action.key));
+      return;
+    }
+    if (
+      action.kind === 'run' &&
+      action.target === exportTarget &&
+      !action.form
+    ) {
+      show({ ...exportWindow, actionKey: action.key });
+      return;
+    }
     if (action.form) {
       show({
         id: `action:${action.key}`,
         kind: 'editor',
-        title: action.label,
+        title: action.form.view?.type === 'mail' ? 'Soạn email' : action.label,
         type: action.form.view?.type,
         form: action.form,
         target: { kind: 'action', key: action.key },
@@ -178,20 +276,7 @@ export function usePlayDesktop(
       return;
     }
 
-    const accepted = await send({ kind: 'action', key: action.key });
-    if (
-      accepted &&
-      scene &&
-      action.target &&
-      ['open', 'run'].includes(action.kind)
-    ) {
-      const request = {
-        target: action.target,
-        actionKey: action.key,
-        before: scene,
-      };
-      setPending([request]);
-    }
+    await performAction(action);
   };
 
   const submit = async (
@@ -201,7 +286,18 @@ export function usePlayDesktop(
   ) => {
     if (await send({ ...editor.target, fields, ticks })) {
       updateDraft(editor.form.id);
-      close(editor.id);
+      const mail = toSentMail(editor.form, fields);
+      if (mail) {
+        show({
+          id: 'receipt:' + editor.id,
+          kind: 'sent-mail',
+          type: 'mail',
+          title: 'Email đã gửi',
+          mail,
+        });
+      } else {
+        close(editor.id);
+      }
       return true;
     }
     return false;
@@ -219,6 +315,8 @@ export function usePlayDesktop(
     openDocument,
     openNode,
     pick,
+    runTerminal: (action: Action) => performAction(action, stagingTerminal.id),
+    exportOrders: (action: Action) => performAction(action, exportWindow.id),
     close: (id: string) => {
       if (
         !sending ||

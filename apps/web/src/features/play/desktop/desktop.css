@@ -330,6 +330,163 @@
   background: #f4e7cf;
 }
 
+.desktop-editor-footer[data-tone='mail'] {
+  border-color: var(--color-toon-ink);
+  background: var(--color-toon-paper);
+  color: var(--color-toon-ink);
+}
+
+.work-mail {
+  min-width: 0;
+  min-height: 100%;
+  background: var(--color-toon-paper);
+  color: var(--color-toon-ink);
+}
+
+.work-mail-recipient,
+.work-mail-subject-row {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--color-toon-ink) 18%, transparent);
+  padding: 0.6rem clamp(0.8rem, 3vw, 1.55rem);
+}
+
+.work-mail-recipient dt,
+.work-mail-subject-row > span {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.work-mail-recipient dd {
+  display: inline-flex;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.35rem;
+  overflow-wrap: anywhere;
+  border-radius: 999px;
+  background: var(--color-toon-mint);
+  padding: 0.28rem 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.work-mail-subject {
+  width: 100%;
+  padding: 0.2rem 0;
+  font-size: 1rem;
+}
+
+.work-mail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  padding: clamp(0.8rem, 3vw, 1.55rem);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.work-mail-sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+}
+
+.work-mail-section-heading {
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.work-mail-section-input {
+  display: block;
+  width: 100%;
+  min-height: 5.35rem;
+  field-sizing: content;
+  border: 1px solid color-mix(in srgb, var(--color-toon-ink) 24%, transparent);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, #fff 64%, var(--color-toon-paper));
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+}
+
+.work-mail-section-input::placeholder {
+  color: var(--color-toon-ink-soft);
+}
+
+.work-mail-section-input:focus-visible {
+  border-color: var(--color-toon-ink);
+  outline: 1px solid var(--color-toon-ink);
+}
+
+.work-mail-subject:focus-visible {
+  outline: 2px solid var(--color-toon-ink);
+  outline-offset: 2px;
+}
+
+.work-mail-sent {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--color-toon-mint);
+  padding: 0.6rem clamp(0.8rem, 3vw, 1.55rem);
+  font-weight: 800;
+}
+
+.patch-view-button {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid #475569;
+  border-radius: 0.6rem;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.patch-view-button[aria-pressed='true'] {
+  border-color: #6ee7b7;
+  background: #173732;
+  color: #a7f3d0;
+}
+
+.patch-view-button:focus-visible {
+  outline: 2px solid #6ee7b7;
+  outline-offset: 2px;
+}
+
+.work-mail-actions {
+  padding: 0.6rem clamp(0.8rem, 3vw, 1.55rem) 1rem;
+}
+
+.work-subject,
+.work-paragraph {
+  display: block;
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--color-toon-ink) 27%, transparent);
+  border-radius: 0.55rem;
+  background: var(--color-toon-cream);
+  padding: 0.55rem 0.7rem;
+  font-size: max(1rem, 0.95em);
+}
+
+.work-subject:focus-visible,
+.work-paragraph:focus-visible {
+  outline: 2px solid var(--color-toon-ink);
+  outline-offset: 1px;
+}
+
+.work-subject::placeholder,
+.work-paragraph::placeholder {
+  color: var(--color-toon-ink-soft);
+}
+
 .desktop-editor-footer[data-tone='channel'] {
   flex: none;
   flex-direction: column;
@@ -902,28 +1059,58 @@
   color: #e2e8f0;
 }
 
-.tool-terminal header {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.65rem 1rem;
-  border-bottom: 1px solid #1e293b;
-  background: #131c31;
-  color: #34d399;
-  font-size: 0.82rem;
+.terminal-console {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
 }
 
-.tool-terminal header code {
-  color: #e2e8f0;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-weight: 600;
+.terminal-prompt {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border: 1px solid #334155;
+  border-radius: 0.65rem;
+  background: #131c31;
+  padding: 0.65rem 0.85rem;
+  font:
+    600 0.86rem/1.5 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+
+.terminal-prompt > span {
+  margin-inline-end: 0.35rem;
+  color: #6ee7b7;
+}
+
+.terminal-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #a7f3d0;
+  font-size: 0.8rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .terminal-reveal {
+    animation: terminal-reveal 180ms var(--line-delay) both;
+  }
+}
+
+@keyframes terminal-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .tool-terminal pre {
   overflow: auto;
   flex: 1;
   margin: 0;
-  padding: 1rem 1.15rem;
+  padding: 1rem 0.85rem;
   background: transparent;
   color: inherit;
   font:
@@ -931,7 +1118,8 @@
     SFMono-Regular,
     Consolas,
     monospace;
-  white-space: pre;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .tool-terminal pre [data-warning='true'] {
@@ -1751,4 +1939,88 @@
   .wiki-pager {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.order-export {
+  flex: 1;
+  min-width: 0;
+  background: var(--color-toon-paper);
+  color: var(--color-toon-ink);
+}
+
+.order-export-meta,
+.order-export-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  border-bottom: 1px solid var(--color-toon-shade);
+  padding: 0.65rem clamp(0.8rem, 3vw, 1.2rem);
+}
+
+.order-export-meta {
+  background: color-mix(
+    in srgb,
+    var(--color-toon-mint) 45%,
+    var(--color-toon-paper)
+  );
+}
+
+.order-export-toolbar input {
+  width: min(100%, 18rem);
+  min-width: 0;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--color-toon-shade);
+  border-radius: 0.35rem;
+  background: var(--color-toon-paper);
+  font-size: 1rem;
+}
+
+.order-export-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.82rem;
+}
+
+.order-export-table :is(th, td) {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--color-toon-shade);
+}
+
+.order-export-table th {
+  background: var(--color-toon-cream);
+}
+
+.order-export-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--color-toon-mint) 14%, transparent);
+}
+
+.order-export-page {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 0.45rem;
+  border: 1px solid var(--color-toon-shade);
+}
+
+.order-export-page:disabled {
+  opacity: 0.45;
+}
+
+.order-export-footer {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.75rem clamp(0.8rem, 3vw, 1.2rem);
+}
+
+.order-export-footer > button {
+  justify-self: start;
+}
+
+.order-patch-compare .ide-source {
+  max-height: 14rem;
+  overflow: auto;
 }

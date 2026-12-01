@@ -65,6 +65,7 @@ function useTypewriter(text: string, key: number) {
 
 export function Stage({
   run,
+  clock,
   lines,
   current,
   queued,
@@ -81,6 +82,7 @@ export function Stage({
   phone = false,
 }: {
   run: ShiftRun;
+  clock?: SceneView['clock'];
   lines: TranscriptLine[];
   current: TranscriptLine | null;
   queued: number;
@@ -231,6 +233,7 @@ export function Stage({
           dim={0.6}
           className="flex min-h-0 flex-1 flex-col"
         >
+          {clock && <StageClock clock={clock} />}
           {notice && !talking && (
             <BotNotice
               name={botNames.get(notice.speaker) ?? notice.speaker}
@@ -256,6 +259,7 @@ export function Stage({
         dim={0.6}
         className="flex min-h-0 flex-1 flex-col"
       >
+        {clock && <StageClock clock={clock} />}
         {notice && (
           <BotNotice
             key={notice.seq}
@@ -421,6 +425,113 @@ const BACKLOG_VISIBLE = 2;
 /** Lời người chơi cũ hơn số câu này thì không còn giữ trên điện thoại. */
 const MOBILE_PLAYER_WINDOW = 4;
 
+function minutesOf(time: string) {
+  const match = /^(\d{1,2}):([0-5]\d)$/.exec(time);
+  return match ? (Number(match[1]) % 24) * 60 + Number(match[2]) : 0;
+}
+
+/** Đồng hồ treo tường ở góc trái trên và giấy nhớ DEADLINE ở góc phải trên sân khấu. */
+function StageClock({ clock }: { clock: SceneView['clock'] }) {
+  const total = Number.isFinite(clock.budget)
+    ? Math.max(0, Math.floor(clock.budget))
+    : 0;
+  const left = Number.isFinite(clock.remaining)
+    ? Math.max(0, Math.min(total, Math.floor(clock.remaining)))
+    : 0;
+  const late = total > 0 && left / total <= 0.2;
+  const current = minutesOf(clock.time);
+  const hourAngle = (current % 720) / 2;
+  const minuteAngle = (current % 60) * 6;
+
+  return (
+    <div
+      role="group"
+      aria-label={`Bây giờ ${clock.time}, hạn ${clock.deadline}`}
+      data-state={late ? 'late' : 'normal'}
+      className="pointer-events-none absolute inset-x-3 top-3 z-30 flex items-start justify-between gap-2.5 @md:inset-x-5"
+    >
+      <div className="relative flex flex-col items-center">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 64 64"
+          className="size-14 shrink-0 overflow-visible @md:size-[72px]"
+        >
+          <circle cx="34" cy="35" r="29" className="fill-toon-ink" />
+          <circle
+            cx="32"
+            cy="32"
+            r="29"
+            className="fill-toon-cream stroke-toon-ink"
+            strokeWidth="3"
+          />
+          {Array.from({ length: 12 }, (_, i) => (
+            <line
+              key={i}
+              data-clock-tick=""
+              x1="32"
+              y1="9"
+              x2="32"
+              y2={i % 3 === 0 ? 14 : 12}
+              transform={`rotate(${i * 30} 32 32)`}
+              className="stroke-toon-ink"
+              strokeWidth={i % 3 === 0 ? 2.5 : 1.5}
+              strokeLinecap="round"
+            />
+          ))}
+          <line
+            data-clock-hand="hour"
+            x1="32"
+            y1="33"
+            x2="32"
+            y2="19"
+            className="origin-center stroke-toon-ink transition-transform duration-500 ease-out motion-reduce:transition-none"
+            style={{ transform: `rotate(${hourAngle}deg)` }}
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          <line
+            data-clock-hand="minute"
+            x1="32"
+            y1="35"
+            x2="32"
+            y2="13"
+            className="origin-center stroke-toon-ink transition-transform duration-500 ease-out motion-reduce:transition-none"
+            style={{ transform: `rotate(${minuteAngle}deg)` }}
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+          <circle cx="32" cy="32" r="3.2" className="fill-toon-ink" />
+        </svg>
+        <span className="-mt-2.5 rounded-full border-2 border-toon-ink bg-toon-paper px-1.5 py-px font-toon text-[11px] font-extrabold leading-none tabular-nums text-toon-ink shadow-toon-sm @md:text-xs">
+          {clock.time}
+        </span>
+      </div>
+
+      <div
+        className={cn(
+          'relative mt-1 rotate-2 rounded-xl border-[2.5px] border-toon-ink px-2.5 py-1.5 shadow-toon-sm',
+          late ? 'bg-toon-coral-light' : 'bg-[#ffe4a3]',
+        )}
+      >
+        <span
+          aria-hidden="true"
+          className="absolute -top-1.5 left-1/2 h-2 w-7 -translate-x-1/2 rounded-sm border-[1.5px] border-toon-ink bg-toon-paper/90"
+        />
+        <span className="block font-toon text-[10px] font-extrabold uppercase leading-none tracking-wider text-toon-maroon @md:text-[11px]">
+          DEADLINE
+        </span>
+        <span className="mt-0.5 block font-toon text-base font-extrabold leading-tight tabular-nums text-toon-ink @md:text-xl">
+          {clock.deadline}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Lời thoại gần nhất trên sân khấu: chỉ hai câu cuối (mờ dần ở màn rộng) để
+ * người chơi không bị một mớ chữ đập vào mắt.
+ */
 function Backlog({
   past,
   quiet,

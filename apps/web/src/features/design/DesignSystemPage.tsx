@@ -84,12 +84,20 @@ export default function DesignSystemPage() {
             >
               <Logo size="md" />
             </Link>
-            <Link
-              to="/galaxy"
-              className="rounded-lg py-2 text-sm font-bold text-toon-star underline underline-offset-4"
-            >
-              Về bản đồ
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                to="/ui-lab"
+                className="rounded-lg border-2 border-toon-star bg-toon-star px-3 py-1.5 font-toon text-sm font-extrabold text-toon-ink shadow-toon-sm"
+              >
+                Phòng thử UI ca làm
+              </Link>
+              <Link
+                to="/galaxy"
+                className="rounded-lg py-2 text-sm font-bold text-toon-star underline underline-offset-4"
+              >
+                Về bản đồ
+              </Link>
+            </div>
           </div>
           <div className="mt-14 grid items-center gap-8 md:grid-cols-[1fr_auto]">
             <div>
@@ -219,6 +227,7 @@ function DirectionSection({
 
 function ScreenSamples() {
   const screens = [
+    { to: '/ui-lab', title: 'Phòng thử UI ca làm (Tự do)', kind: 'paper' },
     { to: '/', title: 'Trang chủ', kind: 'night' },
     { to: '/galaxy', title: 'Bản đồ ngân hà', kind: 'map' },
     { to: '/occupations/SWE_BACKEND', title: 'Hồ sơ nghề', kind: 'paper' },

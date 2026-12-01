@@ -70,3 +70,7 @@ const BOT_ART: Record<string, string> = {
 };
 
 export const botArt = (id: string): string | undefined => BOT_ART[id];
+
+export function shiftDisplayTitle(taskId: string, title: string) {
+  return taskId === 'SWE_BACKEND.L3.m2' ? 'Xử lý sự cố API đơn hàng' : title;
+}

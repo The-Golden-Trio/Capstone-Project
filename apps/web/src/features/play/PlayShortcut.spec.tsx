@@ -18,7 +18,7 @@ async function openPlay(query = '') {
     `/play/${run.runId}${query}`,
   );
   await screen.findByRole('heading', {
-    name: 'Chín trăm đơn của Minh Phát',
+    name: 'Xử lý sự cố API đơn hàng',
     level: 2,
   });
 }

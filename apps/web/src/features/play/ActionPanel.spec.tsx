@@ -7,7 +7,7 @@ import {
 } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { SceneView } from '../../api/types';
-import { ActionList, TAP_GUARD_MS, TriggerButtons } from './ActionPanel';
+import { ActionList, TAP_GUARD_MS } from './ActionPanel';
 import { WorkPanel } from './workbench/Panels';
 
 const actions = [
@@ -88,7 +88,6 @@ it('việc đang dở đếm bằng lượt', () => {
           suspended: { key: 'rewrite', label: 'Sửa lại bản vá', remaining: 2 },
         } as unknown as SceneView
       }
-      goal="Mục tiêu"
       blocked={null}
       busy={false}
       onPick={vi.fn()}
@@ -107,27 +106,33 @@ const trigger = (over: Partial<SceneView['actions'][number]>) =>
     ...over,
   }) as SceneView['actions'][number];
 
-it('nút chốt vẫn hiện khi bị khoá vì chưa đủ điều kiện, nhưng biến mất khi ca đã khép', () => {
-  const { rerender } = render(
-    <TriggerButtons
-      actions={[
-        trigger({ enabled: false, reason: 'Cần làm trước: “Viết bản vá”' }),
-      ]}
-      ended={false}
-      disabled={false}
-      onPick={vi.fn()}
+it('tab Việc mở thao tác chốt đang sẵn sàng và giải thích thao tác chưa mở', () => {
+  const onPick = vi.fn();
+  const chot = trigger({ key: 'chot_nguyen_nhan', label: 'Chốt nguyên nhân' });
+  const gui = trigger({
+    key: 'gui_anh_an',
+    label: 'Gửi anh An',
+    enabled: false,
+    reason: 'Cần chốt nguyên nhân trước.',
+  });
+  render(
+    <WorkPanel
+      scene={
+        {
+          actions: [chot, gui],
+          clock: { minutesPerPoint: 5 },
+          notebook: { facts: [], promises: [] },
+        } as unknown as SceneView
+      }
+      blocked={null}
+      busy={false}
+      onPick={onPick}
     />,
   );
+  fireEvent.click(screen.getByRole('button', { name: 'Cập nhật sự cố' }));
+  expect(onPick).toHaveBeenCalledWith(chot);
   expect(
-    screen.getByRole('button', { name: /Chốt ca/ }).hasAttribute('disabled'),
+    screen.getByRole('button', { name: /Soạn email/ }).hasAttribute('disabled'),
   ).toBe(true);
-  rerender(
-    <TriggerButtons
-      actions={[trigger({ enabled: false, reason: 'Ca đã kết thúc' })]}
-      ended
-      disabled={false}
-      onPick={vi.fn()}
-    />,
-  );
-  expect(screen.queryByRole('button')).toBeNull();
+  expect(screen.getByText('Chưa khả dụng.')).toBeTruthy();
 });

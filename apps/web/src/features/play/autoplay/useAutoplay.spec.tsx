@@ -32,21 +32,36 @@ const scene = (awaiting: string, extra: Partial<SceneView> = {}) =>
     ...extra,
   }) as unknown as SceneView;
 
+const stagingAction: SceneView['actions'][number] = {
+  key: 'run_staging',
+  kind: 'run',
+  target: 'log_staging',
+  label: 'Chạy thử trên staging',
+  points: 2,
+  enabled: true,
+};
+
 function Harness({
   playthrough,
   awaiting = 'conversation',
   fresh = true,
+  staging = false,
 }: {
   playthrough: shift.Playthrough;
   awaiting?: string;
   fresh?: boolean;
+  staging?: boolean;
 }) {
   const [sent, setSent] = useState<string[]>([]);
   const [text, setText] = useState('');
+  const [terminalOpen, setTerminalOpen] = useState(false);
   const autoplay = useAutoplay({
     script: playthrough,
     snapshot: {
-      scene: scene(awaiting),
+      scene: scene(
+        awaiting,
+        staging ? { mode: 'phase', actions: [stagingAction] } : {},
+      ),
       settled: true,
       queued: 0,
       spoken: null,
@@ -71,6 +86,30 @@ function Harness({
         />
         <button type="submit">Gửi</button>
       </form>
+      {staging && (
+        <button
+          data-action-key={stagingAction.key}
+          onClick={() => setTerminalOpen(true)}
+        >
+          Mở terminal
+        </button>
+      )}
+      {terminalOpen && (
+        <div className="desktop-window" data-active-window>
+          <button
+            className="desktop-close"
+            onClick={() => setTerminalOpen(false)}
+          >
+            Đóng
+          </button>
+          <button
+            data-autoplay="terminal-run"
+            onClick={() => setSent((list) => [...list, 'staging'])}
+          >
+            Chạy lệnh
+          </button>
+        </div>
+      )}
       <button onClick={autoplay.next}>Tiếp</button>
       <button onClick={autoplay.togglePlaying}>Tự chạy</button>
       <button onClick={autoplay.toggleSpeed}>Tốc độ</button>
@@ -114,6 +153,19 @@ describe('kế hoạch lượt chơi mẫu', () => {
 });
 
 describe('useAutoplay', () => {
+  it('mở terminal rồi chạy lệnh staging trong cùng một bước', async () => {
+    render(
+      <Harness
+        awaiting="phase"
+        staging
+        playthrough={script([{ do: 'action', key: stagingAction.key }])}
+      />,
+    );
+    fireEvent.click(screen.getByText('Tiếp'));
+    await waitFor(() => expect(sent()).toBe('staging'));
+    await waitFor(() => expect(status()).toBe('done:2/2:1'));
+  });
+
   it('chế độ từng bước: mỗi lần Tiếp làm một việc, bỏ bước ifAwait không đúng chỗ', async () => {
     render(
       <Harness
@@ -209,7 +261,10 @@ describe('useAutoplay', () => {
 
   it('không giữ đồng hồ khi ca đã chơi dở nên lượt mẫu bị chặn', async () => {
     render(
-      <Harness fresh={false} playthrough={script([{ do: 'say', text: 'x' }])} />,
+      <Harness
+        fresh={false}
+        playthrough={script([{ do: 'say', text: 'x' }])}
+      />,
     );
     await waitFor(() => expect(status()).toBe('blocked:0/2:1'));
     expect(screen.getByLabelText('Giữ đồng hồ').textContent).toBe('false');

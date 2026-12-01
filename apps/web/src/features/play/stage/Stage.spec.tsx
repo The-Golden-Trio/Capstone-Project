@@ -186,3 +186,34 @@ it('nhân vật chỉ đứng trên sân khấu khi lời gần nhất là gặp
   expect(stand('chat')).toBe(false);
   expect(stand('group')).toBe(false);
 });
+
+it('hiện đồng hồ kim + giấy nhớ DEADLINE ở sân khấu và không còn nút Xem lại hội thoại', () => {
+  const past = line(1, 'npc', 'support', { text: 'Nhịp cũ.' });
+  const current = line(2, 'scene', '', { text: 'Nhịp hiện tại.' });
+  const { container } = renderWithProviders(
+    <Stage
+      run={run}
+      clock={{
+        time: '09:40',
+        start: '09:00',
+        deadline: '12:00',
+        pointsUsed: 8,
+        budget: 36,
+        remaining: 28,
+        minutesPerPoint: 5,
+      }}
+      lines={[past, current]}
+      current={current}
+      queued={0}
+      waitingLabel={null}
+      bots={[{ id: 'bot_deploy', name: 'Bot deploy' }]}
+      onAdvance={vi.fn()}
+    />,
+  );
+  expect(container.querySelector('[data-clock-hand="hour"]')).toBeTruthy();
+  expect(container.querySelector('[data-clock-hand="minute"]')).toBeTruthy();
+  expect(screen.getByText('DEADLINE')).toBeTruthy();
+  expect(screen.getByText('12:00')).toBeTruthy();
+  expect(screen.getByText('09:40')).toBeTruthy();
+  expect(screen.queryByText(/Xem lại hội thoại/)).toBeNull();
+});
