@@ -35,6 +35,47 @@ const EnvSchema = z.object({
 
   /** Gốc của web app, dùng cho CORS khi chạy thật. Lúc dev có proxy nên không cần. */
   WEB_ORIGIN: z.string().default('http://localhost:4200'),
+  /** Gốc của staff app (CORS, link trong email gửi staff). */
+  STAFF_ORIGIN: z.string().default('http://localhost:4300'),
+
+  /** Phiên rảnh quá số phút này thì refresh bị từ chối (NFR-17). */
+  IDLE_TIMEOUT_MINUTES: z.coerce.number().int().positive().default(120),
+
+  /**
+   * Số lượt đánh giá tối thiểu của một nghề trước khi công bố điểm trung bình
+   * (NFR-06, FR-19). Dưới ngưỡng thì chỉ báo số lượt, giấu điểm.
+   */
+  RATING_MIN_RESPONSES: z.coerce.number().int().positive().default(5),
+
+  /**
+   * SMTP gửi email thông báo (CL-07 `EmailProcessor`). Dev: mailpit trong
+   * infra/local/dev-stack.yml, `smtp://localhost:1025`. Để trống thì chỉ ghi log.
+   */
+  SMTP_URL: optionalText,
+  /** Địa chỉ gửi đi của email hệ thống. */
+  MAIL_FROM: blankAsUnset(
+    z.string().default('JobQuest <no-reply@jobquest.local>'),
+  ),
+
+  /**
+   * Kho object cho asset (CL-07 `StorageService`, S3). Dev: RustFS trong
+   * infra/local/dev-stack.yml. Thiếu S3_ENDPOINT thì route asset trả 503.
+   */
+  S3_ENDPOINT: optionalText,
+  /** Endpoint trình duyệt dùng để tải ảnh (signed URL); mặc định = S3_ENDPOINT. */
+  S3_PUBLIC_ENDPOINT: optionalText,
+  S3_REGION: blankAsUnset(z.string().default('us-east-1')),
+  S3_BUCKET: blankAsUnset(z.string().default('jobquest')),
+  S3_ACCESS_KEY: optionalText,
+  S3_SECRET_KEY: optionalText,
+
+  /**
+   * AI của luồng chơi ca làm. `live`: gọi model qua gateway. `fake`: narrator
+   * và bộ phán giả của game-core, để dev và demo không cần key. `fake` bị cấm
+   * khi chạy production (D-92: không có đường thay thế không dùng AI).
+   * Để trống: `fake` lúc dev/test, `live` lúc production.
+   */
+  AI_MODE: blankAsUnset(z.enum(['live', 'fake']).optional()),
 
   /*
    * Model AI. Không bắt buộc: thiếu key thì API vẫn chạy, chỉ phần gọi model
@@ -51,7 +92,13 @@ const EnvSchema = z.object({
    */
   QWEN_REGION: blankAsUnset(
     z
-      .enum(['ap-southeast-1', 'ap-northeast-1', 'cn-hongkong', 'eu-central-1', 'us-east-1'])
+      .enum([
+        'ap-southeast-1',
+        'ap-northeast-1',
+        'cn-hongkong',
+        'eu-central-1',
+        'us-east-1',
+      ])
       .default('ap-southeast-1'),
   ),
   /** Workspace ID — endpoint của Model Studio có dạng `{WorkspaceId}.{region}.maas.aliyuncs.com`. */
@@ -84,9 +131,35 @@ const EnvSchema = z.object({
       .default('false')
       .transform((value) => value === 'true'),
   ),
+
+  /**
+   * Redis cho job queue (BullMQ) và pub/sub của luồng sự kiện (§5.3.1): API
+   * và worker chỉ nói chuyện với nhau qua đây. Mặc định Redis cài local.
+   */
+  REDIS_URL: blankAsUnset(z.string().default('redis://localhost:6379')),
 });
 
+/**
+ * Tên khác của cùng một biến. `OPEN_ROUTER_API_KEY` là cách viết dễ gõ nhầm
+ * (gạch dưới giữa OPEN và ROUTER); nhận luôn thay vì bắt người dùng sửa `.env`.
+ */
+function withAliases(
+  source: NodeJS.ProcessEnv | Record<string, unknown>,
+): Record<string, unknown> {
+  const out: Record<string, unknown> = { ...source };
+  if (!out['OPENROUTER_API_KEY'] && out['OPEN_ROUTER_API_KEY'])
+    out['OPENROUTER_API_KEY'] = out['OPEN_ROUTER_API_KEY'];
+  return out;
+}
+
 export type Env = z.infer<typeof EnvSchema>;
+
+/** Chế độ AI thực tế, đã áp mặc định theo NODE_ENV. */
+export function aiModeOf(
+  env: Pick<Env, 'AI_MODE' | 'NODE_ENV'>,
+): 'live' | 'fake' {
+  return env.AI_MODE ?? (env.NODE_ENV === 'production' ? 'live' : 'fake');
+}
 
 const AiEnvSchema = EnvSchema.pick({
   QWEN_API_KEY: true,
@@ -105,10 +178,12 @@ export type AiEnv = z.infer<typeof AiEnvSchema>;
 
 /** Chỉ phần biến của AI — cho script chạy ngoài Nest, không cần database hay secret JWT. */
 export const loadAiEnv = (source: NodeJS.ProcessEnv = process.env): AiEnv =>
-  AiEnvSchema.parse(source);
+  AiEnvSchema.parse(withAliases(source));
 
-export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
-  const result = EnvSchema.safeParse(source);
+export function loadEnv(
+  source: NodeJS.ProcessEnv | Record<string, unknown> = process.env,
+): Env {
+  const result = EnvSchema.safeParse(withAliases(source));
   if (!result.success) {
     const issues = result.error.issues
       .map((i) => `  • ${i.path.join('.')}: ${i.message}`)
@@ -118,11 +193,16 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
         `Xem apps/api/.env.example để biết cần những biến nào.`,
     );
   }
+  if (result.data.NODE_ENV === 'production' && result.data.AI_MODE === 'fake') {
+    throw new Error(
+      'AI_MODE=fake không được dùng khi NODE_ENV=production (D-92: không có đường thay thế không dùng AI).',
+    );
+  }
   return result.data;
 }
 
 /** Thời hạn token. Access ngắn vì làm mới rẻ; refresh dài nhưng xoay vòng mỗi lần dùng. */
-export const ACCESS_TOKEN_TTL = '15m';
+export const ACCESS_TOKEN_TTL_SECONDS = 15 * 60;
 export const REFRESH_TOKEN_TTL_DAYS = 7;
 
 /** Dưới tuổi này thì cần người giám hộ đồng ý (Nghị định 13/2023/NĐ-CP). */

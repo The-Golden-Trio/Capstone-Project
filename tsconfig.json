@@ -10,7 +10,13 @@
       "path": "./apps/api"
     },
     {
+      "path": "./apps/staff"
+    },
+    {
       "path": "./packages/game-core"
+    },
+    {
+      "path": "./packages/ui"
     }
   ],
   "compilerOptions": {}

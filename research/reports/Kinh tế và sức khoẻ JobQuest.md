@@ -752,7 +752,7 @@ python -X utf8 -I "research/research_notes/Kinh tế và sức khoẻ/mo_phong_c
 | D-127 | Thêm: OT "ở lại làm nốt" chỉ ở màn có hạn chót trùng giờ tan ca; ca tối 1 điểm = 2 lần (lần 1), 4 lần (lần 2) số phút ban ngày |
 | K2, K6 | Xu tỉ lệ thẳng với lương, sàn 30, không trần; bỏ hai thước u và X |
 | B1 | Năm mục tiêu cân bằng bản 2 (B2.8) |
-| Lịch (khối 1) | Đã ghi D-137 (12/11), thay phần lịch của D-131. Bản 2.1: một cấp là một tuần; lịch chạy liền qua mọi nghề, chỉ hiện ngày tháng, bắt đầu 9/4; 27 dịp (`lich_dip.csv`); hồi tưởng dịp tốn gấp đôi sức khoẻ; lương trả theo tuần |
+| Lịch (khối 1) | Đã ghi D-137 (12/11), thay phần lịch của D-150. Bản 2.1: một cấp là một tuần; lịch chạy liền qua mọi nghề, chỉ hiện ngày tháng, bắt đầu 9/4; 27 dịp (`lich_dip.csv`); hồi tưởng dịp tốn gấp đôi sức khoẻ; lương trả theo tuần |
 | Cột mốc (khối 5) | 17 cột mốc thành 15 thành tựu Đời sống và DP20; món vẫn bán, huy hiệu chỉ ghi nhận |
 
 ### B2.10 · Móc seed sửa và thêm (khối 8)

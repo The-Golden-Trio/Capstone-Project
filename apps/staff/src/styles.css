@@ -1,0 +1,178 @@
+@import 'tailwindcss';
+@import '../../../packages/ui/src/styles/index.css';
+@source '../../../packages/ui/src';
+
+/* Staff là công cụ làm việc: nền tĩnh, chữ gọn và bảng có đường kẻ mảnh. */
+@layer base {
+  body {
+    background-image: none;
+    font-size: 14px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  ::placeholder {
+    color: var(--color-ink-faint);
+  }
+  table {
+    border-collapse: collapse;
+  }
+  th {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+  }
+  th,
+  td {
+    padding: 12px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  tbody tr:hover {
+    background: var(--color-surface);
+  }
+  td {
+    vertical-align: top;
+  }
+}
+
+.staff-workspace > header {
+  margin-bottom: 24px;
+}
+.staff-workspace > header h1 {
+  font-size: clamp(24px, 2.5vw, 32px);
+}
+.staff-workspace > header .hairline-gold {
+  background: var(--color-line);
+  margin-top: 20px;
+}
+.staff-action-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-night-850);
+  padding: 12px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+/* Chỉ đổi token trong vùng đọc/soạn dài để mọi lớp con có tương phản trên giấy. */
+.staff-paper {
+  --color-ink: var(--color-paper-ink);
+  --color-ink-muted: #36445a;
+  --color-ink-faint: #4f5d71;
+  --color-night-300: #52647b;
+  --color-night-400: #5b6e87;
+  --color-night-700: #ded5c1;
+  --color-night-800: #e4ddcc;
+  --color-night-850: #f4f0e5;
+  --color-night-900: #ece6d4;
+  --color-night-950: #e7e0cf;
+  --color-surface-sunken: #fffdf7;
+  --color-line: rgb(26 34 56 / 0.18);
+  --color-line-strong: rgb(26 34 56 / 0.36);
+  --color-info: #284f7c;
+  --color-success: #24644f;
+  --color-warning: #854d14;
+  --color-danger: #a03845;
+  --color-gold-200: #6e5626;
+  --color-gold-300: #6e5626;
+  --color-gold-500: #80632b;
+  color-scheme: light;
+  color: var(--color-paper-ink);
+  line-height: 1.8;
+}
+.staff-paper input,
+.staff-paper textarea,
+.staff-paper select {
+  background-color: var(--color-surface-sunken);
+  color: var(--color-paper-ink);
+}
+.staff-paper table th {
+  color: var(--color-ink-muted);
+}
+.staff-paper tbody tr:hover {
+  background: rgb(26 34 56 / 0.04);
+}
+.staff-paper section {
+  box-shadow: none;
+}
+.staff-workspace > .staff-sticky-header {
+  position: sticky;
+  top: 4rem;
+  z-index: 20;
+  background: var(--color-night-900);
+  padding-top: 12px;
+  padding-bottom: 4px;
+}
+.staff-workspace > .staff-sticky-header h1 {
+  font-size: 24px;
+}
+.staff-workspace [role='tablist'] {
+  margin-bottom: 20px;
+}
+
+#catalogue,
+#review-queue,
+#authored {
+  scroll-margin-top: 5rem;
+}
+
+.staff-paper :is(button, a).text-night-900 {
+  color: var(--color-paper-ink);
+}
+
+/* Số liệu vận hành dùng chữ sáng; vàng dành cho hành động chính. */
+.staff-workspace .tabular {
+  color: var(--color-ink);
+}
+
+@keyframes staff-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.staff-navigation-drawer[open] {
+  animation: staff-drawer-in 0.2s ease-out both;
+}
+
+/* Let long content wrap; horizontal tables keep their own scroll regions. */
+.staff-workspace {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-navigation-drawer[open] {
+    animation: none;
+  }
+}
+
+/* Keep keyboard/scroll targets clear of the sticky app header and action bars. */
+.staff-workspace :is(button, input, textarea, select, summary, a, [tabindex]) {
+  scroll-margin-block: 6rem 5rem;
+}
+@media (max-width: 767px) {
+  .staff-workspace > .staff-sticky-header {
+    position: static;
+  }
+}
+
+/* A bottom-sticky review footer would cover criteria in the stacked layout. */
+@media (max-width: 1023px) {
+  .staff-review-decisions {
+    position: static;
+  }
+}

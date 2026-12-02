@@ -88,7 +88,8 @@ export function qwenFlash(settings: QwenSettings): ModelSpec {
     outputPerMTok: 0.47,
     cachedInputRatio: null,
     cacheWriteRatio: null,
-    source: 'https://www.alibabacloud.com/help/en/model-studio/model-pricing (5/11/2026)',
+    source:
+      'https://www.alibabacloud.com/help/en/model-studio/model-pricing (5/11/2026)',
     verified: true,
   };
 
@@ -110,7 +111,8 @@ export function qwenFlash(settings: QwenSettings): ModelSpec {
     dataPolicy: planKey
       ? {
           noTraining: 'not_found',
-          source: 'https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview',
+          source:
+            'https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview',
           checkedAt: '2026-11-11',
           note: 'Key gói (sk-sp-…): chưa đọc được điều khoản dữ liệu của gói',
         }
@@ -130,7 +132,10 @@ export function openRouterQwenFlash(
     model: 'qwen/qwen3.8-flash',
     family: 'qwen',
     region: 'openrouter',
-    baseUrl: (settings.baseUrl ?? 'https://openrouter.ai/api/v1').replace(/\/+$/, ''),
+    baseUrl: (settings.baseUrl ?? 'https://openrouter.ai/api/v1').replace(
+      /\/+$/,
+      '',
+    ),
     supports: { jsonSchema: true, explicitCache: false },
     cacheMode: 'implicit',
     price: {
@@ -139,7 +144,8 @@ export function openRouterQwenFlash(
       // 0,016 / 0,15 và 0,2 / 0,15, theo endpoint Alibaba trên OpenRouter.
       cachedInputRatio: 0.016 / 0.15,
       cacheWriteRatio: 0.2 / 0.15,
-      source: 'https://openrouter.ai/api/v1/models/qwen/qwen3.8-flash/endpoints (6/11/2026)',
+      source:
+        'https://openrouter.ai/api/v1/models/qwen/qwen3.8-flash/endpoints (6/11/2026)',
       verified: true,
     },
     routing: {
@@ -150,8 +156,7 @@ export function openRouterQwenFlash(
       noTraining: 'confirmed',
       source: 'https://openrouter.ai/docs/guides/privacy/data-collection',
       checkedAt: '2026-11-06',
-      note:
-        'OpenRouter: "does not store your prompts or responses", huấn luyện tắt mặc định. Mỗi request gửi `data_collection: deny`: nếu OpenRouter không xếp Alibaba vào nhóm không thu thập thì request bị từ chối, không gửi đi. Thêm một bên trung gian so với gọi trực tiếp',
+      note: 'OpenRouter: "does not store your prompts or responses", huấn luyện tắt mặc định. Mỗi request gửi `data_collection: deny`: nếu OpenRouter không xếp Alibaba vào nhóm không thu thập thì request bị từ chối, không gửi đi. Thêm một bên trung gian so với gọi trực tiếp',
     },
   };
 }
@@ -177,15 +182,16 @@ export function deepseekFlash(): ModelSpec {
       // ghi số khác nhau. Để null: chi phí tính theo giá đầy đủ (cận trên).
       cachedInputRatio: null,
       cacheWriteRatio: null,
-      source: 'Báo cáo §5.2.3 bản 24/10; trang thứ ba ghi 0,14 / 0,28 — mâu thuẫn, chưa kiểm',
+      source:
+        'Báo cáo §5.2.3 bản 24/10; trang thứ ba ghi 0,14 / 0,28 — mâu thuẫn, chưa kiểm',
       verified: false,
     },
     dataPolicy: {
       noTraining: 'not_found',
-      source: 'https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html',
+      source:
+        'https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html',
       checkedAt: '2026-10-29',
-      note:
-        'Privacy Policy (10/02/2026) dùng dữ liệu "to train and improve our technology", từ chối qua privacy@deepseek.com; Open Platform Terms không nói về huấn luyện trên dữ liệu API',
+      note: 'Privacy Policy (10/02/2026) dùng dữ liệu "to train and improve our technology", từ chối qua privacy@deepseek.com; Open Platform Terms không nói về huấn luyện trên dữ liệu API',
     },
   };
 }
@@ -232,12 +238,16 @@ export function narratorChain(settings: AiSettings): {
     try {
       spec = build();
     } catch (err) {
-      excluded.push({ provider, reason: err instanceof Error ? err.message : String(err) });
+      excluded.push({
+        provider,
+        reason: err instanceof Error ? err.message : String(err),
+      });
       continue;
     }
     if (!spec) {
       // OpenRouter chỉ là một cách mua khác, không có key không phải điều đáng báo.
-      if (provider !== 'openrouter') excluded.push({ provider, reason: 'chưa có API key' });
+      if (provider !== 'openrouter')
+        excluded.push({ provider, reason: 'chưa có API key' });
     } else if (
       spec.dataPolicy.noTraining !== 'confirmed' &&
       !settings.allowUnconfirmedProviders
@@ -254,8 +264,241 @@ export function narratorChain(settings: AiSettings): {
   return { chain, excluded };
 }
 
+/* ── Judge của AI-5, qua OpenRouter ────────────────────────────────── */
+
+/**
+ * Ba họ judge (D-107, §5.2.3): ba họ có điểm tiếng Việt SEA-HELM cao nhất.
+ * Mỗi họ hai bậc: `small` rẻ, `mid` mạnh hơn. Bậc nào làm chính chốt bằng phép
+ * thử §7.3 — giữ bậc rẻ trừ khi nó kém rõ rệt, riêng Google đã chọn bậc
+ * `mid` trước phép thử (D-149); bậc còn lại làm dự phòng cùng họ, để panel
+ * luôn đủ ba họ (DC-01).
+ *
+ * Gọi qua OpenRouter (D-131): một key cho cả ba họ. Mỗi request đòi endpoint
+ * không lưu dữ liệu (`zdr: true`) và chỉ một endpoint ghi sẵn (`only`), nên
+ * OpenRouter không tự đổi sang nơi khác. Endpoint ZDR của Claude chạy trên
+ * Google Vertex, của GPT trên Azure, của Gemini trên Google Vertex — cùng
+ * model, cùng giá niêm yết với API gốc.
+ */
+export type JudgeFamily = 'anthropic' | 'openai' | 'google';
+export type JudgeTier = 'small' | 'mid';
+
+export const JUDGE_FAMILIES: readonly JudgeFamily[] = [
+  'anthropic',
+  'openai',
+  'google',
+];
+
+interface JudgeModelRow {
+  model: string;
+  /** Tag endpoint ZDR trên OpenRouter (`provider.only`) — một nơi phục vụ, ghi được vào bản ghi. */
+  host: string;
+  input: number;
+  output: number;
+  cachedRead: number;
+  temperature: boolean;
+  /** Mức suy nghĩ thấp nhất endpoint nhận; thiếu là tắt hẳn (`none`). */
+  minReasoning?: 'minimal';
+  /** Ngày đọc giá từ `/endpoints/zdr`, khi khác ngày chung 12/11/2026. */
+  checkedAt?: string;
+}
+
+/**
+ * Giá và tham số đọc từ `GET /api/v1/endpoints/zdr` của OpenRouter ngày
+ * 12/11/2026 (dòng `google-vertex/global` và `azure`: cùng giá niêm yết với
+ * hãng gốc). Không endpoint ZDR nào nhận `temperature`. Thử thật 12/11/2026:
+ * Haiku 5.5, GPT-6 Luna nhận `reasoning.effort: none`; Sonnet 5.5, GPT-6.1 Sol
+ * và Gemini 3.x báo "Reasoning is mandatory", `minimal` thì chạy.
+ */
+const JUDGE_MODELS: Record<JudgeFamily, Record<JudgeTier, JudgeModelRow>> = {
+  anthropic: {
+    small: {
+      model: 'anthropic/claude-haiku-5.5',
+      host: 'google-vertex/global',
+      input: 0.1,
+      output: 0.5,
+      cachedRead: 0.01,
+      temperature: false,
+    },
+    mid: {
+      model: 'anthropic/claude-sonnet-5.5',
+      host: 'google-vertex/global',
+      input: 2,
+      output: 10,
+      cachedRead: 0.1,
+      temperature: false,
+      minReasoning: 'minimal',
+    },
+  },
+  openai: {
+    small: {
+      model: 'openai/gpt-6-luna',
+      host: 'azure',
+      input: 0.1,
+      output: 0.5,
+      cachedRead: 0.01,
+      temperature: false,
+    },
+    mid: {
+      model: 'openai/gpt-6.2-sol',
+      host: 'azure',
+      input: 2,
+      output: 10,
+      cachedRead: 0.1,
+      temperature: false,
+      minReasoning: 'minimal',
+      checkedAt: '19/11/2026',
+    },
+  },
+  google: {
+    small: {
+      model: 'google/gemini-3.5-flash-lite',
+      host: 'google-vertex/global',
+      input: 0.3,
+      output: 2.5,
+      cachedRead: 0.03,
+      temperature: false,
+      minReasoning: 'minimal',
+    },
+    mid: {
+      model: 'google/gemini-3.8-flash',
+      host: 'google-vertex/global',
+      input: 0.75,
+      output: 3.75,
+      cachedRead: 0.075,
+      temperature: false,
+      minReasoning: 'minimal',
+    },
+  },
+};
+
+/**
+ * Bậc chính của từng họ khi không ép `primaryTier` (D-149): Google lấy
+ * Gemini 3.8 Flash vì tiếng Việt cao hơn (SEA-HELM 78,4), dù đắt hơn khoảng
+ * 2,3 lần mỗi lượt chấm.
+ */
+const DEFAULT_PRIMARY: Record<JudgeFamily, JudgeTier> = {
+  anthropic: 'small',
+  openai: 'small',
+  google: 'mid',
+};
+
+export function openRouterJudge(
+  settings: OpenRouterSettings,
+  family: JudgeFamily,
+  tier: JudgeTier,
+  options: { allowDataCollection: boolean },
+): ModelSpec {
+  const row = JUDGE_MODELS[family][tier];
+  return {
+    key: `${row.model.split('/')[1]}@openrouter`,
+    provider: 'openrouter',
+    model: row.model,
+    family,
+    region: 'openrouter',
+    baseUrl: (settings.baseUrl ?? 'https://openrouter.ai/api/v1').replace(
+      /\/+$/,
+      '',
+    ),
+    supports: {
+      jsonSchema: true,
+      explicitCache: false,
+      temperature: row.temperature,
+    },
+    ...(row.minReasoning ? { minReasoning: row.minReasoning } : {}),
+    cacheMode: 'implicit',
+    price: {
+      inputPerMTok: row.input,
+      outputPerMTok: row.output,
+      cachedInputRatio: row.cachedRead / row.input,
+      cacheWriteRatio: null,
+      source: `https://openrouter.ai/api/v1/endpoints/zdr (${row.checkedAt ?? '12/11/2026'}, dòng ${row.model} @ ${row.host})`,
+      verified: true,
+    },
+    routing: {
+      only: [row.host],
+      dataCollection: options.allowDataCollection ? 'allow' : 'deny',
+      zdr: true,
+    },
+    dataPolicy: {
+      noTraining: 'confirmed',
+      source: 'https://openrouter.ai/api/v1/endpoints/zdr',
+      checkedAt: '2026-11-12',
+      note: 'Mỗi request gửi `zdr: true` và `data_collection: deny`: endpoint không thuộc nhóm không lưu dữ liệu thì OpenRouter từ chối (thử 12/11/2026: GPT-6 Luna ở host `openai` bị trả 404 "No endpoints found matching your data policy"). OpenRouter mặc định không lưu prompt. Câu trả lời đã khử định danh trước khi gửi (DC-03)',
+    },
+  };
+}
+
+/** Một ghế trong panel: một họ, bậc chính rồi bậc dự phòng cùng họ. */
+export interface JudgeSlot {
+  /** 1, 2, 3 — `judge_slot` ở ERD-06. */
+  slot: number;
+  family: JudgeFamily;
+  chain: ModelSpec[];
+}
+
+/**
+ * DC-01: ba judge và model dẫn truyện thuộc bốn họ khác nhau. Trả về lỗi thay
+ * vì ném, để lúc khởi động in ra và tắt AI-5, không làm sập phần không dùng AI.
+ */
+export function familyConflicts(
+  slots: readonly JudgeSlot[],
+  narratorFamilies: readonly string[],
+): string[] {
+  const problems: string[] = [];
+  const seen = new Set<string>();
+  for (const { slot, family, chain } of slots) {
+    if (seen.has(family))
+      problems.push(`ghế ${slot}: họ ${family} đã có ở ghế khác`);
+    seen.add(family);
+    if (narratorFamilies.includes(family))
+      problems.push(`ghế ${slot}: họ ${family} trùng họ model dẫn truyện`);
+    for (const spec of chain)
+      if (spec.family !== family)
+        problems.push(
+          `ghế ${slot}: ${spec.key} thuộc họ ${spec.family}, không phải ${family}`,
+        );
+  }
+  return problems;
+}
+
+/**
+ * Panel ba judge. Thiếu key OpenRouter thì không có ghế nào — AI-5 báo "không
+ * có model" thay vì chấm bằng cách khác (D-92).
+ */
+export function judgePanel(
+  settings: AiSettings,
+  options: {
+    primaryTier?: JudgeTier;
+    narratorFamilies?: readonly string[];
+  } = {},
+): { slots: JudgeSlot[]; problems: string[] } {
+  if (!settings.openrouter)
+    return { slots: [], problems: ['chưa có OPENROUTER_API_KEY'] };
+  const build = (family: JudgeFamily, tier: JudgeTier) =>
+    openRouterJudge(settings.openrouter as OpenRouterSettings, family, tier, {
+      allowDataCollection: settings.allowUnconfirmedProviders,
+    });
+
+  const slots = JUDGE_FAMILIES.map((family, i) => {
+    const primary = options.primaryTier ?? DEFAULT_PRIMARY[family];
+    const fallback: JudgeTier = primary === 'small' ? 'mid' : 'small';
+    return {
+      slot: i + 1,
+      family,
+      chain: [build(family, primary), build(family, fallback)],
+    };
+  });
+  const problems = familyConflicts(
+    slots,
+    options.narratorFamilies ?? ['qwen', 'deepseek'],
+  );
+  return problems.length > 0 ? { slots: [], problems } : { slots, problems };
+}
+
 /** Key cho gateway. Một nơi duy nhất, để module và script chạy thử không lệch nhau. */
-export const gatewayKeys = (settings: AiSettings): Partial<Record<ProviderId, string>> => ({
+export const gatewayKeys = (
+  settings: AiSettings,
+): Partial<Record<ProviderId, string>> => ({
   qwen: settings.qwen?.apiKey,
   openrouter: settings.openrouter?.apiKey,
   deepseek: settings.deepseek?.apiKey,

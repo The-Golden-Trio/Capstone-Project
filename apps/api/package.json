@@ -80,6 +80,18 @@
           }
         }
       },
+      "serve-worker": {
+        "continuous": true,
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "^build",
+          "build"
+        ],
+        "options": {
+          "command": "node --watch-path=apps/api/dist apps/api/dist/main.js --worker",
+          "cwd": "{workspaceRoot}"
+        }
+      },
       "test": {
         "options": {
           "passWithNoTests": true
@@ -105,7 +117,8 @@
       },
       "typecheck": {
         "dependsOn": [
-          "prisma-generate"
+          "prisma-generate",
+          "build"
         ]
       },
       "narrator-try": {
@@ -115,6 +128,36 @@
         ],
         "options": {
           "command": "esbuild apps/api/src/scripts/narrator-try.ts --bundle --platform=node --format=esm --packages=external --tsconfig=apps/api/tsconfig.app.json --outfile=apps/api/dist/narrator-try.mjs && node apps/api/dist/narrator-try.mjs",
+          "cwd": "{workspaceRoot}"
+        }
+      },
+      "ai-lab": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "^build"
+        ],
+        "options": {
+          "command": "esbuild apps/api/src/scripts/ai-lab.ts --bundle --platform=node --format=esm --packages=external --tsconfig=apps/api/tsconfig.app.json --outfile=apps/api/dist/ai-lab.mjs && node apps/api/dist/ai-lab.mjs",
+          "cwd": "{workspaceRoot}"
+        }
+      },
+      "judge-try": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "^build"
+        ],
+        "options": {
+          "command": "esbuild apps/api/src/scripts/judge-try.ts --bundle --platform=node --format=esm --packages=external --tsconfig=apps/api/tsconfig.app.json --outfile=apps/api/dist/judge-try.mjs && node apps/api/dist/judge-try.mjs",
+          "cwd": "{workspaceRoot}"
+        }
+      },
+      "seed-staff": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "prisma-generate"
+        ],
+        "options": {
+          "command": "esbuild apps/api/src/scripts/seed-staff.ts --bundle --platform=node --format=esm --packages=external --outfile=apps/api/dist/seed-staff.mjs && node apps/api/dist/seed-staff.mjs",
           "cwd": "{workspaceRoot}"
         }
       },
@@ -132,6 +175,8 @@
     }
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.700.0",
+    "@aws-sdk/s3-request-presigner": "3.700.0",
     "@datn/game-core": "workspace:*",
     "@nestjs/common": "^11.0.0",
     "@nestjs/config": "^4.0.0",
@@ -139,6 +184,7 @@
     "@nestjs/jwt": "^11.0.0",
     "@nestjs/passport": "^11.0.0",
     "@nestjs/platform-express": "^11.0.0",
+    "@nestjs/schedule": "5.0.1",
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
     "argon2": "^0.45.0",
@@ -146,6 +192,7 @@
     "class-validator": "^0.15.1",
     "cookie-parser": "^1.4.7",
     "google-auth-library": "^11.0.0",
+    "nodemailer": "6.9.16",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "passport-local": "^1.0.0",
@@ -156,6 +203,8 @@
     "zod": "^4.6.5"
   },
   "devDependencies": {
-    "@nestjs/testing": "^11.0.0"
+    "@nestjs/testing": "^11.0.0",
+    "@types/multer": "1.4.12",
+    "@types/nodemailer": "6.4.17"
   }
 }

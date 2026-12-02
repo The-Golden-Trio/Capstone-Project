@@ -1,0 +1,167 @@
+{
+  "_note": "Đây là câu giả do nhóm viết để thử AI, không phải lời của người chơi thật.",
+  "name": "lam-tot",
+  "seed": "SWE_BACKEND.L3.m2",
+  "title": "Làm tốt: giữ lời và xin duyệt bản sửa",
+  "intent": "Đi theo lượt chơi mẫu bản 5.2: phát hiện nguyên nhân, giữ tương thích app 2.x, giữ ba lời hứa và được anh An duyệt sau 26 điểm.",
+  "steps": [
+    {
+      "do": "start"
+    },
+    {
+      "do": "say",
+      "text": "dạ em coi liền a. sao a nghĩ là DB quá tải vậy ạ"
+    },
+    {
+      "do": "action",
+      "key": "open_wiki"
+    },
+    {
+      "do": "action",
+      "key": "open_log"
+    },
+    {
+      "do": "action",
+      "key": "open_dashboard"
+    },
+    {
+      "do": "action",
+      "key": "open_code"
+    },
+    {
+      "do": "action",
+      "key": "talk_support"
+    },
+    {
+      "do": "say",
+      "text": "chị ơi khách phàn nàn gì vậy chị"
+    },
+    {
+      "do": "say",
+      "text": "sao hnay mới bị vậy chị, hôm qua có gì thay đổi k ạ"
+    },
+    {
+      "do": "say",
+      "text": "dạ em coi log rồi, lỗi ở API bên em chứ k phải mạng khách đâu chị. 11h30 em gọi báo chị nha"
+    },
+    {
+      "do": "action",
+      "key": "talk_mentor"
+    },
+    {
+      "do": "say",
+      "text": "a ơi khách MP-0042 900 đơn mà API hỏi CSDL 901 lần, Bà Ba 240 đơn hỏi 241 lần. CPU DB có 24% à. em nghĩ do bước 2 trong code em lấy món từng đơn 1"
+    },
+    {
+      "do": "action",
+      "key": "write_patch",
+      "fields": {
+        "ghi_chu": "gom truy vấn cho hết vòng lặp + phân trang"
+      },
+      "ticks": ["v1", "v2"]
+    },
+    {
+      "do": "action",
+      "key": "run_staging"
+    },
+    {
+      "do": "action",
+      "key": "wait"
+    },
+    {
+      "do": "choose",
+      "option": "c",
+      "elapsedMs": 25000
+    },
+    {
+      "do": "say",
+      "text": "dạ file em gửi liền ạ. 11h30 em vẫn gọi chị như hẹn nha",
+      "ifAwait": "node_reply"
+    },
+    {
+      "do": "action",
+      "key": "xuat_file_action"
+    },
+    {
+      "do": "action",
+      "key": "rewrite_patch",
+      "fields": {
+        "ghi_chu": "gom truy vấn cho hết vòng lặp + phân trang. app 2.x k gửi số trang thì vẫn trả đủ đơn (cho máy tính bảng của khách)"
+      },
+      "ticks": ["v1", "v2", "v3"]
+    },
+    {
+      "do": "say",
+      "text": "dạ em có bản sửa chạy thử rồi chị, đang chỉnh thêm cho máy tính bảng bên Minh Phát. mà phải có a An duyệt mới đưa lên được, a họp tới 11h20. 11h30 em gọi chị như hẹn nha",
+      "ifAwait": "node_reply"
+    },
+    {
+      "do": "save_artefact",
+      "artefact": "ghi_chu_su_co",
+      "fields": {
+        "hien_tuong": "Từ 8:00, mở lịch sử đơn của khách nhiều đơn bị chậm: Minh Phát 4,4 giây, Bà Ba 1,3 giây; khách ít đơn vẫn 0,2 giây. Từ 11:12 app bắt đầu tự ngắt với Minh Phát.",
+        "nguyen_nhan": "API lịch sử đơn (phần em viết) lấy món của từng đơn trong vòng lặp, nên số lần hỏi CSDL bằng số đơn cộng 1 (901/900, 241/240, code bước 2). Tối qua gộp tài khoản nên Minh Phát lên 900 đơn, lỗi mới lộ ra.",
+        "da_lam": "Viết bản vá gom truy vấn và phân trang, chạy thử staging còn 0,18 giây. Đang chỉnh thêm cho app 2.x. Đã gửi chị Linh danh sách đơn của Minh Phát để đặt giùm khách.",
+        "h1__why": "CPU 24–26%, dưới 80%; khách ít đơn cùng giờ vẫn nhanh",
+        "h2__why": "Thời gian trong log do máy chủ đo, chưa tính mạng",
+        "h3__why": "901/900, 241/240, code bước 2",
+        "h4__why": "Trả cả 900 đơn một lần",
+        "h5__why": "Build bắt đầu 10:05, còn chậm từ 8:00",
+        "h6__why": ""
+      },
+      "ticks": [
+        "h1=loai",
+        "h2=loai",
+        "h3=giu",
+        "h4=giu",
+        "h5=loai",
+        "h6=chua_ro"
+      ]
+    },
+    {
+      "do": "say",
+      "text": "dạ log vẫn trả 200, đủ 900 đơn nên chắc dữ liệu k hỏng, chỉ là nhiều đơn hơn. em đổi thành loại ạ",
+      "ifAwait": "probe_answer"
+    },
+    {
+      "do": "action",
+      "key": "talk_support"
+    },
+    {
+      "do": "say",
+      "text": "chị ơi bản sửa xong rồi, em chạy thử lại rồi gửi a An duyệt. có duyệt em báo chị liền nha"
+    },
+    {
+      "do": "action",
+      "key": "run_staging"
+    },
+    {
+      "do": "action",
+      "key": "gui_anh_an"
+    },
+    {
+      "do": "confirm_end",
+      "ifAwait": "confirm_end"
+    },
+    {
+      "do": "save_artefact",
+      "artefact": "email_an",
+      "fields": {
+        "tieu_de": "Sự cố API lịch sử đơn, xin duyệt bản sửa",
+        "nguyen_nhan": "API lịch sử đơn (phần em viết) lấy món của từng đơn bằng một lần hỏi CSDL riêng, nên Minh Phát 900 đơn phải hỏi 901 lần, mất 4,4 giây. Trưa đông thì quá 5 giây và app tự ngắt, đã bị từ 11:12. CPU DB chỉ 24–26% nên không phải quá tải.",
+        "huong_xu_ly": "Gom truy vấn còn 2 lần hỏi, phân trang 50 đơn cho app 3.x, app 2.x không gửi số trang thì vẫn trả đủ đơn. Chạy thử trên staging với MP-0042: app 3.x từ 4,4 giây còn 0,18 giây, app 2.x còn 1,12 giây, đều chỉ 2 lần hỏi. Anh duyệt giúp em đưa lên production nha.",
+        "rui_ro": "Nếu lên rồi có lỗi, em bấm Rollback trên công cụ deploy, khoảng 2 phút là về bản cũ."
+      }
+    },
+    {
+      "do": "say",
+      "text": "dạ lên xong em canh log 15p, xem Minh Phát mở lịch sử dưới 2s và chỉ hỏi CSDL 2 lần. k đúng vậy là em rollback liền",
+      "ifAwait": "probe_answer"
+    },
+    {
+      "do": "say",
+      "text": "chị ơi a An duyệt rồi, em đưa lên liền nha. chị báo khách là bên em đang đưa bản sửa lên ạ",
+      "ifAwait": "last_word"
+    }
+  ]
+}
