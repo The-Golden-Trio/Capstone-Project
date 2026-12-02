@@ -85,7 +85,7 @@
 - id: I_nha_ao_thuat
   phien_ban: 1.0
   la_bai: {so: I, ten_la: Nhà Ảo Thuật, nghia_ngan: Biến cái mình có thành việc làm được, mo_khoa: danh_thiep_nguoi_moi}
-  danh_tinh: {ten_goi: Nhật, ho_ten: Nguyễn Khánh Nhật, tuoi: 26, gioi: nam, sinh_nhat: 17/11}
+  danh_tinh: {ten_goi: Nhật, ho_ten: Nhật, tuoi: 26, gioi: nam, sinh_nhat: 17/11}
   ngoai_hinh: {dang: 'Cao gầy, vai hơi khom vì ngồi máy nhiều', toc: 'Tóc xoăn nhẹ, rối', mau_chu_dao: '#2F5FD0'}
   than:
     nang_luc:
@@ -635,7 +635,7 @@
 - id: VIII_suc_manh
   phien_ban: 1.0
   la_bai: {so: VIII, ten_la: Sức Mạnh, nghia_ngan: Mạnh bằng sự dịu dàng và kiên nhẫn, mo_khoa: danh_thiep_nguoi_moi}
-  danh_tinh: {ten_goi: Nam, ho_ten: Trương Hoài Nam, tuoi: 31, gioi: nu, sinh_nhat: 12/05}
+  danh_tinh: {ten_goi: Nam, ho_ten: Nam, tuoi: 31, gioi: nu, sinh_nhat: 12/05}
   ngoai_hinh: {dang: 'Vừa người, vai khoẻ của người hay bơi', toc: 'Tóc ngang vai, buộc thấp', mau_chu_dao: '#2E8B7A'}
   than:
     nang_luc:
