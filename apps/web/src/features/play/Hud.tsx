@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Lightbulb, Sparkles, Target, Zap } from 'lucide-react';
-import { ToonIconButton, ToonTurnsBar, Tooltip } from '@datn/ui';
+import { Dialog, ToonButton, ToonTurnsBar, Tooltip } from '@datn/ui';
 import type { SceneView } from '../../api/types';
+import { WORKBENCH_DESKTOP_WIDTH } from './workbench/model';
 
 export function Hud({
   title,
@@ -24,9 +25,11 @@ export function Hud({
   aiLabel?: string;
   actions?: ReactNode;
 }) {
+  const [helpOpen, setHelpOpen] = useState(false);
+
   return (
     <header className="relative z-30 shrink-0 border-b-[3px] border-toon-ink bg-toon-paper">
-      <div className="mx-auto flex max-w-[1600px] items-center gap-2.5 px-2.5 pt-2 pb-3 sm:gap-3.5 sm:px-4">
+      <div className="mx-auto flex max-w-[1600px] items-center gap-2.5 px-2.5 pt-2 pb-3 sm:gap-3.5 sm:px-4 lg:px-3">
         <Tooltip content="Thoát. Tiến độ được lưu, quay lại chơi tiếp lúc nào cũng được.">
           <Link
             to={backTo}
@@ -75,12 +78,14 @@ export function Hud({
             </p>
           )}
         </div>
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div
+          className={`flex shrink-0 items-center justify-end gap-2 sm:gap-3 ${WORKBENCH_DESKTOP_WIDTH}`}
+        >
           {scene && (
             <div
               role="group"
               aria-label={`còn ${scene.clock.remaining}/${scene.clock.budget} lượt`}
-              className="flex shrink-0 items-center gap-2 sm:gap-3"
+              className="flex min-w-0 items-center gap-2 lg:flex-1"
             >
               <p className="inline-flex items-center gap-1 rounded-full border-2 border-toon-ink bg-toon-cream px-2 py-0.5 text-xs font-extrabold tabular-nums text-toon-ink sm:hidden">
                 <Zap
@@ -97,20 +102,49 @@ export function Hud({
                 remaining={scene.clock.remaining}
                 budget={scene.clock.budget}
                 minutesPerPoint={scene.clock.minutesPerPoint}
-                className="max-sm:hidden"
+                className="max-sm:hidden lg:flex-1"
               />
             </div>
           )}
-          <ToonIconButton
-            label={`Gợi ý (không tốn thời gian, đã dùng ${scene?.hintsUsed ?? 0})`}
-            icon={<Lightbulb size={19} strokeWidth={2.6} />}
-            onClick={onHint}
-            disabled={hintDisabled}
+          <ToonButton
             variant="secondary"
-          />
+            size="sm"
+            aria-haspopup="dialog"
+            className="min-h-11 shrink-0 gap-1 px-2.5"
+            leftIcon={<Lightbulb size={17} strokeWidth={2.6} />}
+            onClick={() => setHelpOpen(true)}
+          >
+            Trợ giúp
+          </ToonButton>
           {actions}
         </div>
       </div>
+      <Dialog
+        open={helpOpen}
+        onClose={() => setHelpOpen(false)}
+        theme="toon"
+        title="Trợ giúp"
+        size="sm"
+        description="Câu trả lời có dùng gợi ý sẽ được đánh giá thấp hơn."
+        className="[&>footer]:bg-toon-star-soft"
+        footer={
+          <div className="flex w-full items-center justify-between gap-3">
+            <span className="text-sm font-semibold tabular-nums text-toon-ink">
+              Đã dùng {scene?.hintsUsed ?? 0} lượt gợi ý
+            </span>
+            <ToonButton
+              size="sm"
+              disabled={hintDisabled}
+              onClick={() => {
+                setHelpOpen(false);
+                onHint();
+              }}
+            >
+              Xem gợi ý
+            </ToonButton>
+          </div>
+        }
+      />
     </header>
   );
 }

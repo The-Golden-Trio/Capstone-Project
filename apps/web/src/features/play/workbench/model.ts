@@ -3,6 +3,8 @@ import { BookOpen, FileText, MessageCircle, PenLine } from 'lucide-react';
 /** Bàn làm việc của ca: mỗi tab là một loại thứ người chơi dùng được. */
 export type WorkbenchTab = 'work' | 'people' | 'docs' | 'notebook';
 
+export const WORKBENCH_DESKTOP_WIDTH = 'lg:w-[360px] xl:w-[400px]';
+
 export const WORKBENCH_TABS: Array<{
   key: WorkbenchTab;
   label: string;

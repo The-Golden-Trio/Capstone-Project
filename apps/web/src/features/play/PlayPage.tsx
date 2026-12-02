@@ -50,7 +50,11 @@ import { usePlayDesktop } from './usePlayDesktop';
 import { Avatar } from './Stage';
 import { TOON_BACKDROPS, castCharacters } from '../../lib/toon';
 import { shiftDisplayTitle } from '../../lib/presentation';
-import { tabLabel, type WorkbenchTab } from './workbench/model';
+import {
+  tabLabel,
+  WORKBENCH_DESKTOP_WIDTH,
+  type WorkbenchTab,
+} from './workbench/model';
 import { urgentPromises } from './workbench/promises';
 import { useShiftReminders } from './workbench/useShiftReminders';
 import { DocsPanel, WorkPanel, blockedReason } from './workbench/Panels';
@@ -641,7 +645,8 @@ function RunPlayPage({ runId }: { runId: string }) {
             badges={badges}
             viewer={null}
             className={cn(
-              'overflow-hidden bg-toon-cream max-lg:flex-1 lg:w-[360px] lg:shrink-0 lg:rounded-[20px] lg:border-[3px] lg:border-toon-ink lg:shadow-toon xl:w-[400px]',
+              'overflow-hidden bg-toon-cream max-lg:flex-1 lg:shrink-0 lg:rounded-[20px] lg:border-[3px] lg:border-toon-ink lg:shadow-toon',
+              WORKBENCH_DESKTOP_WIDTH,
               !showWorkbench && 'max-lg:hidden',
             )}
           >

@@ -107,6 +107,42 @@ it('sổ tay giữ thanh tab cố định, tìm lời thoại ở tab Dữ kiệ
   expect(screen.getByRole('tablist', { name: /Sổ tay/ })).toBeTruthy();
 });
 
+it('mở hộp thoại Trợ giúp và chỉ dùng gợi ý khi người chơi chọn xem', () => {
+  const onHint = vi.fn();
+  renderWithProviders(
+    <Hud
+      title="Ca làm"
+      scene={null}
+      backTo="/galaxy"
+      onHint={onHint}
+      hintDisabled={false}
+    />,
+  );
+
+  const helpButton = screen.getByRole('button', { name: 'Trợ giúp' });
+  fireEvent.click(helpButton);
+  const dialog = screen.getByRole('dialog', { name: 'Trợ giúp' });
+  expect(
+    within(dialog).getByText(
+      'Câu trả lời có dùng gợi ý sẽ được đánh giá thấp hơn.',
+    ),
+  ).toBeTruthy();
+  expect(onHint).not.toHaveBeenCalled();
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Đóng' }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(onHint).not.toHaveBeenCalled();
+
+  fireEvent.click(helpButton);
+  fireEvent.click(
+    within(screen.getByRole('dialog')).getByRole('button', {
+      name: 'Xem gợi ý',
+    }),
+  );
+  expect(onHint).toHaveBeenCalledOnce();
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
+
 it('mục tiêu và nhãn AI đều đọc được trên thanh trạng thái', () => {
   const goal = 'Tìm ra vì sao API chậm và báo anh An hướng xử lý trước 12:00.';
   renderWithProviders(

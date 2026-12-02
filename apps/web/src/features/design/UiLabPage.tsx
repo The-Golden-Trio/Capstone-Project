@@ -78,7 +78,11 @@ import {
   WorkbenchNav,
   type TabBadges,
 } from '../play/workbench/Workbench';
-import { tabLabel, type WorkbenchTab } from '../play/workbench/model';
+import {
+  tabLabel,
+  WORKBENCH_DESKTOP_WIDTH,
+  type WorkbenchTab,
+} from '../play/workbench/model';
 import { urgentPromises } from '../play/workbench/promises';
 import { useShiftReminders } from '../play/workbench/useShiftReminders';
 
@@ -326,6 +330,7 @@ export default function UiLabPage() {
     'code_api',
   ]);
   const [lines, setLines] = useState<TranscriptLine[]>(INITIAL_LINES);
+  const [hintsUsed, setHintsUsed] = useState(0);
   const [notes, setNotes] = useState<RunNote[]>(INITIAL_NOTES);
   const [drafts, setDrafts] = useState<Record<string, ArtefactDraft>>({});
   const [activeWindow, setActiveWindow] = useState<LabWindow | null>(null);
@@ -512,6 +517,7 @@ export default function UiLabPage() {
     return {
       ...built,
       actions,
+      hintsUsed,
       paused: preset === 'paused',
       pendingTurnId: null,
     };
@@ -520,6 +526,7 @@ export default function UiLabPage() {
     ctx,
     drafts,
     hasSuspended,
+    hintsUsed,
     openedDocs,
     pointsUsed,
     patchSaved,
@@ -658,6 +665,7 @@ export default function UiLabPage() {
     setExpanded(false);
     setOpenedDocs(['wiki', 'log_api', 'bang_theo_doi_csdl', 'code_api']);
     setLines(INITIAL_LINES);
+    setHintsUsed(0);
     setNotes(INITIAL_NOTES);
     setTab('work');
     setMobileScene(true);
@@ -762,6 +770,7 @@ export default function UiLabPage() {
       return true;
     }
     if (input.kind === 'hint') {
+      setHintsUsed((count) => count + 1);
       setLines((prev) => [
         ...prev,
         {
@@ -1527,7 +1536,8 @@ export default function UiLabPage() {
             badges={badges}
             viewer={null}
             className={cn(
-              'overflow-hidden bg-toon-cream max-lg:flex-1 lg:w-[360px] lg:shrink-0 lg:rounded-[20px] lg:border-[3px] lg:border-toon-ink lg:shadow-toon xl:w-[400px]',
+              'overflow-hidden bg-toon-cream max-lg:flex-1 lg:shrink-0 lg:rounded-[20px] lg:border-[3px] lg:border-toon-ink lg:shadow-toon',
+              WORKBENCH_DESKTOP_WIDTH,
               !showWorkbench && 'max-lg:hidden',
             )}
           >
