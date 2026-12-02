@@ -85,7 +85,7 @@
 - id: I_nha_ao_thuat
   phien_ban: 1.0
   la_bai: {so: I, ten_la: Nhà Ảo Thuật, nghia_ngan: Biến cái mình có thành việc làm được, mo_khoa: danh_thiep_nguoi_moi}
-  danh_tinh: {ten_goi: Duy, ho_ten: Nguyễn Khánh Duy, tuoi: 26, gioi: nam, sinh_nhat: 17/11}
+  danh_tinh: {ten_goi: Nhật, ho_ten: Nguyễn Khánh Nhật, tuoi: 26, gioi: nam, sinh_nhat: 17/11}
   ngoai_hinh: {dang: 'Cao gầy, vai hơi khom vì ngồi máy nhiều', toc: 'Tóc xoăn nhẹ, rối', mau_chu_dao: '#2F5FD0'}
   than:
     nang_luc:
@@ -136,13 +136,13 @@
     noi_gap: Nhóm học công cụ, sáng cuối tuần
     dong_luc: {muon: Được công nhận là người làm việc thông minh, so: Bị coi là chỉ giỏi mẹo vặt, can: Chấp nhận có việc không có đường tắt}
     cau_chuyen:
-      tom_tat: Duy tự học công cụ từ hồi cấp ba, ai trong nhóm học cuối tuần kẹt máy cũng hỏi Duy. Duy luôn giữ bản sao của mọi file.
-      mo_theo_muc_than: {gap: 'Thấy Duy rành công cụ, hay khoe mẹo'}
+      tom_tat: Nhật tự học công cụ từ hồi cấp ba, ai trong nhóm học cuối tuần kẹt máy cũng hỏi Nhật. Nhật luôn giữ bản sao của mọi file.
+      mo_theo_muc_than: {gap: 'Thấy Nhật rành công cụ, hay khoe mẹo'}
     tuyen_truyen:
-    - {chuong: 1, mo_o: quen_biet, len_muc: ban_be, id: I_rap_ban_phim, tom_tat: Ghé nhà Duy xem ráp bàn phím cơ, cao_trao: Duy kể từng làm hỏng file của cả phòng vì một mẹo chưa thử}
-    - {chuong: 2, mo_o: ban_be, len_muc: than_thiet, id: I_hoi_cho_do_cu, tom_tat: Đi hội chợ đồ điện tử cũ với Duy, cao_trao: Duy kể từng bị sếp cũ gọi là thằng mẹo rồi bị rút khỏi dự án
+    - {chuong: 1, mo_o: quen_biet, len_muc: ban_be, id: I_rap_ban_phim, tom_tat: Ghé nhà Nhật xem ráp bàn phím cơ, cao_trao: Nhật kể từng làm hỏng file của cả phòng vì một mẹo chưa thử}
+    - {chuong: 2, mo_o: ban_be, len_muc: than_thiet, id: I_hoi_cho_do_cu, tom_tat: Đi hội chợ đồ điện tử cũ với Nhật, cao_trao: Nhật kể từng bị sếp cũ gọi là thằng mẹo rồi bị rút khỏi dự án
         lớn}
-    - {chuong: 3, mo_o: than_thiet, len_muc: tri_ky, id: I_day_lop, tom_tat: Duy nhận dạy một buổi cho nhóm học cuối tuần, cao_trao: 'Duy dạy chậm từng bước, lần đầu không chỉ đường tắt'}
+    - {chuong: 3, mo_o: than_thiet, len_muc: tri_ky, id: I_day_lop, tom_tat: Nhật nhận dạy một buổi cho nhóm học cuối tuần, cao_trao: 'Nhật dạy chậm từng bước, lần đầu không chỉ đường tắt'}
     cau_mau:
     - {quan_he: ngoai_gio, bieu_cam: cuoi_lon, text: Con phím này kêu lách cách nghe đã lỗ tai ghê.}
     xung_ho:
@@ -635,7 +635,7 @@
 - id: VIII_suc_manh
   phien_ban: 1.0
   la_bai: {so: VIII, ten_la: Sức Mạnh, nghia_ngan: Mạnh bằng sự dịu dàng và kiên nhẫn, mo_khoa: danh_thiep_nguoi_moi}
-  danh_tinh: {ten_goi: Thương, ho_ten: Trương Hoài Thương, tuoi: 31, gioi: nu, sinh_nhat: 12/05}
+  danh_tinh: {ten_goi: Nam, ho_ten: Trương Hoài Nam, tuoi: 31, gioi: nu, sinh_nhat: 12/05}
   ngoai_hinh: {dang: 'Vừa người, vai khoẻ của người hay bơi', toc: 'Tóc ngang vai, buộc thấp', mau_chu_dao: '#2E8B7A'}
   than:
     nang_luc:
@@ -687,12 +687,12 @@
     noi_gap: Hồ bơi, cuối tuần
     dong_luc: {muon: 'Người quanh mình khoẻ, không ai gồng quá sức', so: Mình mệt quá rồi lỡ tay với người cần mình, can: Cho phép mình yếu trước người khác}
     cau_chuyen:
-      tom_tat: Thương làm điều dưỡng gần mười năm, cuối tuần dạy bơi cho trẻ em. Ai ở cạnh Thương cũng bị nhắc uống nước.
+      tom_tat: Nam làm điều dưỡng gần mười năm, cuối tuần dạy bơi cho trẻ em. Ai ở cạnh Nam cũng bị nhắc uống nước.
       mo_theo_muc_than: {gap: 'Điều dưỡng hiền, hay nhắc uống nước'}
     tuyen_truyen:
-    - {chuong: 1, mo_o: quen_biet, len_muc: ban_be, id: VIII_lop_boi, tom_tat: Phụ Thương một buổi dạy bơi cho trẻ em, cao_trao: Thương kể chuyện trực đêm suốt mùa dịch}
-    - {chuong: 2, mo_o: ban_be, len_muc: than_thiet, id: VIII_cuu_cho, tom_tat: Cùng Thương đưa một con chó lạc đi khám, cao_trao: Thương thừa nhận hay mang chuyện buồn của bệnh nhân về nhà}
-    - {chuong: 3, mo_o: than_thiet, len_muc: tri_ky, id: VIII_ngay_nghi, tom_tat: 'Thương xin nghỉ một ngày, không có kế hoạch gì', cao_trao: Thương lần đầu khóc trước người khác và để người
+    - {chuong: 1, mo_o: quen_biet, len_muc: ban_be, id: VIII_lop_boi, tom_tat: Phụ Nam một buổi dạy bơi cho trẻ em, cao_trao: Nam kể chuyện trực đêm suốt mùa dịch}
+    - {chuong: 2, mo_o: ban_be, len_muc: than_thiet, id: VIII_cuu_cho, tom_tat: Cùng Nam đưa một con chó lạc đi khám, cao_trao: Nam thừa nhận hay mang chuyện buồn của bệnh nhân về nhà}
+    - {chuong: 3, mo_o: than_thiet, len_muc: tri_ky, id: VIII_ngay_nghi, tom_tat: 'Nam xin nghỉ một ngày, không có kế hoạch gì', cao_trao: Nam lần đầu khóc trước người khác và để người
         chơi ngồi cạnh}
     cau_mau:
     - {quan_he: ngoai_gio, bieu_cam: cuoi_lon, text: Hai đứa nhỏ nhà chị bữa nay giành ăn với nhau quá trời.}

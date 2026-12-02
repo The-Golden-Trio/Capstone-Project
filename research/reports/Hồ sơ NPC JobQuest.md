@@ -80,7 +80,7 @@ Hồ sơ trong cast có đúng 8 khóa ở tầng trên: `id`, `phien_ban`, `la_
 **Ranh giới hai khối.**
 - `nguoi` là người đó **khi đi làm, ở nghề nào cũng đúng**. Khối này không có chuyện đời, nghề ngoài đời, gia đình cụ thể hay quan hệ với người chơi.
 - `doi_tu` là **chuyện riêng của người đó**: vai trong đời, quê, gia đình, nghề ngoài đời, động lực sâu (`muon`, `so`, `can`), chuyện đời, tuyến truyện, quà.
-- **Phép thử.** Đặt Thương vào vai nhân viên bán hàng ở cửa hàng điện máy. Chữ nào trong thẻ khiến người chơi đoán ra Thương từng làm điều dưỡng thì chữ đó thuộc `doi_tu`.
+- **Phép thử.** Đặt Nam vào vai nhân viên bán hàng ở cửa hàng điện máy. Chữ nào trong thẻ khiến người chơi đoán ra Nam từng làm điều dưỡng thì chữ đó thuộc `doi_tu`.
 - Vẫn được ở `nguoi`: những giá trị chung như "gia đình" trong `gia_tri`, hay giọng "còn vài chữ Nghệ khi nhắc chuyện quê". Đó là tính cách, không kể ra chuyện gì. Lint T4 chỉ cảnh báo những chỗ này, không đánh trượt.
 
 **Nhiệm vụ phụ nạp gì từ `doi_tu`.** Bảng dưới là nguồn duy nhất:
@@ -341,7 +341,7 @@ NPC là cấp trên, hoặc lớn hơn người chơi từ 5 tuổi ở vai khô
 
 Engine tính `{tu_xung, goi}` rồi đưa kết quả vào thẻ. **AI-4 không nhận trường này**, chỉ nhận cặp xưng hô đã tính. Nhờ vậy lựa chọn anh hay chị chỉ đổi xưng hô, không đổi được giọng điệu, nội dung hay cách NPC đối xử. Bài thử thiên vị ở mục 9 kiểm điều này.
 
-Giới của NPC lấy theo danh sách tên đã chốt (anh Sang, chị Thương, …). Trong game, xưng hô của NPC theo **vai vế rồi tới tuổi**, không theo nhãn đó: Bảo 16 tuổi nên xưng "em".
+Giới của NPC lấy theo danh sách tên đã chốt (anh Sang, chị Nam, …). Trong game, xưng hô của NPC theo **vai vế rồi tới tuổi**, không theo nhãn đó: Bảo 16 tuổi nên xưng "em".
 
 | Trường hợp | NPC tự xưng | NPC gọi người chơi |
 |---|---|---|
@@ -715,14 +715,14 @@ Hồ sơ đủ 22 lá nằm trong hai file dữ liệu (YAML):
 | Lá | Tên | Tuổi | Nhãn tên | Quê, giọng | Vai trong đời | Mở | `vai_hop_le` |
 |---|---|---|---|---|---|---|---|
 | 0 Chàng Khờ | Hân | 24 | chị | Quảng Ngãi, Nam pha Quảng | Bạn cùng đợt vào nghề | Sẵn | ngang hàng, phòng khác, khách, cấp dưới |
-| I Nhà Ảo Thuật | Duy | 26 | anh | Quận 10, Sài Gòn | Người rành công cụ ở nhóm học | Danh thiếp, người mới | ngang hàng, phòng khác, khách, cấp dưới |
+| I Nhà Ảo Thuật | Nhật | 26 | anh | Quận 10, Sài Gòn | Người rành công cụ ở nhóm học | Danh thiếp, người mới | ngang hàng, phòng khác, khách, cấp dưới |
 | II Nữ Tư Tế | Phương | 34 | chị | Hà Nội | Người kèm việc, quen ở thư viện | Sẵn | cấp trên, phòng khác, khách |
 | III Hoàng Hậu | Mai | 47 | cô | Bến Tre, miền Tây | Cô chủ quán cơm | Sẵn | cấp trên, phòng khác, khách |
 | IV Hoàng Đế | Hồng | 39 | chị | Nam Định | Người tổ chức nhóm chạy bộ, kiểu quản lý | Sẵn | cấp trên, phòng khác, khách |
 | V Giáo Hoàng | Minh | 58 | bác (trong màn), thầy (ngoài giờ) | Hà Nam | Thầy cũ, tư vấn hướng nghiệp | Danh thiếp, người mới | phòng khác, khách, cấp trên |
 | VI Tình Nhân | Lộc | 23 | anh | Quận 8 | Bạn thân từ cấp ba | Sẵn | ngang hàng, phòng khác, khách, cấp dưới |
 | VII Cỗ Xe | Mạnh | 27 | anh | Biên Hoà | Bạn tập gym | Danh thiếp, người mới | ngang hàng, cấp trên, phòng khác, khách |
-| VIII Sức Mạnh | Thương | 31 | chị | Cần Thơ | Điều dưỡng, dạy bơi | Danh thiếp, người mới | cấp trên, ngang hàng, phòng khác, khách |
+| VIII Sức Mạnh | Nam | 31 | chị | Cần Thơ | Điều dưỡng, dạy bơi | Danh thiếp, người mới | cấp trên, ngang hàng, phòng khác, khách |
 | IX Ẩn Sĩ | Hiếu | 43 | anh | Thái Bình | Thợ sửa đồng hồ | Danh thiếp, người mới | phòng khác, cấp trên, khách |
 | X Bánh Xe Số Phận | Tiên | 29 | chị | Quận 5, gốc Hoa | Người đọc bài ở quán cà phê | Cột mốc | khách, ngang hàng, phòng khác |
 | XI Công Lý | Đạt | 38 | anh | Hải Phòng | Tư vấn pháp lý cho người lao động | Danh thiếp, người mới | cấp trên, ngang hàng, phòng khác, khách |
@@ -737,7 +737,7 @@ Hồ sơ đủ 22 lá nằm trong hai file dữ liệu (YAML):
 | XX Phán Xét | Thảo | 37 | chị | Quận 3 | Chuyên viên tuyển dụng | Danh thiếp, người mới | phòng khác, cấp trên, khách |
 | XXI Thế Giới | Ngọc | 62 | chú | Quận 4 | Kỹ sư đóng tàu nghỉ hưu | Cột mốc | cấp trên, phòng khác, khách |
 
-Cột "Nhãn tên" là nhãn trong danh sách tên đã chốt (anh Sang, chị Thương…), dùng để biết giới. Cách NPC xưng và gọi thật do engine tính (mục 4).
+Cột "Nhãn tên" là nhãn trong danh sách tên đã chốt (anh Sang, chị Nam…), dùng để biết giới. Cách NPC xưng và gọi thật do engine tính (mục 4).
 
 **Chọn tên cho lá.** Danh sách tên không gắn lá nào, nên tên được gán theo tuổi và vai:
 - Tên hai nhân vật mẫu đổi sang tên trong danh sách có cùng giới.
@@ -756,7 +756,7 @@ Cột "Nhãn tên" là nhãn trong danh sách tên đã chốt (anh Sang, chị 
 - **Cách xử lý bất đồng:** cạnh tranh 5, hợp tác 5, thoả hiệp 4, né tránh 4, nhường nhịn 4.
 - **Phân vai trong màn:**
   - Mỗi quan hệ của slot có ít nhất 6 lá đóng được (lint C9 đòi tối thiểu 5).
-  - Cấp dưới là quan hệ hiếm nhất: có 6 lá đóng được (Duy, Hân, Hải, Luân, Lộc, My). Theo luật vai vế (mục 4), cả 6 đều xưng "em" khi đóng cấp dưới, kể cả Luân 34 tuổi.
+  - Cấp dưới là quan hệ hiếm nhất: có 6 lá đóng được (Nhật, Hân, Hải, Luân, Lộc, My). Theo luật vai vế (mục 4), cả 6 đều xưng "em" khi đóng cấp dưới, kể cả Luân 34 tuổi.
 - **Lá nặng nghĩa:**
   - Cái Chết luôn hiện kèm nghĩa "khép lại, sang trang".
   - Ác Quỷ là người đang kẹt nợ chứ không phải người xấu, và lời mời làm thêm luôn từ chối được.
@@ -834,6 +834,8 @@ Cột "Nhãn tên" là nhãn trong danh sách tên đã chốt (anh Sang, chị 
 ---
 
 # Lịch sử QA (mục 10–15)
+
+Các ghi chép bên dưới giữ tên tại thời điểm kiểm thử. Duy hiện là Nhật (lá I), Thương hiện là Nam (lá VIII).
 
 Giữ để truy nguồn. Tên, số và quy định trong các mục này là của bản lúc đó.
 
