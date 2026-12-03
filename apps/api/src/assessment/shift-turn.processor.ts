@@ -36,8 +36,8 @@ import { ShiftLogService, presentLines } from '../core/shift-log.service';
 import { StreamService } from '../notification/stream.service';
 import { PrismaService } from '../prisma/prisma.service';
 
-/** Trần chi phí AI của một lượt ca làm (NFR-11). Giá trị khởi đầu, chưa chốt. */
-export const SHIFT_RUN_BUDGET_USD = 0.25;
+/** Trần chi phí AI của một lượt ca làm (NFR-11, D-153). Giá trị khởi đầu, chưa đo bằng model thật. */
+export const SHIFT_RUN_BUDGET_USD = 0.35;
 /** Model chạy quá lâu thì báo màn hình đang chờ nhà cung cấp. */
 export const DELAY_NOTICE_MS = 4_000;
 const MAX_STEPS = 40;
