@@ -6,6 +6,7 @@
 ## Logic chung
 
 **Lương nghề ngoài IT**, lấy nguồn đầu tiên có trong thứ tự:
+
 1. Lương rao VietJobs khi nghề có từ 20 tin có lương (P25, trung vị, P75 của trung điểm khoảng lương).
 2. Thang lương nhà nước (hệ số × lương cơ sở 2.530.000 đ) cho nghề chủ yếu ở khu vực nhà nước. theo `datasets/vn/public_pay.json`.
 3. Lương tham khảo đã duyệt trong `datasets/vn/salary_reference.json`: chỉ nhận số đã mở trang đọc được, từ năm 2022; chất lượng tốt (khảo sát có mẫu, thang nhà nước, thống kê đúng nghề), vừa (bài hướng nghiệp, từ 3 tin), yếu (số mô hình WageIndicator, 1–2 tin, số đại diện cho ngành rộng hơn).
@@ -24,6 +25,7 @@
 **Loại hình nơi làm:** nhóm gán tay 1–3 loại hình trong `datasets/work_environments.json` cho từng nghề, kèm trọng số random công ty và lý do (`decisions/occupation_work_environments.csv`). Lịch làm rao lấy từ cột giờ làm của tin VietJobs khi nghề có đủ tin.
 
 **Đã bỏ trên toàn bộ:**
+
 - Mã nghề Việt Nam độ tin cậy thấp: PROD_PM, ONET-11-9032.00, ONET-11-9111.00, ONET-13-1041.00
 - Phần O*NET (câu môi trường, hợp với ai, kỹ năng, kiến thức) của nghề IT có cùng bộ mã O*NET với nghề khác: SWE_MOBILE (giống SWE_BACKEND)
 - Bước 'Vị trí gần, dễ vào hơn' của lộ trình: 80 nghề
@@ -3238,4 +3240,3 @@
 - **Ngành học (nhóm tự gán, decisions/education_map.json):** đại học: Kỹ thuật ô tô, Kỹ thuật cơ khí động lực; cao đẳng, trung cấp: Công nghệ kỹ thuật ô tô.
 - **Lộ trình (suy từ quyết định gộp và Job Zone):** chỉ có nghề chính, không hiện lộ trình; bỏ bước "dễ vào hơn" (4 mã).
 - **Phần nháp cần đọc kỹ:** overview, work_environment.environments.
-

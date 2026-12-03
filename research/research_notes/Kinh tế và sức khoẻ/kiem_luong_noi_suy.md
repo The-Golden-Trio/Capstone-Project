@@ -18,28 +18,28 @@ Tổng: 20 nghề; `chua_ro` 1, `giu` 4, `sua` 15.
 
 ## Tóm tắt
 
-| Mã | Nghề | Cờ | Kết luận | Trung vị cũ | Trung vị mới | Cấp thấp · cao mới |
-|---|---|---|---|---|---|---|
-| ONET-23-1011.00 | Luật sư | noi_suy_lech dao_tao_cao ngoai_le lech_lfs | `sua` | 152 | 60 | 30 · 140 |
-| ONET-17-2041.00 | Kỹ sư hoá học, vật liệu | noi_suy_lech | `giu` | 27.5 | 27.5 | 15 · 40 |
-| ONET-17-2151.00 | Kỹ sư mỏ, dầu khí | noi_suy_lech | `giu` | 27.5 | 27.5 | 15 · 40 |
-| ONET-19-1029.04 | Nhà sinh học, chuyên viên công nghệ sinh học | noi_suy_lech | `giu` | 26.2 | 26.25 | 12.5 · 40 |
-| ONET-19-3033.00 | Nhà tâm lý học | noi_suy_lech | `sua` | 32.8 | 17.8 | 8.5 · 35 |
-| ONET-29-1131.00 | Bác sĩ thú y | noi_suy_lech | `giu` | 20.8 | 20.8 | 11.6 · 30 |
-| ONET-29-1291.00 | Y học cổ truyền, châm cứu | noi_suy_lech | `sua` | 32.2 | 20 | 8.5 · 30 |
-| ONET-39-5091.00 | Chuyên viên trang điểm | noi_suy_lech lech_lfs | `sua` | 33.2 | 18.5 | 10 · 40 |
-| ONET-41-3021.00 | Tư vấn viên bảo hiểm | noi_suy_lech lech_lfs | `sua` | 32.5 | 30 | 5 · 60 |
-| ONET-53-2031.00 | Tiếp viên | noi_suy_lech dao_tao_cao lech_lfs | `sua` | 55.6 | 45 | 25 · 70 |
-| ONET-25-4022.00 | Thủ thư, chuyên viên lưu trữ | noi_suy_lech | `sua` | 13.1 | 10.55 | 5.9 · 16.8 |
-| ONET-51-9141.00 | Kỹ thuật viên sản xuất bán dẫn | noi_suy_lech | `sua` | 21.4 | 17.5 | 12.5 · 25 |
-| ONET-49-3011.00 | Kỹ thuật viên bảo dưỡng máy bay | dao_tao_cao lech_lfs | `sua` | 36 | 36 | 17.5 · 50 |
-| ONET-41-9022.00 | Nhân viên môi giới bất động sản | noi_suy_lech lech_lfs | `sua` | 35.9 | 30 | 15 · 60 |
-| ONET-19-3051.00 | Chuyên viên quy hoạch đô thị | noi_suy_lech | `sua` | 27.5 | 25.5 | 10 · 45 |
-| ONET-39-2021.00 | Nhân viên chăm sóc thú cưng và động vật | nguon_yeu noi_suy_lech lech_lfs | `sua` | 28.8 | 17 | 8.5 · 25 |
-| ONET-11-9081.00 | Quản lý khách sạn, khu nghỉ dưỡng | noi_suy_lech lech_lfs | `sua` | 59 | 42.5 | 14.8 · 100 |
-| ONET-53-5021.00 | Thuyền viên, sĩ quan hàng hải | noi_suy_lech lech_lfs | `sua` | 32.1 | 35 | 9.5 · 50 |
-| ONET-53-2011.00 | Phi công | dao_tao_cao ngoai_le lech_lfs | `chua_ro` | 359.6 | 286 | 120 · 468 |
-| ONET-41-3031.00 | Nhân viên môi giới chứng khoán | nguon_yeu noi_suy_lech nam_cu lech_lfs | `sua` | 60 | 31 | 9.6 · 115 |
+| Mã              | Nghề                                         | Cờ                                         | Kết luận  | Trung vị cũ | Trung vị mới | Cấp thấp · cao mới |
+| --------------- | -------------------------------------------- | ------------------------------------------ | --------- | ----------- | ------------ | ------------------ |
+| ONET-23-1011.00 | Luật sư                                      | noi_suy_lech dao_tao_cao ngoai_le lech_lfs | `sua`     | 152         | 60           | 30 · 140           |
+| ONET-17-2041.00 | Kỹ sư hoá học, vật liệu                      | noi_suy_lech                               | `giu`     | 27.5        | 27.5         | 15 · 40            |
+| ONET-17-2151.00 | Kỹ sư mỏ, dầu khí                            | noi_suy_lech                               | `giu`     | 27.5        | 27.5         | 15 · 40            |
+| ONET-19-1029.04 | Nhà sinh học, chuyên viên công nghệ sinh học | noi_suy_lech                               | `giu`     | 26.2        | 26.25        | 12.5 · 40          |
+| ONET-19-3033.00 | Nhà tâm lý học                               | noi_suy_lech                               | `sua`     | 32.8        | 17.8         | 8.5 · 35           |
+| ONET-29-1131.00 | Bác sĩ thú y                                 | noi_suy_lech                               | `giu`     | 20.8        | 20.8         | 11.6 · 30          |
+| ONET-29-1291.00 | Y học cổ truyền, châm cứu                    | noi_suy_lech                               | `sua`     | 32.2        | 20           | 8.5 · 30           |
+| ONET-39-5091.00 | Chuyên viên trang điểm                       | noi_suy_lech lech_lfs                      | `sua`     | 33.2        | 18.5         | 10 · 40            |
+| ONET-41-3021.00 | Tư vấn viên bảo hiểm                         | noi_suy_lech lech_lfs                      | `sua`     | 32.5        | 30           | 5 · 60             |
+| ONET-53-2031.00 | Tiếp viên                                    | noi_suy_lech dao_tao_cao lech_lfs          | `sua`     | 55.6        | 45           | 25 · 70            |
+| ONET-25-4022.00 | Thủ thư, chuyên viên lưu trữ                 | noi_suy_lech                               | `sua`     | 13.1        | 10.55        | 5.9 · 16.8         |
+| ONET-51-9141.00 | Kỹ thuật viên sản xuất bán dẫn               | noi_suy_lech                               | `sua`     | 21.4        | 17.5         | 12.5 · 25          |
+| ONET-49-3011.00 | Kỹ thuật viên bảo dưỡng máy bay              | dao_tao_cao lech_lfs                       | `sua`     | 36          | 36           | 17.5 · 50          |
+| ONET-41-9022.00 | Nhân viên môi giới bất động sản              | noi_suy_lech lech_lfs                      | `sua`     | 35.9        | 30           | 15 · 60            |
+| ONET-19-3051.00 | Chuyên viên quy hoạch đô thị                 | noi_suy_lech                               | `sua`     | 27.5        | 25.5         | 10 · 45            |
+| ONET-39-2021.00 | Nhân viên chăm sóc thú cưng và động vật      | nguon_yeu noi_suy_lech lech_lfs            | `sua`     | 28.8        | 17           | 8.5 · 25           |
+| ONET-11-9081.00 | Quản lý khách sạn, khu nghỉ dưỡng            | noi_suy_lech lech_lfs                      | `sua`     | 59          | 42.5         | 14.8 · 100         |
+| ONET-53-5021.00 | Thuyền viên, sĩ quan hàng hải                | noi_suy_lech lech_lfs                      | `sua`     | 32.1        | 35           | 9.5 · 50           |
+| ONET-53-2011.00 | Phi công                                     | dao_tao_cao ngoai_le lech_lfs              | `chua_ro` | 359.6       | 286          | 120 · 468          |
+| ONET-41-3031.00 | Nhân viên môi giới chứng khoán               | nguon_yeu noi_suy_lech nam_cu lech_lfs     | `sua`     | 60          | 31           | 9.6 · 115          |
 
 Trung vị cũ: trung vị các cấp làm việc theo `kiem_luong.csv`. Trung vị mới: trung vị các cấp làm việc đã gán ở đây (triệu đồng/tháng).
 
@@ -47,15 +47,15 @@ Trung vị cũ: trung vị các cấp làm việc theo `kiem_luong.csv`. Trung v
 
 ### Luật sư (`ONET-23-1011.00`): `sua`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Thực tập sinh pháp lý (sinh viên luật) | 0–1 | 8 | (đào tạo, bỏ qua) |
-| 2 | Trợ lý luật sư/học viên đào tạo nghề luật sư | 0–1 | 40 | (đào tạo, bỏ qua) |
-| 3 | Luật sư tập sự | 1–2 | 72 | (đào tạo, bỏ qua) |
-| 4 | Luật sư (có chứng chỉ hành nghề), luật sư cộng sự | 2–5 | 104 | 30 |
-| 5 | Luật sư cộng sự cao cấp (senior associate) | 5–8 | 136 | 40 |
-| 6 | Luật sư thành viên (partner) | 8–15 | 168 | 80 |
-| 7 | Luật sư điều hành (managing partner)/trưởng văn phòng luật sư | 15+ | 200 | 140 |
+| Cấp | Tên cấp                                                       | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | ------------------------------------------------------------- | ------ | ------- | ----------------- |
+| 1   | Thực tập sinh pháp lý (sinh viên luật)                        | 0–1    | 8       | (đào tạo, bỏ qua) |
+| 2   | Trợ lý luật sư/học viên đào tạo nghề luật sư                  | 0–1    | 40      | (đào tạo, bỏ qua) |
+| 3   | Luật sư tập sự                                                | 1–2    | 72      | (đào tạo, bỏ qua) |
+| 4   | Luật sư (có chứng chỉ hành nghề), luật sư cộng sự             | 2–5    | 104     | 30                |
+| 5   | Luật sư cộng sự cao cấp (senior associate)                    | 5–8    | 136     | 40                |
+| 6   | Luật sư thành viên (partner)                                  | 8–15   | 168     | 80                |
+| 7   | Luật sư điều hành (managing partner)/trưởng văn phòng luật sư | 15+    | 200     | 140               |
 
 - Cấp 4: Cấp 2–5 năm: cận trên khung 'associate 2–3 năm, hãng Việt Nam 20–30tr', cũng là cận dưới khung 'Senior Associate 3–7 năm 30–50tr'
 - Cấp 5: Trung điểm khung 'Senior Associate 3–7 năm 30–50tr' (đúng chức danh của cấp)
@@ -68,15 +68,15 @@ Số nội suy cũ trải đều 8→200tr qua 7 cấp nên luật sư 2–5 nă
 
 ### Kỹ sư hoá học, vật liệu (`ONET-17-2041.00`): `giu`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Thực tập sinh kỹ thuật hoá, vật liệu | 0 | 10 | (đào tạo, bỏ qua) |
-| 2 | Kỹ sư hoá, vật liệu mới ra trường | 0–1 | 15 | 15 |
-| 3 | Kỹ sư hoá, vật liệu (Junior) | 1–2 | 20 | 20 |
-| 4 | Kỹ sư hoá, vật liệu (Middle) | 2–4 | 25 | 25 |
-| 5 | Kỹ sư hoá, vật liệu cao cấp (Senior) | 4–7 | 30 | 30 |
-| 6 | Trưởng nhóm kỹ thuật hoá, vật liệu (Lead) | 6–9 | 35 | 35 |
-| 7 | Trưởng phòng công nghệ | 8–12 | 40 | 40 |
+| Cấp | Tên cấp                                   | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | ----------------------------------------- | ------ | ------- | ----------------- |
+| 1   | Thực tập sinh kỹ thuật hoá, vật liệu      | 0      | 10      | (đào tạo, bỏ qua) |
+| 2   | Kỹ sư hoá, vật liệu mới ra trường         | 0–1    | 15      | 15                |
+| 3   | Kỹ sư hoá, vật liệu (Junior)              | 1–2    | 20      | 20                |
+| 4   | Kỹ sư hoá, vật liệu (Middle)              | 2–4    | 25      | 25                |
+| 5   | Kỹ sư hoá, vật liệu cao cấp (Senior)      | 4–7    | 30      | 30                |
+| 6   | Trưởng nhóm kỹ thuật hoá, vật liệu (Lead) | 6–9    | 35      | 35                |
+| 7   | Trưởng phòng công nghệ                    | 8–12   | 40      | 40                |
 
 - Cấp 2: Giữ số cũ; nằm trong khung 'mới ra trường 10–15tr'
 - Cấp 3: Giữ số cũ; 1–2 năm, giữa khung mới ra trường và khung '3–5 năm 20–30tr'
@@ -91,15 +91,15 @@ Cờ do high/low = 4, nhưng high của nguồn là 40tr cho chuyên gia cấp c
 
 ### Kỹ sư mỏ, dầu khí (`ONET-17-2151.00`): `giu`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Thực tập sinh kỹ thuật mỏ, dầu khí | 0 | 10 | (đào tạo, bỏ qua) |
-| 2 | Kỹ sư mỏ, dầu khí mới ra trường | 0–1 | 15 | 15 |
-| 3 | Kỹ sư mỏ, dầu khí (Junior) | 1–2 | 20 | 20 |
-| 4 | Kỹ sư mỏ, dầu khí (Middle) | 2–4 | 25 | 25 |
-| 5 | Kỹ sư mỏ, dầu khí cao cấp (Senior) | 4–7 | 30 | 30 |
-| 6 | Quản đốc mỏ / kỹ sư trưởng giàn | 6–9 | 35 | 35 |
-| 7 | Giám đốc điều hành mỏ | 8–12 | 40 | 40 |
+| Cấp | Tên cấp                            | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | ---------------------------------- | ------ | ------- | ----------------- |
+| 1   | Thực tập sinh kỹ thuật mỏ, dầu khí | 0      | 10      | (đào tạo, bỏ qua) |
+| 2   | Kỹ sư mỏ, dầu khí mới ra trường    | 0–1    | 15      | 15                |
+| 3   | Kỹ sư mỏ, dầu khí (Junior)         | 1–2    | 20      | 20                |
+| 4   | Kỹ sư mỏ, dầu khí (Middle)         | 2–4    | 25      | 25                |
+| 5   | Kỹ sư mỏ, dầu khí cao cấp (Senior) | 4–7    | 30      | 30                |
+| 6   | Quản đốc mỏ / kỹ sư trưởng giàn    | 6–9    | 35      | 35                |
+| 7   | Giám đốc điều hành mỏ              | 8–12   | 40      | 40                |
 
 - Cấp 2: Giữ số cũ; trong khung 'mới ra trường 10–18tr'
 - Cấp 3: Giữ số cũ; 1–2 năm, giữa khung mới ra trường và '3–5 năm 25–40tr'
@@ -114,15 +114,15 @@ Nội suy cũ không vượt khung; ngược lại cấp 6–7 thấp hơn mốc
 
 ### Nhà sinh học, chuyên viên công nghệ sinh học (`ONET-19-1029.04`): `giu`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Sinh viên nghiên cứu / thực tập sinh học | 0 | 7 | (đào tạo, bỏ qua) |
-| 2 | Trợ lý nghiên cứu sinh học (hạng IV) | 0–2 | 12.5 | 12.5 |
-| 3 | Nghiên cứu viên sinh học (hạng III) | 1–4 | 18 | 18 |
-| 4 | Nghiên cứu viên sinh học chủ trì đề tài cấp cơ sở | 3–6 | 23.5 | 23.5 |
-| 5 | Nghiên cứu viên sinh học chủ nhiệm đề tài cấp bộ, tỉnh | 6–10 | 29 | 29 |
-| 6 | Nghiên cứu viên chính sinh học (hạng II) | 10–15 | 34.5 | 34.5 |
-| 7 | Nghiên cứu viên cao cấp sinh học (hạng I) | 16+ | 40 | 40 |
+| Cấp | Tên cấp                                                | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | ------------------------------------------------------ | ------ | ------- | ----------------- |
+| 1   | Sinh viên nghiên cứu / thực tập sinh học               | 0      | 7       | (đào tạo, bỏ qua) |
+| 2   | Trợ lý nghiên cứu sinh học (hạng IV)                   | 0–2    | 12.5    | 12.5              |
+| 3   | Nghiên cứu viên sinh học (hạng III)                    | 1–4    | 18      | 18                |
+| 4   | Nghiên cứu viên sinh học chủ trì đề tài cấp cơ sở      | 3–6    | 23.5    | 23.5              |
+| 5   | Nghiên cứu viên sinh học chủ nhiệm đề tài cấp bộ, tỉnh | 6–10   | 29      | 29                |
+| 6   | Nghiên cứu viên chính sinh học (hạng II)               | 10–15  | 34.5    | 34.5              |
+| 7   | Nghiên cứu viên cao cấp sinh học (hạng I)              | 16+    | 40      | 40                |
 
 - Cấp 2: Giữ số cũ; cận trên khung 'cơ sở nghiên cứu lớn 10–12tr', cao hơn 'mới ra trường 7–10tr'
 - Cấp 3: Giữ số cũ; cận trên khung '2–3 năm 12–18tr'
@@ -137,14 +137,14 @@ Số cũ nằm trong hoặc sát cận trên các khung của nguồn; chỉ c�
 
 ### Nhà tâm lý học (`ONET-19-3033.00`): `sua`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Sinh viên tâm lý thực tập | 0 | 7 | (đào tạo, bỏ qua) |
-| 2 | Chuyên viên tâm lý thực hành | 0–1 | 15.6 | 8.5 |
-| 3 | Chuyên viên tâm lý lâm sàng (có giấy phép) | 1–3 | 24.2 | 12.5 |
-| 4 | Nhà tâm lý trị liệu | 3–6 | 32.8 | 17.8 |
-| 5 | Chuyên gia tâm lý lâm sàng / giám sát lâm sàng | 6–10 | 41.4 | 31 |
-| 6 | Trưởng đơn vị tâm lý / giám đốc trung tâm tham vấn | 10+ | 50 | 35 |
+| Cấp | Tên cấp                                            | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | -------------------------------------------------- | ------ | ------- | ----------------- |
+| 1   | Sinh viên tâm lý thực tập                          | 0      | 7       | (đào tạo, bỏ qua) |
+| 2   | Chuyên viên tâm lý thực hành                       | 0–1    | 15.6    | 8.5               |
+| 3   | Chuyên viên tâm lý lâm sàng (có giấy phép)         | 1–3    | 24.2    | 12.5              |
+| 4   | Nhà tâm lý trị liệu                                | 3–6    | 32.8    | 17.8              |
+| 5   | Chuyên gia tâm lý lâm sàng / giám sát lâm sàng     | 6–10   | 41.4    | 31                |
+| 6   | Trưởng đơn vị tâm lý / giám đốc trung tâm tham vấn | 10+    | 50      | 35                |
 
 - Cấp 2: Trung điểm '0–2 năm 7–10tr' (CareerLink), trùng 'mới tốt nghiệp 7–10tr' (RMIT dẫn Navigos 2024)
 - Cấp 3: Trung điểm 'nhân viên tâm lý 1–3 năm 9–16tr' (CareerViet)
@@ -160,14 +160,14 @@ Nội suy cũ cho chuyên viên 0–1 năm 15,6tr và nhà trị liệu 3–6 n�
 
 ### Bác sĩ thú y (`ONET-29-1131.00`): `giu`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Sinh viên thú y thực tập | 0 | 7 | (đào tạo, bỏ qua) |
-| 2 | Bác sĩ thú y mới / trợ lý phòng khám | 0–1 | 11.6 | 11.6 |
-| 3 | Chẩn đoán viên bệnh động vật hạng III / bác sĩ thú y hành nghề | 1–4 | 16.2 | 16.2 |
-| 4 | Bác sĩ thú y chính | 3–7 | 20.8 | 20.8 |
-| 5 | Chẩn đoán viên bệnh động vật hạng II | 8–12 | 25.4 | 25.4 |
-| 6 | Trưởng phòng khám / giám đốc kỹ thuật thú y | 10+ | 30 | 30 |
+| Cấp | Tên cấp                                                        | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | -------------------------------------------------------------- | ------ | ------- | ----------------- |
+| 1   | Sinh viên thú y thực tập                                       | 0      | 7       | (đào tạo, bỏ qua) |
+| 2   | Bác sĩ thú y mới / trợ lý phòng khám                           | 0–1    | 11.6    | 11.6              |
+| 3   | Chẩn đoán viên bệnh động vật hạng III / bác sĩ thú y hành nghề | 1–4    | 16.2    | 16.2              |
+| 4   | Bác sĩ thú y chính                                             | 3–7    | 20.8    | 20.8              |
+| 5   | Chẩn đoán viên bệnh động vật hạng II                           | 8–12   | 25.4    | 25.4              |
+| 6   | Trưởng phòng khám / giám đốc kỹ thuật thú y                    | 10+    | 30      | 30                |
 
 - Cấp 2: Giữ số cũ; trong khung '0–2 năm 7–12tr'
 - Cấp 3: Giữ số cũ; trong khung '3–5 năm 12–20tr' (cấp 1–4 năm)
@@ -181,14 +181,14 @@ Số cũ đều nằm trong khung theo năm của nguồn; cờ chỉ do high/lo
 
 ### Y học cổ truyền, châm cứu (`ONET-29-1291.00`): `sua`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Sinh viên y học cổ truyền thực tập | 0 | 5.5 | (đào tạo, bỏ qua) |
-| 2 | Bác sĩ y học cổ truyền thực hành | 0–1 | 14.4 | 8.5 |
-| 3 | Bác sĩ y học cổ truyền (có giấy phép hành nghề) | 1–4 | 23.3 | 15 |
-| 4 | Bác sĩ chuyên khoa I y học cổ truyền | 3–7 | 32.2 | 20 |
-| 5 | Bác sĩ chính y học cổ truyền (hạng II) | 10–14 | 41.1 | 25 |
-| 6 | Trưởng khoa y học cổ truyền | 12+ | 50 | 30 |
+| Cấp | Tên cấp                                         | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | ----------------------------------------------- | ------ | ------- | ----------------- |
+| 1   | Sinh viên y học cổ truyền thực tập              | 0      | 5.5     | (đào tạo, bỏ qua) |
+| 2   | Bác sĩ y học cổ truyền thực hành                | 0–1    | 14.4    | 8.5               |
+| 3   | Bác sĩ y học cổ truyền (có giấy phép hành nghề) | 1–4    | 23.3    | 15                |
+| 4   | Bác sĩ chuyên khoa I y học cổ truyền            | 3–7    | 32.2    | 20                |
+| 5   | Bác sĩ chính y học cổ truyền (hạng II)          | 10–14  | 41.1    | 25                |
+| 6   | Trưởng khoa y học cổ truyền                     | 12+    | 50      | 30                |
 
 - Cấp 2: Công lập mới ra trường: lương 5,5tr × (1 + phụ cấp ưu đãi 55%, trung điểm 40–70%)
 - Cấp 3: Nội suy theo năm giữa 8,5 (mới ra trường) và trung điểm 'tư nhân 3–5 năm 15–25tr' (20 tại 4 năm), tại 2,5 năm
@@ -203,14 +203,14 @@ Nội suy cũ cho bác sĩ 0–1 năm 14,4tr và chuyên khoa I 32,2tr, gấp 1,
 
 ### Chuyên viên trang điểm (`ONET-39-5091.00`): `sua`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Học viên trang điểm | 0–0,5 | 8 | (đào tạo, bỏ qua) |
-| 2 | Trợ lý trang điểm (assistant) | 0–1 | 16.4 | 10 |
-| 3 | Chuyên viên trang điểm (makeup artist) | 1–3 | 24.8 | 11.5 |
-| 4 | Makeup artist cao cấp | 3–6 | 33.2 | 18.5 |
-| 5 | Trưởng nhóm trang điểm (key makeup artist) | 5+ | 41.6 | 25 |
-| 6 | Giám đốc trang điểm/chủ studio và học viện trang điểm | 8+ | 50 | 40 |
+| Cấp | Tên cấp                                               | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | ----------------------------------------------------- | ------ | ------- | ----------------- |
+| 1   | Học viên trang điểm                                   | 0–0,5  | 8       | (đào tạo, bỏ qua) |
+| 2   | Trợ lý trang điểm (assistant)                         | 0–1    | 16.4    | 10                |
+| 3   | Chuyên viên trang điểm (makeup artist)                | 1–3    | 24.8    | 11.5              |
+| 4   | Makeup artist cao cấp                                 | 3–6    | 33.2    | 18.5              |
+| 5   | Trưởng nhóm trang điểm (key makeup artist)            | 5+     | 41.6    | 25                |
+| 6   | Giám đốc trang điểm/chủ studio và học viện trang điểm | 8+     | 50      | 40                |
 
 - Cấp 2: Trung điểm khung 'khởi điểm 8–12tr'
 - Cấp 3: Trung điểm khung 'tiệm/studio 8–15tr', nơi làm phổ biến của makeup artist 1–3 năm
@@ -224,15 +224,15 @@ Nguồn chia khung theo nơi làm (tiệm, quầy hãng 10–18tr, phim 12–25t
 
 ### Tư vấn viên bảo hiểm (`ONET-41-3021.00`): `sua`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Ứng viên đại lý bảo hiểm (học và thi chứng chỉ) | 0–0,5 | 5 | 5 |
-| 2 | Tư vấn viên bảo hiểm (đại lý có chứng chỉ) | 0–1 | 14.2 | 7.5 |
-| 3 | Tư vấn viên tài chính cấp cao | 1–3 | 23.3 | 17.5 |
-| 4 | Trưởng nhóm kinh doanh (UM) | 2–4 | 32.5 | 30 |
-| 5 | Trưởng ban/trưởng phòng kinh doanh đại lý (SM/DM) | 4–7 | 41.7 | 37.5 |
-| 6 | Giám đốc kinh doanh khu vực | 7+ | 50.8 | 45 |
-| 7 | Giám đốc văn phòng tổng đại lý/giám đốc kênh đại lý vùng | 10+ | 60 | 60 |
+| Cấp | Tên cấp                                                  | Năm KN | Cũ (tr) | Mới (tr) |
+| --- | -------------------------------------------------------- | ------ | ------- | -------- |
+| 1   | Ứng viên đại lý bảo hiểm (học và thi chứng chỉ)          | 0–0,5  | 5       | 5        |
+| 2   | Tư vấn viên bảo hiểm (đại lý có chứng chỉ)               | 0–1    | 14.2    | 7.5      |
+| 3   | Tư vấn viên tài chính cấp cao                            | 1–3    | 23.3    | 17.5     |
+| 4   | Trưởng nhóm kinh doanh (UM)                              | 2–4    | 32.5    | 30       |
+| 5   | Trưởng ban/trưởng phòng kinh doanh đại lý (SM/DM)        | 4–7    | 41.7    | 37.5     |
+| 6   | Giám đốc kinh doanh khu vực                              | 7+     | 50.8    | 45       |
+| 7   | Giám đốc văn phòng tổng đại lý/giám đốc kênh đại lý vùng | 10+    | 60      | 60       |
 
 - Cấp 1: Cận dưới khung 'dưới 1 năm 5–10tr'; ứng viên chưa có chứng chỉ nên chưa có hoa hồng (cấp này có `cap_dao_tao` = 0 nhưng tên là cấp học)
 - Cấp 2: Trung điểm khung 'dưới 1 năm 5–10tr'
@@ -250,13 +250,13 @@ Thu nhập chủ yếu là hoa hồng; nguồn ghi "vài chục triệu ngay t�
 
 ### Tiếp viên (`ONET-53-2031.00`): `sua`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Học viên tiếp viên hàng không | 0–0,5 | 15 | (đào tạo, bỏ qua) |
-| 2 | Tiếp viên hạng phổ thông | 0–2 | 31.2 | 25 |
-| 3 | Tiếp viên hạng thương gia | 2–5 | 47.5 | 37.5 |
-| 4 | Tiếp viên trưởng | 5–10 | 63.8 | 52.5 |
-| 5 | Tiếp viên trưởng huấn luyện/đội trưởng tiếp viên | 8+ | 80 | 70 |
+| Cấp | Tên cấp                                          | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | ------------------------------------------------ | ------ | ------- | ----------------- |
+| 1   | Học viên tiếp viên hàng không                    | 0–0,5  | 15      | (đào tạo, bỏ qua) |
+| 2   | Tiếp viên hạng phổ thông                         | 0–2    | 31.2    | 25                |
+| 3   | Tiếp viên hạng thương gia                        | 2–5    | 47.5    | 37.5              |
+| 4   | Tiếp viên trưởng                                 | 5–10   | 63.8    | 52.5              |
+| 5   | Tiếp viên trưởng huấn luyện/đội trưởng tiếp viên | 8+     | 80      | 70                |
 
 - Cấp 2: Trung điểm khung 'Junior 6 tháng–3 năm: tổng 20–30tr'
 - Cấp 3: Trung điểm khung 'Senior 3–7 năm: tổng 30–45tr' (cấp 2–5 năm)
@@ -269,15 +269,15 @@ Dùng tổng thu nhập (gồm phụ cấp bay, công tác phí); lương cơ b�
 
 ### Thủ thư, chuyên viên lưu trữ (`ONET-25-4022.00`): `sua`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Thực tập sinh/cộng tác viên thư viện | 0–1 | 4.7 | (đào tạo, bỏ qua) |
-| 2 | Thư viện viên (bậc 3, tương đương hạng III cũ) | 0–3 | 7.1 | 5.9 |
-| 3 | Thư viện viên phụ trách mảng nghiệp vụ | 3–6 | 9.5 | 6.8 |
-| 4 | Thư viện viên chính (bậc 4, tương đương hạng II cũ) | 6–10 | 11.9 | 10.1 |
-| 5 | Trưởng phòng nghiệp vụ thư viện/lưu trữ | 8+ | 14.3 | 11 |
-| 6 | Thư viện viên hạng I cũ (bậc 5), chuyên gia thư viện | 12+ | 16.7 | 14.5 |
-| 7 | Giám đốc thư viện (tỉnh, trường đại học) | 15+ | 19.1 | 16.8 |
+| Cấp | Tên cấp                                              | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | ---------------------------------------------------- | ------ | ------- | ----------------- |
+| 1   | Thực tập sinh/cộng tác viên thư viện                 | 0–1    | 4.7     | (đào tạo, bỏ qua) |
+| 2   | Thư viện viên (bậc 3, tương đương hạng III cũ)       | 0–3    | 7.1     | 5.9               |
+| 3   | Thư viện viên phụ trách mảng nghiệp vụ               | 3–6    | 9.5     | 6.8               |
+| 4   | Thư viện viên chính (bậc 4, tương đương hạng II cũ)  | 6–10   | 11.9    | 10.1              |
+| 5   | Trưởng phòng nghiệp vụ thư viện/lưu trữ              | 8+     | 14.3    | 11                |
+| 6   | Thư viện viên hạng I cũ (bậc 5), chuyên gia thư viện | 12+    | 16.7    | 14.5              |
+| 7   | Giám đốc thư viện (tỉnh, trường đại học)             | 15+    | 19.1    | 16.8              |
 
 - Cấp 2: Hạng III (A1) bậc 1: hệ số 2,34 × lương cơ sở 2,53tr; 0–3 năm chưa đủ kỳ nâng bậc 3 năm
 - Cấp 3: Hạng III (A1) bậc 2: 2,67 × 2,53tr; 3–6 năm = một lần nâng bậc
@@ -292,13 +292,13 @@ Nội suy cũ trải đều từ bậc thấp nhất hạng IV (4,7tr) tới b�
 
 ### Kỹ thuật viên sản xuất bán dẫn (`ONET-51-9141.00`): `sua`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Học viên kỹ thuật phòng sạch | 0–0,5 | 7 | (đào tạo, bỏ qua) |
-| 2 | Kỹ thuật viên vận hành máy (Operator) | 0–1 | 12.8 | 12.5 |
-| 3 | Kỹ thuật viên thiết bị (Technician) | 1–3 | 18.5 | 15 |
-| 4 | Kỹ thuật viên cao cấp (Senior Technician) | 3–6 | 24.2 | 20 |
-| 5 | Trưởng ca kỹ thuật | 6+ | 30 | 25 |
+| Cấp | Tên cấp                                   | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | ----------------------------------------- | ------ | ------- | ----------------- |
+| 1   | Học viên kỹ thuật phòng sạch              | 0–0,5  | 7       | (đào tạo, bỏ qua) |
+| 2   | Kỹ thuật viên vận hành máy (Operator)     | 0–1    | 12.8    | 12.5              |
+| 3   | Kỹ thuật viên thiết bị (Technician)       | 1–3    | 18.5    | 15                |
+| 4   | Kỹ thuật viên cao cấp (Senior Technician) | 3–6    | 24.2    | 20                |
+| 5   | Trưởng ca kỹ thuật                        | 6+     | 30      | 25                |
 
 - Cấp 2: Trung điểm khung '3 tháng đến 1 năm 10–15tr' của nhóm sản xuất, kiểm thử, bảo trì
 - Cấp 3: Cận trên khung 3 tháng–1 năm; nguồn không có khung 1–3 năm
@@ -311,14 +311,14 @@ Khung 20–30tr là bậc cao nhất của nhóm lao động sản xuất, kiể
 
 ### Kỹ thuật viên bảo dưỡng máy bay (`ONET-49-3011.00`): `sua`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Học viên kỹ thuật bảo dưỡng tàu bay | 0–2 | 15 | (đào tạo, bỏ qua) |
-| 2 | Thợ máy bảo dưỡng tàu bay | 0–3 | 22 | 17.5 |
-| 3 | Kỹ thuật viên bảo dưỡng có năng định loại tàu bay | 3–6 | 29 | 29 |
-| 4 | Nhân viên xác nhận bảo dưỡng (giấy phép B1/B2) | 6–10 | 36 | 36 |
-| 5 | Trưởng kíp/trưởng ca bảo dưỡng | 8+ | 43 | 43 |
-| 6 | Giám đốc trung tâm/xưởng bảo dưỡng tàu bay | 15+ | 50 | 50 |
+| Cấp | Tên cấp                                           | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | ------------------------------------------------- | ------ | ------- | ----------------- |
+| 1   | Học viên kỹ thuật bảo dưỡng tàu bay               | 0–2    | 15      | (đào tạo, bỏ qua) |
+| 2   | Thợ máy bảo dưỡng tàu bay                         | 0–3    | 22      | 17.5              |
+| 3   | Kỹ thuật viên bảo dưỡng có năng định loại tàu bay | 3–6    | 29      | 29                |
+| 4   | Nhân viên xác nhận bảo dưỡng (giấy phép B1/B2)    | 6–10   | 36      | 36                |
+| 5   | Trưởng kíp/trưởng ca bảo dưỡng                    | 8+     | 43      | 43                |
+| 6   | Giám đốc trung tâm/xưởng bảo dưỡng tàu bay        | 15+    | 50      | 50                |
 
 - Cấp 2: Trung điểm khung 'mới vào nghề 15–20tr' (nội suy cũ 22tr vượt khung)
 - Cấp 3: Giữ số cũ; giữa khung mới vào nghề và 'B1/B2 có kinh nghiệm 35–50tr'
@@ -332,14 +332,14 @@ Cờ lech_lfs (4,4 lần LFS nhóm thợ thủ công) là lệch thật: nghề 
 
 ### Nhân viên môi giới bất động sản (`ONET-41-9022.00`): `sua`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Cộng tác viên/thực tập sinh môi giới bất động sản | 0–0,5 | 12 | (đào tạo, bỏ qua) |
-| 2 | Chuyên viên môi giới bất động sản (có chứng chỉ hành nghề) | 0–2 | 20 | 15 |
-| 3 | Chuyên viên kinh doanh bất động sản cao cấp | 2–4 | 28 | 22.5 |
-| 4 | Trưởng nhóm kinh doanh bất động sản | 3–6 | 35.9 | 30 |
-| 5 | Trưởng phòng/giám đốc kinh doanh sàn | 5+ | 43.9 | 45 |
-| 6 | Giám đốc sàn giao dịch bất động sản | 8+ | 51.9 | 60 |
+| Cấp | Tên cấp                                                    | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | ---------------------------------------------------------- | ------ | ------- | ----------------- |
+| 1   | Cộng tác viên/thực tập sinh môi giới bất động sản          | 0–0,5  | 12      | (đào tạo, bỏ qua) |
+| 2   | Chuyên viên môi giới bất động sản (có chứng chỉ hành nghề) | 0–2    | 20      | 15                |
+| 3   | Chuyên viên kinh doanh bất động sản cao cấp                | 2–4    | 28      | 22.5              |
+| 4   | Trưởng nhóm kinh doanh bất động sản                        | 3–6    | 35.9    | 30                |
+| 5   | Trưởng phòng/giám đốc kinh doanh sàn                       | 5+     | 43.9    | 45                |
+| 6   | Giám đốc sàn giao dịch bất động sản                        | 8+     | 51.9    | 60                |
 
 - Cấp 2: Cận dưới khung tổng thu nhập 'Sales Executive BĐS 1–3 năm 15–60tr' (CareerLink lương ngành Sales); lương cứng người mới 5–10tr, phần lớn chưa chốt được giao dịch
 - Cấp 3: Trung điểm khung 'Senior 15–30tr' (CareerLink môi giới BĐS)
@@ -355,15 +355,15 @@ Nguồn cũ là lương rao trên 112 tin VietJobs (P25 12, trung vị 22,5, P75
 
 ### Chuyên viên quy hoạch đô thị (`ONET-19-3051.00`): `sua`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Thực tập sinh quy hoạch | 0 | 10 | (đào tạo, bỏ qua) |
-| 2 | Chuyên viên quy hoạch mới | 0–1 | 15 | 10 |
-| 3 | Chuyên viên quy hoạch | 1–2 | 20 | 15 |
-| 4 | Chủ trì lĩnh vực quy hoạch hạng III (có chứng chỉ hành nghề) | 2–4 | 25 | 21 |
-| 5 | Chủ nhiệm lập quy hoạch hạng II | 4–7 | 30 | 30 |
-| 6 | Chủ nhiệm lập quy hoạch hạng I | 7–10 | 35 | 35 |
-| 7 | Giám đốc trung tâm / viện quy hoạch | 10+ | 40 | 45 |
+| Cấp | Tên cấp                                                      | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | ------------------------------------------------------------ | ------ | ------- | ----------------- |
+| 1   | Thực tập sinh quy hoạch                                      | 0      | 10      | (đào tạo, bỏ qua) |
+| 2   | Chuyên viên quy hoạch mới                                    | 0–1    | 15      | 10                |
+| 3   | Chuyên viên quy hoạch                                        | 1–2    | 20      | 15                |
+| 4   | Chủ trì lĩnh vực quy hoạch hạng III (có chứng chỉ hành nghề) | 2–4    | 25      | 21                |
+| 5   | Chủ nhiệm lập quy hoạch hạng II                              | 4–7    | 30      | 30                |
+| 6   | Chủ nhiệm lập quy hoạch hạng I                               | 7–10   | 35      | 35                |
+| 7   | Giám đốc trung tâm / viện quy hoạch                          | 10+    | 40      | 45                |
 
 - Cấp 2: Trung điểm khung kiến trúc sư 'fresher 8–12tr' (JobOKO)
 - Cấp 3: Trung điểm khung kiến trúc sư '1–3 năm 12–18tr'
@@ -379,13 +379,13 @@ Nguồn cũ (7 tin Joboko, 10–40tr) không có năm kinh nghiệm; trang tin m
 
 ### Nhân viên chăm sóc thú cưng và động vật (`ONET-39-2021.00`): `sua`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Nhân viên thực tập chăm sóc thú cưng | 0–0,5 | 10 | (đào tạo, bỏ qua) |
-| 2 | Nhân viên chăm sóc thú cưng | 0–1 | 17.5 | 8.5 |
-| 3 | Chuyên viên cắt tỉa lông (groomer) | 1–3 | 25 | 14 |
-| 4 | Groomer chính/trưởng nhóm chăm sóc | 3–5 | 32.5 | 20 |
-| 5 | Quản lý cửa hàng/khách sạn thú cưng | 4+ | 40 | 25 |
+| Cấp | Tên cấp                              | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | ------------------------------------ | ------ | ------- | ----------------- |
+| 1   | Nhân viên thực tập chăm sóc thú cưng | 0–0,5  | 10      | (đào tạo, bỏ qua) |
+| 2   | Nhân viên chăm sóc thú cưng          | 0–1    | 17.5    | 8.5               |
+| 3   | Chuyên viên cắt tỉa lông (groomer)   | 1–3    | 25      | 14                |
+| 4   | Groomer chính/trưởng nhóm chăm sóc   | 3–5    | 32.5    | 20                |
+| 5   | Quản lý cửa hàng/khách sạn thú cưng  | 4+     | 40      | 25                |
 
 - Cấp 2: Trung điểm khung 'groomer mới vào nghề 7–10tr' (CareerLink 8/2026)
 - Cấp 3: Nội suy giữa trung điểm người mới (8,5) và 'thợ vững tay nghề 15–25tr' (20), cấp 1–3 năm
@@ -399,15 +399,15 @@ Nguồn cũ (VOH) là ước tính của một trưởng khoa, khung "khởi đi
 
 ### Quản lý khách sạn, khu nghỉ dưỡng (`ONET-11-9081.00`): `sua`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Giám sát lễ tân (Front Office Supervisor) | 1–3 | 18 | 14.8 |
-| 2 | Trợ lý trưởng bộ phận tiền sảnh | 2–4 | 31.7 | 17.5 |
-| 3 | Trưởng bộ phận tiền sảnh (Front Office Manager) | 4–7 | 45.3 | 26 |
-| 4 | Giám đốc khối phòng (Rooms Division Manager) | 6–9 | 59 | 42.5 |
-| 5 | Giám đốc điều hành khách sạn (Hotel Manager) | 8–12 | 72.7 | 45 |
-| 6 | Tổng giám đốc khách sạn (General Manager) | 12–18 | 86.3 | 70 |
-| 7 | Giám đốc vùng / cụm khách sạn | 15+ | 100 | 100 |
+| Cấp | Tên cấp                                         | Năm KN | Cũ (tr) | Mới (tr) |
+| --- | ----------------------------------------------- | ------ | ------- | -------- |
+| 1   | Giám sát lễ tân (Front Office Supervisor)       | 1–3    | 18      | 14.8     |
+| 2   | Trợ lý trưởng bộ phận tiền sảnh                 | 2–4    | 31.7    | 17.5     |
+| 3   | Trưởng bộ phận tiền sảnh (Front Office Manager) | 4–7    | 45.3    | 26       |
+| 4   | Giám đốc khối phòng (Rooms Division Manager)    | 6–9    | 59      | 42.5     |
+| 5   | Giám đốc điều hành khách sạn (Hotel Manager)    | 8–12   | 72.7    | 45       |
+| 6   | Tổng giám đốc khách sạn (General Manager)       | 12–18  | 86.3    | 70       |
+| 7   | Giám đốc vùng / cụm khách sạn                   | 15+    | 100     | 100      |
 
 - Cấp 1: Trung bình trung điểm 'FO Supervisor 12–15tr' (ITVmax) và 'Supervisor 3–5 năm 12–20tr' (HIC)
 - Cấp 2: Trung điểm 'Assistant FO Manager 15–20tr' (ITVmax)
@@ -425,15 +425,15 @@ Nguồn cũ chỉ có hai mốc (quản lý bộ phận 4 sao 18–28tr, GM 40�
 
 ### Thuyền viên, sĩ quan hàng hải (`ONET-53-5021.00`): `sua`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Sinh viên thực tập sĩ quan (cadet) | 0–1 | 7 | (đào tạo, bỏ qua) |
-| 2 | Thủy thủ trực ca (OS/AB) | 0–2 | 14.2 | 9.5 |
-| 3 | Sĩ quan boong (sĩ quan trực ca, phó ba/phó hai) | 1–4 | 21.3 | 16 |
-| 4 | Đại phó | 4–8 | 28.5 | 30 |
-| 5 | Thuyền trưởng | 7–12 | 35.7 | 40 |
-| 6 | Thuyền trưởng tàu lớn/giám sát hàng hải (superintendent) | 12+ | 42.8 | 45 |
-| 7 | Giám đốc khai thác tàu/quản lý thuyền viên | 15+ | 50 | 50 |
+| Cấp | Tên cấp                                                  | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | -------------------------------------------------------- | ------ | ------- | ----------------- |
+| 1   | Sinh viên thực tập sĩ quan (cadet)                       | 0–1    | 7       | (đào tạo, bỏ qua) |
+| 2   | Thủy thủ trực ca (OS/AB)                                 | 0–2    | 14.2    | 9.5               |
+| 3   | Sĩ quan boong (sĩ quan trực ca, phó ba/phó hai)          | 1–4    | 21.3    | 16                |
+| 4   | Đại phó                                                  | 4–8    | 28.5    | 30                |
+| 5   | Thuyền trưởng                                            | 7–12   | 35.7    | 40                |
+| 6   | Thuyền trưởng tàu lớn/giám sát hàng hải (superintendent) | 12+    | 42.8    | 45                |
+| 7   | Giám đốc khai thác tàu/quản lý thuyền viên               | 15+    | 50      | 50                |
 
 - Cấp 2: Trung điểm 'thủy thủ, thuyền viên phổ thông 7–12tr' (CareerViet)
 - Cấp 3: Trung điểm 'thuyền viên có chứng chỉ boong/máy 12–20tr' (CareerViet)
@@ -449,15 +449,15 @@ Chọn thang CareerViet (thị trường trong nước, VND). Thuyền viên là
 
 ### Phi công (`ONET-53-2011.00`): `chua_ro`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Học viên phi công | 0–2 | 208 | (đào tạo, bỏ qua) |
-| 2 | Cơ phó mới (bay kèm huấn luyện) | 0–1 | 251.3 | 120 |
-| 3 | Phi công cơ phó | 1–6 | 294.7 | 156 |
-| 4 | Cơ trưởng | 6–12 | 338 | 260 |
-| 5 | Cơ trưởng giáo viên/kiểm tra viên | 10+ | 381.3 | 312 |
-| 6 | Trưởng phi đội/đội bay | 12+ | 424.7 | 364 |
-| 7 | Giám đốc khai thác bay/đoàn bay | 15+ | 468 | 468 |
+| Cấp | Tên cấp                           | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | --------------------------------- | ------ | ------- | ----------------- |
+| 1   | Học viên phi công                 | 0–2    | 208     | (đào tạo, bỏ qua) |
+| 2   | Cơ phó mới (bay kèm huấn luyện)   | 0–1    | 251.3   | 120               |
+| 3   | Phi công cơ phó                   | 1–6    | 294.7   | 156               |
+| 4   | Cơ trưởng                         | 6–12   | 338     | 260               |
+| 5   | Cơ trưởng giáo viên/kiểm tra viên | 10+    | 381.3   | 312               |
+| 6   | Trưởng phi đội/đội bay            | 12+    | 424.7   | 364               |
+| 7   | Giám đốc khai thác bay/đoàn bay   | 15+    | 468     | 468               |
 
 - Cấp 2: Lương cơ phó Vietravel Airlines công bố trong tin tuyển 9/2025: 120tr/tháng sau thuế ước tính, khoảng 70 giờ bay/tháng (Znews, CafeF)
 - Cấp 3: Ước lượng: 0,6 × cơ trưởng cấp 4 (260tr). Tỉ lệ cơ phó/cơ trưởng 0,6 lấy từ hai nguồn cùng hãng: Vietravel 2025 (120/202) và Bamboo 2022 (6.300/10.450 USD, mức trần chào tuyển)
@@ -476,15 +476,15 @@ Ngoại lệ thật ở cấp cơ trưởng: 8.000–18.000 USD/tháng (CafeF 10
 
 ### Nhân viên môi giới chứng khoán (`ONET-41-3031.00`): `sua`
 
-| Cấp | Tên cấp | Năm KN | Cũ (tr) | Mới (tr) |
-|---|---|---|---|---|
-| 1 | Thực tập sinh môi giới chứng khoán | 0–0,5 | 4 | (đào tạo, bỏ qua) |
-| 2 | Chuyên viên môi giới (có chứng chỉ hành nghề môi giới) | 0–2 | 20 | 9.6 |
-| 3 | Chuyên viên tư vấn đầu tư | 2–4 | 36 | 13.1 |
-| 4 | Chuyên viên tư vấn đầu tư cao cấp/quản lý khách hàng VIP | 4–7 | 52 | 22 |
-| 5 | Trưởng nhóm môi giới | 5–8 | 68 | 40 |
-| 6 | Giám đốc phòng môi giới/giám đốc chi nhánh | 8–12 | 84 | 50 |
-| 7 | Giám đốc khối môi giới | 12+ | 100 | 115 |
+| Cấp | Tên cấp                                                  | Năm KN | Cũ (tr) | Mới (tr)          |
+| --- | -------------------------------------------------------- | ------ | ------- | ----------------- |
+| 1   | Thực tập sinh môi giới chứng khoán                       | 0–0,5  | 4       | (đào tạo, bỏ qua) |
+| 2   | Chuyên viên môi giới (có chứng chỉ hành nghề môi giới)   | 0–2    | 20      | 9.6               |
+| 3   | Chuyên viên tư vấn đầu tư                                | 2–4    | 36      | 13.1              |
+| 4   | Chuyên viên tư vấn đầu tư cao cấp/quản lý khách hàng VIP | 4–7    | 52      | 22                |
+| 5   | Trưởng nhóm môi giới                                     | 5–8    | 68      | 40                |
+| 6   | Giám đốc phòng môi giới/giám đốc chi nhánh               | 8–12   | 84      | 50                |
+| 7   | Giám đốc khối môi giới                                   | 12+    | 100     | 115               |
 
 - Cấp 2: Lương trung bình chuyên viên môi giới 9,6tr (khoảng 6,1–13,1tr), NhanSu.vn 5/2025
 - Cấp 3: Cận trên khoảng trung bình 6,1–13,1tr (NhanSu.vn)

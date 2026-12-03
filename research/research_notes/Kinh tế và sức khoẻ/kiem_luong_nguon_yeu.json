@@ -9,9 +9,7 @@
     {
       "role_code": "ONET-11-9032.00",
       "ten_nghe": "Quản lý giáo dục (hiệu trưởng, trưởng khoa)",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "chua_ro",
       "nguon": [
         {
@@ -52,9 +50,7 @@
     {
       "role_code": "ONET-11-9111.00",
       "ten_nghe": "Quản lý bệnh viện, cơ sở y tế",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "chua_ro",
       "nguon": [
         {
@@ -79,9 +75,7 @@
     {
       "role_code": "ONET-11-9013.00",
       "ten_nghe": "Chủ trang trại, quản lý nông nghiệp",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "giu",
       "nguon": [
         {
@@ -106,9 +100,7 @@
     {
       "role_code": "ONET-13-2099.01",
       "ten_nghe": "Chuyên viên phân tích tài chính định lượng (quant)",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "chua_ro",
       "nguon": [
         {
@@ -141,9 +133,7 @@
     {
       "role_code": "ONET-15-2031.00",
       "ten_nghe": "Chuyên viên nghiên cứu vận trù",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "chua_ro",
       "nguon": [
         {
@@ -160,9 +150,7 @@
     {
       "role_code": "ONET-17-2031.00",
       "ten_nghe": "Kỹ sư y sinh",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "giu",
       "nguon": [
         {
@@ -187,9 +175,7 @@
     {
       "role_code": "ONET-19-1031.00",
       "ten_nghe": "Chuyên viên lâm nghiệp và bảo tồn",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 4700000,
@@ -254,9 +240,7 @@
     {
       "role_code": "ONET-19-1041.00",
       "ten_nghe": "Nhà nghiên cứu y sinh, dịch tễ",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 5300000,
@@ -334,9 +318,7 @@
     {
       "role_code": "ONET-19-2012.00",
       "ten_nghe": "Nhà vật lý",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 5300000,
@@ -406,9 +388,7 @@
     {
       "role_code": "ONET-19-2042.00",
       "ten_nghe": "Nhà khoa học địa chất, khí tượng thuỷ văn",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 5300000,
@@ -478,9 +458,7 @@
     {
       "role_code": "ONET-19-3041.00",
       "ten_nghe": "Nhà nghiên cứu khoa học xã hội",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 5300000,
@@ -542,9 +520,7 @@
     {
       "role_code": "ONET-21-1094.00",
       "ten_nghe": "Nhân viên y tế cộng đồng",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 1300000,
@@ -609,9 +585,7 @@
     {
       "role_code": "ONET-25-4012.00",
       "ten_nghe": "Chuyên viên bảo tàng",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 5900000,
@@ -681,9 +655,7 @@
     {
       "role_code": "ONET-25-9031.00",
       "ten_nghe": "Chuyên viên phát triển chương trình đào tạo",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "chua_ro",
       "nguon": [
         {
@@ -708,9 +680,7 @@
     {
       "role_code": "ONET-27-1021.00",
       "ten_nghe": "Nhà thiết kế sản phẩm công nghiệp",
-      "co": [
-        "tb_nhom_nganh"
-      ],
+      "co": ["tb_nhom_nganh"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 9000000,
@@ -765,9 +735,7 @@
     {
       "role_code": "ONET-27-2011.00",
       "ten_nghe": "Diễn viên",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 5000000,
@@ -840,9 +808,7 @@
     {
       "role_code": "ONET-27-2012.00",
       "ten_nghe": "Đạo diễn, nhà sản xuất",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "chua_ro",
       "nguon": [
         {
@@ -867,9 +833,7 @@
     {
       "role_code": "ONET-27-2042.00",
       "ten_nghe": "Ca sĩ, nhạc công",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "giu",
       "nguon": [
         {
@@ -894,9 +858,7 @@
     {
       "role_code": "ONET-27-2031.00",
       "ten_nghe": "Diễn viên múa",
-      "co": [
-        "tb_nhom_nganh"
-      ],
+      "co": ["tb_nhom_nganh"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 5000000,
@@ -969,9 +931,7 @@
     {
       "role_code": "ONET-27-2021.00",
       "ten_nghe": "Vận động viên, huấn luyện viên thể thao",
-      "co": [
-        "tb_nhom_nganh"
-      ],
+      "co": ["tb_nhom_nganh"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 8100000,
@@ -1034,9 +994,7 @@
     {
       "role_code": "ONET-27-3023.00",
       "ten_nghe": "Phóng viên, nhà báo",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "giu",
       "nguon": [
         {
@@ -1061,9 +1019,7 @@
     {
       "role_code": "ONET-27-4014.00",
       "ten_nghe": "Kỹ thuật viên âm thanh, ánh sáng, phát sóng",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "giu",
       "nguon": [
         {
@@ -1096,9 +1052,7 @@
     {
       "role_code": "ONET-29-2043.00",
       "ten_nghe": "Nhân viên cấp cứu ngoại viện",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 9500000,
@@ -1163,9 +1117,7 @@
     {
       "role_code": "ONET-31-1121.00",
       "ten_nghe": "Nhân viên chăm sóc tại nhà",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "giu",
       "nguon": [
         {
@@ -1198,9 +1150,7 @@
     {
       "role_code": "ONET-31-9092.00",
       "ten_nghe": "Trợ lý y khoa",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "giu",
       "nguon": [
         {
@@ -1233,9 +1183,7 @@
     {
       "role_code": "ONET-33-2022.00",
       "ten_nghe": "Kiểm lâm",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 4700000,
@@ -1305,9 +1253,7 @@
     {
       "role_code": "ONET-39-5012.00",
       "ten_nghe": "Thợ làm tóc",
-      "co": [
-        "tb_nhom_nganh"
-      ],
+      "co": ["tb_nhom_nganh"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 6000000,
@@ -1367,9 +1313,7 @@
     {
       "role_code": "ONET-39-5092.00",
       "ten_nghe": "Thợ làm móng",
-      "co": [
-        "tb_nhom_nganh"
-      ],
+      "co": ["tb_nhom_nganh"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 6000000,
@@ -1440,9 +1384,7 @@
     {
       "role_code": "ONET-39-4031.00",
       "ten_nghe": "Nhân viên dịch vụ tang lễ",
-      "co": [
-        "tb_nhom_nganh"
-      ],
+      "co": ["tb_nhom_nganh"],
       "ket_luan": "chua_ro",
       "nguon": [
         {
@@ -1459,9 +1401,7 @@
     {
       "role_code": "ONET-41-9012.00",
       "ten_nghe": "Người mẫu",
-      "co": [
-        "tb_nhom_nganh"
-      ],
+      "co": ["tb_nhom_nganh"],
       "ket_luan": "chua_ro",
       "nguon": [
         {
@@ -1502,9 +1442,7 @@
     {
       "role_code": "ONET-45-2093.00",
       "ten_nghe": "Lao động chăn nuôi và nuôi trồng thuỷ sản",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 6000000,
@@ -1585,9 +1523,7 @@
     {
       "role_code": "ONET-45-3031.00",
       "ten_nghe": "Ngư dân, người đánh bắt thuỷ sản",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 7000000,
@@ -1660,9 +1596,7 @@
     {
       "role_code": "ONET-45-4011.00",
       "ten_nghe": "Công nhân lâm nghiệp",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 10000000,
@@ -1727,9 +1661,7 @@
     {
       "role_code": "ONET-47-2073.00",
       "ten_nghe": "Người vận hành máy thi công",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "giu",
       "nguon": [
         {
@@ -1762,9 +1694,7 @@
     {
       "role_code": "ONET-49-3042.00",
       "ten_nghe": "Thợ sửa máy công trình, máy nông nghiệp",
-      "co": [
-        "tb_nhom_nganh"
-      ],
+      "co": ["tb_nhom_nganh"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 7000000,
@@ -1829,9 +1759,7 @@
     {
       "role_code": "ONET-49-9051.00",
       "ten_nghe": "Công nhân đường dây và trạm điện",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "chua_ro",
       "nguon": [
         {
@@ -1848,9 +1776,7 @@
     {
       "role_code": "ONET-49-9052.00",
       "ten_nghe": "Kỹ thuật viên lắp đặt viễn thông",
-      "co": [
-        "tb_nhom_nganh"
-      ],
+      "co": ["tb_nhom_nganh"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 10000000,
@@ -1910,9 +1836,7 @@
     {
       "role_code": "ONET-51-8013.00",
       "ten_nghe": "Vận hành nhà máy điện",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "giu",
       "nguon": [
         {
@@ -1937,9 +1861,7 @@
     {
       "role_code": "ONET-51-8091.00",
       "ten_nghe": "Vận hành nhà máy hoá chất, lọc dầu, khí",
-      "co": [
-        "tb_nhom_nganh"
-      ],
+      "co": ["tb_nhom_nganh"],
       "ket_luan": "chua_ro",
       "nguon": [
         {
@@ -1956,9 +1878,7 @@
     {
       "role_code": "ONET-51-9071.00",
       "ten_nghe": "Thợ kim hoàn",
-      "co": [
-        "tb_nhom_nganh"
-      ],
+      "co": ["tb_nhom_nganh"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 8000000,
@@ -2023,9 +1943,7 @@
     {
       "role_code": "ONET-53-2021.00",
       "ten_nghe": "Kiểm soát viên không lưu",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "sua",
       "monthly_vnd": {
         "low": 17700000,
@@ -2090,9 +2008,7 @@
     {
       "role_code": "ONET-53-7081.00",
       "ten_nghe": "Công nhân thu gom, xử lý rác và chất thải",
-      "co": [
-        "nguon_yeu"
-      ],
+      "co": ["nguon_yeu"],
       "ket_luan": "giu",
       "nguon": [
         {
