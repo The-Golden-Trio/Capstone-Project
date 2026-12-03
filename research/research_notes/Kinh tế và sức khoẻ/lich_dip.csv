@@ -1,0 +1,28 @@
+ma,ten,nhom,ngay,thu,tuan,nghe_toi_thieu,ngay_nghi_le,ap_dung,nhiem_vu_phu,huy_hieu
+C01,Ngày đầu đi làm,Cá nhân,11/04,T2,1,1,0,mọi nghề,"Tối đầu tiên ở phòng trọ, bạn cùng đợt (lá 0) rủ đi ăn",
+L01,Giỗ Tổ Hùng Vương,Lễ có ngày nghỉ,16/04,T7,1,1,1,mọi nghề,"Đi lễ đền với em (lá XIX), hoặc cả xóm trọ góp nấu bữa trưa",Uống nước nhớ nguồn
+L02,Ngày Giải phóng miền Nam 30/4,Lễ có ngày nghỉ,30/04,T7,3,1,1,mọi nghề,"Hội bạn rủ đi biển dịp 30/4 – 1/5; vé xe cháy sạch, phải đi sớm",Kỳ nghỉ dài đầu tiên
+L06,Quốc tế Lao động 1/5,Lễ có ngày nghỉ,01/05,CN,3,1,1,mọi nghề,"Công đoàn tặng quà, công ty liên hoan; hoặc ngủ bù cả ngày",Ngày của người lao động
+A01,Lễ Phật đản,Âm lịch,21/05,T7,6,1,0,mọi nghề,"Đi chùa thả hoa đăng, ăn chay một bữa với Tiết Độ (lá XIV)",Hoa đăng
+X01,Quốc tế Thiếu nhi,Kỷ niệm,01/06,T4,8,2,0,mọi nghề,"Mua quà cho em, dẫn em đi khu vui chơi",Anh chị của em
+A02,Tết Đoan Ngọ,Âm lịch,09/06,T5,9,2,0,mọi nghề,"Ăn rượu nếp, trái cây sáng sớm ""giết sâu bọ"" với cô chủ quán (lá III)",Giết sâu bọ
+X03,Mùa thi tốt nghiệp THPT,Kỷ niệm,27/06,T2,12,2,0,mọi nghề,"Đưa em đi thi, hoặc làm tình nguyện tiếp sức mùa thi",Tiếp sức mùa thi
+M02,Tháng cô hồn (tháng 7 âm),Mùa,03/08,T4,17,3,0,mọi nghề,"NPC kiêng chuyển nhà, mua xe; chuyện ma ở nhiệm vụ phụ buổi tối",
+A03,Lễ Vu Lan,Âm lịch,17/08,T4,19,4,0,mọi nghề,"Cài hoa hồng, gọi về cho bố mẹ hoặc về thăm nhà",Bông hồng cài áo
+L03,Quốc khánh 2/9,Lễ có ngày nghỉ,02/09,T6,21,4,2,mọi nghề,"Xem pháo hoa, treo cờ ở phòng trọ; chuyến đi xa hai ngày",Cờ đỏ sao vàng
+X04,Ngày khai giảng,Kỷ niệm,05/09,T2,22,4,0,mọi nghề,"Mua đồ dùng học tập cho em, đưa em tới trường",Ngày tựu trường
+A04,Tết Trung thu,Âm lịch,15/09,T5,23,4,0,mọi nghề,Rước đèn với em; mua bánh làm quà cho một NPC,Rước đèn
+M03,Mùa mưa bão miền Trung,Mùa,01/10,T7,25,5,0,mọi nghề,"Quyên góp, đi cứu trợ cùng nhóm thiện nguyện",Chung tay mùa lũ
+M04,Mùa cưới,Mùa,15/10,T7,27,5,0,mọi nghề,"NPC mời cưới: phong bì, đi tỉnh xa",Đi ăn cưới
+X05,Ngày Phụ nữ Việt Nam,Kỷ niệm,20/10,T5,28,5,0,mọi nghề,"Tặng hoa đồng nghiệp nữ, gọi về cho mẹ",Hoa 20/10
+X07,Ngày Nhà giáo Việt Nam,Kỷ niệm,20/11,CN,32,6,0,mọi nghề,Về thăm thầy cũ (lá V),Tri ân thầy cô
+X09,Giáng sinh,Kỷ niệm,24/12,T7,37,7,0,mọi nghề,"Đi phố nhà thờ đêm Noel, trao quà bí mật ở công ty",Đêm Noel
+L04,Tết Dương lịch,Lễ có ngày nghỉ,01/01,CN,38,7,1,mọi nghề,Đếm ngược đêm 31/12 ở phố đi bộ với bạn thân (lá VI),Đếm ngược
+A05,Ông Công ông Táo,Âm lịch,20/01,T6,41,7,0,mọi nghề,"Dọn phòng cuối năm, ra hồ thả cá chép",Tiễn ông Táo
+A06,Tất niên,Âm lịch,21/01,T7,41,7,0,mọi nghề,Tiệc tất niên của công ty hoặc của hội bạn; bốc thăm quà,Tất niên
+L05,Tết Nguyên đán,Lễ có ngày nghỉ,28/01,T7,42,7,5,mọi nghề,"Về quê ăn Tết, hoặc đi du lịch mùng 1–2; lì xì em",Tết sum vầy
+A07,Rằm tháng Giêng,Âm lịch,11/02,T7,44,8,0,mọi nghề,"Đi chùa đầu năm, xin chữ",Khai xuân
+X10,Valentine,Kỷ niệm,14/02,T3,45,8,0,mọi nghề,Hẹn hò nếu có người yêu; không thì đi ăn với bạn thân,Ngày của thương
+X11,Quốc tế Phụ nữ,Kỷ niệm,08/03,T4,48,8,0,mọi nghề,"Hoa cho mẹ, cho đồng nghiệp",Hoa 8/3
+C02,Sinh nhật người chơi,Cá nhân,theo hồ sơ,,,,0,mọi nghề,NPC đã Thân gửi lời chúc; bạn thân rủ đi ăn,Ngày của mình
+C03,Sinh nhật NPC,Cá nhân,theo hồ sơ,,,,0,mọi nghề,Tặng quà đúng gu; NPC Thân thiết mời dự tiệc,

@@ -14,8 +14,8 @@ sys.stdout.reconfigure(encoding='utf-8')
 nfc = lambda s: unicodedata.normalize('NFC', str(s))
 ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV',
          'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI']
-NAMES = {'anh': 'Sang Ngọc Đạt Phát Lộc Luân Hải Hiếu Duy Bảo Minh Tấn Mạnh'.split(),
-         'chi': 'Thương Tiên Thảo Mai Phương Hồng My Lam Hân'.split()}
+NAMES = {'anh': 'Sang Ngọc Đạt Phát Lộc Luân Hải Hiếu Nhật Bảo Minh Tấn Mạnh'.split(),
+         'chi': 'Nam Tiên Thảo Mai Phương Hồng My Lam Hân'.split()}
 SAN = {'0', 'II', 'III', 'IV', 'VI', 'XIX'}; COT_MOC = {'X', 'XIII', 'XXI'}
 LEVEL = {'rất thấp': 1, 'khá thấp': 2, 'hơi thấp': 3, 'trung bình': 4, 'hơi cao': 5, 'khá cao': 6, 'rất cao': 7}
 B5 = ['huong_ngoai', 'de_chiu', 'tan_tam', 'on_dinh_cam_xuc', 'coi_mo']

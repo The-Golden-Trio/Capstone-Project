@@ -3914,20 +3914,20 @@
         {
           "band": "L1",
           "band_equivalent": "L1",
-          "title_vn": "Cộng tác viên dân số – y tế ở thôn, tổ dân phố",
+          "title_vn": "Nhân viên y tế hạng IV mới vào ở trạm y tế xã",
           "years_experience": "0–1",
-          "core_output": "Tuyên truyền, phát tài liệu và báo cáo số liệu sức khỏe, dân số của các hộ được giao.",
+          "core_output": "Tuyên truyền, phát tài liệu và báo cáo số liệu sức khỏe, dân số của các thôn được giao.",
           "basis": "vien_chuc",
           "evidence": "B"
         },
         {
           "band": "L2",
           "band_equivalent": "L2",
-          "title_vn": "Nhân viên y tế thôn, bản (đã qua đào tạo từ 3 tháng)",
+          "title_vn": "Nhân viên y tế hạng IV phụ trách y tế thôn, bản",
           "years_experience": "0–2",
-          "core_output": "Sơ cứu ban đầu, theo dõi bà mẹ, trẻ em và vận động tiêm chủng trong thôn, bản.",
+          "core_output": "Sơ cứu ban đầu, theo dõi bà mẹ, trẻ em và vận động tiêm chủng ở các thôn, bản được giao.",
           "basis": "vien_chuc",
-          "evidence": "A"
+          "evidence": "B"
         },
         {
           "band": "L3",

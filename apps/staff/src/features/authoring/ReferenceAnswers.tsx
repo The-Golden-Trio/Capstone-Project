@@ -160,17 +160,21 @@ export function ReferenceAnswers({
                 value={
                   scores[r.id as string] === undefined
                     ? ''
-                    : String(scores[r.id as string])
+                    : scores[r.id as string] === null
+                      ? 'na'
+                      : String(scores[r.id as string])
                 }
-                onChange={(e) =>
-                  setScores((s) => ({
-                    ...s,
-                    [r.id as string]:
-                      e.target.value === 'na'
-                        ? null
-                        : (Number(e.target.value) as Score),
-                  }))
-                }
+                onChange={(e) => {
+                  const value = e.target.value;
+                  setScores((previous) => {
+                    const next = { ...previous };
+                    if (value === '') delete next[r.id as string];
+                    else
+                      next[r.id as string] =
+                        value === 'na' ? null : (Number(value) as Score);
+                    return next;
+                  });
+                }}
                 placeholder="— Chọn —"
                 options={[
                   { value: '2', label: '2' },
