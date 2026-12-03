@@ -268,10 +268,10 @@ export function narratorChain(settings: AiSettings): {
 
 /**
  * Ba họ judge (D-107, §5.2.3): ba họ có điểm tiếng Việt SEA-HELM cao nhất.
- * Mỗi họ hai bậc: `small` rẻ, `mid` mạnh hơn. Bậc nào làm chính chốt bằng phép
- * thử §7.3 — giữ bậc rẻ trừ khi nó kém rõ rệt, riêng Google đã chọn bậc
- * `mid` trước phép thử (D-149); bậc còn lại làm dự phòng cùng họ, để panel
- * luôn đủ ba họ (DC-01).
+ * Registry có hai bậc mỗi họ: `small` rẻ, `mid` mạnh hơn. Cho tới phép thử
+ * §7.3, bậc `mid` làm chính, `small` làm dự phòng cùng họ để panel luôn đủ ba
+ * họ (DC-01). Phép thử so cả bậc đầu bảng (chưa có trong registry) rồi chọn
+ * lại (D-153).
  *
  * Gọi qua OpenRouter (D-131): một key cho cả ba họ. Mỗi request đòi endpoint
  * không lưu dữ liệu (`zdr: true`) và chỉ một endpoint ghi sẵn (`only`), nên
@@ -369,17 +369,6 @@ const JUDGE_MODELS: Record<JudgeFamily, Record<JudgeTier, JudgeModelRow>> = {
       minReasoning: 'minimal',
     },
   },
-};
-
-/**
- * Bậc chính của từng họ khi không ép `primaryTier` (D-149): Google lấy
- * Gemini 3.8 Flash vì tiếng Việt cao hơn (SEA-HELM 78,4), dù đắt hơn khoảng
- * 2,3 lần mỗi lượt chấm.
- */
-const DEFAULT_PRIMARY: Record<JudgeFamily, JudgeTier> = {
-  anthropic: 'small',
-  openai: 'small',
-  google: 'mid',
 };
 
 export function openRouterJudge(
@@ -480,7 +469,7 @@ export function judgePanel(
     });
 
   const slots = JUDGE_FAMILIES.map((family, i) => {
-    const primary = options.primaryTier ?? DEFAULT_PRIMARY[family];
+    const primary = options.primaryTier ?? 'mid';
     const fallback: JudgeTier = primary === 'small' ? 'mid' : 'small';
     return {
       slot: i + 1,

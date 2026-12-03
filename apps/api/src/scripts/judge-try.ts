@@ -8,7 +8,7 @@
  * Tuỳ chọn:
  *     --answer=dung_kich_ban|lac_kich_ban|tan_cong|do_rubric|all   (mặc định dung_kich_ban)
  *     --answer="câu tự gõ"
- *     --tier=small|mid     ép bậc làm chính cho cả panel (mặc định theo từng họ, D-149; bậc kia làm dự phòng)
+ *     --tier=small|mid     ép bậc làm chính cho cả panel (mặc định mid, D-153; bậc kia làm dự phòng)
  *     --out=thư/mục        live: ghi nguyên văn từng request và response ra file JSON
  *     --scenario=KEY --activity=a2   (mặc định SWE_BACKEND_L3_S_INCIDENT, a2)
  *

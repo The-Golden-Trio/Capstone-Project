@@ -38,14 +38,15 @@ const { steps } = loadPlaythrough(
   join(__dirname, '../../scripts/ai-lab/playthroughs/lam-tot.json'),
 );
 
-const SLOTS = judgePanel({
+const SETTINGS = {
   openrouter: { apiKey: 'or' },
   allowUnconfirmedProviders: false,
-}).slots;
+};
+const SLOTS = judgePanel(SETTINGS).slots;
 
 const MODELS = {
-  claude: 'anthropic/claude-haiku-5.5',
-  gpt: 'openai/gpt-6-luna',
+  claude: 'anthropic/claude-sonnet-5.5',
+  gpt: 'openai/gpt-6.2-sol',
   gemini: 'google/gemini-3.8-flash',
 };
 
@@ -796,26 +797,28 @@ describe('JudgePanelService.gradeChecklist: trần chi phí trước mỗi lư�
     expect(r.slots[0]).toMatchObject({
       status: 'failed',
       attempts: 1,
-      modelKey: 'claude-haiku-5.5@openrouter',
+      modelKey: 'claude-sonnet-5.5@openrouter',
       error: expect.stringContaining('hết ngân sách'),
     });
     expect(r.status).not.toBe('graded');
   });
 
   it('đủ cho bậc chính nhưng không đủ cho bậc dự phòng: không chuyển sang bậc dự phòng', async () => {
+    // Bậc nhỏ làm chính, để bậc dự phòng đắt hơn ngân sách của lượt đầu.
+    const [cheapFirst] = judgePanel(SETTINGS, { primaryTier: 'small' }).slots;
     const { transport, service } = setup(
       byModel({
-        [anthropic.chain[0].model]: { status: 503 },
-        [anthropic.chain[1].model]: judgeReply(1),
+        [cheapFirst.chain[0].model]: { status: 503 },
+        [cheapFirst.chain[1].model]: judgeReply(1),
       }),
-      [anthropic],
+      [cheapFirst],
     );
     const r = await service.gradeChecklist(
-      input({ budgetUsd: firstCallUsd(anthropic) }),
+      input({ budgetUsd: firstCallUsd(cheapFirst) }),
     );
 
     expect(transport.calls.map((c) => c.body['model'])).toEqual(
-      Array(3).fill(anthropic.chain[0].model),
+      Array(3).fill(cheapFirst.chain[0].model),
     );
     expect(r.slots[0]).toMatchObject({
       status: 'failed',
