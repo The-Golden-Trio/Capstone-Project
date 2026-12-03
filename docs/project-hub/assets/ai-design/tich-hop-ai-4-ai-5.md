@@ -40,7 +40,7 @@ pnpm exec nx run @datn/api:judge-try -- --mode=live      # thử riêng AI-5
 pnpm exec nx run @datn/api:narrator-try -- --mode=check  # thử riêng AI-4
 ```
 
-Khi khởi động, worker in ra chuỗi model đang dùng: `Chuỗi dẫn truyện: …`, `Ghế 1: claude-haiku-5.5 → claude-sonnet-5.5`… Có dòng `Panel judge tắt: …` nghĩa là AI-5 không chạy: thiếu key, hoặc vi phạm DC-01.
+Khi khởi động, worker in ra chuỗi model đang dùng: `Chuỗi dẫn truyện: …`, `Ghế 1: claude-sonnet-5.5 → claude-haiku-5.5`… Có dòng `Panel judge tắt: …` nghĩa là AI-5 không chạy: thiếu key, hoặc vi phạm DC-01.
 
 ### Thử các service AI mà không cần UI, DB, Redis: `ai-lab`
 
