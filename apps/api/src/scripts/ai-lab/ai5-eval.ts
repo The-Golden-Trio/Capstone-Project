@@ -91,7 +91,7 @@ const artifactSchema = z.object({
   stages: z.array(z.object({ data: z.unknown().optional() })),
 });
 
-function readSnapshot(path: string) {
+export function readSnapshot(path: string) {
   const raw: unknown = JSON.parse(readFileSync(path, 'utf8'));
   const snapshot = z
     .object({

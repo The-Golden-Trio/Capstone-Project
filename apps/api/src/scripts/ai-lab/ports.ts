@@ -20,6 +20,7 @@ import {
   narratorChain,
   type AiSettings,
   type JudgeSlot,
+  type JudgeTier,
 } from '../../ai/gateway/models';
 import { NarratorService } from '../../ai/narrator/narrator.service';
 import { FakeShiftChecker, FakeShiftNarrator } from '../../ai/shift/fake';
@@ -102,14 +103,14 @@ export function spyOnGateway(
 }
 
 /** Những gì dựng được từ cấu hình hiện có, và điều còn thiếu. */
-export function liveSetup(settings: AiSettings) {
+export function liveSetup(settings: AiSettings, tier?: JudgeTier) {
   const narrator = narratorChain(settings);
   const narratorFamilies = [
     'qwen',
     'deepseek',
     ...narrator.chain.map((s) => s.family),
   ];
-  const panel = judgePanel(settings, { narratorFamilies });
+  const panel = judgePanel(settings, { narratorFamilies, primaryTier: tier });
   return {
     chain: narrator.chain,
     excluded: narrator.excluded,
@@ -136,12 +137,13 @@ export function fakeRuntime(settings: AiSettings): Runtime {
 export function liveRuntime(
   settings: AiSettings,
   transport: Transport = fetchTransport,
+  tier?: JudgeTier,
 ): Runtime {
   const runtime: Runtime = {
     mode: 'live',
     settings,
     gateway: null,
-    judgeSlots: liveSetup(settings).slots,
+    judgeSlots: liveSetup(settings, tier).slots,
     sink: emptyDetail(),
   };
   const gateway = new ModelGateway(

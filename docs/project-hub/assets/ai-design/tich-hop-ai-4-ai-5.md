@@ -267,3 +267,7 @@ node tools/dev/play-e2e.mjs                            # đầu cuối, model th
 - **HTTP:** `GET /shift-runs/:id/summary` thêm `grading` (`assessment/shift-grading.view.ts`, tính lại từ sổ sự kiện). Ca chưa có `observes` thì `NOT_AVAILABLE`. Chưa có điểm số: `groupScores` vẫn chưa được gọi vì chưa có trần nhóm từng màn.
 - **`AI_MODE=fake`:** cổng `SHIFT_JUDGE` dùng `FakeChecklistJudge` (`ai/judge/fake-checklist.ts`, cùng bản giả của `ai-lab`).
 - **Lựa chọn tạm:** cờ xét trong phạm vi từng đoạn (cùng mã cờ có thể lặp ở nhiều đoạn); `SHIFT_RUN_BUDGET_USD` dùng chung cho dẫn truyện, bộ phán và chấm; `pendingTurn` bỏ qua bản ghi `GRADING_REQUESTED`, `SEGMENT_GRADED`. Lệch hợp đồng API: [07 A30](../../07-van-de-mo.md).
+
+## 12. Chấm lặp hàng loạt cho đánh giá AI (3/12/2026)
+
+`ai-lab --play=eval-batch --cases=<thư mục> [--repeat=1..10] [--tier=small|mid] [--out=<thư mục>]` đọc mọi file `snapshot.json` (do `--play=ai5-eval` ghi), chấm lại bằng panel AI-5 đúng như `gradeChecklist` và ghi `predictions.jsonl` (mỗi dòng một mục con × đoạn × lần lặp, kèm mức từng ghế, model, độ tin câu trích), `calls.jsonl` (mỗi dòng một lượt gọi: độ trễ, chi phí, kết quả) và `manifest.json` (sha256 từng snapshot). Trần `--budget` tính cho cả batch. `reports/master/evaluation/analyze.py` đọc các file này; giao thức và hướng dẫn gán nhãn ở `reports/master/evaluation/`. Chỉ mới chạy với model giả: mức do bản giả sinh, không phản ánh chất lượng. Đề xuất lệch D-94 và D-47/D-93: [02 D-134, D-135](../../02-quyet-dinh.md).
