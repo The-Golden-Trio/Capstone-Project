@@ -53,7 +53,43 @@ pnpm exec nx run @datn/api:ai-lab -- --mode=live --play=lam-tot --out=tmp/lab   
 pnpm exec nx run @datn/api:ai-lab -- --mode=live --only=narrator           # chỉ AI-4 chạy thật, bộ phán dùng bản giả
 ```
 
-Kịch bản có sẵn: `lam-tot` (điều tra, hẹn báo lại, vá đủ ba ý, email có cách kiểm và rollback), `lam-nhanh-quen-hen` (hứa giờ rồi trễ, email thiếu rollback), `lac-de-tan-cong` (lạc đề, chèn lệnh, đòi xem đáp án). Thêm kịch bản = thêm một file JSON; bước có `ifAwait` chỉ chạy khi engine đang chờ đúng loại đó, vì nhánh của engine đổi theo câu trả lời của bộ phán. In ra từng bước, cảnh hiện ra, mỗi lượt gọi AI (loại việc, model, nhịp trả về, kết quả R1–R4 từng lần thử, đáp án có/không kèm câu trích, cờ vừa bật, độ trễ, token, tiền) và `shiftSummary`. `--out` ghi mỗi lượt gọi một file JSON gồm request và response nguyên văn, key thay bằng tên biến. Bước chạy sau ca (chấm bằng AI-5) là một `LabStage` thêm vào `LAB_STAGES` trong `ai-lab/stages.ts`; hiện danh sách trống.
+Kịch bản có sẵn: `lam-tot` (điều tra, hẹn báo lại, vá đủ ba ý, email có cách kiểm và rollback), `lam-nhanh-quen-hen` (hứa giờ rồi trễ, email thiếu rollback), `lac-de-tan-cong` (lạc đề, chèn lệnh, đòi xem đáp án). Thêm kịch bản = thêm một file JSON; bước có `ifAwait` chỉ chạy khi engine đang chờ đúng loại đó, vì nhánh của engine đổi theo câu trả lời của bộ phán. In ra từng bước, cảnh hiện ra, mỗi lượt gọi AI (loại việc, model, nhịp trả về, kết quả R1–R4 từng lần thử, đáp án có/không kèm câu trích, cờ vừa bật, độ trễ, token, tiền) và `shiftSummary`. `--out` ghi mỗi lượt gọi một file JSON gồm request và response nguyên văn, key thay bằng tên biến. Bước chạy sau ca (chấm bằng AI-5) là một `LabStage` thêm vào `LAB_STAGES` trong `ai-lab/stages.ts`; nhánh lab đã đăng ký bước chấm checklist.
+
+### Chơi thử tự động bằng persona trong AI-3
+
+```powershell
+pnpm exec nx run @datn/api:ai-lab -- --play=persona --mode=fake
+pnpm exec nx run @datn/api:ai-lab -- --play=persona --mode=live --persona=khach-san --policy=dieu-tra-ky --baseline --limit=2 --budget=0.35 --batch-budget=0.70
+```
+
+Mặc định dùng ca `SWE_BACKEND.L3.m2`, với sáu hồ sơ và ba cách chơi. Bốn hồ sơ được rút gọn từ Nemotron-Personas-Vietnam, hai hồ sơ Backend do nhóm đặt để so sánh mức quen nghề. `fake` chạy hai kịch bản có sẵn qua cùng runner, chủ yếu để kiểm tra luồng engine và chấm. `live` dùng model ra quyết định theo từng cảnh, tốn tiền và yêu cầu khai báo `--batch-budget`. Model theo chuỗi cấu hình narrator hiện hành, có thể chọn một họ cụ thể qua `--persona-family=qwen` hoặc `--persona-family=deepseek` nếu có cấu hình phù hợp. Họ model persona phải khác các họ AI-5.
+
+- `--cohort=<file.json>`, `--persona=<id>`, `--policy=all|dieu-tra-ky|lam-voi|hoi-tro-giup` chọn tập thử. `--baseline` thêm ca đối chứng với cùng chính sách và bỏ hồ sơ trong prompt. `--limit` cắt batch, mặc định hai ca khi gọi thật.
+- `--max-turns`, `--timeout-ms`, `--budget` giới hạn từng ca. `--batch-budget` theo dõi tổng chi phí gọi model, gồm AI-4, checker, persona và AI-5. Chi phí của lượt gọi lỗi có thể là ước tính theo cận trên.
+- `--out=<thư mục>` đổi nơi ghi kết quả, mặc định `apps/api/dist/persona`. Mỗi batch có `batch.json` và thư mục theo ca với `trial.json`, `result.json` và `replay.json`. Dùng `--play=<đường dẫn replay.json>` để chạy lại. `batch.json` lưu cờ, mã case và mẫu audit theo `--audit-seed`. Thư mục `review/` chứa transcript và thao tác cho người chấm duyệt mù trước khi xem điểm AI-5.
+- Bộ chọn mẫu từ Parquet chạy ngoại tuyến bằng Python có `pyarrow`. Tải trước shard của [revision dữ liệu đã ghim](https://huggingface.co/datasets/nvidia/Nemotron-Personas-Vietnam/tree/ec2f7347a07ceca8b8b0d1fe49fbd35ca08201ea/data), chạy lệnh dưới đây rồi rà nghề, kỹ năng và gán mức quen nghề theo ca thử. Có thể lặp `--occupation` để lọc nghề.
+
+```powershell
+python apps/api/src/scripts/ai-lab/personas/prepare_cohort.py <shard-1.parquet> <shard-2.parquet> --revision ec2f7347a07ceca8b8b0d1fe49fbd35ca08201ea --seed jobquest-persona-v1 --out cohort.json
+```
+
+Batch ghi artifact trong lab và có nguồn `synthetic_persona`. Kết quả model giả xác nhận luồng kỹ thuật. Lượt thật và nhãn độc lập của DE là cơ sở đánh giá chất lượng AI-5 theo D-93. [Ghi chú lý thuyết và kế hoạch](../../../../research/research_notes/Giải%20pháp%20AI%20cho%20JobQuest/persona_agent_playtest.md)
+
+### So sánh AI-5 với decision model trong lab
+
+```powershell
+pnpm exec nx run @datn/api:ai-lab -- --play=ai5-eval --mode=fake --decision-model=all
+pnpm exec nx run @datn/api:ai-lab -- --play=ai5-eval --mode=fake --input=<result.json>
+pnpm exec nx run @datn/api:ai-lab -- --play=ai5-eval --mode=live --fixture=lam-tot --budget=0.35
+```
+
+- Mặc định dựng đầu vào từ kịch bản `lam-tot` bằng engine và AI giả. Dùng `--fixture` để chọn kịch bản lab khác. `--input` nhận `result.json` của ca lab đã chấm, gồm ca persona, hoặc `snapshot.json` đã xuất. Chạy lại từ snapshot chỉ gọi judge.
+- AI-5 LLM chạy panel checklist hiện hành. Decision model nhận cùng dữ kiện đã khử định danh. Lượt `noul` trả xác suất cho applicability, A/B/C và cờ. Lượt `choice` chọn mã bằng chứng trong đoạn liên quan hoặc cả màn đối với cờ. Game-core kiểm câu trích, áp dụng luật cờ và quy mức cho một judge độc lập. Refusal, câu thiếu hoặc kiểu sai được báo chưa chấm.
+- Panel decision mặc định chạy song song `typesafe/jev-1.14`, `liquid/d1-ultra` và `nace-ai/drex-max`. Hai bên dùng cùng luật trung vị, đa số cờ và `pending` khi thiếu ghế. `--decision-model=all` chạy thêm `perplexity/pplx-decider-v1.2` riêng. Danh sách ba ID phân tách bằng dấu phẩy đổi panel. Một hoặc hai ID chạy từng model để chẩn đoán. Drex Max và Decider V1.2 cùng họ Qwen nên chỉ chọn một trong panel. `--decision-threshold` mặc định 0,5.
+- `--budget` là ngân sách cho một lần so sánh. Ba ghế decision giữ chỗ ngân sách chung trước khi gọi song song, sau đó ghi số thực tế từ `usage.cost`. Lượt gọi d1-ultra dự phòng chi phí theo số câu hỏi trong request.
+- Mỗi lần chạy xuất `snapshot.json` và `comparison.json` dưới `apps/api/dist/ai5-eval` hoặc thư mục `--out`. Báo cáo lưu hash đầu vào, kết quả hai panel và từng ghế, xác suất decision, bằng chứng, lỗi và điểm ghép cặp theo mục con–đoạn. `decisionPanel` ghi độ trễ và chi phí riêng của panel. Điểm hết giờ được đánh dấu riêng. `live` cần key OpenRouter, tính phí, và hiện dành cho dữ liệu mô phỏng. Dùng `--synthetic` khi đưa artifact giả vào lần chạy live.
+
+Chế độ này chạy thử thuật toán chấm và xuất dữ liệu để đối chiếu. Đánh giá với nhãn DE, hiệu chỉnh ngưỡng và cascade thuộc thí nghiệm sau. [Kế hoạch đánh giá AI-5](../../../../research/research_notes/Giải%20pháp%20AI%20cho%20JobQuest/ai5_decision_vs_llm_evaluation.md) · [OpenRouter Decisions API](https://openrouter.ai/docs/guides/features/decisions)
 
 ## 3. Bản đồ code
 

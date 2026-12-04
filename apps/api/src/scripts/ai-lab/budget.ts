@@ -1,5 +1,8 @@
-/** Trần chi phí AI mỗi kịch bản khi không có `--budget` (NFR-11). */
-export const DEFAULT_BUDGET_USD = 0.25;
+/**
+ * Trần chi phí AI mỗi kịch bản khi không có `--budget` (NFR-11). Cùng mức với
+ * trần một ca làm ở D-153: judge bậc trung không đủ 5 đoạn trong 0,25 USD.
+ */
+export const DEFAULT_BUDGET_USD = 0.35;
 
 /**
  * Đọc `--budget`. Trả `null` khi giá trị không phải số hữu hạn lớn hơn 0:
