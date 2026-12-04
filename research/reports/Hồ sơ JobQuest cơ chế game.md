@@ -115,7 +115,7 @@ Bảng do nhóm soạn.
 | Nhóm | Mục con |
 |---|---|
 | **1. Giao tiếp & Hợp tác** | Viết rõ ràng, ngắn gọn (email, báo cáo, tin nhắn) · Trình bày, giải thích điều phức tạp cho người không chuyên · Lắng nghe chủ động, đặt câu hỏi làm rõ · Phối hợp với đồng đội, liên phòng ban · Chia sẻ thông tin, cập nhật tiến độ đúng lúc · Hỗ trợ đồng nghiệp, làm việc nhóm/từ xa |
-| **2. Trí tuệ cảm xúc & Xử lý xung đột** | Đồng cảm, hiểu góc nhìn người khác · Kiểm soát cảm xúc khi bị căng thẳng hoặc bị chỉ trích · Xử lý bất đồng, hoà giải · Cho và nhận feedback mang tính xây dựng · Nhạy cảm với khác biệt (văn hoá, tính cách, vai trò) · Xây dựng và giữ quan hệ làm việc |
+| **2. Trí tuệ cảm xúc & Xử lý xung đột** | Đồng cảm, hiểu góc nhìn người khác · Kiểm soát cảm xúc khi bị căng thẳng hoặc bị chỉ trích · Xử lý bất đồng, hoà giải · Cho feedback mang tính xây dựng · Nhận feedback · Nhạy cảm với khác biệt (văn hoá, tính cách, vai trò) · Xây dựng và giữ quan hệ làm việc |
 | **3. Lãnh đạo & Tư duy kinh doanh** | Ra quyết định và chịu trách nhiệm về hệ quả · Giao việc, dẫn dắt, mentor/coach người khác · Thuyết phục, đàm phán, quản lý stakeholder · Cân nhắc chi phí – lợi ích – rủi ro · Hiểu khách hàng và giá trị kinh doanh · Tư duy chiến lược, định hướng mục tiêu dài hạn |
 | **4. Tư duy & Giải quyết vấn đề** | Tư duy phản biện, đặt câu hỏi cho giả định · Phân tích, tìm nguyên nhân gốc · Đề xuất và so sánh nhiều giải pháp · Sáng tạo, nghĩ cách làm mới · Tư duy hệ thống (thấy tác động lan toả) · Thu thập, kiểm chứng thông tin và sử dụng thành thạo công cụ số · Hiểu và ứng dụng AI hiệu quả, có trách nhiệm |
 | **5. Tự quản lý & Chịu áp lực** | Quản lý thời gian, xếp thứ tự ưu tiên · Tổ chức công việc, lập kế hoạch cá nhân · Chủ động, tự giác, không chờ giao · Cẩn thận, chú ý chi tiết · Làm việc dưới deadline và áp lực · Tự chịu trách nhiệm với việc của mình |
@@ -777,7 +777,7 @@ Sinh bởi `occupation-data/scripts/build_keyword_map.py`, kết quả ở [keyw
 | G2 | Hệ số phạt 0,25 / 0,35 / 0,5; mức vào cấp 60%; độ phủ 50% và 30% cho nghề rất giống; k^1,4; trần 5 keyword mỗi cấp | Giữ tạm | Chỉnh khi chơi thử |
 | G3 | Code đọc band liền nhau (`bandsOf`) | Dữ liệu đã đánh số liền; thêm `band_equivalent` vào schema | Nhóm code |
 | G4 | Sửa tên chức danh theo bậc nghề nghiệp viên chức mới | Đọc NĐ 232/2026 | Nhóm |
-| G5 | Mô tả có/không cho từng mục con soft skill (42 mục) | Viết cùng seed | Nhóm, chuyên gia duyệt |
+| G5 | Mô tả có/không cho từng mục con soft skill (43 mục, D-143) | Viết cùng seed | Nhóm, chuyên gia duyệt |
 
 ## Chung cho cả bảy khối
 

@@ -1433,7 +1433,7 @@
       nghia_ngan: Mạnh bằng sự dịu dàng và kiên nhẫn,
       mo_khoa: danh_thiep_nguoi_moi,
     }
-  danh_tinh: { ten_goi: Nam, ho_ten: Nam, tuoi: 31, gioi: nu, sinh_nhat: 12/05 }
+  danh_tinh: { ten_goi: Nam, ho_ten: Nam, tuoi: 31, gioi: nam, sinh_nhat: 12/05 }
   ngoai_hinh:
     {
       dang: 'Vừa người, vai khoẻ của người hay bơi',
@@ -1476,7 +1476,7 @@
       vung: nam
       mo_ta: Giọng Cần Thơ, nhỏ nhẹ, chậm, hay hỏi han sức khoẻ
       tro_tu: [hen, nhen, ha]
-      cau_cua_rieng: [Thở cái đã em., 'Từ từ, có chị đây.']
+      cau_cua_rieng: [Thở cái đã em., 'Từ từ, mình ở đây.']
       khong_bao_gio: [la lớn, 'trợ từ nhé, đấy', dọa người đang sợ]
       muc_trang_trong: 1
       cau_mau:
@@ -1493,17 +1493,17 @@
         - {
             quan_he: ngang_hang,
             bieu_cam: vui,
-            text: 'Ca này đông ha. Chị lo phía trong, em lo phía ngoài nhen.',
+            text: 'Ca này đông ha. {xung} lo phía trong, {goi} lo phía ngoài nhen.',
           }
         - {
             quan_he: phong_ban_khac,
             bieu_cam: binh_thuong,
-            text: 'Phần bên chị thì chị nói được, chuyện giấy tờ chị không rõ hen.',
+            text: 'Phần bên {xung} thì {xung} nói được, chuyện giấy tờ {xung} không rõ hen.',
           }
         - {
             quan_he: khach_hang,
             bieu_cam: lo_lang,
-            text: 'Chị không hối, chị chỉ muốn biết bao giờ tới lượt mình.',
+            text: '{xung} không hối, {xung} chỉ muốn biết bao giờ tới lượt mình.',
           }
     bieu_cam:
       hay_dung: [binh_thuong, vui, lo_lang, buon]
@@ -1580,7 +1580,7 @@
       - {
           quan_he: ngoai_gio,
           bieu_cam: cuoi_lon,
-          text: Hai đứa nhỏ nhà chị bữa nay giành ăn với nhau quá trời.,
+          text: 'Hai đứa nhỏ nhà {xung} bữa nay giành ăn với nhau quá trời.',
         }
     xung_ho:
       tu_muc_than: { muc: ban_be, goi: '{ten}' }
@@ -1594,18 +1594,18 @@
         thich:
           {
             bieu_cam: vui,
-            text: 'Ôi, đúng cái chị đang thiếu. Cảm ơn em nhiều nhen.',
+            text: 'Ôi, đúng cái {xung} đang thiếu. Cảm ơn {goi} nhiều nhen.',
           }
         ghet:
           {
             bieu_cam: lo_lang,
-            text: Chị cảm ơn hen. Mà món này chị hổng dám xài.,
+            text: '{xung} cảm ơn hen. Mà món này {xung} hổng dám xài.',
           }
-        trung_lap: { bieu_cam: binh_thuong, text: Chị cảm ơn em nha. }
+        trung_lap: { bieu_cam: binh_thuong, text: '{xung} cảm ơn {goi} nha.' }
         sinh_nhat:
           {
             bieu_cam: ngac_nhien,
-            text: 'Em nhớ hả? Ca trực nhiều quá chị còn quên mất.',
+            text: '{goi} nhớ hả? Ca trực nhiều quá {xung} còn quên mất.',
           }
     luu_y:
       - { text: Không kể chi tiết bệnh tật hay cái chết của bệnh nhân }

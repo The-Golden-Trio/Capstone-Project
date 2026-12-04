@@ -1,6 +1,8 @@
 # Seed SWE_BACKEND.L3.m2 (bản 4, cập nhật theo D4 và D5): phần AI-4 và engine được đọc
 Soạn theo `Seed scenario JobQuest.md` và [Luật dẫn truyện JobQuest.md](Luật%20dẫn%20truyện%20JobQuest.md) bản 3 đã chốt (A1, A1b, A11, A12, A13; gồm sửa D3). File đã bỏ observes, signs, difficulty và profile điểm. Lời thoại cần audit.
 
+> **Trạng thái: chưa DE duyệt (BR-05).** Cả seed do nhóm soạn, chưa có chuyên gia nghề nào đọc; không xuất bản khi chưa duyệt. Khối `observes` (E1) trong `occupation-data/seeds/SWE_BACKEND/L3.m2.json` do AI soạn nháp ngày 19/11 để chạy thử AI-5, cũng chờ DE duyệt.
+
 Đổi so với bản 3:
 - f5 sửa số liệu; thêm f10 về app cũ.
 - Quy định "duyệt rồi mới lên" được nói ở n0.
