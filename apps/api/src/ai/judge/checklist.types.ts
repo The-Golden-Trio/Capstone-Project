@@ -24,6 +24,11 @@ export interface ChecklistGradeInput {
   /** Một ghế hỏng thì chờ hay gộp hai judge (D-132). Mặc định theo `JUDGE_PROFILE`. */
   whenOneJudgeDown?: OneJudgeDownPolicy;
   contentVersion?: number;
+  /**
+   * Chỉ cho phép thử đánh giá (`ai-lab --play=eval-batch`): nới trần token và giờ chờ
+   * của `CHECKLIST_PROFILE` cho model chậm. Luồng chơi không truyền, giữ trần chi phí phiên.
+   */
+  limits?: { maxOutputTokens?: number; attemptTimeoutMs?: number };
 }
 
 /** Một lần gọi model: như `JudgeCallRecord`, thêm số câu "có" bị bỏ vì câu trích sai. */

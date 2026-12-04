@@ -307,7 +307,7 @@ export class JudgePanelService {
           sum +
           upperBoundUsd(
             chars,
-            CHECKLIST_PROFILE.maxOutputTokens,
+            input.limits?.maxOutputTokens ?? CHECKLIST_PROFILE.maxOutputTokens,
             chain[0].price,
           ),
         0,
@@ -369,7 +369,7 @@ export class JudgePanelService {
       ) {
         const upper = upperBoundUsd(
           inputChars(messages),
-          CHECKLIST_PROFILE.maxOutputTokens,
+          input.limits?.maxOutputTokens ?? CHECKLIST_PROFILE.maxOutputTokens,
           spec.price,
         );
         if (!budget.reserve(upper)) {
@@ -421,9 +421,13 @@ export class JudgePanelService {
             model: spec,
             messages,
             temperature: JUDGE_PROFILE.temperature,
-            maxOutputTokens: CHECKLIST_PROFILE.maxOutputTokens,
+            maxOutputTokens:
+              input.limits?.maxOutputTokens ??
+              CHECKLIST_PROFILE.maxOutputTokens,
             json: { name: 'checklist', schema },
-            timeoutMs: CHECKLIST_PROFILE.attemptTimeoutMs,
+            timeoutMs:
+              input.limits?.attemptTimeoutMs ??
+              CHECKLIST_PROFILE.attemptTimeoutMs,
           });
         } catch (err) {
           const error =

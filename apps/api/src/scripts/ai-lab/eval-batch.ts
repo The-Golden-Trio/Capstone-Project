@@ -5,6 +5,8 @@
  *
  *     pnpm exec nx run @datn/api:ai-lab -- --play=eval-batch --cases=thư/mục --repeat=3 --out=thư/mục
  *
+ * `--max-tokens`, `--timeout-ms` nới trần của `CHECKLIST_PROFILE` (4 000 token, 30 s) cho model chậm;
+ * chỉ trong lần đánh giá, luồng chơi giữ nguyên.
  * `--raw=true` ghi thêm đầu ra nguyên văn và danh sách vấn đề vào `calls.jsonl`.
  * Chỉ đọc file tên `snapshot.json` hoặc `*.snapshot.json` (do `--play=ai5-eval` ghi).
  * Narrator chỉ chạy một lần lúc dựng snapshot, nên độ dao động của narrator không lẫn
@@ -48,6 +50,18 @@ export async function runEvalBatch(
   if (!Number.isInteger(repeat) || repeat < 1 || repeat > 10)
     throw new Error('--repeat phải là số nguyên từ 1 đến 10.');
   const raw = args.get('raw') === 'true'; // kèm đầu ra nguyên văn của model, để tra lý do câu trích bị loại
+  const num = (name: string) => {
+    const v = args.get(name);
+    if (v === undefined) return undefined;
+    const n = Number(v);
+    if (!Number.isInteger(n) || n <= 0)
+      throw new Error(`--${name} phải là số nguyên dương.`);
+    return n;
+  };
+  const limits = {
+    maxOutputTokens: num('max-tokens'),
+    attemptTimeoutMs: num('timeout-ms'),
+  };
   const live = runtime.mode === 'live';
   if (live && (!runtime.gateway || runtime.judgeSlots.length === 0))
     throw new Error(
@@ -81,6 +95,7 @@ export async function runEvalBatch(
         identity,
         jobId: `eval-batch:${caseId}:${run}`,
         budgetUsd: left,
+        limits,
       });
       spent += result.cost.usd;
       for (const r of result.records)
@@ -98,6 +113,9 @@ export async function runEvalBatch(
             quotesRejected: r.quotesRejected,
             latencyMs: r.latencyMs,
             costUsd: r.cost?.usd ?? null,
+            error: r.error
+              ? `${r.error.kind} ${r.error.status ?? ''}`.trim()
+              : null,
             ...(raw ? { problems: r.problems, output: r.output } : {}),
           }),
         );
@@ -139,7 +157,7 @@ export async function runEvalBatch(
   writeFileSync(
     join(out, 'manifest.json'),
     JSON.stringify(
-      { mode: runtime.mode, repeat, costUsd: spent, cases: manifest },
+      { mode: runtime.mode, repeat, limits, costUsd: spent, cases: manifest },
       null,
       2,
     ) + '\n',

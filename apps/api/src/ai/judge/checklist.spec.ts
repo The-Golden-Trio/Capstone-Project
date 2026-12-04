@@ -47,7 +47,7 @@ const SLOTS = judgePanel(SETTINGS).slots;
 const MODELS = {
   claude: 'anthropic/claude-sonnet-5.5',
   gpt: 'openai/gpt-6.2-sol',
-  gemini: 'google/gemini-3.8-flash',
+  gemini: 'google/gemini-4-carbon',
 };
 
 /* ── Một ca chơi L3.m2 chạy bằng engine thật và AI giả ────────────────── */
@@ -705,7 +705,7 @@ describe('JudgePanelService.gradeChecklist', () => {
 
   it('một họ hỏng cả hai bậc: chờ, rồi từ lượt thử thứ 3 gộp hai judge, lấy mức thấp hơn (D-132)', async () => {
     const script = byModel({
-      'google/gemini-3.8-flash': { status: 500 },
+      'google/gemini-4-carbon': { status: 500 },
       'google/gemini-3.5-flash-lite': { status: 500 },
       [MODELS.claude]: judgeReply(2),
       [MODELS.gpt]: judgeReply(1),

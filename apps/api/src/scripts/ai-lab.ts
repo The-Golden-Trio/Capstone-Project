@@ -21,7 +21,7 @@
  *     --play=interactive      tester tự chơi; thêm --seed=<mã> (mặc định SWE_BACKEND.L3.m2), xem `ai-lab/interactive/play.ts`
  *     --play=persona          chạy batch persona. Xem tài liệu tích hợp AI-4/AI-5 cho tùy chọn cohort và ngân sách batch.
  *     --play=ai5-eval         so panel LLM với Decisions API trên cùng snapshot bằng chứng
- *     --play=eval-batch       chấm lại thư mục snapshot (--cases) bằng panel AI-5, lặp --repeat lần, bậc --tier=small|mid, ghi predictions.jsonl
+ *     --play=eval-batch       chấm lại thư mục snapshot (--cases) bằng panel AI-5, lặp --repeat lần, bậc --tier=small|mid|high, ghi predictions.jsonl
  *     --only=narrator|checker|judge  chỉ thử riêng một service; các service còn lại chạy bản giả
  *     --out=thư/mục           ghi nhật ký JSON từng lượt gọi (request, response nguyên văn, không có key);
  *                             chơi tay ghi thêm kịch bản `.json` chạy lại được và báo cáo `.md`
@@ -200,8 +200,13 @@ async function main(): Promise<void> {
     const settings = mode === 'live' ? loadSettings() : null;
     if (mode === 'live' && !settings) return;
     const tier = args.get('tier');
-    if (tier !== undefined && tier !== 'small' && tier !== 'mid')
-      throw new Error('--tier phải là small hoặc mid.');
+    if (
+      tier !== undefined &&
+      tier !== 'small' &&
+      tier !== 'mid' &&
+      tier !== 'high'
+    )
+      throw new Error('--tier phải là small, mid hoặc high.');
     const runtime = settings
       ? liveRuntime(settings, undefined, tier)
       : fakeRuntime({ allowUnconfirmedProviders: false });

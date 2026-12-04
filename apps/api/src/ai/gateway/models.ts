@@ -280,7 +280,7 @@ export function narratorChain(settings: AiSettings): {
  * model, cùng giá niêm yết với API gốc.
  */
 export type JudgeFamily = 'anthropic' | 'openai' | 'google';
-export type JudgeTier = 'small' | 'mid';
+export type JudgeTier = 'small' | 'mid' | 'high';
 
 export const JUDGE_FAMILIES: readonly JudgeFamily[] = [
   'anthropic',
@@ -328,6 +328,16 @@ const JUDGE_MODELS: Record<JudgeFamily, Record<JudgeTier, JudgeModelRow>> = {
       temperature: false,
       minReasoning: 'minimal',
     },
+    high: {
+      model: 'anthropic/claude-opus-5.5',
+      host: 'google-vertex/global',
+      input: 4,
+      output: 20,
+      cachedRead: 0.2,
+      temperature: false,
+      minReasoning: 'minimal',
+      checkedAt: '04/12/2026',
+    },
   },
   openai: {
     small: {
@@ -348,6 +358,16 @@ const JUDGE_MODELS: Record<JudgeFamily, Record<JudgeTier, JudgeModelRow>> = {
       minReasoning: 'minimal',
       checkedAt: '19/11/2026',
     },
+    high: {
+      model: 'openai/gpt-6.2-astra',
+      host: 'azure',
+      input: 8,
+      output: 40,
+      cachedRead: 0.4,
+      temperature: false,
+      minReasoning: 'minimal',
+      checkedAt: '04/12/2026',
+    },
   },
   google: {
     small: {
@@ -360,13 +380,24 @@ const JUDGE_MODELS: Record<JudgeFamily, Record<JudgeTier, JudgeModelRow>> = {
       minReasoning: 'minimal',
     },
     mid: {
-      model: 'google/gemini-3.8-flash',
+      model: 'google/gemini-4-carbon',
       host: 'google-vertex/global',
-      input: 0.75,
-      output: 3.75,
-      cachedRead: 0.075,
+      input: 4,
+      output: 20,
+      cachedRead: 0.2,
       temperature: false,
       minReasoning: 'minimal',
+      checkedAt: '04/12/2026',
+    },
+    high: {
+      model: 'google/gemini-4-neon',
+      host: 'google-vertex/global',
+      input: 3,
+      output: 15,
+      cachedRead: 0.15,
+      temperature: false,
+      minReasoning: 'minimal',
+      checkedAt: '04/12/2026',
     },
   },
 };
@@ -470,7 +501,7 @@ export function judgePanel(
 
   const slots = JUDGE_FAMILIES.map((family, i) => {
     const primary = options.primaryTier ?? 'mid';
-    const fallback: JudgeTier = primary === 'small' ? 'mid' : 'small';
+    const fallback: JudgeTier = primary === 'mid' ? 'small' : 'mid';
     return {
       slot: i + 1,
       family,
