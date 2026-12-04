@@ -1,0 +1,104 @@
+[
+  {
+    "tier": "small",
+    "family": "anthropic",
+    "model": "claude-haiku-5.5@openrouter",
+    "n": 32,
+    "qwk_vs_other_two": 0.5045871559633027,
+    "exact_vs_other_two": 0.71875,
+    "alpha_repeats": 0.780440238773572,
+    "quotes_real": 0.9173553719008265,
+    "latency_median_ms": 6827,
+    "latency_p95_ms": 8845,
+    "cost_usd_per_playthrough": 0.0025702555555555556
+  },
+  {
+    "tier": "small",
+    "family": "google",
+    "model": "gemini-3.5-flash-lite@openrouter",
+    "n": 25,
+    "qwk_vs_other_two": 0.4736842105263158,
+    "exact_vs_other_two": 0.64,
+    "alpha_repeats": 0.6184357726512497,
+    "quotes_real": 0.7596899224806202,
+    "latency_median_ms": 5235,
+    "latency_p95_ms": 8393,
+    "cost_usd_per_playthrough": 0.006617877777777777
+  },
+  {
+    "tier": "small",
+    "family": "openai",
+    "model": "gpt-6-luna@openrouter",
+    "n": 27,
+    "qwk_vs_other_two": 0.5,
+    "exact_vs_other_two": 0.7777777777777778,
+    "alpha_repeats": 0.7502354823959763,
+    "quotes_real": 0.9035087719298246,
+    "latency_median_ms": 12809,
+    "latency_p95_ms": 24361,
+    "cost_usd_per_playthrough": 0.001027988888888889
+  },
+  {
+    "tier": "small",
+    "family": "panel (median)",
+    "model": null,
+    "n": 38,
+    "alpha_repeats": 0.7715666927416679,
+    "cost_usd_per_playthrough": 0.010216122222222224,
+    "latency_p95_ms": 17019
+  },
+  {
+    "tier": "mid",
+    "family": "anthropic",
+    "model": "claude-sonnet-5.5@openrouter",
+    "n": 32,
+    "qwk_vs_other_two": 0.6545454545454545,
+    "exact_vs_other_two": 0.78125,
+    "alpha_repeats": 0.8609640630777221,
+    "quotes_real": 1.0,
+    "latency_median_ms": 9686,
+    "latency_p95_ms": 12795,
+    "cost_usd_per_playthrough": 0.051135999999999994
+  },
+  {
+    "tier": "mid",
+    "family": "google",
+    "model": "gemini-3.8-flash@openrouter",
+    "n": 26,
+    "qwk_vs_other_two": 0.9777777777777777,
+    "exact_vs_other_two": 0.9615384615384616,
+    "alpha_repeats": 0.8558394172751942,
+    "quotes_real": 1.0,
+    "latency_median_ms": 11113,
+    "latency_p95_ms": 21880,
+    "cost_usd_per_playthrough": 0.013727883333333333
+  },
+  {
+    "tier": "mid",
+    "family": "openai",
+    "model": "gpt-6.2-sol@openrouter",
+    "n": 27,
+    "qwk_vs_other_two": 0.8333333333333333,
+    "exact_vs_other_two": 0.9259259259259259,
+    "alpha_repeats": 0.9897536945812808,
+    "quotes_real": 1.0,
+    "latency_median_ms": 7716,
+    "latency_p95_ms": 11526,
+    "cost_usd_per_playthrough": 0.019574888888888888
+  },
+  {
+    "tier": "mid",
+    "family": "panel (median)",
+    "model": null,
+    "n": 35,
+    "alpha_repeats": 0.8524321381648616,
+    "cost_usd_per_playthrough": 0.08443877222222221,
+    "latency_p95_ms": 21700
+  },
+  {
+    "tier": "small vs mid",
+    "family": "panel (median)",
+    "n": 35,
+    "qwk_vs_other_two": 0.4918032786885246
+  }
+]

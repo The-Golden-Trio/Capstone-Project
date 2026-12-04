@@ -1,0 +1,13 @@
+{
+  "turns": 29,
+  "unavailable": 2,
+  "first_pass_rate": 0.8275862068965517,
+  "attempts": 36,
+  "violations_by_rule": {
+    "R1": 1,
+    "R2": 12,
+    "R3": 1
+  },
+  "p95_turn_ms": 3767,
+  "cost_usd_total": 0.006645781999999999
+}

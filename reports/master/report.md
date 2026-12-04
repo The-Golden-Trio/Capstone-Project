@@ -1488,7 +1488,7 @@ What this evaluation does not establish. It does not measure model calls, the qu
 
 ## 7.3 AI-related Evaluation
 
-The AI evaluation asks whether the composition of existing language models solves the problem the project sets, not how good any one model is: the project does not design, train, or fine-tune a model (Section 5.2.3). It answers RP-1 and RP-2 (Section 4.2.2) and verifies the requirements that depend on the AI tier: NFR-01, NFR-02, NFR-04, NFR-11, NFR-12, NFR-14, NFR-15, and the prompt-injection clause of NFR-17. At the time of writing no AI component is implemented and no model has been called; the prototype scores free text with a keyword grader. This section therefore does three things. It describes how the evaluation data are created, which determines what the results can mean; it fixes the measures, the analysis, and the acceptance thresholds before any model output is seen, so that thresholds cannot be chosen after the results; and it reports the one evaluation that can be run now, a pilot of the construction method on the prototype's own grader, which is also the non-AI baseline against which the judge panel is compared.
+The AI evaluation asks whether the composition of existing language models solves the problem the project sets, not how good any one model is: the project does not design, train, or fine-tune a model (Section 5.2.3). It answers RP-1 and RP-2 (Section 4.2.2) and verifies the requirements that depend on the AI tier: NFR-01, NFR-02, NFR-04, NFR-11, NFR-12, NFR-14, NFR-15, and the prompt-injection clause of NFR-17. At the time of writing the narrator (AI-4) and the judge panel (AI-5) are implemented and have been called on single playthroughs, but none of the measures below has yet been run on an evaluation set; the evaluation harness (a batch regrading command that keeps every call, and an analysis script) exists and has been exercised on three scripted playthroughs (Section 7.3.4), without independent labels. This section therefore does three things. It describes how the evaluation data are created, which determines what the results can mean; it fixes the measures, the analysis, and the acceptance thresholds before any model output is seen, so that thresholds cannot be chosen after the results; and it reports the one evaluation that can be run now, a pilot of the construction method on the prototype's own grader, which is also the non-AI baseline against which the judge panel is compared.
 
 ### 7.3.1 Creation of the evaluation data
 
@@ -1547,6 +1547,43 @@ Overall, 28 of 46 judgments match the designed level, and quadratic weighted kap
 
 Two things follow. First, the construction method works as intended: the classes separate what a grader tracks from what it merely matches, and the failures are specific enough to act on. Second, the result supports with measurement the claim of Section 5.2.3 that keyword scoring is not a fallback for the AI path: a grader that rewards stuffing and penalises paraphrase would teach players to write keywords rather than to do the work. The probe set, labelling rule, and scoring script are kept with the report so the same set can be rerun against the judge panel.
 
+### 7.3.4 Pilot: the judge panel and the narrator on three scripted playthroughs
+
+The batch regrading command and the analysis script were run once against the real panel, to exercise the pipeline and to read the first figures for cost, latency, and quote validity; this is not the evaluation of Section 7.3.2. The data are three scripted playthroughs of the one shift seed that exists (Back-end, L3, m2), written by the team, with the narrator's lines produced by the scripted fake model; 35 item-and-segment pairs received a level. The panel graded each playthrough three times at each of the two tiers. There is no independent label yet: the reference levels are the most frequent level of the same panel at the stronger tier over its three runs, with the same prompt, so agreement with it says nothing about agreement with experts and the figures below are not evidence for RP-2 or NFR-14. Because all playthroughs come from one seed, no confidence interval can be resampled by situation, and none is reported.
+
+| Measure | Pilot value | Threshold of Section 7.3.2 |
+|---|---|---|
+| Quadratic weighted kappa of the cheaper-tier panel against the stronger-tier levels | 0.49 (exact 71%, within one level 80%) | at least 0.70 |
+| Standardised mean difference | −0.34 | at most 0.15 in absolute value |
+| Krippendorff's alpha over three runs | 0.77 at the cheaper tier (identical level in 78% of pairs), 0.85 at the stronger tier | at least 0.80 |
+| Quotes that are real | 85.7% of 364 "yes" answers at the cheaper tier, 100% at the stronger tier | at least 99% |
+| Output valid against the schema | 100% at the first try, both tiers | at least 99% after one retry |
+| Latency, one grading call | 95th percentile 17.0 s at the cheaper tier and 21.7 s at the stronger tier (by family in the next table) | 7.6 s for the panel |
+| Cost per playthrough | USD 0.010 at the cheaper tier, USD 0.084 at the stronger tier | estimate USD 0.010 and USD 0.054 (Section 5.3.6) |
+
+: Pilot figures for the judge panel (three scripted playthroughs, one seed, non-independent reference levels).
+
+The same runs give each family at each tier. Because the stronger-tier panel includes every family, a family is compared not with the whole panel but with the other two families at the stronger tier, on the pairs where those two give the same level (most frequent level over three runs); this keeps a family from being scored against itself, but the reference is still a model with the same prompt.
+
+| Tier | Family | Model | Pairs | Kappa against the other two families | Exact | Alpha over three runs | Real quotes | Median / 95th percentile latency | Cost per playthrough (USD) |
+|---|---|---|---|---|---|---|---|---|---|
+| Cheaper | Anthropic | claude-haiku-5.5 | 32 | 0.50 | 72% | 0.78 | 91.7% | 6.8 / 8.8 s | 0.0026 |
+| Cheaper | OpenAI | gpt-6-luna | 27 | 0.50 | 78% | 0.75 | 90.4% | 12.8 / 24.4 s | 0.0010 |
+| Cheaper | Google | gemini-3.5-flash-lite | 25 | 0.47 | 64% | 0.62 | 76.0% | 5.2 / 8.4 s | 0.0066 |
+| Cheaper | Panel (median) | — | 38 | — | — | 0.77 | — | — / 17.0 s | 0.0102 |
+| Stronger | Anthropic | claude-sonnet-5.5 | 32 | 0.65 | 78% | 0.86 | 100% | 9.7 / 12.8 s | 0.0511 |
+| Stronger | OpenAI | gpt-6.2-sol | 27 | 0.83 | 93% | 0.99 | 100% | 7.7 / 11.5 s | 0.0196 |
+| Stronger | Google | gemini-3.8-flash | 26 | 0.98 | 96% | 0.86 | 100% | 11.1 / 21.9 s | 0.0137 |
+| Stronger | Panel (median) | — | 35 | — | — | 0.85 | — | — / 21.7 s | 0.0844 |
+
+: Judge families at two tiers in the pilot (three playthroughs × three runs per tier; reference = the other two families at the stronger tier where they agree).
+
+At the cheaper tier the three families are alike, each with a kappa near 0.50 against the other two and none above 0.70, and the cheaper Google seat is the least consistent and quotes worst. At the stronger tier every family quotes correctly, and the families agree with one another much more (0.65 to 0.98), with the Anthropic seat furthest from the other two. Higher agreement among the stronger models is consistency within the pool, not correctness: they read the same prompt and may share the same errors. The rule of Section 7.3.2 for choosing a tier needs independent labels and an interval, which this pilot does not have, so no tier is chosen here; the pilot only shows that the choice is not obvious, since the cheaper tier costs about one eighth as much.
+
+Three observations are specific enough to act on, though none is a result. First, the share of real quotes differs by family (92%, 90%, and 76% for the three seats). Reading the raw outputs of a repeat run, the rejected quotes copy the bracketed field label that the prompt adds to the fields of a form, paraphrase the player's words slightly (the quote leaves out a leading "chị ơi"), span two fields of a form, or name a turn that is not in the segment; the check does its job in each case, but the rate is below the threshold, and a prompt that asks for a quote from one field without the label is the first thing to try on the development split. Second, a grading call covers every pair of a segment and is not the single answer to which the 7.6 s budget of Section 5.3.1 refers; the unit of the latency threshold has to be settled before the full run. Third, the stronger tier cost about 1.6 times the estimate of Section 5.3.6, mostly because of the Anthropic seat. All three come from nine runs per tier on three playthroughs.
+
+The narrator was piloted on the same three playthroughs, one of which is off-script and carries an injected instruction, with only the narrator calling a real model. The narrator chain held a single model (qwen3.8-flash through OpenRouter), so there was no failover. Over 29 narration turns and 36 calls, which cost USD 0.0066, 83% of turns passed the run-time rules at the first call; the rules rejected 9 outputs, recording 14 violations, twelve of them under R2 (a question in a beat before the last, or a speaker who asks without being named as the one who asks), one under R1 (a number not in the data sent), and one under R3 (a praising phrase), and none under R4. Two turns failed all three attempts on R2, so the playthrough paused with progress kept (D-92), as designed; the other 27 turns completed, with a 95th percentile of 3.8 s against the budget of 4.6 s. These are 29 turns, not the 180 turns of four classes of Section 7.3.1, so no rate per class is given; the figures show that R2 is the rule on which the provisional narrator most often fails, and that the rewrite loop alone does not recover those turns when the model repeats the same output.
+
 ## 7.4 Summary
 
 The table records, for each requirement that this chapter bears on, what was measured in the present phase, the result, and what remains. A requirement is marked met only where a measurement shows it on the prototype; where the mechanism that meets it is designed but not built, the status says so.
@@ -1558,8 +1595,8 @@ The table records, for each requirement that this chapter bears on, what was mea
 | Section 5.3.1 capacity, Stages 1 and 2 | k6 explorer sessions at 50, 500, and 1,000 virtual users | No error in 35,569 requests; 95th percentile at most 23 ms | Met on one process |
 | Section 5.3.1 light-request assumption | k6 open-model ceiling of one process | Knee between 600 and 800 requests per second, against 300 assumed | Assumption holds, as an upper bound |
 | NFR-03 Progress survives interruption | Prototype design reviewed | Actions are sent when a run ends, so an interrupted run is lost | Not met; turn-by-turn submission designed (Section 5.3.1) |
-| NFR-01, NFR-02, NFR-04, NFR-11, NFR-12 | Not measurable: no model is called yet | Measures and thresholds fixed (Section 7.3.2) | To be measured with the AI tier |
-| RP-1, RP-2, NFR-14, NFR-15 | Evaluation data designed; keyword baseline measured | Keyword grader: 28 of 46 judgments as designed, kappa 0.30 | Baseline fails the threshold; judge panel to be measured |
+| NFR-01, NFR-02, NFR-04, NFR-11, NFR-12 | Cost and latency of the judge panel read from nine pilot runs per tier and of the narrator from 29 pilot turns; no run on the evaluation set yet | Measures and thresholds fixed (Section 7.3.2); pilot cost per playthrough USD 0.010 at the cheaper tier and USD 0.084 at the stronger tier, 95th percentile of one grading call 17.0 s; narrator 95th percentile 3.8 s over completed turns (Section 7.3.4) | NFR-11 and NFR-02 to be measured on the evaluation set; unit of the latency threshold to be settled |
+| RP-1, RP-2, NFR-14, NFR-15 | Evaluation data designed; keyword baseline measured; judge panel exercised on three scripted playthroughs without independent labels | Keyword grader: 28 of 46 judgments as designed, kappa 0.30; panel pilot: kappa 0.49 of the cheaper tier against non-independent stronger-tier levels, 85.7% real quotes at the cheaper tier and 100% at the stronger (Section 7.3.4) | Baseline fails the threshold; judge panel not yet evaluated against independent labels |
 
 : Verification status of the requirements evaluated in this chapter.
 
