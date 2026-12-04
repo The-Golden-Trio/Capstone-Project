@@ -59,7 +59,7 @@ Kịch bản có sẵn: `lam-tot` (điều tra, hẹn báo lại, vá đủ ba �
 
 ```powershell
 pnpm exec nx run @datn/api:ai-lab -- --play=persona --mode=fake
-pnpm exec nx run @datn/api:ai-lab -- --play=persona --mode=live --persona=khach-san --policy=dieu-tra-ky --baseline --limit=2 --budget=0.25 --batch-budget=0.50
+pnpm exec nx run @datn/api:ai-lab -- --play=persona --mode=live --persona=khach-san --policy=dieu-tra-ky --baseline --limit=2 --budget=0.35 --batch-budget=0.70
 ```
 
 Mặc định dùng ca `SWE_BACKEND.L3.m2`, với sáu hồ sơ và ba cách chơi. Bốn hồ sơ được rút gọn từ Nemotron-Personas-Vietnam, hai hồ sơ Backend do nhóm đặt để so sánh mức quen nghề. `fake` chạy hai kịch bản có sẵn qua cùng runner, chủ yếu để kiểm tra luồng engine và chấm. `live` dùng model ra quyết định theo từng cảnh, tốn tiền và yêu cầu khai báo `--batch-budget`. Model theo chuỗi cấu hình narrator hiện hành, có thể chọn một họ cụ thể qua `--persona-family=qwen` hoặc `--persona-family=deepseek` nếu có cấu hình phù hợp. Họ model persona phải khác các họ AI-5.
@@ -80,7 +80,7 @@ Batch ghi artifact trong lab và có nguồn `synthetic_persona`. Kết quả mo
 ```powershell
 pnpm exec nx run @datn/api:ai-lab -- --play=ai5-eval --mode=fake --decision-model=all
 pnpm exec nx run @datn/api:ai-lab -- --play=ai5-eval --mode=fake --input=<result.json>
-pnpm exec nx run @datn/api:ai-lab -- --play=ai5-eval --mode=live --fixture=lam-tot --budget=0.25
+pnpm exec nx run @datn/api:ai-lab -- --play=ai5-eval --mode=live --fixture=lam-tot --budget=0.35
 ```
 
 - Mặc định dựng đầu vào từ kịch bản `lam-tot` bằng engine và AI giả. Dùng `--fixture` để chọn kịch bản lab khác. `--input` nhận `result.json` của ca lab đã chấm, gồm ca persona, hoặc `snapshot.json` đã xuất. Chạy lại từ snapshot chỉ gọi judge.

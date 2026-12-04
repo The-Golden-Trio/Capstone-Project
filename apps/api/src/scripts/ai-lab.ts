@@ -24,7 +24,7 @@
  *     --only=narrator|checker|judge  chỉ thử riêng một service; các service còn lại chạy bản giả
  *     --out=thư/mục           ghi nhật ký JSON từng lượt gọi (request, response nguyên văn, không có key);
  *                             chơi tay ghi thêm kịch bản `.json` chạy lại được và báo cáo `.md`
- *     --budget=0.25           trần chi phí AI mỗi kịch bản, USD (NFR-11)
+ *     --budget=0.35           trần chi phí AI mỗi kịch bản, USD (NFR-11)
  *
  * Kịch bản người chơi là câu giả do nhóm viết, không phải người chơi thật.
  * Mỗi việc đi qua `shift.step` của game-core rồi vòng giải `pendingRequest`
@@ -169,7 +169,7 @@ async function main(): Promise<void> {
   const budgetUsd = parseBudgetUsd(args.get('budget'));
   if (budgetUsd === null) {
     console.error(
-      `--budget phải là số USD lớn hơn 0, ví dụ --budget=0.25 (đang là "${args.get('budget')}")`,
+      `--budget phải là số USD lớn hơn 0, ví dụ --budget=0.35 (đang là "${args.get('budget')}")`,
     );
     process.exitCode = 1;
     return;
@@ -195,9 +195,8 @@ async function main(): Promise<void> {
   }
   const interactive = play === 'interactive';
   const persona = play === 'persona';
-  const playthroughs = interactive || persona
-    ? []
-    : selectPlaythroughs(PLAYTHROUGH_DIR, play);
+  const playthroughs =
+    interactive || persona ? [] : selectPlaythroughs(PLAYTHROUGH_DIR, play);
   const outDir = args.get('out');
 
   let runtime: Runtime;
@@ -217,7 +216,14 @@ async function main(): Promise<void> {
     runtime = fakeRuntime({ allowUnconfirmedProviders: false });
   }
   if (persona) {
-    if (!(await runPersonaBatch(args, { runtime, only, budgetUsd, identity: IDENTITY })))
+    if (
+      !(await runPersonaBatch(args, {
+        runtime,
+        only,
+        budgetUsd,
+        identity: IDENTITY,
+      }))
+    )
       process.exitCode = 1;
     return;
   }
