@@ -1433,7 +1433,8 @@
       nghia_ngan: Mạnh bằng sự dịu dàng và kiên nhẫn,
       mo_khoa: danh_thiep_nguoi_moi,
     }
-  danh_tinh: { ten_goi: Nam, ho_ten: Nam, tuoi: 31, gioi: nam, sinh_nhat: 12/05 }
+  danh_tinh:
+    { ten_goi: Nam, ho_ten: Nam, tuoi: 31, gioi: nam, sinh_nhat: 12/05 }
   ngoai_hinh:
     {
       dang: 'Vừa người, vai khoẻ của người hay bơi',

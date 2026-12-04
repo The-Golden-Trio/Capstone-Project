@@ -453,18 +453,18 @@ Trường cũ đổi như sau: `isOrigin` và `forward_to` thay bằng `kind` v�
 
 ## Chưa chốt và hàng chờ
 
-| #   | Việc                                                  | Ghi chú                                                                                                                                        |
-| --- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| #   | Việc                                                          | Ghi chú                                                                                                                                        |
+| --- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | E2  | Thư viện câu hỏi có/không cho 43 mục con (D-143), 13 cờ chung | Bản mẫu nhóm 7 chờ duyệt; 6 nhóm còn lại soạn sau khi duyệt                                                                                    |
-| —   | Kết cục và sự kiện ngẫu nhiên                         | Mỗi kết cục có một câu "điều bạn nhận ra về nghề" (thay `takeaway`); thang cũ `min_plus2`, `max_minus1` phải đổi theo thang 0/1/2              |
-| —   | Vòng đời seed, phiên bản, quy trình soạn và duyệt     | AI-1 phỏng vấn DE, AI-2 dựng nháp, DE đặt khoá chấm (D-90, D-99); chơi thử với người ngoài nghề (INACSL, tiêu chí 11)                          |
-| H1  | Keyword chia cho cấp không khớp việc thật của cấp     | Ví dụ Back-end L3 tối ưu API nhưng keyword nâng là quản lý dự án; cần tách "keyword trải nghiệm trong màn" khỏi "keyword lên mức khi xong cấp" |
-| H5  | Cá nhân hoá theo lịch sử chơi                         | Để sau                                                                                                                                         |
-| —   | Kế hoạch đánh giá D-106                               | Cần S_EXEC L1 và S_AMBIG L2 cho cả 3 nghề, nhưng DevOps bắt đầu từ L3 và BA không có việc ở L1                                                 |
-| —   | Con số                                                | Điểm thời gian mỗi màn, cỡ fact sheet, trọng số hint, ngưỡng quy đổi sắp thứ tự                                                                |
-| —   | Audit lời thoại                                       | Mọi lời mẫu trong file cần người viết bản ngữ duyệt                                                                                            |
-| —   | Code và schema                                        | `packages/game-core/src/data/schema.ts` và hai kịch bản mẫu chưa đổi theo file này                                                             |
-| —   | Ghi vào hub                                           | Các quyết định trong file chưa được ghi vào `docs/project-hub/02-quyet-dinh.md`                                                                |
+| —   | Kết cục và sự kiện ngẫu nhiên                                 | Mỗi kết cục có một câu "điều bạn nhận ra về nghề" (thay `takeaway`); thang cũ `min_plus2`, `max_minus1` phải đổi theo thang 0/1/2              |
+| —   | Vòng đời seed, phiên bản, quy trình soạn và duyệt             | AI-1 phỏng vấn DE, AI-2 dựng nháp, DE đặt khoá chấm (D-90, D-99); chơi thử với người ngoài nghề (INACSL, tiêu chí 11)                          |
+| H1  | Keyword chia cho cấp không khớp việc thật của cấp             | Ví dụ Back-end L3 tối ưu API nhưng keyword nâng là quản lý dự án; cần tách "keyword trải nghiệm trong màn" khỏi "keyword lên mức khi xong cấp" |
+| H5  | Cá nhân hoá theo lịch sử chơi                                 | Để sau                                                                                                                                         |
+| —   | Kế hoạch đánh giá D-106                                       | Cần S_EXEC L1 và S_AMBIG L2 cho cả 3 nghề, nhưng DevOps bắt đầu từ L3 và BA không có việc ở L1                                                 |
+| —   | Con số                                                        | Điểm thời gian mỗi màn, cỡ fact sheet, trọng số hint, ngưỡng quy đổi sắp thứ tự                                                                |
+| —   | Audit lời thoại                                               | Mọi lời mẫu trong file cần người viết bản ngữ duyệt                                                                                            |
+| —   | Code và schema                                                | `packages/game-core/src/data/schema.ts` và hai kịch bản mẫu chưa đổi theo file này                                                             |
+| —   | Ghi vào hub                                                   | Các quyết định trong file chưa được ghi vào `docs/project-hub/02-quyet-dinh.md`                                                                |
 
 ## Nguồn
 
