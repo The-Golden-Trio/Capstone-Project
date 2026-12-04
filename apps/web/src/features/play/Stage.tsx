@@ -5,7 +5,7 @@
  * thoại (hay Space/Enter) để qua nhịp (seed khối C3).
  */
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Bot, UserRound } from 'lucide-react';
+import { Bot, Moon, Sun, Sunrise, Sunset } from 'lucide-react';
 import {
   CaptionStrip,
   Character,
@@ -15,7 +15,6 @@ import {
   NameTag,
   SceneBackdrop,
   SpeechBubble,
-  ToonBadge,
   cn,
   type Expression,
 } from '@datn/ui';
@@ -25,41 +24,52 @@ import {
   characterArt,
   type ToonCharacter,
 } from '../../lib/toon';
-import { botArt, sceneBackdrop } from '../../lib/presentation';
+import {
+  botArt,
+  sceneBackdrop,
+  shiftDisplayDate,
+} from '../../lib/presentation';
 import { Avatar, BotAvatar } from './stage/Avatar';
 import { BotNotice } from './stage/BotNotice';
-import { conversationBeat, isBotLine } from './stage/form';
+import { conversationBeat, isBotLine, phoneNotifications } from './stage/form';
 import { GlossaryText } from './stage/GlossaryText';
 
 export { Avatar };
 
+const PERIOD_STYLE = {
+  Sáng: { icon: Sunrise, color: 'bg-toon-sky' },
+  Trưa: { icon: Sun, color: 'bg-toon-mustard' },
+  Chiều: { icon: Sunset, color: 'bg-toon-coral-light' },
+  Tối: { icon: Moon, color: 'bg-toon-lilac' },
+};
+export type StagePeriod = keyof typeof PERIOD_STYLE;
+
 /** Chữ hiện dần như đang nói; giảm chuyển động thì hiện ngay. */
 function useTypewriter(text: string, key: number) {
-  const [n, setN] = useState(text.length);
+  const [progress, setProgress] = useState({ key, text, count: text.length });
+  const count =
+    progress.key === key && progress.text === text ? progress.count : 0;
   useEffect(() => {
-    const reduce = window.matchMedia?.(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-    if (reduce) {
-      setN(text.length);
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setProgress({ key, text, count: text.length });
       return;
     }
-    setN(0);
+    setProgress({ key, text, count: 0 });
     const id = window.setInterval(() => {
-      setN((v) => {
-        if (v >= text.length) {
+      setProgress((previous) => {
+        if (previous.count >= text.length) {
           window.clearInterval(id);
-          return v;
+          return previous;
         }
-        return v + 2;
+        return { key, text, count: previous.count + 2 };
       });
     }, 16);
     return () => window.clearInterval(id);
   }, [text, key]);
   return {
-    visible: text.slice(0, n),
-    done: n >= text.length,
-    finish: () => setN(text.length),
+    visible: text.slice(0, count),
+    done: count >= text.length,
+    finish: () => setProgress({ key, text, count: text.length }),
   };
 }
 
@@ -75,10 +85,15 @@ export function Stage({
   quiet = false,
   inactive = false,
   bots = [],
-  castStatus = [],
   glossary = [],
   footer,
   onAdvance,
+  replyBubble = false,
+  playerTurn = false,
+  chatOpen = false,
+  ringingCaller,
+  periodOverride,
+  onReadComplete,
   phone = false,
 }: {
   run: ShiftRun;
@@ -95,13 +110,17 @@ export function Stage({
   quiet?: boolean;
   inactive?: boolean;
   bots?: SceneView['bots'];
-  castStatus?: SceneView['cast'];
   glossary?: SceneView['glossary'];
   /** Lượt mẫu đang chờ người trình bày: đồng hồ cuộc gọi đứng yên. */
   clockHeld?: boolean;
-  /** Khung trả lời gắn liền dưới hộp thoại, thành một khối với nó. */
   footer?: ReactNode;
   onAdvance: () => void;
+  replyBubble?: boolean;
+  playerTurn?: boolean;
+  chatOpen?: boolean;
+  ringingCaller?: string;
+  periodOverride?: StagePeriod;
+  onReadComplete?: (seq: number) => void;
   phone?: boolean;
 }) {
   const cast = useMemo(() => castCharacters(run.cast), [run.cast]);
@@ -115,10 +134,6 @@ export function Stage({
     () => new Map(bots.map(({ id, name }) => [id, name])),
     [bots],
   );
-  const statuses = useMemo(
-    () => new Map(castStatus.map(({ slot, status }) => [slot, status])),
-    [castStatus],
-  );
   // Chỉ người gặp trực tiếp mới đứng trên sân khấu; chat và gọi điện có khung riêng.
   const onStage = useMemo(() => {
     for (let i = lines.length - 1; i >= 0; i--)
@@ -131,6 +146,45 @@ export function Stage({
   const botIds = useMemo(() => new Set(bots.map(({ id }) => id)), [bots]);
   // Tin bot hiện thành thẻ thông báo; hộp thoại giữ nhịp trò chuyện trước nó.
   const notice = current && isBotLine(current, botIds) ? current : null;
+  const latestLine = lines[lines.length - 1];
+  const notifications = useMemo(
+    () => phoneNotifications(lines, botNames, run.cast),
+    [lines, botNames, run.cast],
+  );
+  const push = notifications[notifications.length - 1];
+  const pushSequence = push?.seq;
+  const [expiredPush, setExpiredPush] = useState<number>();
+  useEffect(() => {
+    if (pushSequence === undefined) return;
+    const timer = window.setTimeout(() => setExpiredPush(pushSequence), 6500);
+    return () => window.clearTimeout(timer);
+  }, [pushSequence]);
+  const showPush =
+    push &&
+    push.channel !== 'call' &&
+    push.seq === latestLine?.seq &&
+    push.seq !== expiredPush;
+  const notification = ringingCaller ? (
+    <BotNotice
+      channel="call"
+      label="Cuộc gọi đến"
+      name={ringingCaller}
+      text="Đang đổ chuông…"
+    />
+  ) : (
+    showPush && (
+      <div className={cn(chatOpen && 'lg:hidden')}>
+        <BotNotice
+          key={push.seq}
+          name={push.name}
+          label={push.label}
+          text={push.text}
+          art={push.phone ? undefined : botArt(push.speaker)}
+          channel={push.phone ? push.channel : undefined}
+        />
+      </div>
+    )
+  );
   const latestBeat = conversationBeat(lines, current, botIds);
   const beat =
     latestBeat?.channel === 'chat' ||
@@ -138,8 +192,10 @@ export function Stage({
     latestBeat?.channel === 'call'
       ? null
       : latestBeat;
+  const typing = waitingLabel && queued === 0;
   const speaking = beat?.kind === 'npc' ? beat : null;
-  const currentName = beat?.kind === 'scene' ? '' : nameOf(beat?.speaker ?? '');
+  const narration = beat?.kind === 'scene' || beat?.kind === 'system';
+  const currentName = narration ? '' : nameOf(beat?.speaker ?? '');
   const actor = onStage ? cast.get(onStage.speaker) : undefined;
   const speakerLook = beat ? cast.get(beat.speaker) : undefined;
   const expression = (speaking?.expression ?? 'binh_thuong') as Expression;
@@ -147,10 +203,12 @@ export function Stage({
   const tw = useTypewriter(beat?.text ?? '', beat?.seq ?? -1);
   // Khung tin nhắn hiện nguyên tin, không chạy chữ.
   const done = tw.done;
-  const ch =
-    beat?.channel === 'meet'
-      ? { label: 'Gặp trực tiếp', icon: UserRound }
-      : null;
+  const beatSeq = beat?.seq;
+  useEffect(() => {
+    if (inactive || phone || !done || queued > 0 || beatSeq === undefined)
+      return;
+    onReadComplete?.(beatSeq);
+  }, [beatSeq, done, inactive, onReadComplete, phone, queued]);
   const backdrop = sceneBackdrop({
     seedId: run.taskId,
     channel: conversationChannel,
@@ -184,43 +242,44 @@ export function Stage({
     else if (queued > 0) onAdvance();
   };
 
-  const joined = !!footer;
+  const dialogueFrame =
+    'flex h-28 flex-col overflow-visible bg-toon-paper! pb-3! pt-6! @3xl:pt-5! [&>div:last-of-type]:flex [&>div:last-of-type]:flex-col [&>div:last-of-type]:min-h-0 [&>div:last-of-type]:flex-1 [&>div:last-of-type]:overflow-y-auto [&>span:last-child]:right-2';
   const past = lines.filter((l) => l !== beat && l !== notice);
   const phoneContexts = new Set(
     lines
       .filter((line) => ['chat', 'group', 'call'].includes(line.channel ?? ''))
       .map((line) => line.context),
   );
-  const dialogueTag =
-    beat?.kind === 'scene' ? undefined : (
-      <span className="flex items-end gap-2">
-        {/* Điện thoại không có nhân vật đứng: mặt và emote đi cùng bảng tên. */}
-        {speakerLook && (
-          <span className="relative -translate-y-3 @3xl:hidden">
-            <Avatar
-              src={characterArt(speakerLook, speaking?.expression)}
-              color={speakerLook.color}
-              size={48}
-              className={cn(
-                speaking &&
-                  EXPRESSION_MOTION[expression] === 'hop' &&
-                  'animate-toon-hop',
-                speaking &&
-                  EXPRESSION_MOTION[expression] === 'shake' &&
-                  'animate-toon-shake',
-              )}
-            />
-            {speaking && expression !== 'binh_thuong' && (
-              <span key={speaking.seq} className="absolute -left-4 -top-10">
-                <Emote expression={expression} size={40} />
-              </span>
+  const dialogueTag = narration ? (
+    <NameTag name="Hệ thống" color="var(--color-toon-sand)" />
+  ) : (
+    <span className="flex items-end gap-2">
+      {/* Điện thoại không có nhân vật đứng: mặt và emote đi cùng bảng tên. */}
+      {speakerLook && (
+        <span className="relative -translate-y-3 @3xl:hidden">
+          <Avatar
+            src={characterArt(speakerLook, speaking?.expression)}
+            color={speakerLook.color}
+            size={48}
+            className={cn(
+              speaking &&
+                EXPRESSION_MOTION[expression] === 'hop' &&
+                'animate-toon-hop',
+              speaking &&
+                EXPRESSION_MOTION[expression] === 'shake' &&
+                'animate-toon-shake',
             )}
-          </span>
-        )}
-        <NameTag name={currentName} color={speakerLook?.color} />
-        <Presence text={statuses.get(beat?.speaker ?? '')} />
-      </span>
-    );
+          />
+          {speaking && expression !== 'binh_thuong' && (
+            <span key={speaking.seq} className="absolute -left-4 -top-10">
+              <Emote expression={expression} size={40} />
+            </span>
+          )}
+        </span>
+      )}
+      <NameTag name={currentName} color={speakerLook?.color} />
+    </span>
+  );
 
   if (phone) {
     return (
@@ -233,17 +292,14 @@ export function Stage({
           dim={0.6}
           className="flex min-h-0 flex-1 flex-col"
         >
-          {clock && <StageClock clock={clock} />}
-          {notice && !talking && (
-            <BotNotice
-              name={botNames.get(notice.speaker) ?? notice.speaker}
-              text={notice.text}
-              art={botArt(notice.speaker)}
+          {clock && (
+            <StageClock
+              clock={clock}
+              date={shiftDisplayDate(run.taskId)}
+              periodOverride={periodOverride}
             />
           )}
-          <p className="m-auto rounded-xl border-2 border-toon-ink bg-toon-paper px-4 py-2 text-sm font-bold text-toon-ink">
-            Đang trò chuyện ở Chat.
-          </p>
+          {notification}
         </SceneBackdrop>
       </section>
     );
@@ -259,19 +315,18 @@ export function Stage({
         dim={0.6}
         className="flex min-h-0 flex-1 flex-col"
       >
-        {clock && <StageClock clock={clock} />}
-        {notice && (
-          <BotNotice
-            key={notice.seq}
-            name={botNames.get(notice.speaker) ?? notice.speaker}
-            text={notice.text}
-            art={botArt(notice.speaker)}
+        {clock && (
+          <StageClock
+            clock={clock}
+            date={shiftDisplayDate(run.taskId)}
+            periodOverride={periodOverride}
           />
         )}
+        {notification}
         {/* Đọc trọn câu một lần cho trình đọc màn hình, không theo từng chữ đang gõ. */}
         <p className="sr-only" aria-live="polite">
-          {beat
-            ? beat.kind === 'scene'
+          {beat && !typing
+            ? narration
               ? beat.text
               : `${currentName}: ${beat.text}`
             : ''}
@@ -279,13 +334,13 @@ export function Stage({
         <>
           <div className="relative flex min-h-0 flex-1">
             {/* Nhân vật: lớn trên màn rộng, ẩn trên điện thoại để nhường chỗ chữ. */}
-            {actor && onStage && (
+            {actor && onStage && speaking && (
               <div className="pointer-events-none absolute -bottom-14 left-[2%] z-10 hidden h-[min(88%,560px)] @3xl:block">
                 <Character
                   src={characterArt(actor, speaking?.expression)}
                   name={nameOf(onStage.speaker)}
                   height="100%"
-                  dimmed={!speaking}
+                  dimmed={!speaking || playerTurn}
                   flip={actor.facing === 'left'}
                   motion={speaking ? EXPRESSION_MOTION[expression] : 'none'}
                   beat={speaking?.seq}
@@ -297,87 +352,96 @@ export function Stage({
                 />
               </div>
             )}
-            <Backlog
-              past={past.filter((line) => !phoneContexts.has(line.context))}
-              quiet={quiet}
-              nameOf={nameOf}
-              cast={cast}
-              botNames={botNames}
-              statuses={statuses}
-              glossary={glossary}
-            />
+            {!footer && !typing && (
+              <Backlog
+                past={past.filter((line) => !phoneContexts.has(line.context))}
+                quiet={quiet}
+                nameOf={nameOf}
+                cast={cast}
+                botNames={botNames}
+                glossary={glossary}
+              />
+            )}
+            {footer && <Tray bubble={replyBubble}>{footer}</Tray>}
           </div>
 
-          {/* Hộp thoại và khung trả lời: một khối ở chân sân khấu */}
-          <div className="relative z-20 px-3 pb-3 pt-5 @md:px-5 @md:pb-4 [@media(max-height:760px)]:pb-2 [@media(max-height:760px)]:pt-2 [@media(max-height:760px)]:@md:pb-2">
-            <div className="relative rounded-[22px] shadow-toon-lg">
-              <div className="relative">
-                <button
-                  id="stage-dialog"
-                  type="button"
-                  onClick={tap}
-                  aria-label={done ? 'Nghe nhịp tiếp theo' : 'Hiện trọn câu'}
-                  className={cn(
-                    'absolute inset-0 z-[1] rounded-[22px] focus-visible:outline-none focus-visible:shadow-toon-focus',
-                    joined && 'rounded-b-none',
-                  )}
-                />
-                {beat ? (
-                  <DialogueBox
-                    narration={beat.kind === 'scene'}
-                    more={done && queued > 0}
-                    tag={dialogueTag}
-                    meta={
-                      ch && (
-                        <ToonBadge tone="paper" icon={<ch.icon size={12} />}>
-                          {ch.label}
-                        </ToonBadge>
-                      )
-                    }
+          <div className="relative z-20 px-3 pb-3 pt-5 @md:px-5 @md:pb-4 @3xl:pt-2 [@media(max-height:760px)]:pb-2 [@media(max-height:760px)]:pt-2 [@media(max-height:760px)]:@md:pb-2">
+            <div
+              className={cn(
+                'relative',
+                (!done || queued > 0) && 'cursor-pointer',
+              )}
+              onClick={(event) => {
+                if (
+                  event.target instanceof Element &&
+                  event.target.closest('button, a')
+                )
+                  return;
+                tap();
+              }}
+            >
+              <button
+                id="stage-dialog"
+                type="button"
+                onClick={tap}
+                aria-label={done ? 'Nghe nhịp tiếp theo' : 'Hiện trọn câu'}
+                tabIndex={done && queued === 0 ? -1 : 0}
+                className="absolute bottom-1 right-1 z-[1] size-10 rounded-xl focus-visible:outline-none focus-visible:shadow-toon-focus"
+              />
+              {typing ? (
+                <DialogueBox
+                  tag={speaking ? dialogueTag : undefined}
+                  className={dialogueFrame}
+                >
+                  <WaitingNote label={waitingLabel} />
+                </DialogueBox>
+              ) : beat ? (
+                <DialogueBox
+                  narration={narration}
+                  more={done && queued > 0}
+                  tag={dialogueTag}
+                  className={dialogueFrame}
+                >
+                  <p
                     className={cn(
-                      'min-h-20 shadow-none! @md:min-h-28 [@media(max-height:760px)]:min-h-16! [@media(max-height:760px)]:@md:min-h-20!',
-                      joined && 'rounded-b-none!',
+                      'stage-dialogue-text my-auto max-h-[2.8em] shrink-0 overflow-y-auto break-words text-left text-xl leading-[1.4] text-wrap @md:text-2xl',
+                      queued > 0 && 'pr-3 sm:pr-1',
                     )}
                   >
-                    <p className="stage-dialogue-text max-h-[26dvh] [@media(max-height:760px)]:max-h-[18dvh] overflow-y-auto break-words pr-6">
-                      {speaking ? (
-                        <GlossaryText
-                          text={speaking.text}
-                          visible={tw.visible.length}
-                          glossary={glossary}
-                        />
-                      ) : (
-                        tw.visible
-                      )}
-                      {!tw.done && (
-                        <span
-                          aria-hidden
-                          className="ml-0.5 inline-block w-2 animate-pulse bg-toon-ink/70"
-                        >
-                          &nbsp;
-                        </span>
-                      )}
-                    </p>
-                    {waitingLabel && !queued && (
-                      <WaitingNote label={waitingLabel} />
+                    {narration && <span aria-hidden>***</span>}
+                    {speaking ? (
+                      <GlossaryText
+                        text={speaking.text}
+                        visible={tw.visible.length}
+                        glossary={glossary}
+                      />
+                    ) : (
+                      tw.visible
                     )}
-                  </DialogueBox>
-                ) : (
-                  <DialogueBox
-                    narration
-                    more={queued > 0}
-                    className={cn('shadow-none!', joined && 'rounded-b-none!')}
-                  >
-                    {notice
-                      ? 'Có thông báo mới.'
-                      : footer
-                        ? 'Bạn có thể tiếp tục.'
-                        : 'Ca làm sắp bắt đầu.'}
-                    {waitingLabel && <WaitingNote label={waitingLabel} />}
-                  </DialogueBox>
-                )}
-              </div>
-              {joined && <Tray>{footer}</Tray>}
+                    {narration && tw.done && <span aria-hidden>***</span>}
+                    {!tw.done && (
+                      <span
+                        aria-hidden
+                        className="ml-0.5 inline-block w-2 animate-pulse bg-toon-ink/70"
+                      >
+                        &nbsp;
+                      </span>
+                    )}
+                  </p>
+                </DialogueBox>
+              ) : (
+                <DialogueBox
+                  narration
+                  more={queued > 0}
+                  className={dialogueFrame}
+                >
+                  {notice
+                    ? 'Có thông báo mới.'
+                    : footer
+                      ? 'Bạn có thể tiếp tục.'
+                      : 'Ca làm sắp bắt đầu.'}
+                </DialogueBox>
+              )}
             </div>
           </div>
         </>
@@ -386,22 +450,35 @@ export function Stage({
   );
 }
 
-/** Khay trả lời dính liền chân hộp thoại, chung viền và bóng với nó. */
-function Tray({ children }: { children: ReactNode }) {
+function Tray({ children, bubble }: { children: ReactNode; bubble: boolean }) {
   return (
-    <div className="relative z-[2] rounded-b-[22px] border-[3px] border-t-0 border-toon-ink bg-[#f1dcb6] px-5 py-2.5 sm:px-7 [@media(max-height:760px)]:py-1.5">
-      {children}
+    <div
+      className={cn(
+        'absolute z-20 flex max-h-[calc(100%_-_1rem)] flex-col rounded-2xl border-[3px] border-toon-ink bg-toon-cream motion-safe:animate-toon-slide',
+        bubble
+          ? 'bottom-3 right-3 w-[calc(75%_-_1.125rem)] min-w-[min(15rem,calc(100%_-_1.5rem))] drop-shadow-[4px_4px_0_var(--color-toon-ink)] before:pointer-events-none before:absolute before:-bottom-3 before:right-6 before:h-3 before:w-6 before:bg-toon-ink before:[clip-path:polygon(0_0,100%_0,50%_100%)] after:pointer-events-none after:absolute after:-bottom-2 after:right-[calc(1.5rem_+_3px)] after:h-[9px] after:w-[18px] after:bg-toon-cream after:[clip-path:polygon(0_0,100%_0,50%_100%)] @md:right-5 @md:w-[calc(75%_-_1.875rem)] @3xl:w-[min(34.5%,20.25rem)]'
+          : 'inset-x-3 bottom-2 shadow-toon @md:inset-x-5 @3xl:bottom-1 @3xl:left-auto @3xl:w-[min(46%,27rem)]',
+      )}
+    >
+      <div
+        className={cn(
+          'min-h-0 overflow-y-auto',
+          bubble
+            ? 'p-2.5 [@media(max-height:760px)]:p-1.5'
+            : 'px-3.5 py-2.5 [@media(max-height:760px)]:py-1.5',
+        )}
+      >
+        {children}
+      </div>
     </div>
   );
 }
 
-function WaitingNote({ label }: { label: string }) {
+export function WaitingNote({ label }: { label: string }) {
   return (
-    <span
-      role="status"
-      className="mt-2 flex items-center gap-2 text-sm font-semibold not-italic text-toon-ink-soft"
-    >
-      <TypingDots /> {label}
+    <span role="status" className="my-auto flex items-center gap-2">
+      <TypingDots />
+      <span className="sr-only">{label}</span>
     </span>
   );
 }
@@ -412,7 +489,7 @@ function TypingDots() {
       {[0, 1, 2].map((i) => (
         <span
           key={i}
-          className="size-2 animate-bounce rounded-full border-2 border-toon-ink bg-toon-mustard"
+          className="size-2 motion-safe:animate-bounce rounded-full border-2 border-toon-ink bg-toon-mustard"
           style={{ animationDelay: `${i * 0.12}s` }}
         />
       ))}
@@ -430,8 +507,25 @@ function minutesOf(time: string) {
   return match ? (Number(match[1]) % 24) * 60 + Number(match[2]) : 0;
 }
 
-/** Đồng hồ treo tường ở góc trái trên và giấy nhớ DEADLINE ở góc phải trên sân khấu. */
-function StageClock({ clock }: { clock: SceneView['clock'] }) {
+const shortDate = new Intl.DateTimeFormat('en-GB', {
+  day: '2-digit',
+  month: '2-digit',
+  timeZone: 'UTC',
+});
+const weekday = new Intl.DateTimeFormat('vi-VN', {
+  weekday: 'long',
+  timeZone: 'UTC',
+});
+
+function StageClock({
+  clock,
+  date,
+  periodOverride,
+}: {
+  clock: SceneView['clock'];
+  date?: string;
+  periodOverride?: StagePeriod;
+}) {
   const total = Number.isFinite(clock.budget)
     ? Math.max(0, Math.floor(clock.budget))
     : 0;
@@ -442,15 +536,56 @@ function StageClock({ clock }: { clock: SceneView['clock'] }) {
   const current = minutesOf(clock.time);
   const hourAngle = (current % 720) / 2;
   const minuteAngle = (current % 60) * 6;
+  const hour = current / 60;
+  const period =
+    periodOverride ??
+    (hour < 5 || hour >= 18
+      ? 'Tối'
+      : hour < 11.5
+        ? 'Sáng'
+        : hour < 13
+          ? 'Trưa'
+          : 'Chiều');
+  const { icon: PeriodIcon, color } = PERIOD_STYLE[period];
+  const sceneDate = date ? new Date(date) : null;
+  const [day, month] = sceneDate ? shortDate.format(sceneDate).split('/') : [];
 
   return (
-    <div
-      role="group"
-      aria-label={`Bây giờ ${clock.time}, hạn ${clock.deadline}`}
-      data-state={late ? 'late' : 'normal'}
-      className="pointer-events-none absolute inset-x-3 top-3 z-30 flex items-start justify-between gap-2.5 @md:inset-x-5"
-    >
-      <div className="relative flex flex-col items-center">
+    <div className="pointer-events-none absolute inset-x-3 top-3 z-30 flex items-start justify-between gap-2.5 @md:inset-x-5">
+      <div className="flex items-stretch overflow-hidden rounded-xl border-[3px] border-toon-ink bg-toon-paper font-toon font-extrabold leading-none text-toon-ink shadow-toon-sm">
+        {sceneDate && (
+          <div className="inline-flex flex-col items-center justify-center gap-0.5 border-r-2 border-toon-ink px-2.5 @md:px-3">
+            <time dateTime={date} className="flex items-baseline tabular-nums">
+              <span className="text-[1.4rem] tracking-tight @md:text-[1.65rem]">
+                {day}
+              </span>
+              <span className="ml-0.5 text-[11px] @md:text-xs">/{month}</span>
+            </time>
+            <span className="whitespace-nowrap text-xs leading-none @md:text-sm">
+              {weekday.format(sceneDate)}
+            </span>
+          </div>
+        )}
+        <div
+          className={cn(
+            'grid size-11 shrink-0 place-items-center @md:size-12',
+            color,
+          )}
+        >
+          <PeriodIcon
+            role="img"
+            aria-label={period}
+            strokeWidth={2.5}
+            className="size-6 text-toon-ink @md:size-7"
+          />
+        </div>
+      </div>
+
+      <div
+        role="group"
+        aria-label={`Giờ trong ca ${clock.time}`}
+        className="relative flex flex-col items-center"
+      >
         <svg
           aria-hidden="true"
           viewBox="0 0 64 64"
@@ -502,26 +637,13 @@ function StageClock({ clock }: { clock: SceneView['clock'] }) {
           />
           <circle cx="32" cy="32" r="3.2" className="fill-toon-ink" />
         </svg>
-        <span className="-mt-2.5 rounded-full border-2 border-toon-ink bg-toon-paper px-1.5 py-px font-toon text-[11px] font-extrabold leading-none tabular-nums text-toon-ink shadow-toon-sm @md:text-xs">
-          {clock.time}
-        </span>
-      </div>
-
-      <div
-        className={cn(
-          'relative mt-1 rotate-2 rounded-xl border-[2.5px] border-toon-ink px-2.5 py-1.5 shadow-toon-sm',
-          late ? 'bg-toon-coral-light' : 'bg-[#ffe4a3]',
-        )}
-      >
         <span
-          aria-hidden="true"
-          className="absolute -top-1.5 left-1/2 h-2 w-7 -translate-x-1/2 rounded-sm border-[1.5px] border-toon-ink bg-toon-paper/90"
-        />
-        <span className="block font-toon text-[10px] font-extrabold uppercase leading-none tracking-wider text-toon-maroon @md:text-[11px]">
-          DEADLINE
-        </span>
-        <span className="mt-0.5 block font-toon text-base font-extrabold leading-tight tabular-nums text-toon-ink @md:text-xl">
-          {clock.deadline}
+          className={cn(
+            '-mt-2.5 rounded-full border-2 border-toon-ink px-1.5 py-px font-toon text-[11px] font-extrabold leading-none tabular-nums text-toon-ink shadow-toon-sm @md:text-xs',
+            late ? 'bg-toon-coral-light' : 'bg-toon-paper',
+          )}
+        >
+          {clock.time}
         </span>
       </div>
     </div>
@@ -539,7 +661,6 @@ function Backlog({
   nameOf,
   cast,
   botNames,
-  statuses,
   glossary,
 }: {
   past: TranscriptLine[];
@@ -549,7 +670,6 @@ function Backlog({
   nameOf: (slot: string) => string;
   cast: Map<string, ToonCharacter>;
   botNames: Map<string, string>;
-  statuses: Map<string, string | undefined>;
   glossary: SceneView['glossary'];
 }) {
   const latest = past.slice(-BACKLOG_VISIBLE);
@@ -605,7 +725,6 @@ function Backlog({
               name={l.kind === 'npc' ? nameOf(l.speaker) : ''}
               look={l.kind === 'npc' ? cast.get(l.speaker) : undefined}
               bot={l.kind === 'system' ? botNames.get(l.speaker) : undefined}
-              status={statuses.get(l.speaker)}
               glossary={glossary}
             />
           </li>
@@ -620,14 +739,12 @@ function Line({
   name,
   look,
   bot,
-  status,
   glossary,
 }: {
   line: TranscriptLine;
   name: string;
   look?: ToonCharacter;
   bot?: string;
-  status?: string;
   glossary: SceneView['glossary'];
 }) {
   if (line.kind === 'player') {
@@ -636,14 +753,23 @@ function Line({
         <span className="mb-1 mr-2 rounded-full border-2 border-toon-ink bg-toon-paper px-2 font-toon text-xs font-extrabold leading-5 text-toon-ink">
           Bạn
         </span>
-        <SpeechBubble side="right" tone="mustard" className="break-words">
+        <SpeechBubble side="right" className="break-words">
           {line.text}
         </SpeechBubble>
       </div>
     );
   }
-  if (line.kind === 'scene') {
-    return <CaptionStrip>{line.text}</CaptionStrip>;
+  if (line.kind === 'scene' || (line.kind === 'system' && !bot)) {
+    return (
+      <CaptionStrip className="bg-toon-paper!">
+        <span className="mr-1.5 rounded-full bg-toon-sand px-1.5 py-0.5 text-xs font-bold not-italic text-toon-ink">
+          Hệ thống
+        </span>
+        <span aria-hidden>***</span>
+        {line.text}
+        <span aria-hidden>***</span>
+      </CaptionStrip>
+    );
   }
   if (line.kind === 'system' && bot) {
     return (
@@ -664,15 +790,6 @@ function Line({
       </div>
     );
   }
-  if (line.kind === 'system') {
-    return (
-      <p className="text-center">
-        <span className="inline-block rounded-full border-2 border-toon-ink bg-toon-sand px-3 py-0.5 text-xs font-bold text-toon-ink-soft">
-          {line.text}
-        </span>
-      </p>
-    );
-  }
   return (
     <div className="flex max-w-[88%] items-end gap-2">
       {look && (
@@ -685,19 +802,10 @@ function Line({
         >
           {name}
         </span>
-        <Presence text={status} />
-        <SpeechBubble tone={look?.bubble ?? 'paper'} className="break-words">
+        <SpeechBubble className="break-words">
           <GlossaryText text={line.text} glossary={glossary} />
         </SpeechBubble>
       </div>
     </div>
   );
-}
-
-function Presence({ text }: { text?: string }) {
-  return text ? (
-    <span className="inline-block rounded-full border border-toon-ink bg-[#ffe4a3] px-2 py-0.5 text-xs font-bold leading-tight text-toon-ink">
-      {text}
-    </span>
-  ) : null;
 }

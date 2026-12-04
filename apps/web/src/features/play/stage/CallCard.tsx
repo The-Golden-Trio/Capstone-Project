@@ -6,8 +6,8 @@
  * thì số chạy lâu; cuộc gọi xong, hay lượt mẫu đang giữ đồng hồ, thì đứng yên.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Phone, PhoneOff } from 'lucide-react';
-import { cn } from '@datn/ui';
+import { Phone, PhoneIncoming, PhoneOff } from 'lucide-react';
+import { ToonButton, cn } from '@datn/ui';
 import { characterArt, type ToonCharacter } from '../../../lib/toon';
 import { Avatar } from './Avatar';
 
@@ -173,6 +173,60 @@ export function CallCard({
           </span>
           <span className="sr-only">{`, ${seconds} giây`}</span>
         </p>
+      </div>
+    </div>
+  );
+}
+
+export function IncomingCallCard({
+  look,
+  name,
+  onAccept,
+  onDecline,
+}: {
+  look?: ToonCharacter;
+  name: string;
+  onAccept: () => void;
+  onDecline?: () => void;
+}) {
+  return (
+    <div className="flex min-h-0 flex-1 flex-col justify-center gap-8 overflow-y-auto px-4 py-5 text-center">
+      <div
+        role="status"
+        className="grid justify-items-center gap-3 text-toon-ink"
+      >
+        <div className="relative size-24">
+          <span
+            aria-hidden
+            className="absolute inset-0 rounded-full border-[3px] border-toon-ink/45 motion-safe:animate-ping"
+          />
+          {look && (
+            <Avatar src={characterArt(look)} color={look.color} size={96} />
+          )}
+        </div>
+        <div>
+          <p className="font-toon text-2xl font-extrabold first-letter:uppercase">
+            {name}
+          </p>
+          <p className="mt-1 flex items-center justify-center gap-1.5 text-sm font-bold text-toon-ink-soft">
+            <PhoneIncoming size={16} aria-hidden />
+            Cuộc gọi đến
+          </p>
+        </div>
+      </div>
+      <div className="flex flex-wrap justify-center gap-2">
+        {onDecline && (
+          <ToonButton
+            variant="secondary"
+            onClick={onDecline}
+            leftIcon={<PhoneOff size={17} />}
+          >
+            Từ chối
+          </ToonButton>
+        )}
+        <ToonButton onClick={onAccept} leftIcon={<Phone size={17} />}>
+          Nghe máy
+        </ToonButton>
       </div>
     </div>
   );

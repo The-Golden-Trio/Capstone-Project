@@ -62,6 +62,7 @@ export interface SceneView {
     people: Array<{ slot: string; name: string }>;
     channel: Channel;
     turns: number;
+    byNpc?: boolean;
     turnsLeftInPoint: number;
   } | null;
   node: {
@@ -184,6 +185,7 @@ export function sceneView(s: ShiftState, ctx: ShiftContext): SceneView {
           people: s.conversation.slots.map(nameOf),
           channel: s.conversation.channel,
           turns: s.conversation.turns,
+          byNpc: s.conversation.byNpc,
           turnsLeftInPoint:
             TURNS_PER_POINT - (s.conversation.turns % TURNS_PER_POINT),
         }

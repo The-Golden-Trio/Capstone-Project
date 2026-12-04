@@ -248,6 +248,7 @@ class Runner {
     switch (wait.kind) {
       case 'start':
         if (input.type !== 'START') throw invalid('Ca chưa bắt đầu');
+        if (input.directEnding) s.directEnding = true;
         return this.start();
 
       case 'phase':
@@ -295,6 +296,22 @@ class Runner {
         if (input.type === 'CHOOSE')
           return this.choose(wait.node, input.option, input.elapsedMs);
         if (input.type === 'TIMEOUT') return this.choose(wait.node, null);
+        if (
+          input.type === 'END_CONVERSATION' &&
+          nodeOf(this.ctx, wait.node).channel === 'call'
+        ) {
+          s.nodes[wait.node].timedOut = true;
+          this.line(
+            'scene',
+            SCENE_SPEAKER,
+            'Bạn bỏ lỡ cuộc gọi.',
+            `node:${wait.node}`,
+          );
+          return this.front(
+            { op: 'node', node: wait.node, step: 'checks' },
+            { op: 'node', node: wait.node, step: 'finish' },
+          );
+        }
         throw invalid('Hãy chọn một phương án');
 
       case 'node_artefact':
@@ -532,7 +549,7 @@ class Runner {
         const budget = ctx.seed.clock.budget;
         const ops: Op[] = s.conversation ? [{ op: 'close_conversation' }] : [];
         // E7: nộp nút kết trước hạn chót thì hỏi xác nhận bằng giao diện.
-        if (node.kind === 'end' && s.points < budget)
+        if (node.kind === 'end' && !s.directEnding && s.points < budget)
           return this.push(...ops, {
             op: 'await',
             await: {
@@ -1383,6 +1400,7 @@ class Runner {
           const lastWord = ctx.seed.last_word;
           this.front({ op: 'finish_shift' });
           if (
+            !s.directEnding &&
             lastWord &&
             s.promises.some((promise) => this.isLastWordPromise(promise))
           )
@@ -1538,7 +1556,11 @@ class Runner {
     for (const item of this.ctx.seed.epilogue)
       if (matches(item.if, flags))
         this.showBeats(item.beats, 'epilogue', 'chat');
-    this.front({ op: 'review', index: 0, picked: [] });
+    this.front(
+      this.s.directEnding
+        ? { op: 'end' }
+        : { op: 'review', index: 0, picked: [] },
+    );
   }
 
   private review(index: number, picked: string[]): void {

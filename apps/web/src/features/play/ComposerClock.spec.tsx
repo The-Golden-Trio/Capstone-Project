@@ -47,10 +47,12 @@ const advance = (ms: number) =>
     await vi.advanceTimersByTimeAsync(ms);
   });
 
-const remaining = () =>
-  Number(
-    screen.getByRole('timer').getAttribute('aria-label')?.match(/\d+/)?.[0],
-  );
+const remaining = () => {
+  const [minutes, seconds] = (
+    screen.getByRole('timer').textContent ?? ''
+  ).split(':');
+  return Number(minutes) * 60 + Number(seconds);
+};
 
 it('đồng hồ chạy và hết giờ gửi timeout khi không có lượt mẫu', async () => {
   const { send } = setup(false);
@@ -105,17 +107,17 @@ it.each(['call', 'meet'] as const)(
       { initialProps: { running: false, turn: 0 } },
     );
     await advance(45_000);
-    expect(result.current).toBe(LIVE_REPLY_SECONDS);
+    expect(result.current?.seconds).toBe(LIVE_REPLY_SECONDS);
     rerender({ running: true, turn: 0 });
     await advance(5000);
-    expect(result.current).toBe(LIVE_REPLY_SECONDS - 5);
+    expect(result.current?.seconds).toBe(LIVE_REPLY_SECONDS - 5);
     rerender({ running: false, turn: 0 });
     await advance(45_000);
-    expect(result.current).toBe(LIVE_REPLY_SECONDS - 5);
+    expect(result.current?.seconds).toBe(LIVE_REPLY_SECONDS - 5);
     rerender({ running: true, turn: 1 });
-    expect(result.current).toBe(LIVE_REPLY_SECONDS);
+    expect(result.current?.seconds).toBe(LIVE_REPLY_SECONDS);
     await advance(LIVE_REPLY_SECONDS * 1000);
-    expect(result.current).toBe(0);
+    expect(result.current?.seconds).toBe(0);
     expect(onExpire).toHaveBeenCalledOnce();
     await advance(5000);
     expect(onExpire).toHaveBeenCalledOnce();

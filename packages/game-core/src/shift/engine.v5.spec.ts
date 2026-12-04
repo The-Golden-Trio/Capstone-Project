@@ -904,9 +904,10 @@ describe('Shift engine v5', () => {
     });
   });
 
-  it.each([true, false])(
-    'runs epilogue before review after the last word (sent = %s)',
-    (sent) => {
+  it.each(['sent', 'skipped', 'direct'] as const)(
+    'closes the shift with the correct sequence (%s)',
+    (ending) => {
+      const sent = ending === 'sent';
       const hold = {
         id: 'approval',
         text: 'Cần duyệt',
@@ -970,11 +971,25 @@ describe('Shift engine v5', () => {
           ],
         }),
       )
-        .send({ type: 'START' })
+        .send({ type: 'START', directEnding: ending === 'direct' })
         .send({ type: 'CHOOSE', option: 'a' })
-        .action('end')
-        .send({ type: 'CONFIRM_END' })
-        .send({ type: 'SAVE_ARTEFACT', artefact: 'form', fields: {} });
+        .action('end');
+
+      expect(d.view.await.kind).toBe(
+        ending === 'direct' ? 'node_artefact' : 'confirm_end',
+      );
+      if (ending !== 'direct') d.send({ type: 'CONFIRM_END' });
+      d.send({ type: 'SAVE_ARTEFACT', artefact: 'form', fields: {} });
+
+      if (ending === 'direct') {
+        expect(d.view.await.kind).toBe('ended');
+        expect(d.state.promises[0].status).toBe('carried');
+        expect(d.state.reviewAsked).toEqual([]);
+        expect(
+          d.state.transcript.slice(-3).map(({ context }) => context),
+        ).toEqual(['epilogue', 'epilogue', 'end']);
+        return;
+      }
 
       expect(d.view.await).toEqual({
         kind: 'last_word',

@@ -235,7 +235,7 @@ export class ShiftRunService {
       });
       await this.log.begin(tx, created, ctx, {
         type: 'PLAYER_INPUT',
-        input: { type: 'START' },
+        input: { type: 'START', directEnding: true },
         lineFrom: 0,
       });
       return created;

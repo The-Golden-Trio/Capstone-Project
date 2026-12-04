@@ -13,6 +13,7 @@ import { TOON_BACKDROPS, backdropFor } from './toon';
 type Channel = 'chat' | 'call' | 'meet' | 'group';
 
 interface SeedPresentation {
+  date?: string;
   /** Từ cảnh mở đầu tới khi người chơi làm việc đầu tiên. */
   opening: string;
   /** Khi đang trò chuyện với người này qua kênh này. */
@@ -23,6 +24,7 @@ interface SeedPresentation {
 
 const PRESENTATIONS: Record<string, SeedPresentation> = {
   'SWE_BACKEND.L3.m2': {
+    date: '2026-11-30',
     opening: bgDeskAlert,
     support: { slot: 'support', channel: 'call', src: bgCsDesk },
     late: {
@@ -70,6 +72,8 @@ const BOT_ART: Record<string, string> = {
 };
 
 export const botArt = (id: string): string | undefined => BOT_ART[id];
+
+export const shiftDisplayDate = (taskId: string) => PRESENTATIONS[taskId]?.date;
 
 export function shiftDisplayTitle(taskId: string, title: string) {
   return taskId === 'SWE_BACKEND.L3.m2' ? 'Xử lý sự cố API đơn hàng' : title;

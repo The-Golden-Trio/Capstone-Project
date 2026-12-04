@@ -19,6 +19,7 @@ export interface PlaySession {
   /** Người chơi đã nói hay làm gì chưa: chưa thì hiện màn giới thiệu ca. */
   fresh: boolean;
   error: string | null;
+  clearError: () => void;
   scene: SceneView | null;
   /** Dòng đã hiện cho người chơi. */
   shown: TranscriptLine[];
@@ -27,7 +28,6 @@ export interface PlaySession {
   /** Dòng đang hiện ở hộp thoại (nhịp mới nhất của NPC). */
   current: TranscriptLine | null;
   waiting: boolean;
-  slow: 'narration' | 'checks' | null;
   paused: string | null;
   sending: boolean;
   advance: () => void;
@@ -87,7 +87,6 @@ export function usePlaySession(runId: string): PlaySession {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [waiting, setWaiting] = useState(false);
-  const [slow, setSlow] = useState<PlaySession['slow']>(null);
   const [paused, setPaused] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const inFlight = useRef(false);
@@ -162,16 +161,9 @@ export function usePlaySession(runId: string): PlaySession {
         sceneRevision.current++;
         setScene(event.scene);
         setWaiting(false);
-        setSlow(null);
         setPaused(null);
         pausedTurn.current = null;
         pendingTurn.current = null;
-      } else if (event.type === 'delay') {
-        if (
-          pendingTurn.current === event.turnId &&
-          pausedTurn.current !== event.turnId
-        )
-          setSlow(event.waitingFor);
       } else if (event.type === 'paused') {
         if (
           doneTurns.current.has(event.turnId) ||
@@ -183,7 +175,6 @@ export function usePlaySession(runId: string): PlaySession {
         pendingTurn.current = event.turnId;
         setPaused(event.reason || 'Chưa gọi được mô hình.');
         setWaiting(false);
-        setSlow(null);
       }
     });
     return () => {
@@ -219,7 +210,6 @@ export function usePlaySession(runId: string): PlaySession {
           setPaused(sc.paused ? 'Phiên đang tạm dừng.' : null);
           setScene(sc);
           setWaiting(false);
-          setSlow(null);
         }
       } catch {
         /* Thử lại ở nhịp sau. */
@@ -352,12 +342,12 @@ export function usePlaySession(runId: string): PlaySession {
     reload: () => setAttempt((a) => a + 1),
     fresh: !paused && isFresh(scene, lines),
     error,
+    clearError: () => setError(null),
     scene,
     shown,
     queued,
     current,
     waiting,
-    slow,
     paused,
     sending,
     advance,

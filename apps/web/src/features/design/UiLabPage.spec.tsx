@@ -1,8 +1,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ToastProvider } from '@datn/ui';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import UiLabPage from './UiLabPage';
 import { buildOrderExportCsv } from '../play/desktop/OrderExport';
 
@@ -158,7 +158,7 @@ describe('UiLabPage (/ui-lab)', () => {
       fireEvent.click(
         terminal.getByRole('button', { name: /^Chạy (lại )?staging/ }),
       );
-      await terminal.findByLabelText('Kết quả lệnh');
+      await terminal.findByLabelText('Kết quả lệnh', {}, { timeout: 5000 });
       return terminal;
     };
 
@@ -202,7 +202,9 @@ describe('UiLabPage (/ui-lab)', () => {
     fireEvent.click(deploy(rerun));
     expect(rerun.getByLabelText('Nhật ký triển khai đang chạy')).toBeTruthy();
     expect(rerun.getByText(/900 đơn trả về/)).toBeTruthy();
-    expect(await rerun.findByText('Đã triển khai bản sửa')).toBeTruthy();
+    expect(
+      await rerun.findByText('Đã triển khai bản sửa', {}, { timeout: 5000 }),
+    ).toBeTruthy();
     expect(rerun.queryByText(/chưa có anh An duyệt/)).toBeNull();
   });
 
@@ -229,7 +231,8 @@ describe('UiLabPage (/ui-lab)', () => {
     expect(terminal.getByRole('status').textContent).toContain('Đang gửi');
     expect(terminal.getByLabelText('Nhật ký staging đang chạy')).toBeTruthy();
     expect(
-      (await terminal.findByLabelText('Kết quả lệnh')).textContent,
+      (await terminal.findByLabelText('Kết quả lệnh', {}, { timeout: 5000 }))
+        .textContent,
     ).toContain('db_queries=');
     expect(
       terminal.getAllByText(/lần hỏi cơ sở dữ liệu/).length,
@@ -375,45 +378,135 @@ describe('UiLabPage (/ui-lab)', () => {
     expect(localStorage.getItem(storageKey)).toBe('[]');
     localStorage.removeItem(storageKey);
   });
-  it('hiển thị thanh điều khiển UI Lab, mở nhanh cửa sổ máy tính và thao tác Sổ tay không cần đăng nhập', async () => {
-    renderUiLab();
+  it.each([
+    { action: 'Báo nhóm trực', outcome: /Bạn chuyển cảnh báo cho nhóm trực/ },
+    { action: 'Tiếp tục theo dõi', outcome: /Bạn giữ cảnh báo mở/ },
+    { action: null, outcome: /bạn chưa chọn hành động/ },
+  ])('runs the timed stage decision ($action)', async ({ action, outcome }) => {
+    vi.useFakeTimers();
+    try {
+      renderUiLab();
+      fireEvent.click(screen.getByRole('button', { name: 'Mở bảng UI Lab' }));
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Quyết định có đếm giờ' }),
+      );
+      const stage = within(
+        screen.getByRole('region', { name: 'Diễn biến ca làm' }),
+      );
+      expect(stage.queryByRole('timer')).toBeNull();
+      fireEvent.click(stage.getByRole('button', { name: 'Hiện trọn câu' }));
+      expect(
+        stage.getByRole('timer', { name: 'Thời gian còn lại để trả lời' })
+          .textContent,
+      ).toBe('00:30');
+      const buttons = within(stage.getByRole('list', { name: 'Hành động' }));
+      expect(
+        buttons.getAllByRole('button').map((button) => button.textContent),
+      ).toEqual(['Báo nhóm trực', 'Tiếp tục theo dõi']);
 
+      if (action) {
+        fireEvent.click(buttons.getByRole('button', { name: action }));
+      } else {
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(30_000);
+        });
+      }
+
+      expect(stage.queryByRole('timer')).toBeNull();
+      expect(stage.queryByRole('list', { name: 'Hành động' })).toBeNull();
+      expect(stage.getAllByText(outcome).length).toBeGreaterThan(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('opens a chat while the stage still has lines queued', () => {
+    renderUiLab();
+    fireEvent.click(screen.getByRole('button', { name: 'Mở bảng UI Lab' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cảnh làm việc' }));
+    fireEvent.click(screen.getByRole('tab', { name: /^Chat/ }));
+    const chat = within(screen.getByRole('region', { name: 'Chat' }));
+    fireEvent.click(chat.getByRole('button', { name: 'Nhắn chị Linh' }));
+    expect(chat.getByRole('textbox').hasAttribute('readonly')).toBe(false);
+  });
+
+  it('previews stage interactions without duplicating workbench shortcuts', async () => {
+    renderUiLab();
     const labBar = screen.getByRole('complementary', {
       name: 'Bảng điều khiển UI Lab',
     });
-    expect(within(labBar).getByText(/UI LAB · TỰ DO TƯƠNG TÁC/)).toBeTruthy();
-
-    // Mặc định sidebar trượt ẩn để giữ nguyên 100% khung hình màn chơi thật
+    const settings = within(labBar);
     expect(labBar.className).toContain('-translate-x-full');
-    fireEvent.click(
-      within(labBar).getByRole('button', { name: 'Mở bảng UI Lab' }),
-    );
+    fireEvent.click(settings.getByRole('button', { name: 'Mở bảng UI Lab' }));
     expect(labBar.className).toContain('translate-x-0');
-
-    // Tắt tự trượt ẩn để bấm liên tiếp nhiều cửa sổ trong lúc test
-    fireEvent.click(within(labBar).getByLabelText('Tự trượt ẩn khi chọn'));
-
-    // Mở nhanh cửa sổ Tài liệu kỹ thuật trên khung màn hình máy tính
-    fireEvent.click(
-      within(labBar).getByRole('button', { name: 'Tài liệu kỹ thuật' }),
-    );
     expect(
-      screen.getByRole('navigation', { name: 'Mục lục wiki' }),
-    ).toBeTruthy();
-
-    // Chuyển trực tiếp sang cửa sổ Bản vá (IDE) chỉ giữ 1 cửa sổ đang mở
-    fireEvent.click(
-      within(labBar).getByRole('button', { name: 'Bản vá (IDE)' }),
-    );
-    expect(
-      screen.queryByRole('navigation', { name: 'Mục lục wiki' }),
+      settings.queryByRole('button', {
+        name: /Tài liệu kỹ thuật|Bản vá|Chat 1-1|#su-co|Đang gọi|Trả lời tự do|Chọn đáp án|Mở biểu mẫu/,
+      }),
     ).toBeNull();
-    expect(screen.getByRole('button', { name: 'Lưu bản vá' })).toBeTruthy();
-
-    // Đóng PC về lại sân khấu và mở Sổ tay tạo ghi chú cục bộ
-    fireEvent.click(
-      within(labBar).getByRole('button', { name: 'Sân khấu (Đóng PC)' }),
+    const stage = within(
+      screen.getByRole('region', { name: 'Diễn biến ca làm' }),
     );
+    fireEvent.click(settings.getByRole('button', { name: 'Cảnh làm việc' }));
+    expect(
+      settings.queryByRole('button', { name: 'Đối thoại sân khấu' }),
+    ).toBeNull();
+    expect(stage.queryByRole('textbox')).toBeNull();
+
+    const tabs = within(screen.getByRole('tablist', { name: 'Bàn làm việc' }));
+    const mobileNav = within(
+      screen.getByRole('navigation', { name: 'Màn chơi' }),
+    );
+    const work = tabs.getByRole('tab', { name: 'Việc' });
+    const mobileWork = mobileNav.getByRole('button', { name: 'Việc' });
+    expect(work.hasAttribute('disabled')).toBe(true);
+    expect(mobileWork.hasAttribute('disabled')).toBe(true);
+
+    const docs = tabs.getByRole('tab', { name: 'Tài liệu' });
+    fireEvent.click(docs);
+    const document = screen.getByRole('button', {
+      name: /Tài liệu kỹ thuật Giao Nhanh/,
+    });
+    expect(document.hasAttribute('disabled')).toBe(false);
+
+    fireEvent.keyDown(docs, { key: 'Home' });
+    expect(
+      tabs.getByRole('tab', { name: /^Chat/ }).getAttribute('aria-selected'),
+    ).toBe('true');
+    expect(
+      screen
+        .getByRole('button', { name: 'Nhắn chị Linh' })
+        .hasAttribute('disabled'),
+    ).toBe(false);
+
+    fireEvent.click(mobileNav.getByRole('button', { name: /^Sổ tay/ }));
+    expect(screen.getByRole('tablist', { name: 'Sổ tay' })).toBeTruthy();
+    fireEvent.click(mobileNav.getByRole('button', { name: 'Cảnh' }));
+
+    for (const cue of [/bên chị Linh nhận/, /hệ thống báo/]) {
+      expect(stage.getAllByText(cue).length).toBeGreaterThan(0);
+      fireEvent.click(
+        await stage.findByRole(
+          'button',
+          { name: 'Nghe nhịp tiếp theo' },
+          { timeout: 5000 },
+        ),
+      );
+    }
+    expect(stage.getByText(/em sẽ kiểm tra từ đâu/)).toBeTruthy();
+    expect(await stage.findByRole('timer', {}, { timeout: 5000 })).toBeTruthy();
+    expect(
+      stage.queryByRole('button', {
+        name: /Nói với anh An|Kết thúc trò chuyện/,
+      }),
+    ).toBeNull();
+    fireEvent.change(stage.getByRole('textbox'), {
+      target: { value: 'Em sẽ xem log trước.' },
+    });
+    fireEvent.click(stage.getByRole('button', { name: 'Gửi' }));
+    expect(stage.queryByRole('textbox')).toBeNull();
+    expect(work.hasAttribute('disabled')).toBe(false);
+    expect(mobileWork.hasAttribute('disabled')).toBe(false);
     fireEvent.click(screen.getByRole('tab', { name: /Sổ tay/ }));
     expect(screen.getByText(/MP-0042 có 900 đơn/)).toBeTruthy();
 

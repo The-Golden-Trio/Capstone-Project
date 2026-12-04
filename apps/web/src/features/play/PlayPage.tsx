@@ -5,7 +5,7 @@ import { OrderExport } from './desktop/OrderExport';
  * thoại; phải là bàn làm việc (việc, người, tài liệu, sổ tay). Trên điện
  * thoại, thanh dưới đổi giữa sân khấu và từng tab của bàn làm việc.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Link,
   useNavigate,
@@ -13,13 +13,7 @@ import {
   useSearchParams,
 } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import {
-  ArrowLeft,
-  ArrowRight,
-  CirclePause,
-  PartyPopper,
-  Users,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import {
   Character,
   SceneBackdrop,
@@ -41,6 +35,7 @@ import { autoplayScript, scriptForTask } from '../../api/demo/playthroughs';
 import { useAutoplay } from './autoplay/useAutoplay';
 import { ActionButton } from './ActionPanel';
 import { Composer } from './Composer';
+import { ConnectionError } from './ConnectionError';
 import { useLiveReplyClock } from './LiveReplyTimer';
 import { Hud } from './Hud';
 import { Notebook } from './Notebook';
@@ -60,6 +55,7 @@ import { useShiftReminders } from './workbench/useShiftReminders';
 import { DocsPanel, WorkPanel, blockedReason } from './workbench/Panels';
 import { Workbench, WorkbenchNav, type TabBadges } from './workbench/Workbench';
 import { PhonePanel } from './workbench/PhonePanel';
+import { useIncomingCall, useUnreadMessages } from './workbench/usePhoneInbox';
 
 export default function PlayPage() {
   const { runId = '' } = useParams();
@@ -82,7 +78,13 @@ function RunPlayPage({ runId }: { runId: string }) {
   const demo = sourceOf('play') === 'demo';
   const autoplayName = demo ? params.get('autoplay') : null;
   const script = autoplayScript(autoplayName, run.data?.taskId);
+  const sendTurn = s.send;
+  const endConversation = useCallback(
+    () => sendTurn({ kind: 'end_conversation' }),
+    [sendTurn],
+  );
   const autoplay = useAutoplay({
+    endStageConversation: endConversation,
     script,
     advanceTime: (key) => s.send({ kind: 'action', key }),
     snapshot: {
@@ -95,7 +97,29 @@ function RunPlayPage({ runId }: { runId: string }) {
     },
   });
   const composerRef = useRef<HTMLDivElement>(null);
-  const liveReplySeconds = useLiveReplyClock({
+  const callConversation = s.scene?.conversation;
+  const callNode = s.scene?.node;
+  const scriptedCall =
+    callNode?.channel === 'call' && s.scene?.await.kind === 'node_choice';
+  const incomingCallKey =
+    script || intro || s.scene?.ended
+      ? null
+      : callConversation?.channel === 'call' &&
+          callConversation.byNpc &&
+          callConversation.turns === 0
+        ? callConversation.id
+        : scriptedCall && callNode
+          ? 'node:' + callNode.id
+          : null;
+  const endUnansweredCall = () => {
+    s.revealAll();
+    void endConversation();
+  };
+  const incomingCall = useIncomingCall(incomingCallKey, endUnansweredCall);
+  const ringingCaller = incomingCall.ringing
+    ? (callConversation?.people[0]?.name ?? callNode?.speaker.name)
+    : undefined;
+  const liveReplyClock = useLiveReplyClock({
     conversation: s.scene?.conversation,
     turn: 0,
     running:
@@ -106,8 +130,9 @@ function RunPlayPage({ runId }: { runId: string }) {
       !s.waiting &&
       !s.sending &&
       !s.paused &&
+      !incomingCall.ringing &&
       !autoplay.holdsClock,
-    onExpire: () => void s.send({ kind: 'end_conversation' }),
+    onExpire: endConversation,
   });
 
   useEffect(() => {
@@ -163,7 +188,7 @@ function RunPlayPage({ runId }: { runId: string }) {
     phoneChannel === 'group' ||
     phoneChannel === 'call';
   const phoneKey = phoneActive
-    ? (s.scene?.conversation?.id ?? s.scene?.node?.id)
+    ? phoneChannel + ':' + (s.scene?.conversation?.id ?? s.scene?.node?.id)
     : null;
   const openedPhoneKey = useRef<string | null>(null);
   useEffect(() => {
@@ -172,26 +197,23 @@ function RunPlayPage({ runId }: { runId: string }) {
       return;
     }
     if (openedPhoneKey.current === phoneKey) return;
-    openedPhoneKey.current = phoneKey;
-    if (viewing) desktop.close(viewing.id);
-    setTab('people');
-    setMobileScene(false);
-  }, [phoneKey, viewing, desktop]);
-  const [unreadPhone, setUnreadPhone] = useState(0);
-  const lastPhoneLine = useRef(0);
-  useEffect(() => {
-    if (!phoneActive) {
-      lastPhoneLine.current = s.shown.length;
+    if (phoneChannel !== 'call' && !script) return;
+    if (viewing) {
+      desktop.close(viewing.id);
       return;
     }
-    if (tab === 'people' && !viewing && !mobileScene) {
-      lastPhoneLine.current = s.shown.length;
-      setUnreadPhone(0);
-    } else if (s.shown.length > lastPhoneLine.current) {
-      setUnreadPhone((count) => count + s.shown.length - lastPhoneLine.current);
-      lastPhoneLine.current = s.shown.length;
-    }
-  }, [phoneActive, tab, viewing, mobileScene, s.shown.length]);
+    openedPhoneKey.current = phoneKey;
+    setTab('people');
+    setMobileScene(false);
+  }, [phoneChannel, phoneKey, viewing, desktop, script]);
+  const unreadPhone = useUnreadMessages(
+    s.shown,
+    (tab === 'people' ||
+      (tab === 'work' && s.scene?.conversation?.channel === 'meet')) &&
+      !viewing &&
+      phoneChannel !== 'call',
+    mobileScene,
+  );
 
   // Điện thoại: hết pha xử lý (vào trò chuyện, tình huống) thì về sân khấu.
   const mode = s.scene?.mode;
@@ -215,6 +237,22 @@ function RunPlayPage({ runId }: { runId: string }) {
     }
   }, [s.scene?.ended, qc]);
 
+  const canShowResult =
+    s.scene?.ended &&
+    !intro &&
+    !s.queued &&
+    !s.sending &&
+    !s.waiting &&
+    !viewing;
+  useEffect(() => {
+    if (!canShowResult || script) return;
+    const timer = window.setTimeout(
+      () => navigate(`/play/${runId}/reflect`, { replace: true }),
+      500,
+    );
+    return () => window.clearTimeout(timer);
+  }, [canShowResult, navigate, runId, script]);
+
   if (run.isError) {
     return (
       <ToonScreen
@@ -229,18 +267,13 @@ function RunPlayPage({ runId }: { runId: string }) {
   }
   if (s.loadError) {
     return (
-      <ToonScreen
-        title="Chưa mở được ca làm"
-        text={`${s.loadError} Tiến độ đã lưu của bạn không mất.`}
-      >
-        <ToonButton onClick={s.reload}>Thử lại</ToonButton>
-        <Link
-          to="/galaxy"
-          className={toonButtonClasses({ variant: 'secondary' })}
-        >
-          Về bản đồ
-        </Link>
-      </ToonScreen>
+      <div className="theme-toon min-h-dvh bg-toon-cream">
+        <ConnectionError
+          message={s.loadError}
+          onRetry={s.reload}
+          onClose={() => navigate('/galaxy')}
+        />
+      </div>
     );
   }
   if (!run.data || !s.ready || !s.scene) {
@@ -259,18 +292,17 @@ function RunPlayPage({ runId }: { runId: string }) {
       ? `/occupations/${r.occupationCode}`
       : '/galaxy';
   const locked = s.queued > 0 || s.waiting;
-  const waitingLabel = s.waiting
-    ? s.slow
-      ? 'Mô hình trả lời chậm hơn thường lệ, bạn chờ chút nhé. Tiến độ đã được lưu.'
-      : 'Đang soạn lời…'
-    : null;
-
-  const looks = castCharacters(r.cast);
+  const waitingLabel = s.waiting ? 'Đang nhập' : null;
 
   const blocked = blockedReason(scene, locked);
+  const workLocked = scene.conversation?.channel === 'meet' && !scene.ended;
+  const activeTab = workLocked && tab === 'work' ? 'people' : tab;
+  const browsingBlocked = workLocked && !s.waiting ? null : blocked;
   const busy = s.sending || !!s.paused;
-  const pick = (action: SceneView['actions'][number]) =>
+  const pick = (action: SceneView['actions'][number]) => {
+    if (workLocked && action.kind === 'talk' && s.queued > 0) s.revealAll();
     void desktop.pick(action);
+  };
   const badges: TabBadges = {
     notebook: urgentPromises(scene) + reminders.dueCount,
     people: unreadPhone,
@@ -335,9 +367,9 @@ function RunPlayPage({ runId }: { runId: string }) {
       expanded={expanded}
       onToggleExpand={() => setExpanded((value) => !value)}
       onClose={() => desktop.close(viewing.id)}
-      backLabel={desktopOverlay ? 'Đóng' : tabLabel(tab)}
+      backLabel={desktopOverlay ? 'Đóng' : tabLabel(activeTab)}
       mobileBackLabel={
-        desktopOverlay ? 'Đóng' : mobileScene ? 'Cảnh' : tabLabel(tab)
+        desktopOverlay ? 'Đóng' : mobileScene ? 'Cảnh' : tabLabel(activeTab)
       }
       toolbar={
         attached.length ? (
@@ -358,20 +390,6 @@ function RunPlayPage({ runId }: { runId: string }) {
     >
       {viewing.kind === 'terminal' ? (
         <>
-          {(s.error || s.paused) && (
-            <p role="alert" className="desktop-error">
-              {s.error ?? s.paused}
-              {s.paused && (
-                <button
-                  type="button"
-                  className="ml-2 underline"
-                  onClick={() => void s.resume()}
-                >
-                  Thử tiếp tục
-                </button>
-              )}
-            </p>
-          )}
           <TerminalLauncher
             busy={s.sending || s.waiting}
             reason={
@@ -403,7 +421,6 @@ function RunPlayPage({ runId }: { runId: string }) {
         <OrderExport
           sent={Boolean(viewing.sent)}
           busy={s.sending || s.waiting}
-          error={s.error}
           reason={
             s.paused ??
             blocked ??
@@ -427,20 +444,6 @@ function RunPlayPage({ runId }: { runId: string }) {
         )
       ) : (
         <>
-          {(s.error || s.paused) && (
-            <p role="alert" className="desktop-error">
-              {s.error ?? s.paused} Bản nháp vẫn còn.
-              {s.paused && (
-                <button
-                  type="button"
-                  className="ml-2 underline"
-                  onClick={() => void s.resume()}
-                >
-                  Thử tiếp tục
-                </button>
-              )}
-            </p>
-          )}
           <ArtefactEditor
             form={desktop.draftFor(viewing.form)}
             onDraftChange={(draft) =>
@@ -465,38 +468,20 @@ function RunPlayPage({ runId }: { runId: string }) {
       onSend={s.send}
       onOpenNode={desktop.openNode}
       spoken={s.current?.text ?? null}
-      liveReplySeconds={liveReplySeconds}
+      liveReplyClock={liveReplyClock}
       clockHeld={autoplay.holdsClock}
       phone={phoneActive}
     />
   );
-  const reply = s.paused ? (
-    <div className="rounded-2xl border-[3px] border-toon-ink bg-[#ffe4a3] p-4 shadow-toon-sm">
-      <p className="font-toon text-lg font-extrabold text-toon-ink">
-        Ca làm tạm dừng
-      </p>
-      <p className="mt-1 text-sm font-semibold text-toon-ink-soft">
-        Chưa gọi được mô hình dẫn truyện. Tiến độ của bạn vẫn được giữ nguyên,
-        không mất gì.
-      </p>
-      <ToonButton
-        size="sm"
-        className="mt-3"
-        leftIcon={<CirclePause size={15} strokeWidth={2.6} />}
-        onClick={() => void s.resume()}
-      >
-        Thử tiếp tục
-      </ToonButton>
-    </div>
-  ) : (locked && !(phoneActive && scene.mode === 'conversation')) ||
-    scene.mode === 'confirm_end' ? null : scene.ended ? (
-    <EndCard onNext={() => navigate(`/play/${runId}/reflect`)} />
-  ) : scene.mode === 'phase' ? (
-    <PhaseCard onTab={openTab} />
-  ) : (
-    composer
-  );
-  const trayOpen = !!s.error || !!reply || (s.queued > 0 && !s.paused);
+  const reply =
+    s.paused ||
+    scene.ended ||
+    scene.mode === 'phase' ||
+    scene.mode === 'confirm_end' ||
+    (locked && !(phoneActive && scene.mode === 'conversation'))
+      ? null
+      : composer;
+  const trayOpen = !!reply || (s.queued > 0 && !s.paused);
 
   return (
     <div
@@ -536,46 +521,14 @@ function RunPlayPage({ runId }: { runId: string }) {
               showWorkbench && 'max-lg:hidden',
             )}
           >
-            {scene.conversation && !phoneActive && (
-              <div className="pointer-events-none absolute inset-x-0 top-3 z-30 flex justify-end pl-44 pr-3 @md:pl-56 @md:pr-5">
-                <p className="inline-flex max-w-full items-center gap-2 rounded-full border-[2.5px] border-toon-ink bg-toon-paper py-1 pl-1.5 pr-3.5 text-sm font-bold text-toon-ink shadow-toon-sm">
-                  <span className="flex -space-x-2">
-                    {scene.conversation.people.map((p) => {
-                      const look = looks.get(p.slot);
-                      return look ? (
-                        <Avatar
-                          key={p.slot}
-                          src={look.src}
-                          color={look.color}
-                          size={30}
-                        />
-                      ) : null;
-                    })}
-                  </span>
-                  <Users size={15} strokeWidth={2.6} aria-hidden />
-                  <span className="truncate">
-                    Đang trò chuyện với{' '}
-                    {scene.conversation.people
-                      .map((person) => {
-                        const status = scene.cast.find(
-                          (cast) => cast.slot === person.slot,
-                        )?.status;
-                        return status
-                          ? `${person.name} (${status})`
-                          : person.name;
-                      })
-                      .join(', ')}
-                  </span>
-                </p>
-              </div>
-            )}
             <Stage
               run={r}
               clock={scene.clock}
               phone={phoneActive}
+              chatOpen={activeTab === 'people'}
+              ringingCaller={ringingCaller}
               lines={s.shown}
               bots={scene.bots}
-              castStatus={scene.cast}
               glossary={scene.glossary}
               inactive={intro}
               current={s.current}
@@ -596,22 +549,24 @@ function RunPlayPage({ runId }: { runId: string }) {
                     : undefined
               }
               quiet={
-                scene.mode === 'phase' || scene.await.kind === 'node_choice'
+                scene.mode === 'phase' ||
+                scene.conversation?.channel === 'meet' ||
+                scene.await.kind === 'node_choice'
               }
               onAdvance={s.advance}
               clockHeld={autoplay.holdsClock}
+              playerTurn={!phoneActive && reply === composer}
+              replyBubble={
+                !scene.paused &&
+                (scene.conversation?.channel === 'meet' ||
+                  (!phoneActive &&
+                    scene.await.kind === 'node_choice' &&
+                    !!reply))
+              }
               footer={
                 !phoneActive &&
                 trayOpen && (
                   <div ref={composerRef} className="flex flex-col gap-2.5">
-                    {s.error && (
-                      <p
-                        role="alert"
-                        className="rounded-xl border-[2.5px] border-toon-ink bg-toon-coral-light px-3 py-2 text-sm font-bold text-toon-ink"
-                      >
-                        {s.error}
-                      </p>
-                    )}
                     {reply}
                     {s.queued > 0 && !s.paused && (
                       <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm font-bold text-toon-ink-soft">
@@ -640,8 +595,9 @@ function RunPlayPage({ runId }: { runId: string }) {
           </main>
 
           <Workbench
-            tab={tab}
+            tab={activeTab}
             onTab={setTab}
+            workLocked={workLocked}
             badges={badges}
             viewer={null}
             className={cn(
@@ -650,7 +606,7 @@ function RunPlayPage({ runId }: { runId: string }) {
               !showWorkbench && 'max-lg:hidden',
             )}
           >
-            {tab === 'work' ? (
+            {activeTab === 'work' ? (
               <WorkPanel
                 activeKey={
                   viewing?.kind === 'terminal' ||
@@ -673,7 +629,7 @@ function RunPlayPage({ runId }: { runId: string }) {
                 busy={busy}
                 onPick={pick}
               />
-            ) : tab === 'people' ? (
+            ) : activeTab === 'people' ? (
               <PhonePanel
                 run={r}
                 scene={scene}
@@ -681,23 +637,36 @@ function RunPlayPage({ runId }: { runId: string }) {
                 current={s.current}
                 queued={s.queued}
                 waiting={waitingLabel}
-                busy={busy || locked}
-                blocked={blocked}
+                busy={busy || (workLocked ? s.waiting : locked)}
+                blocked={browsingBlocked}
                 clockHeld={autoplay.holdsClock}
-                liveReplySeconds={liveReplySeconds}
+                liveReplySeconds={liveReplyClock?.seconds}
                 footer={reply}
                 editor={phoneEditor ? viewer : null}
                 onAdvance={s.advance}
                 onEnd={() => void s.send({ kind: 'end_conversation' })}
                 onPick={pick}
-                onSwitchChannel={(channel) =>
-                  void s.send({ kind: 'switch_channel', channel })
+                incomingCall={
+                  incomingCall.ringing
+                    ? {
+                        onAccept: incomingCall.accept,
+                        onDecline: () => {
+                          incomingCall.accept();
+                          endUnansweredCall();
+                        },
+                      }
+                    : undefined
                 }
+                onSwitchChannel={(channel) => {
+                  if (channel === 'call' && scene.conversation)
+                    incomingCall.markHandled(scene.conversation.id);
+                  void s.send({ kind: 'switch_channel', channel });
+                }}
               />
-            ) : tab === 'docs' ? (
+            ) : activeTab === 'docs' ? (
               <DocsPanel
                 scene={scene}
-                blocked={blocked}
+                blocked={browsingBlocked}
                 busy={busy}
                 onPick={pick}
                 onOpen={desktop.openDocument}
@@ -718,7 +687,8 @@ function RunPlayPage({ runId }: { runId: string }) {
         </div>
 
         <WorkbenchNav
-          view={showWorkbench ? tab : 'scene'}
+          view={showWorkbench ? activeTab : 'scene'}
+          workLocked={workLocked}
           onScene={() => {
             if (viewing) desktop.close(viewing.id);
             setMobileScene(true);
@@ -732,39 +702,14 @@ function RunPlayPage({ runId }: { runId: string }) {
         />
       </div>
 
+      <ConnectionError
+        message={s.paused ?? s.error}
+        onClose={() => (s.paused ? navigate(backTo) : s.clearError())}
+        onRetry={s.paused ? () => void s.resume() : undefined}
+      />
       {intro && (
         <IntroOverlay run={r} scene={scene} onStart={() => setIntro(false)} />
       )}
-    </div>
-  );
-}
-
-/** Pha xử lý: chọn việc ở bàn làm việc; điện thoại có lối tắt tới từng tab. */
-export function PhaseCard({ onTab }: { onTab: (tab: WorkbenchTab) => void }) {
-  const shortcuts: WorkbenchTab[] = ['people', 'docs', 'work'];
-  return (
-    <div className="flex flex-col gap-3 @xl:flex-row @xl:items-center">
-      <p className="flex-1 text-sm font-bold text-toon-ink">
-        <span className="max-lg:hidden">
-          Chọn việc ở bàn làm việc bên phải: hỏi người, mở tài liệu, làm việc.
-        </span>
-        <span className="lg:hidden">Bạn muốn làm gì tiếp?</span>
-        <span className="mt-0.5 block font-semibold text-toon-ink-soft">
-          Mỗi việc ghi rõ tốn bao nhiêu lượt.
-        </span>
-      </p>
-      <div className="flex flex-wrap gap-2 lg:hidden">
-        {shortcuts.map((key) => (
-          <ToonButton
-            key={key}
-            size="sm"
-            variant="secondary"
-            onClick={() => onTab(key)}
-          >
-            {tabLabel(key)}
-          </ToonButton>
-        ))}
-      </div>
     </div>
   );
 }
@@ -783,6 +728,8 @@ export function IntroOverlay({
   const slides = scene.introSlides ?? [];
   const slide = slides[slideIndex];
   const lastSlide = slideIndex >= slides.length - 1;
+  const slideButton =
+    'w-full max-w-40 max-sm:gap-1 max-sm:px-1 max-sm:text-sm sm:min-h-13 sm:text-lg';
   const looks = castCharacters(run.cast);
   const host = run.cast[0];
   const hostLook = host ? looks.get(host.slot) : undefined;
@@ -885,13 +832,25 @@ export function IntroOverlay({
               </details>
             </>
           )}
-          <div className="mt-6 flex flex-wrap items-center gap-2">
+          <div
+            className={cn(
+              'mt-6',
+              slide &&
+                'grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2',
+            )}
+          >
             {slide && (
               <>
                 <ToonButton
-                  size="sm"
                   variant="secondary"
-                  leftIcon={<ArrowLeft size={16} aria-hidden />}
+                  className={cn(slideButton, 'justify-self-start')}
+                  leftIcon={
+                    <ArrowLeft
+                      size={16}
+                      className="shrink-0 sm:size-[18px]"
+                      aria-hidden
+                    />
+                  }
                   onClick={() => setSlideIndex((index) => index - 1)}
                   disabled={slideIndex === 0}
                 >
@@ -899,17 +858,26 @@ export function IntroOverlay({
                 </ToonButton>
                 <p
                   aria-label={`Trang ${slideIndex + 1} trên ${slides.length}`}
-                  className="mr-auto px-1 text-sm font-bold tabular-nums text-toon-ink-soft"
+                  className="px-1 text-center text-sm font-bold tabular-nums text-toon-ink-soft"
                 >
                   {slideIndex + 1} / {slides.length}
                 </p>
               </>
             )}
             <ToonButton
-              size="lg"
+              size={slide ? 'md' : 'lg'}
               block={!slide}
+              className={
+                slide ? cn(slideButton, 'justify-self-end') : undefined
+              }
               rightIcon={
-                !lastSlide ? <ArrowRight size={18} aria-hidden /> : undefined
+                !lastSlide ? (
+                  <ArrowRight
+                    size={16}
+                    className="shrink-0 sm:size-[18px]"
+                    aria-hidden
+                  />
+                ) : undefined
               }
               onClick={
                 lastSlide ? onStart : () => setSlideIndex((index) => index + 1)
@@ -926,31 +894,6 @@ export function IntroOverlay({
   );
 }
 
-export function EndCard({ onNext }: { onNext: () => void }) {
-  return (
-    <div className="flex flex-col items-center gap-3 text-center @xl:flex-row @xl:text-left">
-      <span
-        aria-hidden
-        className="grid size-14 shrink-0 animate-toon-hop place-items-center rounded-2xl border-[3px] border-toon-ink bg-toon-mustard"
-      >
-        <PartyPopper size={28} strokeWidth={2.4} />
-      </span>
-      <div className="flex-1">
-        <p className="font-toon text-xl font-extrabold text-toon-ink">
-          Ca làm đã khép lại
-        </p>
-        <p className="text-sm font-semibold text-toon-ink-soft">
-          Trước khi xem kết quả, bạn có thể kể vài cảm nhận ngắn.
-        </p>
-      </div>
-      <ToonButton size="lg" onClick={onNext}>
-        Tiếp tục
-      </ToonButton>
-    </div>
-  );
-}
-
-/** Màn chờ hoặc báo lỗi của ca làm: thẻ giấy giữa bối cảnh văn phòng. */
 function ToonScreen({
   title,
   text,

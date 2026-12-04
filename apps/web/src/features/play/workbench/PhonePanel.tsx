@@ -1,13 +1,16 @@
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
-import { PhoneOff, Zap } from 'lucide-react';
+import { ArrowLeft, Bell, ChevronRight, PhoneOff, Zap } from 'lucide-react';
 import { castCharacters } from '../../../lib/toon';
 import type { SceneView, ShiftRun, TranscriptLine } from '../../../api/types';
 import { LiveReplyTimer } from '../LiveReplyTimer';
-import { CallCard } from '../stage/CallCard';
+import { CallCard, IncomingCallCard } from '../stage/CallCard';
+import { WaitingNote } from '../Stage';
 import { ChatThread } from '../stage/ChatThread';
 import { GlossaryText } from '../stage/GlossaryText';
 import {
+  clockTimeOf,
   conversationBeat,
+  phoneNotifications,
   partnerThreadLines,
   threadLines,
 } from '../stage/form';
@@ -30,6 +33,7 @@ export function PhonePanel({
   onEnd,
   onPick,
   onSwitchChannel,
+  incomingCall,
 }: {
   run: ShiftRun;
   scene: SceneView;
@@ -47,11 +51,17 @@ export function PhonePanel({
   onEnd: () => void;
   onPick: (action: SceneView['actions'][number]) => void;
   onSwitchChannel?: (channel: 'chat' | 'call') => void;
+  incomingCall?: { onAccept: () => void; onDecline?: () => void };
 }) {
   const cast = useMemo(() => castCharacters(run.cast), [run.cast]);
   const botNames = useMemo(
     () => new Map(scene.bots.map((bot) => [bot.id, bot.name])),
     [scene.bots],
+  );
+  const [showNotifications, setShowNotifications] = useState(false);
+  const notifications = useMemo(
+    () => phoneNotifications(lines, botNames, run.cast).reverse(),
+    [lines, botNames, run.cast],
   );
   const botIds = useMemo(() => new Set(botNames.keys()), [botNames]);
   const conversation = scene.conversation;
@@ -63,7 +73,13 @@ export function PhonePanel({
     : 'node:' + scene.node?.id;
   const beat = conversationBeat(lines, current, botIds);
   const callBeat =
-    channel === 'call' && beat?.context === callContext ? beat : null;
+    channel === 'call' &&
+    !waiting &&
+    (beat?.context === callContext ||
+      (beat?.channel === 'call' &&
+        beat.speaker === conversation?.people[0]?.slot))
+      ? beat
+      : null;
   const [visibleChars, setVisibleChars] = useState(0);
   useEffect(() => {
     const text = callBeat?.text ?? '';
@@ -92,13 +108,84 @@ export function PhonePanel({
     beat?.speaker ??
     '';
   const end = scene.conversation ? onEnd : undefined;
+  const notificationPageOpen = !phone && showNotifications;
+  useEffect(() => {
+    if (phone) setShowNotifications(false);
+  }, [phone]);
+  if (incomingCall) {
+    return (
+      <section
+        aria-label="Chat"
+        className="flex h-full min-h-0 flex-col bg-toon-cream"
+      >
+        <IncomingCallCard
+          look={cast.get(partner)}
+          name={nameOf(partner)}
+          {...incomingCall}
+        />
+      </section>
+    );
+  }
   return (
     <section
       aria-label="Chat"
       className="flex h-full min-h-0 flex-col bg-toon-paper"
     >
+      {!phone && !notificationPageOpen && !editor && (
+        <button
+          type="button"
+          onClick={() => setShowNotifications(true)}
+          className="flex min-h-11 w-full shrink-0 items-center gap-2 border-b-2 border-toon-ink/25 bg-toon-cream px-3.5 text-left font-toon text-sm font-extrabold text-toon-ink hover:bg-toon-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-toon-ink"
+        >
+          <Bell size={17} aria-hidden />
+          <span className="flex-1">Thông báo</span>
+          <ChevronRight size={17} aria-hidden />
+        </button>
+      )}
       {editor ? (
         editor
+      ) : notificationPageOpen ? (
+        <>
+          <header className="flex min-h-12 shrink-0 items-center gap-2 border-b-2 border-toon-ink bg-toon-cream px-3">
+            <button
+              type="button"
+              aria-label="Quay về Chat"
+              onClick={() => setShowNotifications(false)}
+              className="grid size-8 shrink-0 place-items-center rounded-lg border-2 border-toon-ink bg-toon-paper hover:bg-toon-sand"
+            >
+              <ArrowLeft size={17} aria-hidden />
+            </button>
+            <h2 className="font-toon font-extrabold text-toon-ink">
+              Thông báo
+            </h2>
+          </header>
+          <div className="min-h-0 flex-1 overflow-y-auto p-3">
+            {notifications.length ? (
+              <ul aria-label="Lịch sử thông báo" className="grid gap-2">
+                {notifications.map((item) => (
+                  <li
+                    key={item.seq}
+                    className="rounded-xl border-2 border-toon-ink bg-toon-cream px-3 py-2 text-sm text-toon-ink"
+                  >
+                    <div className="flex justify-between gap-2 font-bold">
+                      <span>
+                        {item.label} · {item.name}
+                      </span>
+                      <span className="shrink-0 tabular-nums">
+                        {clockTimeOf(scene.clock, item.at)}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 wrap-break-word">{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="py-3 text-center text-sm text-toon-ink-soft">
+                Chưa có thông báo.
+              </p>
+            )}
+          </div>
+        </>
       ) : !phone ? (
         <>
           <div className="min-h-0 flex-1 overflow-y-auto bg-toon-paper">
@@ -144,8 +231,13 @@ export function PhonePanel({
               />
             </div>
           </div>
-          {(callBeat || queued > 0 || footer || end) && (
+          {(callBeat || waiting || queued > 0 || footer || end) && (
             <div className="flex shrink-0 flex-col gap-2 border-t-2 border-toon-ink bg-toon-paper px-2.5 py-2">
+              {waiting && (
+                <div className="p-2">
+                  <WaitingNote label={waiting} />
+                </div>
+              )}
               {callBeat && (
                 <p
                   aria-live="polite"

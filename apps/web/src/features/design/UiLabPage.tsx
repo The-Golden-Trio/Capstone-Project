@@ -10,7 +10,7 @@ import {
  * chạy hoàn toàn bằng state giả lập tại chỗ — không cần đăng nhập, không tốn
  * lượt năng lượng, không chờ AI và không bị sự kiện theo giờ cắt ngang.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PaperDocument from './PaperDocument';
 import PcDocument from './PcDocument';
@@ -19,13 +19,10 @@ import { shift } from '@datn/game-core';
 import {
   ChevronLeft,
   ChevronRight,
-  CirclePause,
-  Monitor,
   Palette,
   RotateCcw,
   SlidersHorizontal,
   Sparkles,
-  Users,
   Zap,
 } from 'lucide-react';
 import { ToonButton, cn } from '@datn/ui';
@@ -37,15 +34,15 @@ import type {
   TranscriptLine,
   TurnInput,
 } from '../../api/types';
-import { castCharacters } from '../../lib/toon';
 import { shiftDisplayTitle } from '../../lib/presentation';
 import { ActionButton } from '../play/ActionPanel';
 import { Composer } from '../play/Composer';
-import { useLiveReplyClock } from '../play/LiveReplyTimer';
+import { ConnectionError } from '../play/ConnectionError';
+import { LiveReplyTimer, useLiveReplyClock } from '../play/LiveReplyTimer';
 import { Hud } from '../play/Hud';
 import { Notebook, type NotebookNotesAdapter } from '../play/Notebook';
-import { EndCard, IntroOverlay, PhaseCard } from '../play/PlayPage';
-import { Avatar, Stage } from '../play/Stage';
+import { IntroOverlay } from '../play/PlayPage';
+import { Stage, type StagePeriod } from '../play/Stage';
 import {
   DocumentPane,
   iconOf,
@@ -74,6 +71,10 @@ import {
 } from '../play/workbench/Panels';
 import { PhonePanel } from '../play/workbench/PhonePanel';
 import {
+  useIncomingCall,
+  useUnreadMessages,
+} from '../play/workbench/usePhoneInbox';
+import {
   Workbench,
   WorkbenchNav,
   type TabBadges,
@@ -89,13 +90,11 @@ import { useShiftReminders } from '../play/workbench/useShiftReminders';
 type LabPreset =
   | 'phase'
   | 'stage_talk'
-  | 'timed_choice'
+  | 'stage_decision'
+  | 'stage_multiple'
+  | 'stage_bot'
   | 'chat_1on1'
-  | 'call_active'
-  | 'channel_suco'
-  | 'paused'
-  | 'confirm_end'
-  | 'ended';
+  | 'call_active';
 
 type FormModel = NonNullable<NonNullable<SceneView['node']>['form']>;
 
@@ -179,6 +178,47 @@ const INITIAL_LINES: TranscriptLine[] = [
   },
 ];
 
+const STAGE_OPENING = [
+  'Sáng nay, bên chị Linh nhận mấy cuộc gọi vì khách mở lịch sử đơn mà màn hình cứ quay mãi.',
+  'Cùng lúc đó, hệ thống báo có yêu cầu mất hơn bốn giây. Chưa rõ hai việc có cùng nguyên nhân không.',
+  'Nếu em nhận việc này, em sẽ kiểm tra từ đâu trước?',
+];
+
+const STAGE_DECISION = {
+  id: 'lab-stage-decision',
+  kind: 'mid',
+  channel: 'meet',
+  format: 'timed_choice',
+  speaker: { slot: 'mentor', name: 'anh An' },
+  prompt:
+    'Bảng giám sát vừa báo thêm nhiều lượt tải lịch sử đơn vượt 4 giây. Bạn xử lý thế nào?',
+  timeLimitSeconds: 30,
+  options: [
+    {
+      key: 'notify',
+      text: 'Báo nhóm trực',
+      outcome:
+        'Bạn chuyển cảnh báo cho nhóm trực kèm thông tin từ bảng giám sát.',
+    },
+    {
+      key: 'monitor',
+      text: 'Tiếp tục theo dõi',
+      outcome: 'Bạn giữ cảnh báo mở để theo dõi các lượt tải tiếp theo.',
+    },
+  ],
+} satisfies NonNullable<SceneView['node']> & {
+  options: Array<{ key: string; text: string; outcome: string }>;
+};
+
+const STAGE_MULTIPLE_PROMPT =
+  'Chọn các tài liệu em muốn đối chiếu để tìm nguyên nhân API chậm.';
+const STAGE_MULTIPLE_OPTIONS = [
+  'Log API lịch sử đơn',
+  'Bảng theo dõi CSDL',
+  'Code API lịch sử đơn',
+  'Lịch nghỉ của nhóm',
+];
+
 const INITIAL_NOTES: RunNote[] = [
   {
     id: 'lab-note-1',
@@ -214,32 +254,10 @@ const ENERGY_PRESETS = [
 ] as const;
 
 const PRESET_BUTTONS: Array<{ id: LabPreset; label: string }> = [
-  { id: 'phase', label: 'Bàn làm việc' },
-  { id: 'stage_talk', label: 'Đối thoại sân khấu' },
-  { id: 'timed_choice', label: 'Đếm giờ (3 lựa chọn)' },
-  { id: 'chat_1on1', label: 'Chat 1-1' },
-  { id: 'call_active', label: 'Đang gọi điện' },
-  { id: 'channel_suco', label: 'Kênh #su-co' },
-  { id: 'paused', label: 'Tạm dừng' },
-  { id: 'confirm_end', label: 'Xác nhận nộp' },
-  { id: 'ended', label: 'Hết ca' },
-];
-
-const WINDOW_SHORTCUTS: Array<{
-  id: string;
-  label: string;
-  group: 'doc' | 'result' | 'form';
-}> = [
-  { id: 'wiki', label: 'Tài liệu kỹ thuật', group: 'doc' },
-  { id: 'log_api', label: 'Log API', group: 'doc' },
-  { id: 'bang_theo_doi_csdl', label: 'Bảng CSDL', group: 'doc' },
-  { id: 'bang_so_lieu', label: 'Bảng số liệu', group: 'doc' },
-  { id: 'code_api', label: 'Code API', group: 'doc' },
-  { id: 'log_staging', label: 'Terminal (Staging)', group: 'result' },
-  { id: 'xuat_file', label: 'Tệp xuất (.xlsx)', group: 'result' },
-  { id: 'ban_va', label: 'Bản vá (IDE)', group: 'form' },
-  { id: 'ghi_chu_su_co', label: 'Ghi chú sự cố', group: 'form' },
-  { id: 'email_an', label: 'Soạn email', group: 'form' },
+  { id: 'phase', label: 'Cảnh làm việc' },
+  { id: 'stage_decision', label: 'Quyết định có đếm giờ' },
+  { id: 'stage_multiple', label: 'Chọn nhiều' },
+  { id: 'stage_bot', label: 'Thông báo bot' },
 ];
 
 function buildFormFromSeed(
@@ -292,6 +310,11 @@ export default function UiLabPage() {
   const [autoCloseOnPick, setAutoCloseOnPick] = useState(true);
   const [showAiBadge, setShowAiBadge] = useState(false);
   const [preset, setPreset] = useState<LabPreset>('phase');
+  const [selectedSources, setSelectedSources] = useState<string[]>([]);
+  const stageDecision = preset === 'stage_decision';
+  const stageMultiple = preset === 'stage_multiple';
+  const waitForStagePrompt =
+    preset === 'stage_talk' || stageDecision || stageMultiple;
 
   const toggleSidebar = (next?: boolean) => {
     setLabBarOpen((prev) => {
@@ -318,11 +341,15 @@ export default function UiLabPage() {
   }, [labBarOpen]);
   const [introOpen, setIntroOpen] = useState(false);
   const [pointsUsed, setPointsUsed] = useState(8);
-  const [holdClock, setHoldClock] = useState(true);
+  const [periodOverride, setPeriodOverride] = useState<StagePeriod>();
   const [queuedBeats, setQueuedBeats] = useState(0);
+  const [readBeat, setReadBeat] = useState<number | null>(null);
+  const advanceBeat = useCallback(
+    () => setQueuedBeats((count) => Math.max(0, count - 1)),
+    [],
+  );
   const [aiWaiting, setAiWaiting] = useState(false);
-  const [errorBanner, setErrorBanner] = useState(false);
-  const [hasSuspended, setHasSuspended] = useState(false);
+  const [connectionError, setConnectionError] = useState(false);
   const [openedDocs, setOpenedDocs] = useState<string[]>([
     'wiki',
     'log_api',
@@ -344,6 +371,8 @@ export default function UiLabPage() {
   const [expanded, setExpanded] = useState(false);
   const [tab, setTab] = useState<WorkbenchTab>('work');
   const [mobileScene, setMobileScene] = useState(true);
+  const [incomingId, setIncomingId] = useState<string>();
+  const incomingSequence = useRef(0);
   const [chatChannel, setChatChannel] = useState<'chat' | 'call'>('chat');
   const [talkingSlot, setTalkingSlot] = useState<'mentor' | 'support'>(
     'support',
@@ -363,13 +392,13 @@ export default function UiLabPage() {
         relation: c.relation,
       })),
       glossary: ctx.seed.glossary,
-      paused: preset === 'paused',
-      ended: preset === 'ended',
+      paused: false,
+      ended: false,
       occupationCode: 'SWE_BACKEND',
       levelNo: 3,
       enrolmentId: null,
     }),
-    [ctx, preset],
+    [ctx],
   );
 
   const scene = useMemo<SceneView>(() => {
@@ -396,7 +425,7 @@ export default function UiLabPage() {
           ctx.pack.minutes_per_point,
         ),
         madeAt: 3,
-        status: preset === 'ended' ? 'carried' : 'open',
+        status: 'open',
         label: 'Gửi danh sách đơn tạm thời cho chị Linh trước ' + reminderTime,
       },
       {
@@ -448,10 +477,6 @@ export default function UiLabPage() {
         flags: [],
       };
     }
-    if (hasSuspended) {
-      base.suspended = { key: 'viet_ban_va', remaining: 1 };
-    }
-
     if (preset === 'stage_talk') {
       base.conversation = {
         id: 'conv-stage',
@@ -462,29 +487,22 @@ export default function UiLabPage() {
         turns: 1,
       };
       base.await = { kind: 'conversation', conversation: 'conv-stage' };
+    } else if (stageDecision) {
+      base.await = { kind: 'node_choice', node: STAGE_DECISION.id };
     } else if (preset === 'chat_1on1' || preset === 'call_active') {
       const channel = preset === 'call_active' ? 'call' : chatChannel;
       base.conversation = {
-        id: `conv-${talkingSlot}-${channel}`,
+        id: incomingId ?? `conv-${talkingSlot}-${channel}`,
         slots: [talkingSlot],
         channel,
         openedAt: pointsUsed,
-        byNpc: false,
+        byNpc: Boolean(incomingId),
         turns: 2,
       };
       base.await = {
         kind: 'conversation',
         conversation: base.conversation.id,
       };
-    } else if (preset === 'timed_choice') {
-      base.activeNode = 'n1';
-      base.await = { kind: 'node_choice', node: 'n1' };
-    } else if (preset === 'confirm_end') {
-      base.activeNode = 'n3';
-      base.await = { kind: 'confirm_end', node: 'n3', action: 'ket_thuc_ca' };
-    } else if (preset === 'ended') {
-      base.ended = true;
-      base.await = { kind: 'ended' };
     } else {
       base.await = { kind: 'phase' };
     }
@@ -516,22 +534,24 @@ export default function UiLabPage() {
 
     return {
       ...built,
+      node: stageDecision ? STAGE_DECISION : built.node,
       actions,
       hintsUsed,
-      paused: preset === 'paused',
+      paused: false,
       pendingTurnId: null,
     };
   }, [
     chatChannel,
     ctx,
     drafts,
-    hasSuspended,
     hintsUsed,
+    incomingId,
     openedDocs,
     pointsUsed,
     patchSaved,
     preset,
     savedPatchTicks,
+    stageDecision,
     stagingRan,
     talkingSlot,
   ]);
@@ -579,7 +599,7 @@ export default function UiLabPage() {
     [notes],
   );
 
-  const openShortcutWindow = (id: string) => {
+  const openWindow = (id: string) => {
     setSampleFormat(null);
     setExpanded(false);
     if (id === exportTarget) {
@@ -623,26 +643,66 @@ export default function UiLabPage() {
     });
   };
 
-  const applyPreset = (next: LabPreset) => {
+  const appendStageLine = (
+    text: string,
+    kind: TranscriptLine['kind'] = 'scene',
+    speaker = 'canh',
+    channel?: TranscriptLine['channel'],
+    context = `node:${preset}`,
+  ) => {
+    setLines((previous) => [
+      ...previous,
+      {
+        seq: previous.length + 1,
+        at: pointsUsed,
+        kind,
+        speaker,
+        channel,
+        context,
+        text,
+      },
+    ]);
+  };
+
+  const applyPreset = (next: LabPreset, resetView = true) => {
     setPreset(next);
+    if (next === 'stage_talk') {
+      setLines((previous) => [
+        ...previous,
+        ...STAGE_OPENING.map((text, index): TranscriptLine => ({
+          seq: previous.length + index + 1,
+          at: pointsUsed,
+          kind: 'npc',
+          speaker: 'mentor',
+          channel: 'meet',
+          context: 'conv:conv-stage',
+          text,
+          expression: 'binh_thuong',
+        })),
+      ]);
+    } else if (next === 'stage_decision') {
+      appendStageLine(STAGE_DECISION.prompt);
+    } else if (next === 'stage_multiple') {
+      appendStageLine(STAGE_MULTIPLE_PROMPT);
+    } else if (next === 'stage_bot') {
+      appendStageLine(
+        'API lịch sử đơn có thêm lượt tải vượt ngưỡng 4 giây.',
+        'system',
+        'bot_giam_sat',
+      );
+    }
+    setIncomingId(undefined);
+    setSelectedSources([]);
+    setReadBeat(null);
     setIntroOpen(false);
-    if (next === 'chat_1on1') {
-      setTalkingSlot('support');
-      setChatChannel('chat');
+    setQueuedBeats(next === 'stage_talk' ? STAGE_OPENING.length - 1 : 0);
+    setAiWaiting(false);
+    setConnectionError(false);
+    if (resetView) {
       setActiveWindow(null);
-      setTab('people');
-      setMobileScene(false);
-    } else if (next === 'call_active') {
-      setTalkingSlot('support');
-      setChatChannel('call');
-      setActiveWindow(null);
-      setTab('people');
-      setMobileScene(false);
-    } else if (next === 'channel_suco') {
-      setPreset('phase');
-      openShortcutWindow('tin_su_co');
-    } else {
-      if (activeWindow?.type === 'channel') setActiveWindow(null);
+      setSampleFormat(null);
+      setExpanded(false);
+      setTab('work');
       setMobileScene(true);
     }
   };
@@ -656,10 +716,11 @@ export default function UiLabPage() {
     setPreset('phase');
     setIntroOpen(false);
     setPointsUsed(8);
+    setPeriodOverride(undefined);
+    setReadBeat(null);
     setQueuedBeats(0);
     setAiWaiting(false);
-    setErrorBanner(false);
-    setHasSuspended(false);
+    setConnectionError(false);
     setSampleFormat(null);
     setActiveWindow(null);
     setExpanded(false);
@@ -677,8 +738,10 @@ export default function UiLabPage() {
       (action.target === 'mentor' || action.target === 'support')
     ) {
       const nextChannel = action.key.includes('goi') ? 'call' : 'chat';
+      setIncomingId(undefined);
       setTalkingSlot(action.target);
       setChatChannel(nextChannel);
+      setQueuedBeats(0);
       setPreset(nextChannel === 'call' ? 'call_active' : 'chat_1on1');
       setActiveWindow(null);
       setTab('people');
@@ -688,28 +751,40 @@ export default function UiLabPage() {
     if (action.kind === 'trigger') {
       const node = ctx.seed.nodes.find((item) => item.id === action.target);
       if (node?.format === 'artefact' && node.artefact)
-        openShortcutWindow(node.artefact);
+        openWindow(node.artefact);
       return;
     }
     if (action.target) {
-      openShortcutWindow(action.target);
+      openWindow(action.target);
       return;
-    }
-    if (action.kind === 'end' || action.key.includes('ket_thuc')) {
-      setPreset('confirm_end');
-      setActiveWindow(null);
     }
   };
 
   const handleSend = async (input: TurnInput): Promise<boolean> => {
+    if (stageDecision) {
+      if (input.kind === 'choose') {
+        const option = STAGE_DECISION.options.find(
+          ({ key }) => key === input.option,
+        );
+        if (!option) return false;
+        appendStageLine(option.outcome);
+        setPreset('phase');
+        return true;
+      }
+      if (input.kind === 'timeout') {
+        appendStageLine(
+          'Hết giờ. Cảnh báo vẫn đang mở và bạn chưa chọn hành động.',
+        );
+        setPreset('phase');
+        return true;
+      }
+    }
     if (input.kind === 'say') {
       const channel = scene.conversation?.channel ?? 'meet';
       const context = scene.conversation
         ? 'conv:' + scene.conversation.id
         : 'ui-lab';
-      const speakerSlot =
-        (scene.conversation?.people[0]?.slot as 'mentor' | 'support') ??
-        'mentor';
+      const speakerSlot = scene.conversation?.people[0]?.slot ?? 'mentor';
       setLines((prev) => {
         const seq = prev.length + 1;
         return [
@@ -738,6 +813,7 @@ export default function UiLabPage() {
           },
         ];
       });
+      if (channel === 'meet') setPreset('phase');
       return true;
     }
     if (input.kind === 'switch_channel') {
@@ -745,27 +821,7 @@ export default function UiLabPage() {
       setPreset(input.channel === 'call' ? 'call_active' : 'chat_1on1');
       return true;
     }
-    if (input.kind === 'end_conversation' || input.kind === 'cancel_end') {
-      setPreset('phase');
-      return true;
-    }
-    if (input.kind === 'confirm_end') {
-      setPreset('ended');
-      return true;
-    }
-    if (input.kind === 'choose') {
-      setLines((prev) => [
-        ...prev,
-        {
-          seq: prev.length + 1,
-          at: pointsUsed,
-          kind: 'player',
-          speaker: 'player',
-          channel: 'call',
-          context: 'ui-lab',
-          text: `(Đã chọn phương án ${input.option.toUpperCase()} trong UI Lab)`,
-        },
-      ]);
+    if (input.kind === 'end_conversation') {
       setPreset('phase');
       return true;
     }
@@ -786,20 +842,45 @@ export default function UiLabPage() {
     return true;
   };
 
-  const looks = castCharacters(run.cast);
-  const locked = queuedBeats > 0 || aiWaiting;
-  const liveReplySeconds = useLiveReplyClock({
+  const stagePromptPending =
+    waitForStagePrompt && readBeat !== lines[lines.length - 1]?.seq;
+  const locked = queuedBeats > 0 || stagePromptPending || aiWaiting;
+  const multipleClock = useLiveReplyClock({
+    conversation: stageMultiple
+      ? {
+          id: 'lab-multiple',
+          channel: 'meet',
+          people: [],
+          turns: 0,
+          turnsLeftInPoint: 0,
+        }
+      : undefined,
+    turn: 0,
+    running: !locked && !introOpen && stageMultiple,
+    onExpire: () => {
+      appendStageLine('Hết giờ. Bạn chưa xác nhận lựa chọn.');
+      setPreset('phase');
+    },
+  });
+  const incomingCall = useIncomingCall(
+    preset === 'call_active' ? (incomingId ?? null) : null,
+    () => void handleSend({ kind: 'end_conversation' }),
+  );
+  const liveReplyClock = useLiveReplyClock({
     conversation: scene.conversation,
     turn: lines.length,
     running:
       scene.await.kind === 'conversation' &&
       !locked &&
-      !scene.paused &&
+      !incomingCall.ringing &&
       !introOpen,
     onExpire: () => void handleSend({ kind: 'end_conversation' }),
   });
-  const waitingLabel = aiWaiting ? 'Đang soạn lời…' : null;
+  const waitingLabel = aiWaiting ? 'Đang nhập' : null;
   const blocked = blockedReason(scene, locked);
+  const workLocked = scene.conversation?.channel === 'meet' && !scene.ended;
+  const activeTab = workLocked && tab === 'work' ? 'people' : tab;
+  const browsingBlocked = workLocked && !aiWaiting ? null : blocked;
   const phoneChannel = scene.conversation?.channel ?? scene.node?.channel;
   const phoneActive =
     phoneChannel === 'chat' ||
@@ -813,27 +894,47 @@ export default function UiLabPage() {
   const showWorkbench = phoneEditor || (!mobileScene && !desktopOverlay);
 
   const reminders = useShiftReminders(run.runId, scene);
+  const unreadPhone = useUnreadMessages(
+    lines,
+    tab === 'people' &&
+      !activeWindow &&
+      sampleFormat === null &&
+      phoneChannel !== 'call',
+    mobileScene,
+    2,
+  );
   const badges: TabBadges = {
     notebook: urgentPromises(scene) + reminders.dueCount,
-    people: phoneActive ? 0 : 1,
+    people: unreadPhone,
   };
 
   const currentBeat = useMemo(() => {
+    if (preset === 'stage_bot') {
+      return (
+        [...lines]
+          .reverse()
+          .find(
+            (line) => line.kind === 'system' && line.speaker === 'bot_giam_sat',
+          ) ?? null
+      );
+    }
     if (phoneActive) {
       const phoneBeat = [...lines]
         .reverse()
         .find((line) => line.kind === 'npc' || line.kind === 'scene');
       return phoneBeat ?? lines[lines.length - 1] ?? null;
     }
-    const stageBeat = [...lines]
-      .reverse()
-      .find(
-        (line) =>
-          (line.kind === 'npc' || line.kind === 'scene') &&
-          (!line.channel || line.channel === 'meet'),
-      );
-    return stageBeat ?? lines[lines.length - 1] ?? null;
-  }, [lines, phoneActive]);
+    const stageBeats = lines.filter(
+      (line) =>
+        (line.kind === 'npc' || line.kind === 'scene') &&
+        (!line.channel || line.channel === 'meet'),
+    );
+    return stageBeats[Math.max(0, stageBeats.length - 1 - queuedBeats)] ?? null;
+  }, [lines, phoneActive, preset, queuedBeats]);
+  const visibleLines =
+    queuedBeats > 0 && currentBeat
+      ? lines.filter((line) => line.seq <= currentBeat.seq)
+      : lines;
 
   const viewingDocument =
     activeWindow?.kind === 'document'
@@ -886,9 +987,9 @@ export default function UiLabPage() {
         setTerminalRun(null);
         setActiveWindow(null);
       }}
-      backLabel={desktopOverlay ? 'Đóng' : tabLabel(tab)}
+      backLabel={desktopOverlay ? 'Đóng' : tabLabel(activeTab)}
       mobileBackLabel={
-        desktopOverlay ? 'Đóng' : mobileScene ? 'Cảnh' : tabLabel(tab)
+        desktopOverlay ? 'Đóng' : mobileScene ? 'Cảnh' : tabLabel(activeTab)
       }
       toolbar={
         attached.length ? (
@@ -941,12 +1042,6 @@ export default function UiLabPage() {
         )
       ) : (
         <>
-          {errorBanner && (
-            <p role="alert" className="desktop-error">
-              Mô phỏng lỗi kết nối khi gửi biểu mẫu. Bản nháp vẫn được giữ
-              nguyên.
-            </p>
-          )}
           <ArtefactEditor
             form={
               buildFormFromSeed(
@@ -966,7 +1061,6 @@ export default function UiLabPage() {
             busy={aiWaiting}
             submitLabel={activeWindow.submitLabel}
             onSubmit={async (fields, ticks) => {
-              if (errorBanner) return;
               if (activeWindow.type === 'patch') setSavedPatchTicks(ticks);
               setDrafts((prev) => ({
                 ...prev,
@@ -1020,51 +1114,98 @@ export default function UiLabPage() {
       locked={locked}
       onSend={handleSend}
       onOpenNode={(node) => {
-        if (node.form) openShortcutWindow(node.form.id);
+        if (node.form) openWindow(node.form.id);
       }}
       spoken={currentBeat?.text ?? null}
-      liveReplySeconds={liveReplySeconds}
-      clockHeld={holdClock}
+      liveReplyClock={liveReplyClock}
       phone={phoneActive}
     />
   );
 
-  const openTab = (next: WorkbenchTab) => {
-    setTab(next);
-    setMobileScene(false);
-  };
-
   const reply =
-    preset === 'paused' ? (
-      <div className="rounded-2xl border-[3px] border-toon-ink bg-[#ffe4a3] p-4 shadow-toon-sm">
-        <p className="font-toon text-lg font-extrabold text-toon-ink">
-          Ca làm tạm dừng
-        </p>
-        <p className="mt-1 text-sm font-semibold text-toon-ink-soft">
-          Chưa gọi được mô hình dẫn truyện. Tiến độ của bạn vẫn được giữ nguyên,
-          không mất gì.
-        </p>
-        <ToonButton
-          size="sm"
-          className="mt-3"
-          leftIcon={<CirclePause size={15} strokeWidth={2.6} />}
-          onClick={() => setPreset('phase')}
-        >
-          Thử tiếp tục
+    locked &&
+    !(phoneActive && scene.mode === 'conversation') ? null : stageMultiple ? (
+      <form
+        className="grid gap-2"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (
+            !selectedSources.length ||
+            !multipleClock?.seconds ||
+            (multipleClock.deadline !== null &&
+              performance.now() >= multipleClock.deadline)
+          )
+            return;
+          appendStageLine(
+            'Đã chọn: ' +
+              STAGE_MULTIPLE_OPTIONS.filter((source) =>
+                selectedSources.includes(source),
+              ).join(', ') +
+              '.',
+          );
+          setPreset('phase');
+        }}
+      >
+        {multipleClock && <LiveReplyTimer {...multipleClock} stage />}
+        <fieldset className="grid gap-2">
+          <legend className="sr-only">Tài liệu cần đối chiếu</legend>
+          {STAGE_MULTIPLE_OPTIONS.map((source) => (
+            <label
+              key={source}
+              className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border-2 border-toon-ink bg-toon-paper px-2.5 py-1.5 text-sm font-bold text-toon-ink has-checked:bg-toon-mint"
+            >
+              <input
+                type="checkbox"
+                className="size-4 shrink-0 accent-toon-ink [color-scheme:light]"
+                checked={selectedSources.includes(source)}
+                onChange={({ target }) =>
+                  setSelectedSources((previous) =>
+                    target.checked
+                      ? [...previous, source]
+                      : previous.filter((item) => item !== source),
+                  )
+                }
+              />
+              {source}
+            </label>
+          ))}
+        </fieldset>
+        <ToonButton type="submit" size="sm" disabled={!selectedSources.length}>
+          Xác nhận
         </ToonButton>
-      </div>
-    ) : (locked && !(phoneActive && scene.mode === 'conversation')) ||
-      scene.mode === 'confirm_end' ? null : scene.ended ? (
-      <EndCard onNext={() => setPreset('phase')} />
-    ) : scene.mode === 'phase' ? (
-      <PhaseCard onTab={openTab} />
-    ) : (
+      </form>
+    ) : scene.mode === 'phase' ? null : (
       composer
     );
 
-  const trayOpen = errorBanner || !!reply || (queuedBeats > 0 && !scene.paused);
+  const trayOpen = !!reply;
   const maybeAutoClose = () => {
     if (autoCloseOnPick) toggleSidebar(false);
+  };
+
+  const previewIncoming = (channel: 'chat' | 'call') => {
+    applyPreset(channel === 'call' ? 'call_active' : 'chat_1on1', false);
+    if (channel === 'call') {
+      setActiveWindow(null);
+      setSampleFormat(null);
+      setExpanded(false);
+      setTab('people');
+      setMobileScene(false);
+    }
+    const id = 'conv-support-' + channel + '-' + ++incomingSequence.current;
+    setIncomingId(id);
+    setTalkingSlot('support');
+    setChatChannel(channel);
+    appendStageLine(
+      channel === 'call'
+        ? 'Alo em, chị Linh đây. Em cập nhật giúp chị tình hình lỗi lịch sử đơn với nhé.'
+        : 'Em cho chị xin cập nhật về sự cố nhé.',
+      'npc',
+      'support',
+      channel,
+      'conv:' + id,
+    );
+    maybeAutoClose();
   };
 
   return (
@@ -1086,7 +1227,7 @@ export default function UiLabPage() {
           <div className="flex shrink-0 items-center justify-between gap-2 border-b-2 border-[#38312b] px-3.5 py-3">
             <span className="inline-flex items-center gap-1.5 rounded-lg border-2 border-toon-ink bg-toon-mustard px-2.5 py-1 font-toon text-xs font-extrabold text-toon-ink">
               <SlidersHorizontal size={13} strokeWidth={2.8} aria-hidden />
-              UI LAB · TỰ DO TƯƠNG TÁC
+              UI LAB · SÂN KHẤU
             </span>
             <div className="flex items-center gap-1">
               <button
@@ -1113,7 +1254,7 @@ export default function UiLabPage() {
           <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-3.5 py-3">
             <div className="space-y-2">
               <p className="flex items-center justify-between text-[11px] font-extrabold tracking-wide text-[#d8cbb8] uppercase">
-                <span>Cảnh sân khấu</span>
+                <span>Cảnh và tương tác</span>
                 <label className="inline-flex cursor-pointer items-center gap-1.5 font-sans text-[11px] font-semibold normal-case text-[#c4b5a2]">
                   <input
                     type="checkbox"
@@ -1127,15 +1268,20 @@ export default function UiLabPage() {
               <div className="grid grid-cols-2 gap-1.5">
                 {PRESET_BUTTONS.map((item) => {
                   const active =
-                    item.id === 'channel_suco'
-                      ? phoneEditor
-                      : !phoneEditor && preset === item.id;
+                    !introOpen &&
+                    !activeWindow &&
+                    sampleFormat === null &&
+                    (preset === item.id ||
+                      (item.id === 'phase' && preset === 'stage_talk'));
                   return (
                     <button
                       key={item.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => {
-                        applyPreset(item.id);
+                        applyPreset(
+                          item.id === 'phase' ? 'stage_talk' : item.id,
+                        );
                         maybeAutoClose();
                       }}
                       className={cn(
@@ -1151,8 +1297,10 @@ export default function UiLabPage() {
                 })}
                 <button
                   type="button"
+                  aria-pressed={introOpen}
                   onClick={() => {
-                    setIntroOpen((v) => !v);
+                    applyPreset('phase');
+                    setIntroOpen(true);
                     maybeAutoClose();
                   }}
                   className={cn(
@@ -1162,91 +1310,8 @@ export default function UiLabPage() {
                       : 'border-[#4a433c] bg-[#2d2823] text-[#f7ecd6] hover:border-[#a69b8d]',
                   )}
                 >
-                  Màn đầu ca (Intro)
+                  Giới thiệu ca
                 </button>
-              </div>
-            </div>
-
-            <div className="space-y-2 border-t border-[#38312b] pt-3.5">
-              <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide text-[#d8cbb8] uppercase">
-                <Monitor size={12} aria-hidden />
-                Màn hình PC (JOBQUEST · PC)
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveWindow(null);
-                  setSampleFormat(null);
-                  maybeAutoClose();
-                }}
-                className={cn(
-                  'w-full rounded-xl border px-2.5 py-1.5 text-left font-toon text-xs font-bold transition-colors',
-                  !activeWindow && sampleFormat === null
-                    ? 'border-toon-mint bg-toon-mint text-toon-ink'
-                    : 'border-[#4a433c] bg-[#2d2823] text-[#f7ecd6] hover:border-[#a69b8d]',
-                )}
-              >
-                Sân khấu (Đóng PC)
-              </button>
-
-              <p className="pt-1 text-[11px] font-bold text-[#a89b89]">
-                Tài liệu đọc
-              </p>
-              <div className="grid grid-cols-2 gap-1.5">
-                {WINDOW_SHORTCUTS.filter((w) => w.group === 'doc').map(
-                  (win) => {
-                    const active = activeWindow?.id === win.id;
-                    return (
-                      <button
-                        key={win.id}
-                        type="button"
-                        onClick={() => {
-                          openShortcutWindow(win.id);
-                          maybeAutoClose();
-                        }}
-                        className={cn(
-                          'rounded-xl border px-2.5 py-1.5 text-left font-toon text-xs font-bold transition-colors',
-                          active
-                            ? 'border-toon-mustard bg-toon-mustard text-toon-ink'
-                            : 'border-[#4a433c] bg-[#2d2823] text-[#f7ecd6] hover:border-[#a69b8d]',
-                        )}
-                      >
-                        {win.label}
-                      </button>
-                    );
-                  },
-                )}
-              </div>
-
-              <p className="pt-1 text-[11px] font-bold text-[#a89b89]">
-                Kết quả &amp; Biểu mẫu tương tác
-              </p>
-              <div className="grid grid-cols-2 gap-1.5">
-                {WINDOW_SHORTCUTS.filter((w) => w.group !== 'doc').map(
-                  (win) => {
-                    const active = activeWindow?.id === win.id;
-                    return (
-                      <button
-                        key={win.id}
-                        type="button"
-                        onClick={() => {
-                          openShortcutWindow(win.id);
-                          maybeAutoClose();
-                        }}
-                        className={cn(
-                          'rounded-xl border px-2.5 py-1.5 text-left font-toon text-xs font-bold transition-colors',
-                          active
-                            ? 'border-toon-mustard bg-toon-mustard text-toon-ink'
-                            : win.group === 'form'
-                              ? 'border-[#5b4d6e] bg-[#2d2638] text-[#e9e3f8] hover:border-toon-lilac'
-                              : 'border-[#3b5949] bg-[#213329] text-[#d6f5e3] hover:border-toon-mint',
-                        )}
-                      >
-                        {win.label}
-                      </button>
-                    );
-                  },
-                )}
               </div>
             </div>
 
@@ -1275,36 +1340,51 @@ export default function UiLabPage() {
             </div>
 
             <div className="space-y-2 border-t border-[#38312b] pt-3.5">
+              <label
+                htmlFor="lab-stage-period"
+                className="block text-[11px] font-extrabold uppercase tracking-wide text-[#d8cbb8]"
+              >
+                Buổi trong ngày
+              </label>
+              <select
+                id="lab-stage-period"
+                value={periodOverride ?? ''}
+                onChange={(event) =>
+                  setPeriodOverride(
+                    (event.target.value || undefined) as
+                      StagePeriod | undefined,
+                  )
+                }
+                className="w-full rounded-xl border border-[#4a433c] bg-[#2d2823] px-2.5 py-1.5 text-xs font-bold text-[#d8cbb8]"
+              >
+                <option value="">Theo giờ trong ca</option>
+                {(['Sáng', 'Trưa', 'Chiều', 'Tối'] as const).map((period) => (
+                  <option key={period} value={period}>
+                    {period}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-2 border-t border-[#38312b] pt-3.5">
               <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide text-[#d8cbb8] uppercase">
                 <Sparkles size={12} aria-hidden />
-                Trạng thái phụ
+                Trạng thái hệ thống
               </p>
               <div className="grid grid-cols-2 gap-1.5">
-                {preset === 'timed_choice' && (
-                  <button
-                    type="button"
-                    onClick={() => setHoldClock((v) => !v)}
-                    className={cn(
-                      'col-span-2 rounded-xl border px-2.5 py-1.5 text-left text-xs font-bold',
-                      holdClock
-                        ? 'border-toon-sky bg-toon-sky text-toon-ink'
-                        : 'border-[#4a433c] bg-[#2d2823] text-[#d8cbb8]',
-                    )}
-                  >
-                    {holdClock ? 'Đang giữ đồng hồ 40s' : 'Đếm ngược thật'}
-                  </button>
-                )}
                 <button
                   type="button"
-                  onClick={() => setQueuedBeats((q) => (q > 0 ? 0 : 2))}
-                  className={cn(
-                    'rounded-xl border px-2.5 py-1.5 text-left text-xs font-bold',
-                    queuedBeats > 0
-                      ? 'border-toon-sky bg-toon-sky text-toon-ink'
-                      : 'border-[#4a433c] bg-[#2d2823] text-[#d8cbb8]',
-                  )}
+                  onClick={() => previewIncoming('chat')}
+                  className="rounded-xl border border-[#4a433c] bg-[#2d2823] px-2.5 py-1.5 text-left text-xs font-bold text-[#d8cbb8] hover:text-white"
                 >
-                  Hiện hết ({queuedBeats})
+                  Tin nhắn đến
+                </button>
+                <button
+                  type="button"
+                  onClick={() => previewIncoming('call')}
+                  className="rounded-xl border border-[#4a433c] bg-[#2d2823] px-2.5 py-1.5 text-left text-xs font-bold text-[#d8cbb8] hover:text-white"
+                >
+                  Cuộc gọi đến
                 </button>
                 <button
                   type="button"
@@ -1320,27 +1400,18 @@ export default function UiLabPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setErrorBanner((v) => !v)}
+                  onClick={() => {
+                    setConnectionError(true);
+                    maybeAutoClose();
+                  }}
                   className={cn(
                     'rounded-xl border px-2.5 py-1.5 text-left text-xs font-bold',
-                    errorBanner
+                    connectionError
                       ? 'border-toon-coral bg-toon-coral text-white'
                       : 'border-[#4a433c] bg-[#2d2823] text-[#d8cbb8]',
                   )}
                 >
-                  Lỗi đỏ
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setHasSuspended((v) => !v)}
-                  className={cn(
-                    'rounded-xl border px-2.5 py-1.5 text-left text-xs font-bold',
-                    hasSuspended
-                      ? 'border-toon-mustard bg-toon-mustard text-toon-ink'
-                      : 'border-[#4a433c] bg-[#2d2823] text-[#d8cbb8]',
-                  )}
-                >
-                  Việc dở dang
+                  Popup lỗi kết nối
                 </button>
                 <button
                   type="button"
@@ -1405,47 +1476,18 @@ export default function UiLabPage() {
               showWorkbench && 'max-lg:hidden',
             )}
           >
-            {scene.conversation && !phoneActive && (
-              <div className="pointer-events-none absolute inset-x-0 top-3 z-30 flex justify-end pl-44 pr-3 @md:pl-56 @md:pr-5">
-                <p className="inline-flex max-w-full items-center gap-2 rounded-full border-[2.5px] border-toon-ink bg-toon-paper py-1 pl-1.5 pr-3.5 text-sm font-bold text-toon-ink shadow-toon-sm">
-                  <span className="flex -space-x-2">
-                    {scene.conversation.people.map((p) => {
-                      const look = looks.get(p.slot);
-                      return look ? (
-                        <Avatar
-                          key={p.slot}
-                          src={look.src}
-                          color={look.color}
-                          size={30}
-                        />
-                      ) : null;
-                    })}
-                  </span>
-                  <Users size={15} strokeWidth={2.6} aria-hidden />
-                  <span className="truncate">
-                    Đang trò chuyện với{' '}
-                    {scene.conversation.people
-                      .map((person) => {
-                        const status = scene.cast.find(
-                          (cast) => cast.slot === person.slot,
-                        )?.status;
-                        return status
-                          ? `${person.name} (${status})`
-                          : person.name;
-                      })
-                      .join(', ')}
-                  </span>
-                </p>
-              </div>
-            )}
-
             <Stage
               run={run}
               clock={scene.clock}
               phone={phoneActive}
-              lines={lines}
+              chatOpen={activeTab === 'people'}
+              ringingCaller={
+                incomingCall.ringing
+                  ? scene.conversation?.people[0]?.name
+                  : undefined
+              }
+              lines={visibleLines}
               bots={scene.bots}
-              castStatus={scene.cast}
               glossary={scene.glossary}
               inactive={introOpen}
               current={currentBeat}
@@ -1466,43 +1508,23 @@ export default function UiLabPage() {
                     : undefined
               }
               quiet={
-                scene.mode === 'phase' || scene.await.kind === 'node_choice'
+                scene.mode === 'phase' ||
+                scene.conversation?.channel === 'meet' ||
+                scene.await.kind === 'node_choice'
               }
-              onAdvance={() => setQueuedBeats((q) => Math.max(0, q - 1))}
-              clockHeld={holdClock}
+              playerTurn={
+                !phoneActive &&
+                (reply === composer || (stageMultiple && !!reply))
+              }
+              periodOverride={periodOverride}
+              replyBubble={waitForStagePrompt}
+              onReadComplete={waitForStagePrompt ? setReadBeat : undefined}
+              onAdvance={advanceBeat}
               footer={
                 !phoneActive &&
-                trayOpen && (
-                  <div className="flex flex-col gap-2.5">
-                    {errorBanner && (
-                      <p
-                        role="alert"
-                        className="rounded-xl border-[2.5px] border-toon-ink bg-toon-coral-light px-3 py-2 text-sm font-bold text-toon-ink"
-                      >
-                        Không kết nối được máy chủ thử nghiệm. Vui lòng kiểm tra
-                        lại mạng hoặc thử gửi lại.
-                      </p>
-                    )}
-                    {reply}
-                    {queuedBeats > 0 && !scene.paused && (
-                      <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm font-bold text-toon-ink-soft">
-                        Bấm vào hộp thoại hoặc nhấn Space để nghe tiếp.
-                        {queuedBeats > 1 && (
-                          <button
-                            type="button"
-                            onClick={() => setQueuedBeats(0)}
-                            className="rounded-full border-[2.5px] border-toon-ink bg-toon-paper px-3 py-0.5 font-toon text-sm font-bold text-toon-ink shadow-toon-sm hover:shadow-toon focus-visible:outline-none focus-visible:shadow-toon-focus"
-                          >
-                            Hiện hết ({queuedBeats})
-                          </button>
-                        )}
-                      </p>
-                    )}
-                  </div>
-                )
+                trayOpen && <div className="flex flex-col gap-2.5">{reply}</div>
               }
             />
-            {scene.mode === 'confirm_end' && !scene.paused && composer}
             {desktopOverlay && (
               <div className="absolute inset-0 z-40 flex flex-col bg-toon-ink/35 p-2 backdrop-blur-[2px] sm:p-3.5">
                 {sampleFormat === null ? (
@@ -1531,8 +1553,9 @@ export default function UiLabPage() {
           </main>
 
           <Workbench
-            tab={tab}
+            tab={activeTab}
             onTab={setTab}
+            workLocked={workLocked}
             badges={badges}
             viewer={null}
             className={cn(
@@ -1541,7 +1564,7 @@ export default function UiLabPage() {
               !showWorkbench && 'max-lg:hidden',
             )}
           >
-            {tab === 'work' ? (
+            {activeTab === 'work' ? (
               <WorkPanel
                 activeKey={
                   activeWindow?.kind === 'terminal'
@@ -1559,7 +1582,7 @@ export default function UiLabPage() {
                 busy={false}
                 onPick={handlePickAction}
               />
-            ) : tab === 'people' ? (
+            ) : activeTab === 'people' ? (
               <PhonePanel
                 run={run}
                 scene={scene}
@@ -1567,26 +1590,39 @@ export default function UiLabPage() {
                 current={currentBeat}
                 queued={queuedBeats}
                 waiting={waitingLabel}
-                busy={locked}
-                blocked={blocked}
-                clockHeld={holdClock && scene.await.kind === 'node_choice'}
-                liveReplySeconds={liveReplySeconds}
+                busy={workLocked ? aiWaiting : locked}
+                blocked={browsingBlocked}
+                clockHeld={false}
+                liveReplySeconds={liveReplyClock?.seconds}
                 footer={reply}
                 editor={phoneEditor ? viewer : null}
                 onAdvance={() => setQueuedBeats((q) => Math.max(0, q - 1))}
                 onEnd={() => void handleSend({ kind: 'end_conversation' })}
                 onPick={handlePickAction}
-                onSwitchChannel={(channel) =>
-                  void handleSend({ kind: 'switch_channel', channel })
+                incomingCall={
+                  incomingCall.ringing
+                    ? {
+                        onAccept: incomingCall.accept,
+                        onDecline: () => {
+                          incomingCall.accept();
+                          void handleSend({ kind: 'end_conversation' });
+                        },
+                      }
+                    : undefined
                 }
+                onSwitchChannel={(channel) => {
+                  if (channel === 'call' && incomingId)
+                    incomingCall.markHandled(incomingId);
+                  void handleSend({ kind: 'switch_channel', channel });
+                }}
               />
-            ) : tab === 'docs' ? (
+            ) : activeTab === 'docs' ? (
               <DocsPanel
                 scene={scene}
-                blocked={blocked}
+                blocked={browsingBlocked}
                 busy={false}
                 onPick={handlePickAction}
-                onOpen={openShortcutWindow}
+                onOpen={openWindow}
                 extraDocuments={
                   <section aria-labelledby="sample-document-heading">
                     <h3
@@ -1626,9 +1662,9 @@ export default function UiLabPage() {
                   reminders={reminders}
                   run={run}
                   scene={scene}
-                  lines={lines}
+                  lines={visibleLines}
                   notesAdapter={notesAdapter}
-                  onOpenDocument={openShortcutWindow}
+                  onOpenDocument={openWindow}
                   className="min-h-0 flex-1"
                 />
               </div>
@@ -1637,7 +1673,8 @@ export default function UiLabPage() {
         </div>
 
         <WorkbenchNav
-          view={showWorkbench ? tab : 'scene'}
+          view={showWorkbench ? activeTab : 'scene'}
+          workLocked={workLocked}
           onScene={() => {
             if (activeWindow) setActiveWindow(null);
             if (sampleFormat !== null) setSampleFormat(null);
@@ -1654,6 +1691,14 @@ export default function UiLabPage() {
         />
       </div>
 
+      <ConnectionError
+        message={
+          connectionError
+            ? 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'
+            : null
+        }
+        onClose={() => setConnectionError(false)}
+      />
       {introOpen && (
         <IntroOverlay
           run={run}

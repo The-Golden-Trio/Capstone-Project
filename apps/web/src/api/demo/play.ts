@@ -256,7 +256,7 @@ function createRun(
     paused: false,
   };
   p.runs.push(r);
-  apply(r, { type: 'START' });
+  apply(r, { type: 'START', directEnding: true });
   return r;
 }
 /** Ca mới hẳn dù đang có ca chơi dở, để lượt chơi mẫu luôn bắt đầu từ slide đầu (chỉ demo). */

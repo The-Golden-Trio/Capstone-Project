@@ -14,6 +14,7 @@ export function Workbench({
   onTab,
   badges,
   viewer,
+  workLocked = false,
   className,
   children,
 }: {
@@ -21,12 +22,16 @@ export function Workbench({
   onTab: (tab: WorkbenchTab) => void;
   badges: TabBadges;
   viewer: ReactNode;
+  workLocked?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   const idBase = useId();
   const opener = useRef<HTMLElement | null>(null);
   const hasViewer = !!viewer;
+  const availableTabs = workLocked
+    ? WORKBENCH_TABS.filter(({ key }) => key !== 'work')
+    : WORKBENCH_TABS;
 
   // Đóng tài liệu thì trả focus về nút đã mở nó.
   useLayoutEffect(() => {
@@ -53,7 +58,8 @@ export function Workbench({
             aria-label="Bàn làm việc"
             className="flex shrink-0 gap-1 border-b-[3px] border-toon-ink bg-toon-paper p-2 max-lg:hidden"
           >
-            {WORKBENCH_TABS.map((item, index) => {
+            {WORKBENCH_TABS.map((item) => {
+              const disabled = workLocked && item.key === 'work';
               const active = item.key === tab;
               const Icon = item.icon;
               const badge = badges[item.key];
@@ -65,16 +71,18 @@ export function Workbench({
                   id={`${idBase}-tab-${item.key}`}
                   aria-controls={`${idBase}-panel`}
                   aria-selected={active}
-                  tabIndex={active ? 0 : -1}
+                  tabIndex={active && !disabled ? 0 : -1}
+                  disabled={disabled}
                   data-workbench-tab={item.key}
                   onClick={() => onTab(item.key)}
                   onKeyDown={(event) => {
-                    const last = WORKBENCH_TABS.length - 1;
+                    const index = availableTabs.indexOf(item);
+                    const last = availableTabs.length - 1;
                     const target =
                       event.key === 'ArrowRight'
-                        ? (index + 1) % WORKBENCH_TABS.length
+                        ? (index + 1) % availableTabs.length
                         : event.key === 'ArrowLeft'
-                          ? (index + last) % WORKBENCH_TABS.length
+                          ? (index + last) % availableTabs.length
                           : event.key === 'Home'
                             ? 0
                             : event.key === 'End'
@@ -82,7 +90,7 @@ export function Workbench({
                               : -1;
                     if (target < 0) return;
                     event.preventDefault();
-                    const next = WORKBENCH_TABS[target];
+                    const next = availableTabs[target];
                     onTab(next.key);
                     event.currentTarget.parentElement
                       ?.querySelector<HTMLElement>(
@@ -91,7 +99,7 @@ export function Workbench({
                       ?.focus();
                   }}
                   className={cn(
-                    'relative inline-flex min-h-10 min-w-0 flex-auto items-center justify-center gap-1 rounded-full border-[2.5px] px-1.5 font-toon text-[13px] font-bold focus-visible:outline-none focus-visible:shadow-toon-focus xl:px-2 xl:text-sm',
+                    'relative inline-flex min-h-10 min-w-0 flex-auto items-center justify-center gap-1 rounded-full border-[2.5px] px-1.5 font-toon text-[13px] font-bold focus-visible:outline-none focus-visible:shadow-toon-focus disabled:pointer-events-none disabled:opacity-50 xl:px-2 xl:text-sm',
                     active
                       ? 'border-toon-ink bg-toon-mustard text-toon-ink shadow-toon-sm'
                       : 'border-transparent text-toon-ink-soft hover:bg-toon-sand/70 hover:text-toon-ink',
@@ -171,12 +179,14 @@ export function WorkbenchNav({
   onScene,
   onTab,
   badges,
+  workLocked = false,
   className,
 }: {
   view: 'scene' | WorkbenchTab;
   onScene: () => void;
   onTab: (tab: WorkbenchTab) => void;
   badges: TabBadges;
+  workLocked?: boolean;
   className?: string;
 }) {
   const items = [
@@ -202,12 +212,13 @@ export function WorkbenchNav({
               <button
                 type="button"
                 aria-current={active ? 'page' : undefined}
+                disabled={workLocked && item.key === 'work'}
                 data-workbench-tab={item.key}
                 onClick={() =>
                   item.key === 'scene' ? onScene() : onTab(item.key)
                 }
                 className={cn(
-                  'relative flex min-h-14 w-full flex-col items-center justify-center gap-0.5 font-toon text-xs font-bold focus-visible:outline-none focus-visible:shadow-toon-focus',
+                  'relative flex min-h-14 w-full flex-col items-center justify-center gap-0.5 font-toon text-xs font-bold focus-visible:outline-none focus-visible:shadow-toon-focus disabled:pointer-events-none disabled:opacity-50',
                   active ? 'text-toon-ink' : 'text-toon-ink-soft',
                 )}
               >

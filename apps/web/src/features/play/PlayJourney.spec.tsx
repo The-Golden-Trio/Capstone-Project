@@ -188,6 +188,12 @@ it('vào ca SWE_BACKEND.L3.m2, thao tác tới cuối, tự soi rồi xem điể
         }
         break;
       case 'node_choice': {
+        if (scene.node?.channel === 'call') {
+          fireEvent.click(
+            await screen.findByRole('button', { name: 'Nghe máy' }),
+          );
+          revealBeats();
+        }
         if (scene.node?.timeLimitSeconds) {
           expect(await screen.findByRole('timer')).toBeTruthy();
           covered.add('timed_choice');
@@ -226,16 +232,6 @@ it('vào ca SWE_BACKEND.L3.m2, thao tác tới cuối, tự soi rồi xem điể
         covered.add('artefact');
         break;
       }
-      case 'confirm_end':
-        await sendByUi(() =>
-          fireEvent.click(
-            within(screen.getByRole('dialog')).getByRole('button', {
-              name: 'Gửi',
-            }),
-          ),
-        );
-        covered.add('confirm_end');
-        break;
       case 'phase': {
         const available = scene.actions.filter(
           (a) => a.enabled && a.kind !== 'wait',
@@ -373,12 +369,9 @@ it('vào ca SWE_BACKEND.L3.m2, thao tác tới cuối, tự soi rồi xem điể
       'artefact',
       'terminal',
       'production',
-      'confirm_end',
     ]),
   );
   revealBeats();
-  expect(await screen.findByText('Ca làm đã khép lại')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }));
   expect(
     await screen.findByRole('heading', { name: 'Trước khi xem kết quả' }),
   ).toBeTruthy();

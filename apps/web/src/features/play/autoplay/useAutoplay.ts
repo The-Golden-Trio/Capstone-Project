@@ -121,6 +121,7 @@ export function useAutoplay({
   snapshot,
   timeScale = 1,
   advanceTime,
+  endStageConversation,
 }: {
   /** `null` là tắt: không chạy gì, không chiếm phím. */
   script: shift.Playthrough | null;
@@ -128,6 +129,7 @@ export function useAutoplay({
   /** Chia mọi thời gian chờ (test dùng số lớn để chạy nhanh). */
   timeScale?: number;
   advanceTime?: (key: string) => Promise<boolean>;
+  endStageConversation?: () => Promise<boolean>;
 }): Autoplay {
   const plan = useMemo(() => (script ? planOf(script) : []), [script]);
   const [index, setIndex] = useState(0);
@@ -217,16 +219,26 @@ export function useAutoplay({
         case 'action': {
           if (scene()?.mode === 'conversation') {
             // Khay việc chỉ hiện khi hết trò chuyện: người chơi phải bấm kết thúc trước.
-            const end = await waitFor(
-              'nút kết thúc trò chuyện',
-              () =>
-                query<HTMLButtonElement>(
-                  '[data-autoplay="end-conversation"]:not(:disabled)',
-                ) ?? buttonByText('button', 'Kết thúc trò chuyện'),
-              ctx,
-            );
-            await pulse(end, 600, ctx);
-            click(end);
+            if (
+              scene()?.conversation?.channel === 'meet' &&
+              endStageConversation
+            ) {
+              if (!(await endStageConversation()))
+                throw new Error(
+                  'Không thể kết thúc đối thoại sân khấu trong lượt mẫu.',
+                );
+            } else {
+              const end = await waitFor(
+                'nút kết thúc trò chuyện',
+                () =>
+                  query<HTMLButtonElement>(
+                    '[data-autoplay="end-conversation"]:not(:disabled)',
+                  ) ?? buttonByText('button', 'Kết thúc trò chuyện'),
+                ctx,
+              );
+              await pulse(end, 600, ctx);
+              click(end);
+            }
             await settle(ctx);
           }
           const action = scene()?.actions.find((a) => a.key === step.key);
@@ -391,6 +403,16 @@ export function useAutoplay({
           return;
         }
         case 'end_conversation': {
+          if (
+            scene()?.conversation?.channel === 'meet' &&
+            endStageConversation
+          ) {
+            if (!(await endStageConversation()))
+              throw new Error(
+                'Không thể kết thúc đối thoại sân khấu trong lượt mẫu.',
+              );
+            return;
+          }
           const button = await waitFor(
             'nút kết thúc trò chuyện',
             () =>
@@ -427,7 +449,7 @@ export function useAutoplay({
         }
       }
     },
-    [advanceTime, settle],
+    [advanceTime, endStageConversation, settle],
   );
 
   const runOne = useCallback(async () => {

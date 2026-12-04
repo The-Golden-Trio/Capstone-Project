@@ -26,6 +26,34 @@ export function clockTimeOf(
   return formatClock(startMinutes + at * clock.minutesPerPoint);
 }
 
+export function phoneNotifications(
+  lines: readonly TranscriptLine[],
+  bots: ReadonlyMap<string, string>,
+  cast: readonly { slot: string; name: string }[],
+) {
+  const calls = new Set<string>();
+  return lines.flatMap((line) => {
+    const bot = line.kind === 'system' ? bots.get(line.speaker) : undefined;
+    if (bot) return [{ ...line, name: bot, label: 'Thông báo', phone: false }];
+    if (line.kind !== 'npc' || !line.channel || line.channel === 'meet')
+      return [];
+    if (line.channel === 'call') {
+      if (calls.has(line.context)) return [];
+      calls.add(line.context);
+    }
+    const name =
+      cast.find(({ slot }) => slot === line.speaker)?.name ?? line.speaker;
+    return [
+      {
+        ...line,
+        name,
+        label: line.channel === 'call' ? 'Cuộc gọi' : 'Tin nhắn',
+        phone: true,
+      },
+    ];
+  });
+}
+
 export const isThreadChannel = (channel: TranscriptLine['channel']) =>
   channel === 'chat' || channel === 'group';
 

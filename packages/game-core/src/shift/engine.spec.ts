@@ -339,6 +339,17 @@ describe('engine ca làm', () => {
     ).toMatchObject({ points: 5, cut: true });
   });
 
+  it('returns to work when the player misses a scripted call', () => {
+    const d = new Driver().open();
+    d.spend(14);
+    expect(d.state.await).toEqual({ kind: 'node_choice', node: 'n1' });
+
+    d.send({ type: 'END_CONVERSATION' });
+    expect(d.state.await.kind).toBe('phase');
+    expect(d.state.nodes.n1.timedOut).toBe(true);
+    expect(d.lines).toContain('Bạn bỏ lỡ cuộc gọi.');
+  });
+
   it('hứa 11:30 mà không gọi thì bị nhắc qua đúng kênh, bật tre_hen (A1b)', () => {
     const d = new Driver().open();
     // The wait action is available only one point before the 10:50 call.

@@ -11,7 +11,7 @@ import type { Beat, Channel, CheckQuestion, Expression } from './schema.js';
 
 /** Việc người chơi làm. */
 export type PlayerInput =
-  | { type: 'START' }
+  | { type: 'START'; directEnding?: boolean }
   /** Mọi hành động trong danh sách: trò chuyện, mở tài liệu, viết, chạy thử, bấm nút… */
   | {
       type: 'ACTION';
@@ -282,6 +282,7 @@ export interface ShiftState {
   activeNode: string | null;
   /** Đã qua nút kết: bỏ cảnh timeline, nhịp báo hết giờ; lời hứa treo chuyển sang "Nhìn lại ca". */
   shiftOver: boolean;
+  directEnding?: boolean;
   timelineDone: number[];
   /** Notices whose state changes applied and whose text and fact unlocks are still queued. */
   pendingNotices?: number[];

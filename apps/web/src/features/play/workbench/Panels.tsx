@@ -1,7 +1,6 @@
 import { useId, useMemo, type MouseEvent, type ReactNode } from 'react';
 import {
   ChevronRight,
-  Flag,
   Hash,
   Hourglass,
   Info,
@@ -68,15 +67,7 @@ export function WorkPanel({
         reason: reason?.startsWith('Cần') ? 'Chưa khả dụng.' : reason,
       };
     });
-  if (scene.ended)
-    return (
-      <div className="flex flex-col gap-5 p-4">
-        <EndedNote>
-          Ca làm đã khép lại. Bước tiếp theo là kể vài cảm nhận: bấm Tiếp tục ở
-          dưới màn cảnh.
-        </EndedNote>
-      </div>
-    );
+  if (scene.ended) return null;
   return (
     <div className="flex flex-col gap-5 p-4">
       {scene.suspended && (
@@ -773,23 +764,6 @@ function Section({
       </h3>
       {children}
     </section>
-  );
-}
-
-function EndedNote({ children }: { children: ReactNode }) {
-  return (
-    <p
-      role="status"
-      className="flex gap-2 rounded-xl border-2 border-toon-ink bg-toon-paper px-3 py-2 text-sm font-semibold leading-relaxed text-toon-ink"
-    >
-      <Flag
-        size={15}
-        strokeWidth={2.6}
-        aria-hidden
-        className="mt-0.5 shrink-0"
-      />
-      {children}
-    </p>
   );
 }
 

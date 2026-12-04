@@ -1,43 +1,41 @@
-import { Bot } from 'lucide-react';
+import { Bot, MessageCircle, PhoneIncoming } from 'lucide-react';
 import { BotAvatar } from './Avatar';
 
-/**
- * Tin của bot hiện như thẻ thông báo ở đầu sân khấu: không chiếm hộp thoại,
- * nên cuộc gọi hay cuộc chat đang diễn ra không bị cắt ngang. Thẻ nằm trong
- * luồng bố cục (không nổi đè) để không che bảng tên hay chữ của hộp thoại.
- */
 export function BotNotice({
   name,
   text,
   art,
+  label = 'Thông báo',
+  channel,
 }: {
   name: string;
   text: string;
   art?: string;
+  label?: string;
+  channel?: 'chat' | 'call' | 'meet' | 'group';
 }) {
+  const Icon =
+    channel === 'call' ? PhoneIncoming : channel ? MessageCircle : Bot;
   return (
-    <div className="relative z-30 shrink-0 px-3 pt-14 @md:px-5">
+    <div className="pointer-events-none absolute left-[9.5rem] right-[4.5rem] top-3 z-30 @md:right-24">
       <div
         role="status"
-        className="mx-auto flex max-w-sm animate-toon-slide items-start gap-2.5 rounded-2xl border-[3px] border-toon-ink bg-[#e2eeef] px-3 py-2.5 text-toon-ink shadow-toon-lg"
+        className="mx-auto flex w-full max-w-sm motion-safe:animate-[stage-notice-drop_320ms_ease-out_both] items-center gap-1.5 rounded-xl border-[3px] border-toon-ink bg-[#e2eeef] px-2 py-1.5 text-toon-ink shadow-toon-sm @md:gap-2.5 @md:px-3"
       >
         {art ? (
-          <BotAvatar src={art} size={36} />
+          <span className="hidden shrink-0 @md:block">
+            <BotAvatar src={art} size={30} />
+          </span>
         ) : (
-          <Bot
-            size={22}
-            className="mt-0.5 shrink-0 text-[#28596a]"
-            aria-hidden
-          />
+          <Icon size={22} className="shrink-0 text-[#28596a]" aria-hidden />
         )}
         <div className="min-w-0">
-          <p className="flex items-center gap-1.5 font-toon text-sm font-extrabold">
-            {name}
-            <span className="rounded-full border-2 border-toon-ink bg-toon-paper px-1.5 text-[11px] leading-4">
-              Thông báo
-            </span>
+          <p className="font-toon text-xs font-extrabold @md:text-sm">
+            {label} · {name}
           </p>
-          <p className="break-words text-sm font-semibold">{text}</p>
+          <p className="line-clamp-2 break-words text-xs font-semibold @md:text-sm">
+            {text}
+          </p>
         </div>
       </div>
     </div>

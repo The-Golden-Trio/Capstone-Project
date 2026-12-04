@@ -1,4 +1,4 @@
-import { cleanup, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import type { ShiftRun, TranscriptLine } from '../../../api/types';
 import { renderWithProviders } from '../../../test/renderWithProviders';
@@ -128,13 +128,20 @@ function renderStage(
   );
 }
 
-it('lời dẫn cảnh không có bảng tên "Cảnh"', () => {
+it('lời dẫn cảnh có badge Hệ thống và ba dấu sao ở mỗi đầu', () => {
   const scene = line(1, 'scene', '', { text: 'Bạn mở Bảng theo dõi CSDL.' });
   renderStage(() => ({ lines: [scene], current: scene }));
   expect(
     screen.getAllByText('Bạn mở Bảng theo dõi CSDL.').length,
   ).toBeGreaterThan(0);
-  expect(screen.queryByText('Cảnh')).toBeNull();
+  const dialogue = screen.getByRole('button', {
+    name: /Hiện trọn câu|Nghe nhịp tiếp theo/,
+  });
+  fireEvent.click(dialogue);
+  expect(screen.getByText('Hệ thống')).toBeTruthy();
+  expect(
+    dialogue.parentElement?.querySelector('.stage-dialogue-text')?.textContent,
+  ).toBe('***Bạn mở Bảng theo dõi CSDL.***');
 });
 
 it.each(['chat', 'call', 'group'] as const)(
@@ -144,7 +151,7 @@ it.each(['chat', 'call', 'group'] as const)(
       const remote = line(1, 'npc', slot, { channel, text: 'Chào em.' });
       return { lines: [remote], current: remote, phone: true };
     });
-    expect(screen.getByText('Đang trò chuyện ở Chat.')).toBeTruthy();
+    expect(screen.queryByText('Đang trò chuyện ở Chat.')).toBeNull();
     expect(screen.queryByRole('list', { name: 'Tin nhắn' })).toBeNull();
   },
 );
@@ -172,10 +179,9 @@ it('tin bot thành thẻ thông báo, hộp thoại giữ nhịp trò chuyện t
 });
 
 it('nhân vật chỉ đứng trên sân khấu khi lời gần nhất là gặp trực tiếp', () => {
-  const scene = line(3, 'scene', '', { text: 'Bạn nhắn anh An.' });
   const stand = (channel?: TranscriptLine['channel']) => {
     const npc = line(1, 'npc', 'support', { text: 'Chào em.', channel });
-    renderStage(() => ({ lines: [npc, scene], current: scene }));
+    renderStage(() => ({ lines: [npc], current: npc }));
     const standing = screen.queryByRole('figure', { name: 'chị Linh' });
     cleanup();
     return !!standing;
@@ -187,7 +193,14 @@ it('nhân vật chỉ đứng trên sân khấu khi lời gần nhất là gặp
   expect(stand('group')).toBe(false);
 });
 
-it('hiện đồng hồ kim + giấy nhớ DEADLINE ở sân khấu và không còn nút Xem lại hội thoại', () => {
+it('ẩn nhân vật khi chuyển sang lời dẫn hệ thống', () => {
+  const npc = line(1, 'npc', 'support', { channel: 'meet' });
+  const scene = line(2, 'scene', '', { text: 'Có một thay đổi mới.' });
+  renderStage(() => ({ lines: [npc, scene], current: scene }));
+  expect(screen.queryByRole('figure', { name: 'chị Linh' })).toBeNull();
+});
+
+it('hiện ngày, thứ, buổi và đồng hồ kim ở sân khấu', () => {
   const past = line(1, 'npc', 'support', { text: 'Nhịp cũ.' });
   const current = line(2, 'scene', '', { text: 'Nhịp hiện tại.' });
   const { container } = renderWithProviders(
@@ -212,8 +225,13 @@ it('hiện đồng hồ kim + giấy nhớ DEADLINE ở sân khấu và không c
   );
   expect(container.querySelector('[data-clock-hand="hour"]')).toBeTruthy();
   expect(container.querySelector('[data-clock-hand="minute"]')).toBeTruthy();
-  expect(screen.getByText('DEADLINE')).toBeTruthy();
-  expect(screen.getByText('12:00')).toBeTruthy();
+  expect(screen.queryByText('DEADLINE')).toBeNull();
+  expect(screen.queryByText('12:00')).toBeNull();
+  expect(
+    container.querySelector('time[datetime="2026-11-30"]')?.textContent,
+  ).toBe('30/11');
+  expect(screen.getByText(/thứ hai/i)).toBeTruthy();
+  expect(screen.getByRole('img', { name: 'Sáng' })).toBeTruthy();
   expect(screen.getByText('09:40')).toBeTruthy();
   expect(screen.queryByText(/Xem lại hội thoại/)).toBeNull();
 });

@@ -28,6 +28,7 @@ vi.mock('./usePlaySession', async () => {
         shown: [],
         current: null,
         error,
+        clearError: () => setError(null),
         sending,
         waiting: false,
         paused: null,
@@ -42,7 +43,7 @@ vi.mock('./usePlaySession', async () => {
     },
   };
 });
-it('keeps an action draft and shows its send error inside the open editor', async () => {
+it('keeps the draft when a connection error opens a modal', async () => {
   await signInDemo();
   const run = await api.play.start('SWE_BACKEND.L3.m2', null);
   const scene = await api.play.scene(run.runId);
@@ -82,9 +83,11 @@ it('keeps an action draft and shows its send error inside the open editor', asyn
     target: { value: 'Truy vấn N+1' },
   });
   fireEvent.click(dialog.getByRole('button', { name: 'Lưu bản vá' }));
-  await waitFor(() =>
-    expect(dialog.getByRole('alert').textContent).toContain('Bản nháp vẫn còn'),
+  const error = within(
+    await screen.findByRole('dialog', { name: 'Lỗi kết nối' }),
   );
+  expect(error.getByText('Kết nối bị gián đoạn')).toBeTruthy();
+  fireEvent.click(error.getByRole('button', { name: 'Đã hiểu' }));
   expect(
     dialog.getByRole<HTMLTextAreaElement>('textbox', { name: 'Nguyên nhân' })
       .value,

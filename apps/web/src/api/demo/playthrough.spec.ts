@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { shift } from '@datn/game-core';
 import { createDemoApi } from './index';
 import { AUTOPLAY_SCRIPTS } from './playthroughs';
-import { db, save } from './store';
+import { db, player, save } from './store';
 import type { SceneView, TurnInput } from '../types';
 
 const api = createDemoApi();
@@ -44,9 +44,11 @@ function turnOf(step: shift.Step): TurnInput | null {
 async function replay({
   explicitEnd,
   lastWord,
+  legacyClosing = true,
 }: {
   explicitEnd: boolean;
   lastWord?: string;
+  legacyClosing?: boolean;
 }) {
   await fast(
     api.auth.register({
@@ -57,6 +59,11 @@ async function replay({
     }),
   );
   const run = await fast(api.play.start(script.seed, null));
+  if (legacyClosing) {
+    const saved = player().runs.find(({ id }) => id === run.runId);
+    if (!saved) throw new Error('Missing demo run');
+    saved.events[0] = { type: 'START' };
+  }
   let scene: SceneView = await fast(api.play.scene(run.runId));
   for (const step of script.steps) {
     let turn = turnOf(step);
@@ -192,10 +199,26 @@ describe('lượt chơi mẫu bản 5.2 (Lan) chạy qua PlayService', () => {
     expect(summary.grade.status).toBe('READY');
   });
 
-  it('không có câu hỏi nhìn lại ca: không có lượt "review" nào trong ca', async () => {
-    const { run } = await replay({ explicitEnd: false });
+  it('kết ca mới sau đoạn kết mà không mở câu hỏi hoặc lời nhắn cuối ca', async () => {
+    const { run, scene, summary } = await replay({
+      explicitEnd: false,
+      legacyClosing: false,
+    });
     const lines = await fast(api.play.transcript(run.runId));
-    expect(lines.some((l) => l.context.startsWith('review:'))).toBe(false);
+
+    expect(scene.ended).toBe(true);
+    expect(lines.some(({ context }) => context === 'epilogue')).toBe(true);
+    expect(
+      lines.some(
+        ({ context }) =>
+          context === 'last_word' || context.startsWith('review:'),
+      ),
+    ).toBe(false);
+    expect(summary.story.promises.map(({ status }) => status)).toEqual([
+      'kept',
+      'kept',
+      'carried',
+    ]);
   });
 
   it('bấm kết thúc trò chuyện trước khi chọn việc khác cho cùng kết quả như giao diện', async () => {

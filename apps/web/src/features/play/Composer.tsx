@@ -11,10 +11,14 @@ import {
   type FormEvent,
   type ReactNode,
 } from 'react';
-import { DoorClosed, FilePenLine, Send, Timer } from 'lucide-react';
+import { ChevronRight, FilePenLine, Send, Timer } from 'lucide-react';
 import { ConfirmDialog, ToonButton, ToonTextarea, cn } from '@datn/ui';
 import type { SceneView, TurnInput } from '../../api/types';
-import { LiveReplyTimer } from './LiveReplyTimer';
+import {
+  LIVE_REPLY_SECONDS,
+  LiveReplyTimer,
+  type LiveReplyClock,
+} from './LiveReplyTimer';
 
 export function Composer({
   scene,
@@ -23,7 +27,7 @@ export function Composer({
   onSend,
   onOpenNode,
   spoken,
-  liveReplySeconds,
+  liveReplyClock,
   clockHeld = false,
   phone = false,
 }: {
@@ -35,7 +39,7 @@ export function Composer({
   onOpenNode: (node: NonNullable<SceneView['node']>) => void;
   /** Câu nhân vật vừa nói: câu hỏi trùng nguyên văn thì không lặp lại. */
   spoken?: string | null;
-  liveReplySeconds?: number | null;
+  liveReplyClock?: LiveReplyClock | null;
   /** Lượt mẫu đang chờ người trình bày: đồng hồ chọn phương án đứng yên. */
   clockHeld?: boolean;
   phone?: boolean;
@@ -73,28 +77,20 @@ export function Composer({
     return (
       <TextReply
         key={`conv-${c.id}`}
-        placeholder={`Nói với ${c.people.map((p) => p.name).join(', ')}…`}
+        placeholder={
+          phone
+            ? `Nói với ${c.people.map((p) => p.name).join(', ')}…`
+            : 'Nhập câu trả lời…'
+        }
         busy={busy || locked}
         phone={phone}
+        stageReply={!phone}
         timer={
-          !phone && !locked && liveReplySeconds != null ? (
-            <LiveReplyTimer seconds={liveReplySeconds} />
+          !phone && !locked && liveReplyClock ? (
+            <LiveReplyTimer stage {...liveReplyClock} />
           ) : undefined
         }
         onSend={(text) => onSend({ kind: 'say', text })}
-        extra={
-          !phone && (
-            <ToonButton
-              variant="secondary"
-              size="sm"
-              leftIcon={<DoorClosed size={15} strokeWidth={2.6} />}
-              onClick={() => onSend({ kind: 'end_conversation' })}
-              disabled={busy}
-            >
-              Kết thúc trò chuyện
-            </ToonButton>
-          )
-        }
       />
     );
   }
@@ -105,6 +101,7 @@ export function Composer({
         key={node.id}
         node={node}
         prompt={fresh(node.prompt)}
+        stage={!phone}
         busy={busy}
         clockHeld={clockHeld}
         onSend={onSend}
@@ -188,6 +185,7 @@ function TextReply({
   timer,
   busy,
   phone = false,
+  stageReply = false,
   onSend,
   extra,
 }: {
@@ -197,12 +195,24 @@ function TextReply({
   timer?: ReactNode;
   busy: boolean;
   phone?: boolean;
+  stageReply?: boolean;
   onSend: (text: string) => Promise<boolean>;
   extra?: ReactNode;
 }) {
   const [text, setText] = useState('');
   const ref = useRef<HTMLTextAreaElement>(null);
-  useEffect(() => ref.current?.focus(), []);
+  useEffect(() => {
+    const input = ref.current;
+    const focused = document.activeElement;
+    if (
+      stageReply &&
+      focused &&
+      focused !== document.body &&
+      !input?.closest('section')?.contains(focused)
+    )
+      return;
+    input?.focus();
+  }, [stageReply]);
   const submit = (e?: FormEvent) => {
     e?.preventDefault();
     if (!text.trim() || busy) return;
@@ -220,7 +230,10 @@ function TextReply({
       {label && <Prompt>{label}</Prompt>}
       {timer}
       <div
-        className={cn('flex gap-2', phone ? 'items-center' : 'items-stretch')}
+        className={cn(
+          'flex gap-2',
+          stageReply ? 'flex-col' : phone ? 'items-center' : 'items-stretch',
+        )}
       >
         <label className="visually-hidden" htmlFor="composer">
           {label ?? 'Câu trả lời'}
@@ -246,12 +259,15 @@ function TextReply({
           size="sm"
           resizable={false}
           className={cn(
-            'min-w-0 flex-1',
+            'min-w-0',
+            !stageReply && 'flex-1',
             phone
               ? 'h-10! min-h-10! rounded-2xl! border-2! px-3! py-2! text-sm! leading-5!'
-              : 'min-h-11 py-2',
+              : stageReply
+                ? 'min-h-0! max-h-32 w-full py-2! leading-5! [field-sizing:content]'
+                : 'min-h-11 py-2',
           )}
-          rows={phone ? 1 : 2}
+          rows={phone || stageReply ? 1 : 2}
         />
         {phone ? (
           <button
@@ -274,14 +290,20 @@ function TextReply({
         ) : (
           <ToonButton
             type="submit"
-            size="lg"
-            className="min-h-11 self-stretch"
+            size="sm"
+            className={cn('min-h-11', stageReply ? 'w-full' : 'self-end')}
             loading={busy}
             disabled={!text.trim()}
             aria-label="Gửi"
             rightIcon={<Send size={18} strokeWidth={2.6} />}
           >
-            <span className="hidden @md:inline">Gửi</span>
+            <span
+              className={
+                stageReply ? 'block text-lg leading-none' : 'hidden @md:inline'
+              }
+            >
+              Gửi
+            </span>
           </ToonButton>
         )}
       </div>
@@ -304,18 +326,21 @@ function TextReply({
 function Choices({
   node,
   prompt,
+  stage,
   busy,
   clockHeld,
   onSend,
 }: {
   node: NonNullable<SceneView['node']>;
   prompt?: string;
+  stage: boolean;
   busy: boolean;
   clockHeld: boolean;
   onSend: (input: TurnInput) => Promise<boolean>;
 }) {
-  const limit = node.timeLimitSeconds ?? null;
+  const limit = node.timeLimitSeconds ?? (stage ? LIVE_REPLY_SECONDS : null);
   const [left, setLeft] = useState(limit ?? 0);
+  const [deadline, setDeadline] = useState<number | null>(null);
   const sent = useRef(false);
   const [timeoutFailed, setTimeoutFailed] = useState(false);
 
@@ -329,9 +354,14 @@ function Choices({
     return lapse.current.ms;
   }, []);
   useEffect(() => {
-    elapsed();
+    const elapsedMs = elapsed();
     held.current = clockHeld;
-  }, [clockHeld, elapsed]);
+    if (stage && limit !== null) {
+      const remainingMs = Math.max(0, limit * 1000 - elapsedMs);
+      setLeft(remainingMs / 1000);
+      setDeadline(clockHeld ? null : lapse.current.at + remainingMs);
+    }
+  }, [clockHeld, elapsed, limit, stage]);
 
   useEffect(() => {
     if (!limit) return;
@@ -352,12 +382,14 @@ function Choices({
 
   const choose = (key: string) => {
     if (sent.current) return;
+    const elapsedMs = elapsed();
+    if (limit !== null && elapsedMs >= limit * 1000) return;
     sent.current = true;
     // Thời gian đo lúc bấm (D-83); gửi lỗi thì mở lại để chọn lần nữa.
     void onSend({
       kind: 'choose',
       option: key,
-      elapsedMs: Math.round(elapsed()),
+      elapsedMs: Math.round(elapsedMs),
     }).then((ok) => {
       if (!ok) sent.current = false;
     });
@@ -365,33 +397,47 @@ function Choices({
 
   const urgent = limit !== null && left < 8;
   return (
-    <div className="flex flex-col gap-2.5">
-      <div className="flex items-center gap-3">
-        {prompt ? (
-          <Prompt className="flex-1">{prompt}</Prompt>
-        ) : (
-          <span className="flex-1 font-toon text-base font-extrabold text-toon-ink-soft">
-            Chọn một cách trả lời
-          </span>
-        )}
-        {limit && (
-          <span
-            role="timer"
-            aria-label={`Còn ${Math.ceil(left)} giây`}
-            className={cn(
-              'tabular inline-flex shrink-0 items-center gap-1.5 rounded-full border-[3px] border-toon-ink px-3 py-1 font-toon text-lg font-extrabold text-toon-ink shadow-toon-sm',
-              urgent ? 'animate-toon-shake bg-toon-coral' : 'bg-toon-paper',
-            )}
-          >
-            <Timer size={17} strokeWidth={2.8} aria-hidden /> {Math.ceil(left)}s
-          </span>
-        )}
-      </div>
-      {limit && (
-        <div className="h-3.5 overflow-hidden rounded-full border-[2.5px] border-toon-ink bg-toon-sand">
+    <div className={cn('flex flex-col', stage ? 'gap-2' : 'gap-2.5')}>
+      {(!stage || prompt || !limit) && (
+        <div className="flex items-center gap-3">
+          {prompt ? (
+            <Prompt className="flex-1">{prompt}</Prompt>
+          ) : (
+            <span className="flex-1 font-toon text-base font-extrabold text-toon-ink-soft">
+              {stage ? 'Chọn hành động' : 'Chọn một cách trả lời'}
+            </span>
+          )}
+          {!stage && limit && (
+            <span
+              role="timer"
+              aria-label={`Còn ${Math.ceil(left)} giây`}
+              className={cn(
+                'tabular inline-flex shrink-0 items-center gap-1.5 rounded-full border-[3px] border-toon-ink px-3 py-1 font-toon text-lg font-extrabold text-toon-ink shadow-toon-sm',
+                urgent ? 'animate-toon-shake bg-toon-coral' : 'bg-toon-paper',
+              )}
+            >
+              <Timer size={17} strokeWidth={2.8} aria-hidden />{' '}
+              {Math.ceil(left)}s
+            </span>
+          )}
+        </div>
+      )}
+      {stage && limit && (
+        <LiveReplyTimer
+          seconds={left}
+          deadline={clockHeld ? null : deadline}
+          durationSeconds={limit}
+          stage
+        />
+      )}
+      {!stage && limit && (
+        <div
+          aria-hidden
+          className="h-3.5 overflow-hidden rounded-full border-[2.5px] border-toon-ink bg-toon-sand"
+        >
           <div
             className={cn(
-              'h-full border-r-[2.5px] border-toon-ink transition-[width] duration-100 ease-linear',
+              'h-full border-r-[2.5px] border-toon-ink motion-safe:transition-[width] motion-safe:duration-100 motion-safe:ease-linear',
               urgent ? 'bg-toon-coral' : 'bg-toon-mustard',
             )}
             style={{ width: `${(left / limit) * 100}%` }}
@@ -417,12 +463,16 @@ function Choices({
           </ToonButton>
         </div>
       )}
-      <ul className="grid gap-2.5 @xl:grid-cols-2">
+      <ul
+        aria-label={stage ? 'Hành động' : undefined}
+        className={cn('grid gap-2.5', !stage && '@xl:grid-cols-2')}
+      >
         {node.options.map((o, i) => (
           <li
             key={o.key}
             className={cn(
-              node.options.length % 2 === 1 &&
+              !stage &&
+                node.options.length % 2 === 1 &&
                 i === node.options.length - 1 &&
                 '@xl:col-span-2',
             )}
@@ -432,18 +482,33 @@ function Choices({
               disabled={busy || (limit !== null && left <= 0)}
               data-option-key={o.key}
               onClick={() => choose(o.key)}
-              className="group flex size-full items-start gap-3 rounded-2xl border-[3px] border-toon-ink bg-toon-paper p-3 text-left font-toon-body text-[15px] font-bold leading-snug text-toon-ink shadow-toon transition-[translate,box-shadow,background-color] duration-150 hover:bg-[#fff1c9] hover:shadow-toon-lg active:translate-y-0.5 active:shadow-toon-press focus-visible:outline-none focus-visible:shadow-toon-focus disabled:opacity-60"
+              className={cn(
+                'flex size-full gap-3 rounded-2xl border-[3px] border-toon-ink bg-toon-paper text-left font-toon-body text-[15px] font-bold leading-snug text-toon-ink shadow-toon transition-[translate,box-shadow,background-color] duration-150 hover:bg-[#fff1c9] hover:shadow-toon-lg active:translate-y-0.5 active:shadow-toon-press focus-visible:outline-none focus-visible:shadow-toon-focus disabled:opacity-60',
+                stage
+                  ? 'min-h-11 items-center justify-between px-3 py-2'
+                  : 'items-start p-3',
+              )}
             >
-              <span
-                aria-hidden
-                className="grid size-9 shrink-0 place-items-center rounded-xl border-[2.5px] border-toon-ink font-toon text-lg font-extrabold"
-                style={{
-                  backgroundColor: OPTION_COLORS[i % OPTION_COLORS.length],
-                }}
-              >
-                {String.fromCharCode(65 + i)}
-              </span>
-              <span className="pt-1">{o.text}</span>
+              {!stage && (
+                <span
+                  aria-hidden
+                  className="grid size-9 shrink-0 place-items-center rounded-xl border-[2.5px] border-toon-ink font-toon text-lg font-extrabold"
+                  style={{
+                    backgroundColor: OPTION_COLORS[i % OPTION_COLORS.length],
+                  }}
+                >
+                  {String.fromCharCode(65 + i)}
+                </span>
+              )}
+              <span className={stage ? undefined : 'pt-1'}>{o.text}</span>
+              {stage && (
+                <ChevronRight
+                  size={17}
+                  strokeWidth={2.6}
+                  aria-hidden
+                  className="shrink-0"
+                />
+              )}
             </button>
           </li>
         ))}

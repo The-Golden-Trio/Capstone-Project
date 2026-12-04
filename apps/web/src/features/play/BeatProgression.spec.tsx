@@ -8,6 +8,7 @@ import {
   renderHook,
   screen,
   waitFor,
+  within,
 } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { api } from '../../api';
@@ -233,14 +234,18 @@ it('mở lại ca demo đã tạm dừng và cho tiếp tục job còn dang dở
     </Routes>,
     `/play/${run.runId}`,
   );
-  fireEvent.click(await screen.findByRole('button', { name: 'Thử tiếp tục' }));
+  fireEvent.click(
+    await within(
+      await screen.findByRole('dialog', { name: 'Lỗi kết nối' }),
+    ).findByRole('button', { name: 'Thử lại' }),
+  );
   await waitFor(async () =>
     expect(await api.play.scene(run.runId)).toMatchObject({
       mode: 'phase',
       paused: false,
     }),
   );
-  expect(screen.queryByRole('button', { name: 'Thử tiếp tục' })).toBeNull();
+  expect(screen.queryByRole('dialog', { name: 'Lỗi kết nối' })).toBeNull();
 });
 
 it('phát lại kết quả demo khi nhận cùng turnId mà không ghi lượt mới', async () => {
