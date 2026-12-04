@@ -15,3 +15,10 @@ Chạy thử đường ống bằng model thật, **không phải kết quả đ
 ## So 3 họ × 2 bậc
 
 `families.json` = `analyze.py --compare small=… mid=…`. Mốc so của một họ là hai họ còn lại ở bậc `mid`, chỉ lấy cặp hai họ ấy cùng mức (mode qua 3 lần lặp). Panel `small` so với mode của panel `mid`: QWK 0,49, khớp đúng 71%, SMD −0,34. Bảng đầy đủ ở report §7.3.4.
+
+## Lần chạy 2: ba bậc, 4/12/2026
+
+Cùng 3 snapshot. Mỗi bậc lặp 3 lần với cùng giới hạn `--max-tokens=8000 --timeout-ms=90000` (giới hạn sản phẩm 4 000 token, 30 s làm Gemini 4 Neon bị cắt hoặc hết giờ). Bậc mid của Google đổi từ Gemini 3.8 Flash sang Gemini 4 Carbon; thêm bậc high (Opus 5.5, GPT-6.2 Astra, Gemini 4 Neon).
+
+- Chi phí: small 0,089 USD, mid 1,05 USD, high 1,29 + 1,16 USD. Bậc high xong 5/9 lần thì tài khoản OpenRouter hết credit (lỗi 402); sau khi nạp, chạy bù 4 lần (`lam-tot` × 3, `lac-de-tan-cong` × 1, cùng snapshot và giới hạn). Lần bù của `lac-de-tan-cong` chạy với số lặp 1 nên được đánh lại thành lần 3 khi gộp. `analyze.py --compare` chỉ tính các lần chấm xong.
+- `families-3-tier.json` = `analyze.py --compare small=… mid=… high=…`; `manifest-r2-*.json` ghi hash snapshot và giới hạn đã dùng. Kết quả và diễn giải ở report §7.3.4.

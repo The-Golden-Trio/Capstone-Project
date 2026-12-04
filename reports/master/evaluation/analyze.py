@@ -235,7 +235,7 @@ def modal(levels):
 def compare_tiers(runs):
     """Bảng họ × bậc. `runs`: {bậc: (predictions, calls)}.
 
-    Mốc so của họ F là mức (mode qua các lần lặp) của hai họ còn lại ở bậc mạnh nhất,
+    Mốc so của họ F là mức (mode qua các lần lặp) của hai họ còn lại ở bậc mạnh nhất (high, không có thì mid),
     chỉ lấy cặp hai họ ấy cùng mức: bỏ chính F khỏi mốc để không tự so với mình.
     shortcut: mốc vẫn là model cùng prompt `judge-v2`, không độc lập; thay bằng nhãn rater/DE khi có.
     """
@@ -256,12 +256,15 @@ def compare_tiers(runs):
             for q, s_ in zip(r.get("quoteChecks", []), r.get("seats", [])):
                 quotes[(tier, s_["family"])][0] += q["yes"]
                 quotes[(tier, s_["family"])][1] += q["rejected"]
-    ref_tier = "mid" if "mid" in runs else next(iter(runs))
+    ref_tier = next((t for t in ("high", "mid") if t in runs), next(iter(runs)))
     families = sorted({f for (_, f) in seat})
     ref_modal = {f: {k: modal(v) for k, v in seat.get((ref_tier, f), {}).items()} for f in families}
     rows = []
     for tier, (pred, calls) in runs.items():
-        runs_n = len({(c["caseId"], c["repeat"]) for c in calls}) or 1
+        # Chỉ tính lượt gọi của các lần chấm xong; lần hỏng (ví dụ hết credit) không phải số đo của model.
+        done = {(r["caseId"], r["repeat"]) for r in pred if r.get("status") == "graded"}
+        calls = [c for c in calls if (c["caseId"], c["repeat"]) in done]
+        runs_n = len(done) or 1
         for f in families:
             others = [ref_modal[o] for o in families if o != f]
             ref = {k: others[0][k] for k in others[0] if all(k in o and o[k] == others[0][k] for o in others[1:])}
@@ -291,12 +294,11 @@ def compare_tiers(runs):
             "cost_usd_per_playthrough": sum(c.get("costUsd") or 0 for c in calls) / runs_n,
             "latency_p95_ms": p95([c["latencyMs"] for c in calls]),
         })
-    # Panel bậc rẻ so với panel bậc mạnh (mode qua các lần lặp).
-    if len(runs) > 1:
-        lo, hi = [t for t in runs if t != ref_tier][0], ref_tier
-        a, b = panel.get(lo, {}), panel.get(hi, {})
+    # Panel mỗi bậc thấp hơn so với panel bậc mạnh nhất (mode qua các lần lặp).
+    for lo in [t for t in runs if t != ref_tier]:
+        a, b = panel.get(lo, {}), panel.get(ref_tier, {})
         common = [k for k in a if k in b]
-        rows.append({"tier": f"{lo} vs {hi}", "family": "panel (median)", "n": len(common),
+        rows.append({"tier": f"{lo} vs {ref_tier}", "family": "panel (median)", "n": len(common),
                      "qwk_vs_other_two": qwk([modal(a[k]) for k in common], [modal(b[k]) for k in common])})
     return rows
 

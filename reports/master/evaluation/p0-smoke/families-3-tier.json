@@ -1,0 +1,158 @@
+[
+  {
+    "tier": "small",
+    "family": "anthropic",
+    "model": "claude-haiku-5.5@openrouter",
+    "n": 36,
+    "qwk_vs_other_two": 0.536082474226804,
+    "exact_vs_other_two": 0.75,
+    "alpha_repeats": 0.613000566893424,
+    "quotes_real": 0.9457364341085271,
+    "latency_median_ms": 6983,
+    "latency_p95_ms": 8930,
+    "cost_usd_per_playthrough": 0.0025919222222222224
+  },
+  {
+    "tier": "small",
+    "family": "google",
+    "model": "gemini-3.5-flash-lite@openrouter",
+    "n": 29,
+    "qwk_vs_other_two": 0.6395027624309393,
+    "exact_vs_other_two": 0.6896551724137931,
+    "alpha_repeats": 0.7739291028911565,
+    "quotes_real": 0.9328358208955224,
+    "latency_median_ms": 4984,
+    "latency_p95_ms": 6419,
+    "cost_usd_per_playthrough": 0.006355933333333333
+  },
+  {
+    "tier": "small",
+    "family": "openai",
+    "model": "gpt-6-luna@openrouter",
+    "n": 35,
+    "qwk_vs_other_two": 0.4852941176470589,
+    "exact_vs_other_two": 0.6571428571428571,
+    "alpha_repeats": 0.7449180046776931,
+    "quotes_real": 0.956989247311828,
+    "latency_median_ms": 9788,
+    "latency_p95_ms": 11836,
+    "cost_usd_per_playthrough": 0.0008973000000000002
+  },
+  {
+    "tier": "small",
+    "family": "panel (median)",
+    "model": null,
+    "n": 38,
+    "alpha_repeats": 0.7204153193164182,
+    "cost_usd_per_playthrough": 0.009845155555555554,
+    "latency_p95_ms": 11690
+  },
+  {
+    "tier": "mid",
+    "family": "anthropic",
+    "model": "claude-sonnet-5.5@openrouter",
+    "n": 34,
+    "qwk_vs_other_two": 0.8203650336215178,
+    "exact_vs_other_two": 0.8529411764705882,
+    "alpha_repeats": 0.9338483415965256,
+    "quotes_real": 1.0,
+    "latency_median_ms": 10067,
+    "latency_p95_ms": 12331,
+    "cost_usd_per_playthrough": 0.05089488888888889
+  },
+  {
+    "tier": "mid",
+    "family": "google",
+    "model": "gemini-4-carbon@openrouter",
+    "n": 33,
+    "qwk_vs_other_two": 0.9834087481146304,
+    "exact_vs_other_two": 0.9696969696969697,
+    "alpha_repeats": 0.9440200501253133,
+    "quotes_real": 1.0,
+    "latency_median_ms": 19745,
+    "latency_p95_ms": 35860,
+    "cost_usd_per_playthrough": 0.04901764444444444
+  },
+  {
+    "tier": "mid",
+    "family": "openai",
+    "model": "gpt-6.2-sol@openrouter",
+    "n": 33,
+    "qwk_vs_other_two": 1.0,
+    "exact_vs_other_two": 1.0,
+    "alpha_repeats": 0.9081859782774632,
+    "quotes_real": 1.0,
+    "latency_median_ms": 6435,
+    "latency_p95_ms": 10563,
+    "cost_usd_per_playthrough": 0.016924122222222223
+  },
+  {
+    "tier": "mid",
+    "family": "panel (median)",
+    "model": null,
+    "n": 35,
+    "alpha_repeats": 0.9169278033794163,
+    "cost_usd_per_playthrough": 0.11683665555555556,
+    "latency_p95_ms": 26306
+  },
+  {
+    "tier": "high",
+    "family": "anthropic",
+    "model": "claude-opus-5.5@openrouter",
+    "n": 36,
+    "qwk_vs_other_two": 0.94,
+    "exact_vs_other_two": 0.9722222222222222,
+    "alpha_repeats": 0.9538332711409634,
+    "quotes_real": 1.0,
+    "latency_median_ms": 13252,
+    "latency_p95_ms": 17831,
+    "cost_usd_per_playthrough": 0.101432
+  },
+  {
+    "tier": "high",
+    "family": "google",
+    "model": "gemini-4-neon@openrouter",
+    "n": 35,
+    "qwk_vs_other_two": 1.0,
+    "exact_vs_other_two": 1.0,
+    "alpha_repeats": 0.9834650455927052,
+    "quotes_real": 1.0,
+    "latency_median_ms": 54433,
+    "latency_p95_ms": 81015,
+    "cost_usd_per_playthrough": 0.09964021666666668
+  },
+  {
+    "tier": "high",
+    "family": "openai",
+    "model": "gpt-6.2-astra@openrouter",
+    "n": 35,
+    "qwk_vs_other_two": 1.0,
+    "exact_vs_other_two": 1.0,
+    "alpha_repeats": 1.0,
+    "quotes_real": 1.0,
+    "latency_median_ms": 8821,
+    "latency_p95_ms": 11427,
+    "cost_usd_per_playthrough": 0.07100177777777777
+  },
+  {
+    "tier": "high",
+    "family": "panel (median)",
+    "model": null,
+    "n": 37,
+    "alpha_repeats": 1.0,
+    "cost_usd_per_playthrough": 0.27207399444444447,
+    "latency_p95_ms": 66197
+  },
+  {
+    "tier": "small vs high",
+    "family": "panel (median)",
+    "n": 37,
+    "qwk_vs_other_two": 0.6904447380008807
+  },
+  {
+    "tier": "mid vs high",
+    "family": "panel (median)",
+    "n": 35,
+    "qwk_vs_other_two": 0.968065693430657
+  }
+]
