@@ -1,0 +1,218 @@
+role_code,ten_nghe,k,hang_k,a,luong_trung_vi_trieu,cach_uoc,nguon_luong,chat_luong,hi_tren_lo,nghi_loi_noi_suy,lech_hang_luong_tru_k,time_pressure,hours,schedule,error,conflict
+DATA_AI,Kỹ sư trí tuệ nhân tạo,1.8,khó,0.353,53.1,noi_suy_thap_cao,itviec,,,0,0.22,0.339,0.648,0.200,0.255,0.042
+DATA_DA,Chuyên viên phân tích dữ liệu,1.73,vừa,0.396,30.5,itviec_theo_nam,itviec,,,0,0.23,0.467,0.609,0.113,0.342,0.167
+DATA_DE,Kỹ sư dữ liệu,1.65,vừa,0.415,56.9,itviec_theo_nam,itviec,,,0,0.45,0.303,0.707,0.150,0.342,0.393
+INFRA_ERP,Chuyên viên tư vấn giải pháp ERP,1.84,khó,0.520,35.6,itviec_theo_nam,itviec,,,0,0.12,0.682,0.645,0.237,0.407,0.341
+INFRA_HELPDESK,Nhân viên hỗ trợ kỹ thuật / IT Support,1.52,vừa,0.463,15.0,itviec_theo_nam,itviec,,,0,0.16,0.418,0.797,0.000,0.642,0.172
+ONET-11-1021.00,"Giám đốc điều hành, quản lý vận hành",1.84,khó,0.616,28.8,noi_suy_thap_cao,job_postings,,3.0,0,0.06,0.679,0.898,0.200,0.255,0.703
+ONET-11-3012.00,Quản lý hành chính,1.72,vừa,0.440,23.4,noi_suy_thap_cao,job_postings,,1.5,0,0.19,0.448,0.531,0.138,0.358,0.625
+ONET-11-3051.00,Quản lý sản xuất,1.97,rất khó,0.682,21.799999999999997,noi_suy_thap_cao,job_postings,,1.7,0,-0.12,0.752,0.898,0.400,0.461,0.615
+ONET-11-9013.00,"Chủ trang trại, quản lý nông nghiệp",1.75,khó,0.586,17.6,noi_suy_thap_cao,reference,yeu,2.6,0,0.04,0.321,0.875,0.925,0.469,0.318
+ONET-11-9021.00,Quản lý xây dựng (chỉ huy trưởng công trình),1.97,rất khó,0.779,24.5,noi_suy_thap_cao,job_postings,,1.3,0,-0.09,0.782,0.930,0.750,0.658,0.625
+ONET-11-9032.00,"Quản lý giáo dục (hiệu trưởng, trưởng khoa)",2.0,rất khó,0.550,20.0,noi_suy_thap_cao,reference,yeu,1.7,0,-0.21,0.327,0.977,0.088,0.156,1.000
+ONET-11-9041.00,Quản lý kỹ thuật và nghiên cứu,1.93,rất khó,0.574,26.2,noi_suy_thap_cao,job_postings,,1.3,0,-0.05,0.503,1.000,0.088,0.255,0.672
+ONET-11-9051.00,Quản lý nhà hàng,1.66,vừa,0.532,14.75,noi_suy_thap_cao,job_postings,,1.5,0,0.03,0.703,0.406,0.275,0.383,0.849
+ONET-11-9081.00,"Quản lý khách sạn, khu nghỉ dưỡng",1.85,khó,0.676,59.0,noi_suy_thap_cao,reference,vua,5.6,1,0.16,0.842,0.812,0.237,0.288,0.896
+ONET-11-9111.00,"Quản lý bệnh viện, cơ sở y tế",1.95,rất khó,0.553,17.55,noi_suy_thap_cao,reference,yeu,2.6,0,-0.21,0.588,0.711,0.175,0.210,0.891
+ONET-11-9141.00,"Quản lý bất động sản, toà nhà",1.68,vừa,0.560,11.0,noi_suy_thap_cao,reference,vua,1.2,0,-0.38,0.448,0.812,0.413,0.407,0.578
+ONET-13-1023.00,Chuyên viên mua hàng,1.83,khó,0.569,13.75,noi_suy_thap_cao,job_postings,,1.4,0,-0.31,0.812,0.742,0.063,0.346,0.469
+ONET-13-1031.00,Chuyên viên thẩm định và bồi thường bảo hiểm,1.67,vừa,0.607,11.65,noi_suy_thap_cao,reference,vua,2.1,0,-0.31,0.867,0.484,0.212,0.333,1.000
+ONET-13-1041.00,Chuyên viên tuân thủ và quản lý rủi ro,1.52,vừa,0.506,14.85,noi_suy_thap_cao,job_postings,,1.3,0,0.15,0.345,0.461,0.450,0.663,0.818
+ONET-13-1051.00,Kỹ sư dự toán (QS),1.77,khó,0.466,16.4,noi_suy_thap_cao,job_postings,,1.4,0,-0.05,0.491,0.703,0.450,0.189,0.234
+ONET-13-1071.00,Chuyên viên nhân sự,1.67,vừa,0.502,12.9,noi_suy_thap_cao,job_postings,,1.5,0,-0.19,0.485,0.555,0.013,0.424,1.000
+ONET-13-1081.00,Chuyên viên logistics và xuất nhập khẩu,1.89,khó,0.671,13.35,noi_suy_thap_cao,job_postings,,1.4,0,-0.43,0.885,0.938,0.212,0.280,0.563
+ONET-13-1082.00,Chuyên viên quản lý dự án,1.7,vừa,0.508,22.9,noi_suy_thap_cao,job_postings,,1.9,0,0.22,0.558,0.586,0.413,0.292,0.568
+ONET-13-1121.00,Chuyên viên tổ chức sự kiện,1.69,vừa,0.631,12.45,noi_suy_thap_cao,job_postings,,1.2,0,-0.25,0.976,0.555,0.562,0.000,0.797
+ONET-13-1161.00,Chuyên viên marketing và nghiên cứu thị trường,1.75,khó,0.327,13.15,noi_suy_thap_cao,job_postings,,1.4,0,-0.25,0.418,0.516,0.262,0.082,0.078
+ONET-13-1199.06,Người kinh doanh online,1.5,vừa,0.474,12.5,noi_suy_thap_cao,job_postings,,1.5,0,-0.06,0.691,0.586,0.175,0.111,0.479
+ONET-13-2011.00,"Kế toán, kiểm toán viên",1.63,vừa,0.507,12.9,noi_suy_thap_cao,job_postings,,1.5,0,-0.13,0.570,0.711,0.300,0.325,0.359
+ONET-13-2023.00,Thẩm định viên về giá,1.39,dễ,0.702,15.25,noi_suy_thap_cao,reference,vua,1.9,0,0.31,0.958,0.828,0.938,0.148,0.260
+ONET-13-2052.00,Chuyên viên tư vấn tài chính và đầu tư,1.76,khó,0.439,20.700000000000003,noi_suy_thap_cao,job_postings,,1.7,0,0.08,0.442,0.742,0.050,0.486,0.167
+ONET-13-2072.00,Chuyên viên tín dụng ngân hàng,1.58,vừa,0.572,20.85,noi_suy_thap_cao,job_postings,,1.7,0,0.31,0.703,0.680,0.162,0.457,0.620
+ONET-13-2081.00,Cán bộ thuế,1.54,vừa,0.418,11.55,noi_suy_thap_cao,public_scale,,2.9,0,-0.22,0.473,0.469,0.225,0.416,0.401
+ONET-13-2099.01,Chuyên viên phân tích tài chính định lượng (quant),1.84,khó,0.536,14.6,noi_suy_thap_cao,reference,yeu,2.8,0,-0.26,0.479,0.938,0.250,0.539,0.130
+ONET-15-2011.00,Chuyên viên định phí bảo hiểm (actuary),1.99,rất khó,0.306,17.9,noi_suy_thap_cao,reference,vua,1.3,0,-0.22,0.133,0.695,0.038,0.309,0.135
+ONET-15-2031.00,Chuyên viên nghiên cứu vận trù,1.88,khó,0.399,16.0,noi_suy_thap_cao,reference,yeu,2.4,0,-0.19,0.370,0.797,0.125,0.185,0.151
+ONET-15-2041.00,Chuyên viên thống kê và toán ứng dụng,1.85,khó,0.363,10.35,noi_suy_thap_cao,reference,vua,1.5,0,-0.67,0.200,0.727,0.187,0.247,0.250
+ONET-17-1011.00,Kiến trúc sư,2.0,rất khó,0.587,17.9,noi_suy_thap_cao,job_postings,,1.3,0,-0.25,0.606,0.797,0.275,0.436,0.589
+ONET-17-1022.00,"Kỹ sư trắc địa, bản đồ",1.65,vừa,0.692,19.8,noi_suy_thap_cao,reference,vua,1.5,0,0.24,0.812,0.703,0.688,0.658,0.469
+ONET-17-2031.00,Kỹ sư y sinh,2.0,rất khó,0.411,15.3,noi_suy_thap_cao,reference,yeu,,0,-0.37,0.315,0.688,0.400,0.292,0.182
+ONET-17-2041.00,"Kỹ sư hoá học, vật liệu",2.0,rất khó,0.542,27.5,noi_suy_thap_cao,reference,vua,4.0,1,-0.12,0.370,0.898,0.162,0.848,0.250
+ONET-17-2051.00,Kỹ sư xây dựng,1.97,rất khó,0.624,16.6,noi_suy_thap_cao,job_postings,,1.3,0,-0.26,0.630,0.797,0.413,0.630,0.469
+ONET-17-2071.00,Kỹ sư điện,1.76,khó,0.601,17.3,noi_suy_thap_cao,job_postings,,1.5,0,0.00,0.582,0.805,0.325,0.465,0.641
+ONET-17-2072.00,"Kỹ sư điện tử, viễn thông",1.82,khó,0.214,17.5,noi_suy_thap_cao,reference,vua,3.6,0,-0.07,0.061,0.469,0.113,0.317,0.010
+ONET-17-2081.00,"Kỹ sư, chuyên viên môi trường",1.88,khó,0.585,14.1,noi_suy_thap_cao,job_postings,,1.7,0,-0.36,0.515,0.836,0.537,0.535,0.323
+ONET-17-2112.00,"Kỹ sư công nghiệp, quản lý sản xuất",1.75,khó,0.617,13.75,noi_suy_thap_cao,job_postings,,1.5,0,-0.20,0.503,0.977,0.025,0.630,0.708
+ONET-17-2141.00,Kỹ sư cơ khí,1.93,rất khó,0.440,15.4,noi_suy_thap_cao,job_postings,,1.4,0,-0.28,0.333,0.703,0.150,0.449,0.411
+ONET-17-2141.02,Kỹ sư ô tô,1.97,rất khó,0.544,25.4,noi_suy_thap_cao,reference,vua,2.9,0,-0.09,0.545,0.906,0.125,0.412,0.365
+ONET-17-2151.00,"Kỹ sư mỏ, dầu khí",2.0,rất khó,0.532,27.5,noi_suy_thap_cao,reference,vua,4.0,1,-0.12,0.370,1.000,0.200,0.420,0.365
+ONET-17-2199.05,"Kỹ sư cơ điện tử, robot",1.81,khó,0.482,20.85,noi_suy_thap_cao,reference,vua,3.8,0,0.03,0.418,0.797,0.050,0.564,0.333
+ONET-19-1012.00,Kỹ sư công nghệ thực phẩm,1.83,khó,0.567,15.05,noi_suy_thap_cao,reference,vua,1.4,0,-0.20,0.545,0.781,0.338,0.531,0.448
+ONET-19-1013.00,Kỹ sư nông nghiệp,1.94,rất khó,0.497,14.3,noi_suy_thap_cao,job_postings,,1.4,0,-0.40,0.224,0.727,1.000,0.317,0.260
+ONET-19-1029.04,"Nhà sinh học, chuyên viên công nghệ sinh học",1.99,rất khó,0.419,26.25,noi_suy_thap_cao,reference,vua,5.7,1,-0.10,0.200,0.625,0.650,0.354,0.276
+ONET-19-1031.00,Chuyên viên lâm nghiệp và bảo tồn,1.59,vừa,0.388,9.9,noi_suy_thap_cao,reference,yeu,2.1,0,-0.37,0.206,0.688,0.625,0.239,0.068
+ONET-19-1041.00,"Nhà nghiên cứu y sinh, dịch tễ",2.0,rất khó,0.437,15.85,noi_suy_thap_cao,reference,yeu,2.0,0,-0.34,0.376,0.766,0.262,0.156,0.354
+ONET-19-2012.00,Nhà vật lý,2.0,rất khó,0.386,16.0,noi_suy_thap_cao,reference,yeu,2.4,0,-0.33,0.000,0.898,0.413,0.424,0.068
+ONET-19-2031.00,"Nhà hoá học, chuyên viên kiểm nghiệm",1.82,khó,0.426,10.25,noi_suy_thap_cao,job_postings,,1.3,0,-0.63,0.503,0.516,0.088,0.626,0.234
+ONET-19-2042.00,"Nhà khoa học địa chất, khí tượng thuỷ văn",1.82,khó,0.418,15.85,noi_suy_thap_cao,reference,yeu,2.0,0,-0.13,0.212,0.758,0.625,0.280,0.078
+ONET-19-3011.00,Nhà kinh tế học,1.89,khó,0.465,20.85,noi_suy_thap_cao,reference,vua,3.8,0,-0.07,0.400,1.000,0.150,0.177,0.130
+ONET-19-3033.00,Nhà tâm lý học,1.92,rất khó,0.504,32.8,noi_suy_thap_cao,reference,vua,7.1,1,0.02,0.364,0.633,0.150,0.716,0.667
+ONET-19-3041.00,Nhà nghiên cứu khoa học xã hội,1.94,rất khó,0.446,18.3,noi_suy_thap_cao,reference,yeu,3.4,0,-0.17,0.206,0.859,0.525,0.000,0.464
+ONET-19-3051.00,Chuyên viên quy hoạch đô thị,1.91,rất khó,0.431,27.5,noi_suy_thap_cao,reference,vua,4.0,1,-0.03,0.339,0.711,0.300,0.008,0.609
+ONET-19-5011.00,Chuyên viên an toàn lao động (HSE),1.75,khó,0.585,15.7,noi_suy_thap_cao,job_postings,,1.4,0,-0.04,0.370,0.727,0.763,0.597,0.542
+ONET-21-1012.00,Chuyên viên tư vấn học đường và hướng nghiệp,1.88,khó,0.526,17.75,noi_suy_thap_cao,job_postings,,1.7,0,-0.12,0.485,0.633,0.013,0.436,1.000
+ONET-21-1014.00,Chuyên viên tư vấn tâm lý,2.0,rất khó,0.550,14.6,noi_suy_thap_cao,reference,vua,2.9,0,-0.44,0.545,0.461,0.262,0.642,0.932
+ONET-21-1021.00,Nhân viên công tác xã hội,1.9,rất khó,0.737,14.4,noi_suy_thap_cao,reference,vua,3.3,0,-0.36,0.830,0.680,0.425,0.716,1.000
+ONET-21-1094.00,Nhân viên y tế cộng đồng,1.8,khó,0.316,7.1,noi_suy_thap_cao,reference,yeu,1.6,0,-0.71,0.509,0.234,0.125,0.103,0.500
+ONET-23-1011.00,Luật sư,2.0,rất khó,0.652,152.0,noi_suy_thap_cao,reference,vua,25.0,1,0.02,0.739,0.773,0.000,0.786,0.750
+ONET-23-1023.00,Thẩm phán,2.0,rất khó,0.761,13.1,noi_suy_thap_cao,reference,vua,3.4,0,-0.57,1.000,0.805,0.000,0.720,1.000
+ONET-23-2011.00,"Trợ lý pháp lý, chuyên viên pháp chế",1.52,vừa,0.449,16.6,noi_suy_thap_cao,job_postings,,1.7,0,0.24,0.848,0.437,0.075,0.420,0.073
+ONET-25-1081.00,"Giảng viên đại học, cao đẳng",1.95,rất khó,0.512,13.1,noi_suy_thap_cao,public_scale,,3.4,0,-0.51,0.339,0.812,0.637,0.267,0.375
+ONET-25-2011.00,Giáo viên mầm non,1.47,vừa,0.213,11.6,noi_suy_thap_cao,public_scale,,3.0,0,-0.12,0.067,0.062,0.000,0.486,0.745
+ONET-25-2021.00,Giáo viên tiểu học,1.77,khó,0.571,12.45,noi_suy_thap_cao,public_scale,,2.9,0,-0.37,0.485,1.000,0.025,0.000,1.000
+ONET-25-2031.00,"Giáo viên trung học (THCS, THPT)",1.75,khó,0.421,12.45,noi_suy_thap_cao,public_scale,,2.9,0,-0.33,0.194,0.742,0.200,0.132,0.745
+ONET-25-2051.00,Giáo viên giáo dục đặc biệt,1.79,khó,0.321,12.7,noi_suy_thap_cao,public_scale,,2.9,0,-0.37,0.170,0.367,0.338,0.177,0.661
+ONET-25-3041.00,"Gia sư, giáo viên trung tâm",1.7,vừa,0.235,13.75,noi_suy_thap_cao,job_postings,,1.6,0,-0.13,0.327,0.000,0.562,0.000,0.427
+ONET-25-4012.00,Chuyên viên bảo tàng,1.87,khó,0.335,18.3,noi_suy_thap_cao,reference,yeu,3.4,0,-0.10,0.170,0.633,0.225,0.156,0.359
+ONET-25-4022.00,"Thủ thư, chuyên viên lưu trữ",1.57,vừa,0.231,13.100000000000001,noi_suy_thap_cao,reference,tot,4.1,1,-0.05,0.224,0.352,0.088,0.012,0.365
+ONET-25-9031.00,Chuyên viên phát triển chương trình đào tạo,1.98,rất khó,0.480,14.65,noi_suy_thap_cao,reference,yeu,1.8,0,-0.39,0.406,1.000,0.000,0.000,0.547
+ONET-27-1013.00,"Hoạ sĩ, nghệ nhân",1.22,dễ,0.189,15.3,noi_suy_thap_cao,job_postings,,1.5,0,0.47,0.230,0.000,0.713,0.152,0.000
+ONET-27-1014.00,"Hoạ sĩ hoạt hình, kỹ xảo",1.51,vừa,0.673,15.4,noi_suy_thap_cao,job_postings,,1.4,0,0.21,0.903,0.820,0.675,0.506,0.083
+ONET-27-1021.00,Nhà thiết kế sản phẩm công nghiệp,1.74,vừa,0.671,13.2,noi_suy_thap_cao,group_average,,,0,-0.23,0.648,0.938,0.713,0.420,0.391
+ONET-27-1022.00,Nhà thiết kế thời trang,1.7,vừa,0.526,14.6,noi_suy_thap_cao,job_postings,,1.5,0,-0.06,0.685,0.617,0.862,0.000,0.214
+ONET-27-1024.00,Nhà thiết kế đồ hoạ,1.48,vừa,0.611,13.35,noi_suy_thap_cao,job_postings,,1.4,0,0.05,1.000,0.781,0.438,0.041,0.234
+ONET-27-1025.00,Nhà thiết kế nội thất và trang trí,1.69,vừa,0.601,15.6,noi_suy_thap_cao,job_postings,,1.4,0,0.04,0.727,0.758,0.600,0.160,0.479
+ONET-27-2011.00,Diễn viên,1.53,vừa,0.458,16.8,noi_suy_thap_cao,reference,yeu,3.4,0,0.24,0.667,0.219,1.000,0.078,0.359
+ONET-27-2012.00,"Đạo diễn, nhà sản xuất",1.86,khó,0.700,18.3,noi_suy_thap_cao,reference,yeu,3.4,0,-0.09,0.848,0.859,0.438,0.309,0.740
+ONET-27-2021.00,"Vận động viên, huấn luyện viên thể thao",1.32,dễ,0.617,10.6,noi_suy_thap_cao,group_average,,,0,-0.05,0.552,0.695,1.000,0.251,0.573
+ONET-27-2031.00,Diễn viên múa,1.29,dễ,0.257,12.7,noi_suy_thap_cao,group_average,,,0,0.14,0.000,0.000,0.988,0.272,0.542
+ONET-27-2042.00,"Ca sĩ, nhạc công",1.25,dễ,0.311,18.6,noi_suy_thap_cao,reference,yeu,3.4,0,0.58,0.485,0.000,0.963,0.189,0.057
+ONET-27-3023.00,"Phóng viên, nhà báo",1.71,vừa,0.530,21.0,noi_suy_thap_cao,reference,yeu,3.3,0,0.18,0.976,0.570,0.375,0.053,0.193
+ONET-27-3041.00,Biên tập viên,1.79,khó,0.554,12.3,noi_suy_thap_cao,job_postings,,1.4,0,-0.42,0.818,0.555,0.537,0.128,0.469
+ONET-27-3043.00,"Nhà văn, người viết nội dung",1.66,vừa,0.546,11.75,noi_suy_thap_cao,job_postings,,1.3,0,-0.28,0.982,0.445,0.787,0.156,0.026
+ONET-27-3091.00,"Phiên dịch, biên dịch viên",1.58,vừa,0.463,16.7,noi_suy_thap_cao,job_postings,,1.4,0,0.19,0.642,0.211,0.375,0.683,0.479
+ONET-27-4014.00,"Kỹ thuật viên âm thanh, ánh sáng, phát sóng",1.48,vừa,0.705,10.5,noi_suy_thap_cao,reference,yeu,1.5,0,-0.21,0.752,0.852,1.000,0.296,0.432
+ONET-27-4031.00,"Nhiếp ảnh, quay phim và dựng phim",1.43,vừa,0.489,13.0,noi_suy_thap_cao,job_postings,,1.4,0,0.06,0.576,0.336,0.463,0.634,0.505
+ONET-29-1021.00,Bác sĩ răng hàm mặt (nha sĩ),1.9,rất khó,0.342,14.5,noi_suy_thap_cao,public_scale,,3.4,0,-0.36,0.236,0.000,0.187,0.992,0.740
+ONET-29-1031.00,Chuyên viên dinh dưỡng,2.0,rất khó,0.358,15.2,noi_suy_thap_cao,reference,vua,2.5,0,-0.38,0.527,0.406,0.162,0.181,0.297
+ONET-29-1041.00,"Kỹ thuật viên khúc xạ, nhãn khoa",1.81,khó,0.537,14.2,noi_suy_thap_cao,reference,vua,1.7,0,-0.26,0.661,0.578,0.000,0.535,0.745
+ONET-29-1051.00,Dược sĩ,1.84,khó,0.670,14.75,noi_suy_thap_cao,job_postings,,1.6,0,-0.24,0.891,0.492,0.050,1.000,0.875
+ONET-29-1123.00,"Kỹ thuật viên, chuyên viên phục hồi chức năng",1.72,vừa,0.490,12.4,noi_suy_thap_cao,public_scale,,3.2,0,-0.31,0.776,0.172,0.150,0.761,0.625
+ONET-29-1131.00,Bác sĩ thú y,1.83,khó,0.661,20.8,noi_suy_thap_cao,reference,vua,4.3,1,-0.01,0.758,0.641,0.100,0.901,0.828
+ONET-29-1141.00,Điều dưỡng,1.79,khó,0.593,13.0,noi_suy_thap_cao,job_postings,,1.4,0,-0.34,0.624,0.477,0.162,0.840,0.948
+ONET-29-1151.00,Kỹ thuật viên gây mê hồi sức,1.83,khó,0.742,12.4,noi_suy_thap_cao,public_scale,,3.2,0,-0.47,0.697,0.844,0.187,1.000,0.927
+ONET-29-1161.00,Hộ sinh,1.8,khó,0.784,12.4,noi_suy_thap_cao,public_scale,,3.2,0,-0.42,0.521,0.992,0.562,1.000,0.901
+ONET-29-1215.00,Bác sĩ,2.0,rất khó,0.668,29.7,noi_suy_thap_cao,job_postings,,2.3,0,-0.10,1.000,0.430,0.000,1.000,0.818
+ONET-29-1291.00,"Y học cổ truyền, châm cứu",1.53,vừa,0.168,32.2,noi_suy_thap_cao,reference,vua,9.1,1,0.45,0.042,0.047,0.262,0.572,0.161
+ONET-29-2011.00,Kỹ thuật viên xét nghiệm,1.74,vừa,0.536,12.4,noi_suy_thap_cao,public_scale,,3.2,0,-0.34,0.848,0.281,0.138,0.856,0.500
+ONET-29-2034.00,Kỹ thuật viên chẩn đoán hình ảnh,1.38,dễ,0.676,11.2,noi_suy_thap_cao,public_scale,,3.2,0,-0.07,0.867,0.578,0.175,0.864,0.802
+ONET-29-2043.00,Nhân viên cấp cứu ngoại viện,1.53,vừa,0.713,10.5,noi_suy_thap_cao,reference,yeu,2.5,0,-0.27,0.339,1.000,0.438,1.000,0.875
+ONET-29-2072.00,Chuyên viên hồ sơ bệnh án,1.27,dễ,0.383,9.0,noi_suy_thap_cao,reference,vua,2.0,0,-0.12,0.679,0.477,0.000,0.272,0.099
+ONET-31-1121.00,Nhân viên chăm sóc tại nhà,1.34,dễ,0.294,12.0,noi_suy_thap_cao,reference,yeu,2.5,0,0.03,0.024,0.391,0.425,0.395,0.411
+ONET-31-1131.00,"Hộ lý, trợ lý điều dưỡng",1.24,dễ,0.419,7.0,noi_suy_thap_cao,reference,vua,1.3,0,-0.13,0.455,0.289,0.212,0.617,0.615
+ONET-31-9011.00,Chuyên viên xoa bóp trị liệu,1.24,dễ,0.130,15.2,noi_suy_thap_cao,job_postings,,1.8,0,0.44,0.091,0.000,0.363,0.366,0.000
+ONET-31-9091.00,Trợ thủ nha khoa,1.28,dễ,0.262,11.75,noi_suy_thap_cao,job_postings,,1.2,0,0.05,0.291,0.000,0.000,0.453,0.802
+ONET-31-9092.00,Trợ lý y khoa,1.48,vừa,0.482,13.95,noi_suy_thap_cao,reference,yeu,3.5,0,0.10,0.509,0.437,0.000,0.864,0.620
+ONET-33-2011.00,"Lính cứu hoả, cứu nạn",1.49,vừa,0.399,14.55,noi_suy_thap_cao,public_scale,,1.7,0,0.13,0.236,0.062,0.850,0.765,0.583
+ONET-33-2022.00,Kiểm lâm,1.48,vừa,0.726,9.25,noi_suy_thap_cao,reference,yeu,2.1,0,-0.28,0.515,0.789,1.000,0.778,0.693
+ONET-33-3012.00,Cán bộ quản giáo,1.47,vừa,0.719,14.55,noi_suy_thap_cao,public_scale,,1.7,0,0.17,0.903,0.648,0.150,0.778,1.000
+ONET-33-3021.00,Điều tra viên,1.68,vừa,0.837,14.55,noi_suy_thap_cao,public_scale,,1.7,0,-0.04,0.642,0.875,0.825,1.000,1.000
+ONET-33-3051.00,Cảnh sát (công an),1.63,vừa,0.733,14.5,noi_suy_thap_cao,public_scale,,1.7,0,0.01,0.564,0.883,0.537,0.700,1.000
+ONET-33-3051.04,Cán bộ hải quan và biên phòng cửa khẩu,1.57,vừa,0.713,11.55,noi_suy_thap_cao,reference,vua,2.9,0,-0.23,0.545,0.844,0.312,0.955,0.948
+ONET-33-9032.00,"Nhân viên bảo vệ, an ninh",1.21,dễ,0.373,12.05,noi_suy_thap_cao,job_postings,,1.8,0,0.15,0.055,0.484,0.000,0.535,1.000
+ONET-33-9092.00,"Nhân viên cứu hộ bể bơi, bãi biển",1.26,dễ,0.257,15.75,noi_suy_thap_cao,reference,vua,3.0,0,0.45,0.012,0.000,0.375,0.889,0.510
+ONET-35-2014.00,Đầu bếp,1.14,dễ,0.186,11.5,noi_suy_thap_cao,job_postings,,1.9,0,0.12,0.042,0.172,0.338,0.284,0.250
+ONET-35-3023.01,"Nhân viên pha chế (barista, bartender)",1.07,dễ,0.190,9.2,noi_suy_thap_cao,job_postings,,1.6,0,0.01,0.000,0.000,0.700,0.000,0.630
+ONET-35-3031.00,Nhân viên phục vụ nhà hàng,1.03,dễ,0.064,9.25,noi_suy_thap_cao,job_postings,,1.5,0,0.04,0.000,0.000,0.113,0.000,0.339
+ONET-37-2011.00,Nhân viên vệ sinh và buồng phòng,1.0,dễ,0.144,8.7,noi_suy_thap_cao,job_postings,,1.4,0,0.04,0.000,0.312,0.187,0.198,0.000
+ONET-37-2021.00,Nhân viên kiểm soát côn trùng,1.37,dễ,0.614,12.25,noi_suy_thap_cao,reference,vua,1.2,0,0.03,0.715,0.672,0.587,0.564,0.375
+ONET-37-3011.00,Công nhân cảnh quan và cây xanh,1.0,dễ,0.329,11.0,noi_suy_thap_cao,reference,vua,1.8,0,0.16,0.000,0.812,0.675,0.000,0.000
+ONET-39-2021.00,Nhân viên chăm sóc thú cưng và động vật,1.0,dễ,0.272,28.75,noi_suy_thap_cao,reference,yeu,4.0,1,0.84,0.218,0.109,0.038,0.584,0.630
+ONET-39-4031.00,Nhân viên dịch vụ tang lễ,1.71,vừa,0.573,7.7,noi_suy_thap_cao,group_average,,,0,-0.58,0.473,0.766,0.525,0.568,0.443
+ONET-39-5012.00,Thợ làm tóc,1.28,dễ,0.160,8.15,noi_suy_thap_cao,group_average,,,0,-0.16,0.164,0.000,0.050,0.152,0.594
+ONET-39-5091.00,Chuyên viên trang điểm,1.35,dễ,0.662,33.2,noi_suy_thap_cao,reference,vua,6.2,1,0.66,0.933,0.648,1.000,0.218,0.250
+ONET-39-5092.00,Thợ làm móng,1.0,dễ,0.135,7.7,noi_suy_thap_cao,group_average,,,0,0.01,0.000,0.242,0.463,0.000,0.000
+ONET-39-5094.00,Chuyên viên chăm sóc da (spa),1.26,dễ,0.091,16.85,noi_suy_thap_cao,job_postings,,1.7,0,0.50,0.000,0.000,0.162,0.243,0.234
+ONET-39-7011.00,Hướng dẫn viên du lịch,1.19,dễ,0.243,11.8,noi_suy_thap_cao,reference,vua,1.6,0,0.14,0.273,0.000,1.000,0.000,0.156
+ONET-39-9011.00,"Nhân viên trông trẻ, bảo mẫu",1.39,dễ,0.302,11.5,noi_suy_thap_cao,reference,vua,3.3,0,-0.07,0.321,0.148,0.113,0.325,0.740
+ONET-39-9031.00,Huấn luyện viên thể hình,1.35,dễ,0.230,19.0,noi_suy_thap_cao,reference,vua,2.5,0,0.50,0.000,0.242,0.537,0.239,0.349
+ONET-39-9032.00,Nhân viên tổ chức hoạt động vui chơi giải trí,1.59,vừa,0.317,7.5,noi_suy_thap_cao,reference,vua,1.5,0,-0.46,0.206,0.203,0.250,0.617,0.531
+ONET-41-2011.00,Thu ngân,1.06,dễ,0.081,8.2,noi_suy_thap_cao,job_postings,,1.4,0,-0.02,0.061,0.000,0.212,0.012,0.224
+ONET-41-2031.00,Nhân viên bán hàng,1.4,vừa,0.281,12.25,noi_suy_thap_cao,job_postings,,1.9,0,-0.01,0.279,0.234,0.187,0.189,0.563
+ONET-41-3021.00,Tư vấn viên bảo hiểm,1.64,vừa,0.791,32.5,noi_suy_thap_cao,reference,vua,12.0,1,0.39,0.945,0.984,0.475,0.444,0.755
+ONET-41-3031.00,Nhân viên môi giới chứng khoán,1.67,vừa,0.495,60.0,noi_suy_thap_cao,reference,yeu,25.0,1,0.43,0.545,0.578,0.162,0.588,0.469
+ONET-41-3041.00,Nhân viên kinh doanh tour du lịch,1.46,vừa,0.463,14.7,noi_suy_thap_cao,job_postings,,1.7,0,0.21,0.467,0.477,0.187,0.609,0.557
+ONET-41-4012.00,Nhân viên kinh doanh (sales B2B),1.56,vừa,0.508,16.85,noi_suy_thap_cao,job_postings,,1.6,0,0.23,0.497,0.859,0.162,0.000,0.682
+ONET-41-9012.00,Người mẫu,1.0,dễ,0.162,8.15,noi_suy_thap_cao,group_average,,,0,0.02,0.000,0.000,1.000,0.132,0.000
+ONET-41-9022.00,Nhân viên môi giới bất động sản,1.66,vừa,0.571,35.9,noi_suy_thap_cao,job_postings,,4.3,1,0.39,0.527,0.586,0.963,0.309,0.500
+ONET-41-9031.00,Kỹ sư kinh doanh (sales kỹ thuật),1.89,khó,0.529,18.75,noi_suy_thap_cao,job_postings,,1.7,0,-0.10,0.642,0.781,0.050,0.313,0.495
+ONET-43-3071.00,Giao dịch viên ngân hàng,1.35,dễ,0.371,21.8,noi_suy_thap_cao,reference,vua,3.6,0,0.56,0.345,0.281,0.100,0.535,0.708
+ONET-43-4031.00,Cán bộ tiếp nhận hồ sơ hành chính công,1.38,dễ,0.439,11.5,noi_suy_thap_cao,public_scale,,2.9,0,-0.06,0.879,0.195,0.000,0.403,0.521
+ONET-43-4051.00,Nhân viên chăm sóc khách hàng,1.48,vừa,0.511,11.7,noi_suy_thap_cao,job_postings,,1.5,0,-0.13,0.964,0.352,0.150,0.107,0.687
+ONET-43-4081.00,Lễ tân khách sạn,1.39,dễ,0.188,9.3,noi_suy_thap_cao,job_postings,,1.4,0,-0.19,0.000,0.188,0.038,0.025,0.880
+ONET-43-5021.00,Nhân viên giao hàng (shipper),1.05,dễ,0.515,10.2,noi_suy_thap_cao,job_postings,,1.3,0,0.06,1.000,0.320,0.113,0.342,0.510
+ONET-43-5032.00,Điều phối viên vận tải và khẩn cấp,1.47,vừa,0.746,12.5,noi_suy_thap_cao,job_postings,,1.4,0,-0.01,0.921,0.836,0.575,0.165,0.969
+ONET-43-5051.00,Nhân viên bưu chính,1.15,dễ,0.458,10.5,noi_suy_thap_cao,reference,vua,1.6,0,0.06,0.430,0.578,0.275,0.156,0.755
+ONET-43-5071.00,Nhân viên kho và kế hoạch vật tư,1.14,dễ,0.575,9.75,noi_suy_thap_cao,job_postings,,1.3,0,0.02,0.976,0.570,0.013,0.230,0.687
+ONET-43-6014.00,"Nhân viên hành chính, thư ký",1.41,vừa,0.382,12.2,noi_suy_thap_cao,job_postings,,1.5,0,-0.03,0.685,0.344,0.000,0.082,0.531
+ONET-45-2092.00,Lao động trồng trọt,1.12,dễ,0.515,5.7,noi_suy_thap_cao,reference,vua,,0,-0.08,0.473,0.688,1.000,0.284,0.000
+ONET-45-2093.00,Lao động chăn nuôi và nuôi trồng thuỷ sản,1.24,dễ,0.345,5.7,noi_suy_thap_cao,reference,yeu,,0,-0.14,0.000,0.414,0.875,0.490,0.219
+ONET-45-3031.00,"Ngư dân, người đánh bắt thuỷ sản",1.02,dễ,0.545,5.9,noi_suy_thap_cao,reference,yeu,,0,-0.03,0.055,0.898,1.000,0.560,0.349
+ONET-45-4011.00,Công nhân lâm nghiệp,1.21,dễ,0.343,5.7,noi_suy_thap_cao,reference,yeu,,0,-0.12,0.024,0.406,0.800,0.609,0.130
+ONET-47-2021.00,"Thợ xây, ốp lát",1.14,dễ,0.634,9.9,noi_suy_thap_cao,reference,vua,1.2,0,0.03,0.679,0.508,1.000,0.477,0.589
+ONET-47-2031.00,Thợ mộc,1.38,dễ,0.735,13.15,noi_suy_thap_cao,reference,vua,1.5,0,0.14,0.891,0.641,0.612,0.782,0.687
+ONET-47-2073.00,Người vận hành máy thi công,1.29,dễ,0.748,13.5,noi_suy_thap_cao,reference,yeu,1.5,0,0.23,0.655,0.750,1.000,1.000,0.427
+ONET-47-2111.00,Thợ điện công trình,1.66,vừa,0.641,11.2,noi_suy_thap_cao,job_postings,,1.4,0,-0.34,0.824,0.625,0.413,0.588,0.589
+ONET-47-2141.00,"Thợ sơn, thạch cao và hoàn thiện",1.0,dễ,0.578,11.0,noi_suy_thap_cao,reference,vua,1.8,0,0.16,0.994,0.344,0.612,0.239,0.521
+ONET-47-2152.00,"Thợ ống nước, đường ống",1.33,dễ,0.574,13.6,noi_suy_thap_cao,reference,vua,1.6,0,0.22,0.794,0.562,0.487,0.457,0.359
+ONET-47-2221.00,"Thợ kết cấu thép, nhôm kính",1.22,dễ,0.414,13.0,noi_suy_thap_cao,reference,vua,1.9,0,0.25,0.394,0.617,0.275,0.412,0.193
+ONET-47-5041.00,"Công nhân khai thác mỏ, dầu khí",1.33,dễ,0.514,21.4,noi_suy_thap_cao,reference,vua,,0,0.57,0.267,0.719,0.162,0.975,0.490
+ONET-49-2094.00,"Thợ sửa chữa điện, điện tử",1.66,vừa,0.508,11.9,noi_suy_thap_cao,job_postings,,1.3,0,-0.27,0.121,0.695,0.713,0.679,0.531
+ONET-49-3011.00,Kỹ thuật viên bảo dưỡng máy bay,1.78,khó,0.519,36.0,noi_suy_thap_cao,reference,vua,3.3,0,0.23,0.776,0.539,0.063,0.428,0.510
+ONET-49-3023.00,Thợ sửa chữa ô tô,1.49,vừa,0.576,12.350000000000001,noi_suy_thap_cao,job_postings,,1.7,0,-0.09,0.667,0.758,0.113,0.716,0.354
+ONET-49-3042.00,"Thợ sửa máy công trình, máy nông nghiệp",1.57,vừa,0.574,9.0,noi_suy_thap_cao,group_average,,,0,-0.39,0.588,0.742,0.463,0.691,0.203
+ONET-49-3052.00,Thợ sửa xe máy,1.41,vừa,0.773,9.75,noi_suy_thap_cao,reference,vua,2.0,0,-0.19,0.958,0.664,0.637,1.000,0.531
+ONET-49-9021.00,Thợ điện lạnh,1.52,vừa,0.523,12.9,noi_suy_thap_cao,job_postings,,1.4,0,-0.05,0.848,0.484,0.138,0.860,0.000
+ONET-49-9041.00,Thợ bảo trì máy công nghiệp,1.58,vừa,0.455,11.8,noi_suy_thap_cao,job_postings,,1.3,0,-0.21,0.442,0.719,0.375,0.214,0.276
+ONET-49-9051.00,Công nhân đường dây và trạm điện,1.42,vừa,0.775,13.5,noi_suy_thap_cao,reference,yeu,,0,0.12,0.697,0.812,0.875,0.889,0.641
+ONET-49-9052.00,Kỹ thuật viên lắp đặt viễn thông,1.32,dễ,0.572,9.1,noi_suy_thap_cao,group_average,,,0,-0.15,0.836,0.586,0.363,0.362,0.437
+ONET-51-2092.00,Công nhân lắp ráp,1.25,dễ,0.550,10.4,noi_suy_thap_cao,job_postings,,1.4,0,-0.01,0.933,0.703,0.187,0.152,0.234
+ONET-51-3011.00,Thợ làm bánh,1.08,dễ,0.449,11.4,noi_suy_thap_cao,reference,vua,2.5,0,0.13,0.479,0.773,0.287,0.354,0.000
+ONET-51-3092.00,Công nhân chế biến thực phẩm,1.18,dễ,0.466,10.25,noi_suy_thap_cao,reference,vua,1.2,0,0.03,0.745,0.547,0.138,0.543,0.000
+ONET-51-4041.00,"Thợ cơ khí, tiện phay CNC",1.34,dễ,0.505,13.6,noi_suy_thap_cao,job_postings,,1.5,0,0.21,0.764,0.695,0.063,0.465,0.089
+ONET-51-4121.00,Thợ hàn,1.0,dễ,0.586,13.0,noi_suy_thap_cao,reference,vua,3.3,0,0.36,0.939,0.625,0.212,0.556,0.208
+ONET-51-5112.00,Công nhân in ấn,1.41,vừa,0.646,10.4,noi_suy_thap_cao,job_postings,,1.3,0,-0.15,1.000,0.672,0.475,0.494,0.208
+ONET-51-6031.00,"Công nhân may mặc, da giày",1.0,dễ,0.338,13.55,noi_suy_thap_cao,job_postings,,1.8,0,0.42,0.485,0.453,0.463,0.000,0.026
+ONET-51-7011.00,Thợ mộc đồ gỗ nội thất,1.28,dễ,0.281,13.0,noi_suy_thap_cao,reference,vua,1.5,0,0.19,0.261,0.352,0.050,0.547,0.146
+ONET-51-8013.00,Vận hành nhà máy điện,1.43,vừa,0.682,13.7,noi_suy_thap_cao,reference,yeu,,0,0.13,0.388,0.961,0.550,1.000,0.526
+ONET-51-8031.00,"Vận hành nhà máy nước, xử lý nước thải",1.44,vừa,0.578,14.7,noi_suy_thap_cao,job_postings,,1.7,0,0.22,0.630,0.609,0.537,0.745,0.281
+ONET-51-8091.00,"Vận hành nhà máy hoá chất, lọc dầu, khí",1.5,vừa,0.742,9.7,noi_suy_thap_cao,group_average,,,0,-0.29,0.970,0.992,0.200,0.535,0.536
+ONET-51-9061.00,Nhân viên kiểm tra chất lượng sản xuất (QC),1.26,dễ,0.488,12.4,noi_suy_thap_cao,job_postings,,1.4,0,0.14,0.461,0.750,0.325,0.230,0.437
+ONET-51-9071.00,Thợ kim hoàn,1.17,dễ,0.589,9.0,noi_suy_thap_cao,group_average,,,0,-0.04,1.000,0.602,0.100,0.255,0.563
+ONET-51-9081.00,"Kỹ thuật viên phục hình, chỉnh hình",1.3,dễ,0.505,17.0,noi_suy_thap_cao,reference,vua,1.7,0,0.47,1.000,0.383,0.312,0.391,0.063
+ONET-51-9111.00,Công nhân vận hành máy sản xuất,1.19,dễ,0.574,11.2,noi_suy_thap_cao,job_postings,,1.4,0,0.08,0.897,0.500,0.350,0.609,0.266
+ONET-51-9141.00,Kỹ thuật viên sản xuất bán dẫn,1.26,dễ,0.527,21.35,noi_suy_thap_cao,reference,tot,4.3,1,0.62,1.000,0.523,0.038,0.300,0.307
+ONET-53-2011.00,Phi công,1.91,rất khó,0.674,359.65,noi_suy_thap_cao,reference,vua,2.2,0,0.12,0.958,0.062,0.912,1.000,0.766
+ONET-53-2021.00,Kiểm soát viên không lưu,1.73,vừa,0.537,18.6,noi_suy_thap_cao,reference,yeu,3.0,0,0.10,0.273,0.445,0.388,0.938,1.000
+ONET-53-2031.00,Tiếp viên,1.41,vừa,0.703,55.65,noi_suy_thap_cao,reference,vua,5.3,1,0.66,0.909,0.070,0.963,1.000,1.000
+ONET-53-3032.00,Tài xế xe tải,1.25,dễ,0.764,17.5,noi_suy_thap_cao,reference,vua,2.5,0,0.53,0.776,0.945,0.787,0.877,0.245
+ONET-53-3052.00,"Tài xế xe khách, xe buýt",1.04,dễ,0.498,15.0,noi_suy_thap_cao,reference,vua,1.5,0,0.52,0.533,0.391,0.212,0.827,0.599
+ONET-53-4011.00,"Lái tàu hoả, tàu điện",1.46,vừa,0.637,14.2,noi_suy_thap_cao,reference,yeu,1.2,0,0.15,0.418,0.672,0.938,1.000,0.339
+ONET-53-5021.00,"Thuyền viên, sĩ quan hàng hải",1.58,vừa,0.799,32.1,noi_suy_thap_cao,reference,vua,7.1,1,0.41,0.618,0.953,0.825,0.992,0.630
+ONET-53-6051.00,"Đăng kiểm viên, thanh tra giao thông",1.47,vừa,0.557,14.3,noi_suy_thap_cao,reference,tot,3.8,0,0.14,0.497,0.594,1.000,0.412,0.307
+ONET-53-7051.00,"Người vận hành xe nâng, cần cẩu",1.03,dễ,0.754,9.5,noi_suy_thap_cao,reference,vua,1.4,0,0.05,0.927,0.930,0.512,0.975,0.073
+ONET-53-7062.00,"Công nhân bốc xếp, đóng gói",1.0,dễ,0.535,8.2,noi_suy_thap_cao,job_postings,,1.3,0,0.03,0.473,0.797,0.275,0.724,0.208
+ONET-53-7081.00,"Công nhân thu gom, xử lý rác và chất thải",1.0,dễ,0.536,10.399999999999999,noi_suy_thap_cao,reference,yeu,,0,0.13,0.473,0.797,0.463,0.523,0.229
+PROD_BA,Chuyên viên phân tích nghiệp vụ / BA,1.81,khó,0.526,32.7,itviec_theo_nam,itviec,,,0,0.15,0.733,0.789,0.000,0.449,0.187
+PROD_PM,Quản lý sản phẩm / Product Manager,1.89,khó,0.689,75.0,itviec_theo_nam,itviec,,,0,0.14,0.830,0.820,0.237,0.370,0.917
+QA_MANUAL,Kỹ sư kiểm thử thủ công / Tester,1.65,vừa,0.502,23.9,itviec_theo_nam,itviec,,,0,0.31,0.558,0.672,0.150,0.366,0.536
+SEC_ENG,Kỹ sư an ninh mạng / Kỹ sư bảo mật,1.69,vừa,0.494,48.15,noi_suy_thap_cao,itviec,,,0,0.37,0.600,0.680,0.200,0.453,0.245
+SEC_PENTEST,Chuyên viên kiểm thử xâm nhập / Hacker mũ trắng,1.76,khó,0.682,46.3,noi_suy_thap_cao,itviec,,,0,0.25,0.721,0.859,0.438,0.757,0.417
+SWE_ARCH_SOL,Kiến trúc sư giải pháp,1.79,khó,0.549,59.1,noi_suy_thap_cao,itviec,,,0,0.26,0.521,0.672,0.225,0.687,0.547
+SWE_BACKEND,Lập trình viên Back-end / Kỹ sư Back-end,1.7,vừa,0.261,35.0,itviec_theo_nam,itviec,,,0,0.32,0.327,0.398,0.025,0.354,0.000
+SWE_EM,Trưởng phòng Kỹ thuật,1.84,khó,0.557,50.3,itviec_theo_nam,itviec,,,0,0.15,0.248,0.844,0.287,0.749,0.677
+SWE_EMBEDDED,Kỹ sư phần mềm nhúng / Kỹ sư IoT,1.72,vừa,0.399,33.9,itviec_theo_nam,itviec,,,0,0.29,0.376,0.672,0.225,0.329,0.143
+SWE_FRONTEND,Lập trình viên Front-end,1.64,vừa,0.578,30.8,itviec_theo_nam,itviec,,,0,0.37,0.630,0.805,0.312,0.403,0.458
+SWE_GAME,Lập trình viên Game,1.72,vừa,0.426,49.099999999999994,itviec_theo_nam,itviec,,,0,0.32,0.494,0.699,0.169,0.218,0.208
+SWE_MOBILE,Lập trình viên Mobile / Kỹ sư ứng dụng di động,1.7,vừa,0.261,33.2,itviec_theo_nam,itviec,,,0,0.31,0.327,0.398,0.025,0.354,0.000
+SWE_TECHLEAD,Trưởng nhóm kỹ thuật,1.77,khó,0.409,61.1,itviec_theo_nam,itviec,,,0,0.29,0.288,0.621,0.156,0.551,0.339

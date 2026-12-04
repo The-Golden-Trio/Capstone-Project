@@ -11,6 +11,8 @@
 - datasets/vn/salary_reference.json: lương tham khảo đã duyệt cho nghề ngoài IT chưa có nguồn nào ở trên.
 - datasets/vn/it_postings.json, datasets/vn/it_jd_tasks.json: số tin ITviec và task theo cấp từ JD của nghề IT.
 - datasets/vn/it_salary_by_years.json: lương trung vị theo vị trí và số năm kinh nghiệm của ITviec.
+- datasets/vn/salary_by_level.json: lương đã kiểm nguồn của từng cấp (D-147), sinh bởi luong_quy_xu.py ở
+  research/research_notes/Kinh tế và sức khoẻ/; vào pay.by_level.
 - research/research_notes/Thang cấp nghề/nghe_di_truoc.csv: lộ trình cấp cao, chuyển ngang của nghề IT (D-121).
 - decisions/education_map.json, datasets/vn/education_majors.json: ngành học và giấy phép hành nghề.
 - datasets/work_settings.json: nơi làm việc có mã, gán theo luật trong file.
@@ -115,6 +117,7 @@ def load_sources():
         "it_jd": load_json(DATASETS / "vn" / "it_jd_tasks.json"),
         "it_salary": load_json(DATASETS / "vn" / "it_salary_by_years.json"),
         "salary_ref": load_json(DATASETS / "vn" / "salary_reference.json"),
+        "salary_level": load_json(DATASETS / "vn" / "salary_by_level.json"),
         "edu": load_json(DECISIONS / "education_map.json"),
         "settings": load_json(DATASETS / "work_settings.json"),
         "environments": load_json(DATASETS / "work_environments.json"),
@@ -241,6 +244,16 @@ def pay_non_it(src, role_code, vsco):
     if public and pay["basis"] != "public_scale":
         pay["public_sector"] = public
     return pay, source
+
+
+def add_by_level(src, code, pay):
+    """Lương đã kiểm theo từng cấp (D-147). Thiếu nguồn riêng cho cấp thì cách ra số ghi trong `cach`."""
+    entry = src["salary_level"]["roles"].get(code)
+    if not entry:
+        return
+    pay["by_level"] = [{"level": l["cap"], "monthly_vnd": int(round(l["trieu"] * 1e6, -3)), "training": l["dao_tao"], "method": l["cach_kiem"],
+                        "note": l["cach"]} for l in entry["levels"]]
+    pay["by_level_sources"] = entry["nguon"]
 
 
 def pay_it(src, role):
@@ -449,10 +462,16 @@ def it_profile(src, role, onet, it_level_of):
         profile["career"] = career
 
     pay, source = pay_it(src, role)
+    if not pay and code in src["salary_level"]["roles"]:
+        years = sorted({n["date"][:4] for n in src["salary_level"]["roles"][code]["nguon"] if n.get("date", "")[:4].isdigit()})
+        pay = {"basis": "by_level", "source": "Kiểm lương theo cấp 19/11/2026 (D-147), nguồn ở by_level_sources",
+               "data_year": "–".join(dict.fromkeys([years[0], years[-1]])) if years else "không ghi năm"}
+        source = {"evidence": "B", "source": "datasets/vn/salary_by_level.json"}
     if pay:
         public = public_pay(src, code)
         if public:
             pay["public_sector"] = public
+        add_by_level(src, code, pay)
         profile["pay"] = pay
         sources["pay"] = source
 
@@ -512,6 +531,7 @@ def non_it_profile(src, role, level_of):
 
     pay, source = pay_non_it(src, code, vsco)
     if pay:
+        add_by_level(src, code, pay)
         profile["pay"] = pay
         sources["pay"] = source
 
@@ -759,7 +779,7 @@ def coverage(profiles):
         ("Lịch làm rao (VietJobs)", "work_environment.schedule_vn"), ("Mức chuẩn bị", "education.preparation"),
         ("Ngành đại học", "education.majors_university"), ("Ngành cao đẳng, trung cấp", "education.majors_vocational"),
         ("Giấy phép hành nghề", "education.licence"), ("Thang cấp", "career.levels"), ("Lộ trình", "career.path"),
-        ("Thăng tiến", "career.progresses_to"), ("Nghề gần", "career.similar"), ("Lương", "pay"),
+        ("Thăng tiến", "career.progresses_to"), ("Nghề gần", "career.similar"), ("Lương", "pay"), ("Lương theo cấp đã kiểm (D-147)", "pay.by_level"),
         ("Nhu cầu tuyển", "outlook"),
     ]
     rows = []

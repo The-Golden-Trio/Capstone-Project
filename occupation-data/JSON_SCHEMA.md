@@ -31,36 +31,36 @@ Mỗi file có 4 phần: **Là gì** · **Kích thước** · **Ai dùng** · **
 
 Skeleton viết dạng JSONC (JSON có comment). Quy ước:
 
-| Ký hiệu | Nghĩa |
-|---|---|
-| `"string"`, `0`, `0.0`, `true` | Kiểu dữ liệu của field |
-| `"A" \| "B"` | Field chỉ nhận một trong các giá trị liệt kê (enum) |
-| `[ { ... } ]` | Mảng, mô tả **một phần tử** đại diện |
-| `// ...` | Ý nghĩa của field |
-| `// (tuỳ chọn · 3/22)` | Field **không phải lúc nào cũng có**: chỉ có ở 3 trên 22 phần tử |
-| `// vd: ...` | Giá trị ví dụ lấy từ dữ liệu thật |
-| `null` trong kiểu | Field có thể là `null` |
+| Ký hiệu                        | Nghĩa                                                            |
+| ------------------------------ | ---------------------------------------------------------------- |
+| `"string"`, `0`, `0.0`, `true` | Kiểu dữ liệu của field                                           |
+| `"A" \| "B"`                   | Field chỉ nhận một trong các giá trị liệt kê (enum)              |
+| `[ { ... } ]`                  | Mảng, mô tả **một phần tử** đại diện                             |
+| `// ...`                       | Ý nghĩa của field                                                |
+| `// (tuỳ chọn · 3/22)`         | Field **không phải lúc nào cũng có**: chỉ có ở 3 trên 22 phần tử |
+| `// vd: ...`                   | Giá trị ví dụ lấy từ dữ liệu thật                                |
+| `null` trong kiểu              | Field có thể là `null`                                           |
 
 ---
 
 ## 1. Bản đồ các file JSON
 
-| # | File | Là gì (1 dòng) | Kích thước | Sửa tay? |
-|---|---|---|---|---|
-| 3 | `datasets/78_roles_unmerged.json` | **Taxonomy gốc**: 78 nghề IT, mỗi nghề có ladder cấp bậc, task, skill, quan hệ nghề | 725 KB · 78 role · 263 level | ✅ |
-| 4 | `datasets/final_22_roles.json` | **Bản chính của app**: 22 nghề sau khi gộp, có lương, skill ITviec, graph, 97 sự kiện, work-life | 518 KB · 22 role | ✅ |
-| 5 | `decisions/roles_18_playable.json` | Danh sách 18 nghề được chọn để chơi được | 15 KB · 18 role | ✅ |
-| 6 | `datasets/work_environments.json` | 110 loại hình nơi làm theo 22 nhóm ngành, kho random công ty hư cấu; mỗi thuộc tính có mức chứng cứ và nguồn | 110 mục | ✅ |
-| 6 | `decisions/occupation_work_environments.csv` | 221 nghề → 1–3 loại hình nơi làm, kèm trọng số random và lý do | 221 dòng | ✅ |
-| 7 | `datasets/DRAFT_fit_quiz.json` | 6 câu Get-to-know-me, đo người chơi trên 8 chiều fit | 5 KB · 6 câu | ✅ |
-| 8 | `generated/skills_taxonomy.json` | 227 skill chuẩn hoá, mỗi skill một `skill_id` | 58 KB | ❌ script sinh |
-| 9 | `generated/role_graph.json` | Graph 22 hành tinh + 64 cạnh + 39 alias, dùng cho bản đồ ngân hà | 52 KB | ❌ script sinh |
-| 10 | `scenarios/SWE_BACKEND/L1_S_EXEC.json` | Kịch bản chơi L1 "Sửa bug nhỏ" | 20 KB | ✅ |
-| 10 | `scenarios/SWE_BACKEND/L3_S_INCIDENT.json` | Kịch bản chơi L3 "Tối ưu API", **golden anchor** của spec | 20 KB | ✅ |
-| 12 | `decisions/onet_merge/*.json`, `datasets/onet_vi/*.json` | Quyết định gộp và bản dịch cho danh mục nghề ngoài IT | 22 + 23 file | ✅ |
-| 12 | `generated/onet_all_roles.json` | **Danh mục 199 nghề ngoài IT** (O\*NET), cùng khuôn với `final_22_roles.json` | 199 role | ❌ script sinh |
-| 13 | `generated/occupation_profiles.json` | **Hồ sơ nghề chuẩn** cho 221 nghề, một khuôn: kỹ năng, lương, đường học, nhu cầu tuyển | 221 role | ❌ script sinh |
-| — | `decisions/interest_regions.json` | **6 vùng ngành** cho cụm 3 của Get to know me: lời thẻ và 23 nhóm nghề (`role_group_vn`) thuộc mỗi vùng (D-125) | 6 vùng | ✅ |
+| #   | File                                                     | Là gì (1 dòng)                                                                                                  | Kích thước                   | Sửa tay?       |
+| --- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------- | -------------- |
+| 3   | `datasets/78_roles_unmerged.json`                        | **Taxonomy gốc**: 78 nghề IT, mỗi nghề có ladder cấp bậc, task, skill, quan hệ nghề                             | 725 KB · 78 role · 263 level | ✅             |
+| 4   | `datasets/final_22_roles.json`                           | **Bản chính của app**: 22 nghề sau khi gộp, có lương, skill ITviec, graph, 97 sự kiện, work-life                | 518 KB · 22 role             | ✅             |
+| 5   | `decisions/roles_18_playable.json`                       | Danh sách 18 nghề được chọn để chơi được                                                                        | 15 KB · 18 role              | ✅             |
+| 6   | `datasets/work_environments.json`                        | 110 loại hình nơi làm theo 22 nhóm ngành, kho random công ty hư cấu; mỗi thuộc tính có mức chứng cứ và nguồn    | 110 mục                      | ✅             |
+| 6   | `decisions/occupation_work_environments.csv`             | 221 nghề → 1–3 loại hình nơi làm, kèm trọng số random và lý do                                                  | 221 dòng                     | ✅             |
+| 7   | `datasets/DRAFT_fit_quiz.json`                           | 6 câu Get-to-know-me, đo người chơi trên 8 chiều fit                                                            | 5 KB · 6 câu                 | ✅             |
+| 8   | `generated/skills_taxonomy.json`                         | 227 skill chuẩn hoá, mỗi skill một `skill_id`                                                                   | 58 KB                        | ❌ script sinh |
+| 9   | `generated/role_graph.json`                              | Graph 22 hành tinh + 64 cạnh + 39 alias, dùng cho bản đồ ngân hà                                                | 52 KB                        | ❌ script sinh |
+| 10  | `scenarios/SWE_BACKEND/L1_S_EXEC.json`                   | Kịch bản chơi L1 "Sửa bug nhỏ"                                                                                  | 20 KB                        | ✅             |
+| 10  | `scenarios/SWE_BACKEND/L3_S_INCIDENT.json`               | Kịch bản chơi L3 "Tối ưu API", **golden anchor** của spec                                                       | 20 KB                        | ✅             |
+| 12  | `decisions/onet_merge/*.json`, `datasets/onet_vi/*.json` | Quyết định gộp và bản dịch cho danh mục nghề ngoài IT                                                           | 22 + 23 file                 | ✅             |
+| 12  | `generated/onet_all_roles.json`                          | **Danh mục 199 nghề ngoài IT** (O\*NET), cùng khuôn với `final_22_roles.json`                                   | 199 role                     | ❌ script sinh |
+| 13  | `generated/occupation_profiles.json`                     | **Hồ sơ nghề chuẩn** cho 221 nghề, một khuôn: kỹ năng, lương, đường học, nhu cầu tuyển                          | 221 role                     | ❌ script sinh |
+| —   | `decisions/interest_regions.json`                        | **6 vùng ngành** cho cụm 3 của Get to know me: lời thẻ và 23 nhóm nghề (`role_group_vn`) thuộc mỗi vùng (D-125) | 6 vùng                       | ✅             |
 
 > ℹ️ Tên file đã đổi ngày 25/9 (README, script build và spec đã cập nhật theo). Đối chiếu tên cũ: `dataset_final_merged.json` → `78_roles_unmerged.json` · `dataset_22_roles_enriched_v3.json` → `final_22_roles.json` · `fit_quiz.json` → `DRAFT_fit_quiz.json` · `FILTERED_ROLES.csv` → `78_to_22_roles.csv`. Trong `_meta` của các file cũng còn dùng tên cũ.
 
@@ -94,52 +94,52 @@ Các mã dưới đây xuất hiện ở **nhiều file**. Đọc phần này m�
 
 Dạng `<NHÓM>_<TÊN>`. Tiền tố cho biết nhóm nghề:
 
-| Tiền tố | `role_group` | vd |
-|---|---|---|
-| `SWE_` | Software Engineering & Architecture | `SWE_BACKEND`, `SWE_ARCH_SOL`, `SWE_EM` |
-| `DATA_` | Data, AI & Machine Learning | `DATA_DA`, `DATA_DE`, `DATA_AI` |
-| `CLOUD_` | Cloud, DevOps & SRE | `CLOUD_DEVOPS`, `CLOUD_ENG` |
-| `SEC_` | Cyber Security | `SEC_ENG`, `SEC_PENTEST`, `SEC_SOC` |
-| `QA_` | Quality Assurance & Testing | `QA_MANUAL`, `QA_AUTO` |
-| `PROD_` | Product & Project Management | `PROD_BA`, `PROD_PM` |
-| `INFRA_` | IT Infrastructure & Enterprise Systems | `INFRA_HELPDESK`, `INFRA_ERP` |
-| `EXEC_` | Executive Technology Layer (chỉ có trong 78) | `EXEC_CTO` |
+| Tiền tố  | `role_group`                                 | vd                                      |
+| -------- | -------------------------------------------- | --------------------------------------- |
+| `SWE_`   | Software Engineering & Architecture          | `SWE_BACKEND`, `SWE_ARCH_SOL`, `SWE_EM` |
+| `DATA_`  | Data, AI & Machine Learning                  | `DATA_DA`, `DATA_DE`, `DATA_AI`         |
+| `CLOUD_` | Cloud, DevOps & SRE                          | `CLOUD_DEVOPS`, `CLOUD_ENG`             |
+| `SEC_`   | Cyber Security                               | `SEC_ENG`, `SEC_PENTEST`, `SEC_SOC`     |
+| `QA_`    | Quality Assurance & Testing                  | `QA_MANUAL`, `QA_AUTO`                  |
+| `PROD_`  | Product & Project Management                 | `PROD_BA`, `PROD_PM`                    |
+| `INFRA_` | IT Infrastructure & Enterprise Systems       | `INFRA_HELPDESK`, `INFRA_ERP`           |
+| `EXEC_`  | Executive Technology Layer (chỉ có trong 78) | `EXEC_CTO`                              |
 
 ### `archetype` (của **role**): nghề vào bằng cửa nào
 
 Quyết định D-50. **Khác** với `scenario_archetype` (`S_*`) bên dưới.
 
-| Giá trị | Nghĩa | Hệ quả dữ liệu |
-|---|---|---|
-| `A` | Có tuyển intern/fresher, ladder đầy đủ từ dưới lên | Có `levels[]` từ L1 |
-| `B` | Vào bằng **chuyển ngang** từ nghề khác, gần như không tuyển fresher | `levels[]` bắt đầu từ L3+ |
-| `C` | **Đích đến**: chỉ tới được sau nhiều năm ở nghề khác | **Không có `levels[]`**, dùng `destination_profile` |
-| `D` | **Lai**: vừa có cửa vào entry-level, vừa là đích đến của nghề khác | Có `levels[]` và/hoặc `destination_profile` |
+| Giá trị | Nghĩa                                                               | Hệ quả dữ liệu                                      |
+| ------- | ------------------------------------------------------------------- | --------------------------------------------------- |
+| `A`     | Có tuyển intern/fresher, ladder đầy đủ từ dưới lên                  | Có `levels[]` từ L1                                 |
+| `B`     | Vào bằng **chuyển ngang** từ nghề khác, gần như không tuyển fresher | `levels[]` bắt đầu từ L3+                           |
+| `C`     | **Đích đến**: chỉ tới được sau nhiều năm ở nghề khác                | **Không có `levels[]`**, dùng `destination_profile` |
+| `D`     | **Lai**: vừa có cửa vào entry-level, vừa là đích đến của nghề khác  | Có `levels[]` và/hoặc `destination_profile`         |
 
 ### `band`: cấp bậc toàn cục
 
 Quyết định D-20: mỗi nghề **chỉ chiếm các band có thật ở VN**, không bịa band. Chuỗi `bands` dạng `"L1-L7"` = khoảng band nghề đó chiếm.
 
-| Band | Tên | Năm KN tham khảo (SWE_BACKEND) |
-|---|---|---|
-| `L1` | Intern | 0 |
-| `L2` | Fresher | 0–1 |
-| `L3` | Junior | 1–2 |
-| `L4` | Middle | 2–4 |
-| `L5` | Senior | 4–7 |
-| `L6` | Lead | 6–9 |
-| `L7` | Principal / Manager | 8–12 |
-| `L8` | Senior Manager | |
-| `L9` | Head / Director | |
-| `L10` | VP / C-level | |
+| Band  | Tên                 | Năm KN tham khảo (SWE_BACKEND) |
+| ----- | ------------------- | ------------------------------ |
+| `L1`  | Intern              | 0                              |
+| `L2`  | Fresher             | 0–1                            |
+| `L3`  | Junior              | 1–2                            |
+| `L4`  | Middle              | 2–4                            |
+| `L5`  | Senior              | 4–7                            |
+| `L6`  | Lead                | 6–9                            |
+| `L7`  | Principal / Manager | 8–12                           |
+| `L8`  | Senior Manager      |                                |
+| `L9`  | Head / Director     |                                |
+| `L10` | VP / C-level        |                                |
 
 ### `evidence_level`: mức tin cậy của một mẩu dữ liệu
 
-| Giá trị | Nghĩa |
-|---|---|
-| `A_VERIFIED` | Có nguồn thật đọc trực tiếp (JD thật, báo cáo ITviec) |
+| Giá trị        | Nghĩa                                                  |
+| -------------- | ------------------------------------------------------ |
+| `A_VERIFIED`   | Có nguồn thật đọc trực tiếp (JD thật, báo cáo ITviec)  |
 | `B_TITLE_SEEN` | Thấy title/nguồn gián tiếp, hoặc mượn từ level liền kề |
-| `C_INFERRED` | **Suy luận**, chưa có nguồn neo |
+| `C_INFERRED`   | **Suy luận**, chưa có nguồn neo                        |
 
 Field `ev` trong `compensation.role_level_salary` là bản rút gọn của `evidence_level` (luôn bằng nhau).
 
@@ -147,25 +147,25 @@ Field `ev` trong `compensation.role_level_salary` là bản rút gọn của `ev
 
 Dùng chung cho quiz, sự kiện role-play và FitRadar. Mọi object `signal: { CHIỀU: điểm }` đều cộng/trừ vào 8 chiều này; điểm thường trong khoảng `-2..+2`.
 
-| Mã | Nghĩa |
-|---|---|
-| `INTERRUPT` | Chịu được bị ngắt quãng, gọi ngoài giờ |
-| `DEEP_WORK` | Thích tập trung sâu, làm một mình |
-| `AMBIGUITY` | Chịu được yêu cầu mơ hồ, thiếu thông tin |
-| `DETAIL` | Tỉ mỉ, chú ý chi tiết nhỏ |
-| `PEOPLE` | Thích làm việc và thuyết phục người khác |
-| `VISIBLE` | Cần thấy kết quả công việc rõ ràng |
-| `REPETITION` | Chịu được công việc lặp lại |
-| `PRESSURE` | Chịu áp lực thời gian và sự cố |
+| Mã           | Nghĩa                                    |
+| ------------ | ---------------------------------------- |
+| `INTERRUPT`  | Chịu được bị ngắt quãng, gọi ngoài giờ   |
+| `DEEP_WORK`  | Thích tập trung sâu, làm một mình        |
+| `AMBIGUITY`  | Chịu được yêu cầu mơ hồ, thiếu thông tin |
+| `DETAIL`     | Tỉ mỉ, chú ý chi tiết nhỏ                |
+| `PEOPLE`     | Thích làm việc và thuyết phục người khác |
+| `VISIBLE`    | Cần thấy kết quả công việc rõ ràng       |
+| `REPETITION` | Chịu được công việc lặp lại              |
+| `PRESSURE`   | Chịu áp lực thời gian và sự cố           |
 
 ### `company_type`: loại hình công ty
 
-| Mã | Nghĩa | Lương TB (ITviec) |
-|---|---|---|
-| `outsourcing` | Gia công dự án cho khách (thường nước ngoài) | 39,7 tr |
-| `product_local` | Công ty tự xây và bán sản phẩm | 43,9 tr |
-| `enterprise_bank` | IT trong ngân hàng, bán lẻ, doanh nghiệp non-IT | 43,0 tr |
-| `bigtech_fdi` | Big tech / FDI / IT Services & Consulting | 48,2 tr |
+| Mã                | Nghĩa                                           | Lương TB (ITviec) |
+| ----------------- | ----------------------------------------------- | ----------------- |
+| `outsourcing`     | Gia công dự án cho khách (thường nước ngoài)    | 39,7 tr           |
+| `product_local`   | Công ty tự xây và bán sản phẩm                  | 43,9 tr           |
+| `enterprise_bank` | IT trong ngân hàng, bán lẻ, doanh nghiệp non-IT | 43,0 tr           |
+| `bigtech_fdi`     | Big tech / FDI / IT Services & Consulting       | 48,2 tr           |
 
 ### `work_environment_id`: loại hình nơi làm
 
@@ -175,32 +175,32 @@ Dùng chung cho quiz, sự kiện role-play và FitRadar. Mọi object `signal: 
 
 Chỉ xuất hiện trong `78_roles_unmerged.json` (11/78 role đã gán). **Không có file định nghĩa** trong folder này; nghĩa dưới đây suy từ tên.
 
-| Mã | Nghĩa (suy từ tên) |
-|---|---|
-| `EDU_CS_REQUIRED` | Bắt buộc bằng CNTT/KHMT |
-| `EDU_CS_PREFERRED` | Ưu tiên bằng CNTT, không bắt buộc |
-| `EDU_ANY_PLUS_TRAINING` | Ngành nào cũng được, cộng khoá đào tạo |
-| `EDU_CERT_DRIVEN` | Chứng chỉ quan trọng hơn bằng cấp |
-| `EDU_DOMAIN_PLUS_IT` | Bằng chuyên ngành nghiệp vụ + kiến thức IT |
+| Mã                      | Nghĩa (suy từ tên)                         |
+| ----------------------- | ------------------------------------------ |
+| `EDU_CS_REQUIRED`       | Bắt buộc bằng CNTT/KHMT                    |
+| `EDU_CS_PREFERRED`      | Ưu tiên bằng CNTT, không bắt buộc          |
+| `EDU_ANY_PLUS_TRAINING` | Ngành nào cũng được, cộng khoá đào tạo     |
+| `EDU_CERT_DRIVEN`       | Chứng chỉ quan trọng hơn bằng cấp          |
+| `EDU_DOMAIN_PLUS_IT`    | Bằng chuyên ngành nghiệp vụ + kiến thức IT |
 
 ### Enum của kịch bản (scenario)
 
-| Nhóm | Giá trị | Nghĩa |
-|---|---|---|
-| `scenario_archetype` | `S_EXEC` (L1+) | Thực thi một task chuẩn, đề bài rõ |
-| | `S_AMBIG` (L2+) | Yêu cầu mơ hồ, phải hỏi lại |
-| | `S_INCIDENT` (L3+) | Sự cố, áp lực thời gian |
-| | `S_CONFLICT` (L4+) | Xung đột ưu tiên / con người |
-| | `S_REVIEW` (L4+) | Review / mentor người khác |
-| | `S_DECISION` (L6+) | Đánh đổi kiến trúc, ngân sách, cross-team |
-| `activities[].type` | `FREETEXT` | Mặc định: người chơi tự gõ câu trả lời |
-| | `CHOICE` | Chọn 1 trong 3 phương án |
-| | `ORDERING` | Sắp xếp 4–6 bước theo thứ tự đúng |
-| | `PRIORITIZING` | Chọn N việc làm trước trong danh sách 4–6 việc |
-| Mốc chấm (`anchors`, `optionGrade`) | `+2` / `0` / `-1` | Tốt / tạm / kém. Dùng hint thì tối đa `0` |
-| `random_events[].outcome` | `DIVERT` | Sự kiện chen ngang rồi NPC kéo về mạch chính |
-| | `EARLY_END` | Kết thúc sớm, nhảy thẳng tới một `ending_id` |
-| `endings[].type` | `GOOD` / `PARTIAL` / `BAD` / `SECRET` | Đạt / đạt nhưng trả giá / không đạt / nhận ra điều đề bài không hỏi |
+| Nhóm                                | Giá trị                               | Nghĩa                                                               |
+| ----------------------------------- | ------------------------------------- | ------------------------------------------------------------------- |
+| `scenario_archetype`                | `S_EXEC` (L1+)                        | Thực thi một task chuẩn, đề bài rõ                                  |
+|                                     | `S_AMBIG` (L2+)                       | Yêu cầu mơ hồ, phải hỏi lại                                         |
+|                                     | `S_INCIDENT` (L3+)                    | Sự cố, áp lực thời gian                                             |
+|                                     | `S_CONFLICT` (L4+)                    | Xung đột ưu tiên / con người                                        |
+|                                     | `S_REVIEW` (L4+)                      | Review / mentor người khác                                          |
+|                                     | `S_DECISION` (L6+)                    | Đánh đổi kiến trúc, ngân sách, cross-team                           |
+| `activities[].type`                 | `FREETEXT`                            | Mặc định: người chơi tự gõ câu trả lời                              |
+|                                     | `CHOICE`                              | Chọn 1 trong 3 phương án                                            |
+|                                     | `ORDERING`                            | Sắp xếp 4–6 bước theo thứ tự đúng                                   |
+|                                     | `PRIORITIZING`                        | Chọn N việc làm trước trong danh sách 4–6 việc                      |
+| Mốc chấm (`anchors`, `optionGrade`) | `+2` / `0` / `-1`                     | Tốt / tạm / kém. Dùng hint thì tối đa `0`                           |
+| `random_events[].outcome`           | `DIVERT`                              | Sự kiện chen ngang rồi NPC kéo về mạch chính                        |
+|                                     | `EARLY_END`                           | Kết thúc sớm, nhảy thẳng tới một `ending_id`                        |
+| `endings[].type`                    | `GOOD` / `PARTIAL` / `BAD` / `SECRET` | Đạt / đạt nhưng trả giá / không đạt / nhận ra điều đề bài không hỏi |
 
 ---
 
@@ -802,63 +802,99 @@ Hai mảng dùng **cùng một cấu trúc**. Mỗi sự kiện là một màn n
 ```jsonc
 {
   "_meta": {
-    "version": "1.0", "status": "DA_KIEM_NGUON", "updated": "2026-10-29",
-    "note": "string", "usage": "string",
-    "random_rule": "string",           // Cách random công ty theo trọng số của nghề rồi theo company_slots
+    "version": "1.0",
+    "status": "DA_KIEM_NGUON",
+    "updated": "2026-10-29",
+    "note": "string",
+    "usage": "string",
+    "random_rule": "string", // Cách random công ty theo trọng số của nghề rồi theo company_slots
     "evidence_levels": { "A": "string", "B": "string", "C": "string" },
     "evidence_format": "string",
-    "attributes": { "hours": { "name_vn": "Giờ làm", "description": "string" } },   // 12 thuộc tính chữ, xem bảng dưới
-    "levels": { "weekend": { "name_vn": "Cuối tuần", "values": { "nghi": "Nghỉ thứ 7, Chủ nhật" } } },  // 5 mức có mã
+    "attributes": {
+      "hours": { "name_vn": "Giờ làm", "description": "string" },
+    }, // 12 thuộc tính chữ, xem bảng dưới
+    "levels": {
+      "weekend": {
+        "name_vn": "Cuối tuần",
+        "values": { "nghi": "Nghỉ thứ 7, Chủ nhật" },
+      },
+    }, // 5 mức có mã
     "prevalence": { "pho_bien": "string", "vua": "string", "it": "string" },
-    "sources": { "BLLD2019": { "title": "string", "url": "string",
-                               "checked": "toan_van | tom_tat | doan_trich | du_lieu",  // Đã đọc tới đâu
-                               "note": "research/research_notes/Môi trường làm việc/<file>.md" } }
+    "sources": {
+      "BLLD2019": {
+        "title": "string",
+        "url": "string",
+        "checked": "toan_van | tom_tat | doan_trich | du_lieu", // Đã đọc tới đâu
+        "note": "research/research_notes/Môi trường làm việc/<file>.md",
+      },
+    },
   },
   "industries": {
-    "IND_HEALTH": { "name_vn": "Y tế", "diversity": "string",  // Thực tế thị trường VN: có những loại nơi làm nào, loại nào đông
-                    "sources": ["BV_2025"] }
+    "IND_HEALTH": {
+      "name_vn": "Y tế",
+      "diversity": "string", // Thực tế thị trường VN: có những loại nơi làm nào, loại nào đông
+      "sources": ["BV_2025"],
+    },
   },
   "environments": [
     {
-      "id": "WE_HEALTH_PUBLIC_HOSPITAL", "industry": "IND_HEALTH", "name_vn": "Bệnh viện công", "summary": "string",
-      "prevalence": "pho_bien | vua | it",   // Độ phổ biến ở VN
-      "company_slots": 3,                    // Số công ty hư cấu nên dựng cho loại hình (2 hoặc 3)
-      "levels": { "schedule_type": "truc", "flexibility": "rat_thap", "weekend": "xoay_ca_ca_tuan",
-                  "customer_contact": "cao", "physical_risk": "vua",
-                  "overtime_level": "thuong_xuyen", "overtime_pay": "phu_cap_co_dinh" },
-      "attributes": { "location": "string", "hours": "string", "...": "12 khoá, đủ cả" },
-      "evidence": { "hours": ["B", "BACH_MAI_NGOAI_GIO"], "overtime_pay": ["A", "ND192_2026"], "...": ["C"] },  // [mức, mã nguồn…]; A, B bắt buộc có nguồn; có cả cho overtime_pay
-      "typical_company_types": ["Bệnh viện đa khoa tỉnh"],   // Kiểu đơn vị chung, không phải tên thật
-      "pros": ["string"], "cons": ["string"],
-      "note_for_students": "string"          // (tuỳ chọn)
-    }
-  ]
+      "id": "WE_HEALTH_PUBLIC_HOSPITAL",
+      "industry": "IND_HEALTH",
+      "name_vn": "Bệnh viện công",
+      "summary": "string",
+      "prevalence": "pho_bien | vua | it", // Độ phổ biến ở VN
+      "company_slots": 3, // Số công ty hư cấu nên dựng cho loại hình (2 hoặc 3)
+      "levels": {
+        "schedule_type": "truc",
+        "flexibility": "rat_thap",
+        "weekend": "xoay_ca_ca_tuan",
+        "customer_contact": "cao",
+        "physical_risk": "vua",
+        "overtime_level": "thuong_xuyen",
+        "overtime_pay": "phu_cap_co_dinh",
+      },
+      "attributes": {
+        "location": "string",
+        "hours": "string",
+        "...": "12 khoá, đủ cả",
+      },
+      "evidence": {
+        "hours": ["B", "BACH_MAI_NGOAI_GIO"],
+        "overtime_pay": ["A", "ND192_2026"],
+        "...": ["C"],
+      }, // [mức, mã nguồn…]; A, B bắt buộc có nguồn; có cả cho overtime_pay
+      "typical_company_types": ["Bệnh viện đa khoa tỉnh"], // Kiểu đơn vị chung, không phải tên thật
+      "pros": ["string"],
+      "cons": ["string"],
+      "note_for_students": "string", // (tuỳ chọn)
+    },
+  ],
 }
 ```
 
-| Thuộc tính (`attributes`) | Nghĩa |
-|---|---|
-| `location` | Nơi làm; onsite, hybrid, từ xa, tại khách hàng |
-| `hours` | Giờ làm điển hình trong ngày, số giờ một tuần |
-| `shifts` | Ca kíp, ca đêm (22h–6h), trực 12/16/24 giờ |
-| `workweek` | Làm thứ 7 (sáng hay cả ngày), Chủ nhật, lễ Tết, nghỉ bù |
-| `overtime` | Tăng ca thường gặp và trần theo luật |
-| `on_call` | Trực ngoài giờ, bị gọi khi sự cố |
-| `travel` | Đi công tác, đi hiện trường |
-| `pace` | Nhịp việc |
-| `peak_season` | Nhịp cao điểm trong năm (thay `release_cadence`) |
-| `customer_contact` | Gặp ai, bao nhiêu |
-| `physical_conditions` | Rủi ro, điều kiện vật lý |
-| `dress_code` | Trang phục, đồng phục, bảo hộ |
+| Thuộc tính (`attributes`) | Nghĩa                                                   |
+| ------------------------- | ------------------------------------------------------- |
+| `location`                | Nơi làm; onsite, hybrid, từ xa, tại khách hàng          |
+| `hours`                   | Giờ làm điển hình trong ngày, số giờ một tuần           |
+| `shifts`                  | Ca kíp, ca đêm (22h–6h), trực 12/16/24 giờ              |
+| `workweek`                | Làm thứ 7 (sáng hay cả ngày), Chủ nhật, lễ Tết, nghỉ bù |
+| `overtime`                | Tăng ca thường gặp và trần theo luật                    |
+| `on_call`                 | Trực ngoài giờ, bị gọi khi sự cố                        |
+| `travel`                  | Đi công tác, đi hiện trường                             |
+| `pace`                    | Nhịp việc                                               |
+| `peak_season`             | Nhịp cao điểm trong năm (thay `release_cadence`)        |
+| `customer_contact`        | Gặp ai, bao nhiêu                                       |
+| `physical_conditions`     | Rủi ro, điều kiện vật lý                                |
+| `dress_code`              | Trang phục, đồng phục, bảo hộ                           |
 
-| Mức (`levels`) | Giá trị |
-|---|---|
-| `schedule_type` | `hanh_chinh` · `hanh_chinh_khung_dem` · `ca_xoay` · `ca_co_dinh` · `truc` · `theo_chuyen` · `theo_du_an` · `theo_lich` · `tu_chu` |
-| `flexibility` | `rat_thap` · `thap` · `trung_binh` · `cao` · `rat_cao` |
-| `weekend` | `nghi` · `sang_thu_7` · `thu_7` · `xoay_ca_ca_tuan` · `theo_lich` (theo chuyến, show, mùa) · `theo_viec` (làm khi có việc, không cố định ngày) |
-| `overtime_level` | `it` · `theo_dot` (dồn theo đợt, mùa, mốc) · `thuong_xuyen` |
-| `overtime_pay` | `tra_them` (trả theo luật hoặc giờ vượt định mức) · `phu_cap_co_dinh` (phụ cấp trực, bồi dưỡng, công tác phí) · `luong_tron_goi` (giờ dài đã tính trong lương) · `theo_san_pham` (theo đơn, ca, hoa hồng) · `ap_luc_khong_luong` · `nghi_bu` · `khong_ap_dung`. Có chứng cứ riêng trong `evidence.overtime_pay` |
-| `customer_contact`, `physical_risk` | `thap` · `vua` · `cao` |
+| Mức (`levels`)                      | Giá trị                                                                                                                                                                                                                                                                                                         |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schedule_type`                     | `hanh_chinh` · `hanh_chinh_khung_dem` · `ca_xoay` · `ca_co_dinh` · `truc` · `theo_chuyen` · `theo_du_an` · `theo_lich` · `tu_chu`                                                                                                                                                                               |
+| `flexibility`                       | `rat_thap` · `thap` · `trung_binh` · `cao` · `rat_cao`                                                                                                                                                                                                                                                          |
+| `weekend`                           | `nghi` · `sang_thu_7` · `thu_7` · `xoay_ca_ca_tuan` · `theo_lich` (theo chuyến, show, mùa) · `theo_viec` (làm khi có việc, không cố định ngày)                                                                                                                                                                  |
+| `overtime_level`                    | `it` · `theo_dot` (dồn theo đợt, mùa, mốc) · `thuong_xuyen`                                                                                                                                                                                                                                                     |
+| `overtime_pay`                      | `tra_them` (trả theo luật hoặc giờ vượt định mức) · `phu_cap_co_dinh` (phụ cấp trực, bồi dưỡng, công tác phí) · `luong_tron_goi` (giờ dài đã tính trong lương) · `theo_san_pham` (theo đơn, ca, hoa hồng) · `ap_luc_khong_luong` · `nghi_bu` · `khong_ap_dung`. Có chứng cứ riêng trong `evidence.overtime_pay` |
+| `customer_contact`, `physical_risk` | `thap` · `vua` · `cao`                                                                                                                                                                                                                                                                                          |
 
 ### `decisions/occupation_work_environments.csv`
 
@@ -879,30 +915,31 @@ Một dòng mỗi nghề (đủ 221). Cột: `role_code`, `role_name_vn`, `envir
 ```jsonc
 {
   "_meta": {
-    "file": "shared/fit_quiz.json",  // Đường dẫn gốc lúc tạo
+    "file": "shared/fit_quiz.json", // Đường dẫn gốc lúc tạo
     "version": "0.1-draft",
     "status": "CHUA_VERIFY",
     "evidence_level": "C_INFERRED",
-    "purpose": "string",             // Mục đích: đo người chơi trên 8 chiều fit_dimensions
-    "method_note": "string",         // Câu tự soạn, không từ bộ đo chuẩn
-    "scoring": "string",             // Cách chấm: cộng dồn → vector 8 chiều → chuẩn hoá → cosine với nghề
-    "usage": "string",               // Bỏ qua được, không bị thiệt
-    "unknowns": ["string"]           // 3 giới hạn đã biết (6 câu quá ít để đo 8 chiều…)
+    "purpose": "string", // Mục đích: đo người chơi trên 8 chiều fit_dimensions
+    "method_note": "string", // Câu tự soạn, không từ bộ đo chuẩn
+    "scoring": "string", // Cách chấm: cộng dồn → vector 8 chiều → chuẩn hoá → cosine với nghề
+    "usage": "string", // Bỏ qua được, không bị thiệt
+    "unknowns": ["string"], // 3 giới hạn đã biết (6 câu quá ít để đo 8 chiều…)
   },
   "dimensions": ["INTERRUPT", "DEEP_WORK", "..."], // Danh sách 8 chiều (nghĩa xem §2)
   "questions": [
     {
-      "question_id": "q1",           // Mã câu hỏi q1–q6
+      "question_id": "q1", // Mã câu hỏi q1–q6
       "prompt": "Một buổi chiều làm việc lý tưởng với bạn là", // Câu hỏi hiển thị
-      "options": [                   // Đúng 2 vế
+      "options": [
+        // Đúng 2 vế
         {
-          "option_id": "q1a",        // Mã vế: <question_id> + a/b
+          "option_id": "q1a", // Mã vế: <question_id> + a/b
           "text": "Bốn tiếng liền không ai làm phiền, làm xong đúng một thứ", // Nội dung vế
-          "signal": { "DEEP_WORK": 2, "INTERRUPT": -1 } // Điểm cộng/trừ vào chiều fit khi chọn vế này (-2..+2)
-        }
-      ]
-    }
-  ]
+          "signal": { "DEEP_WORK": 2, "INTERRUPT": -1 }, // Điểm cộng/trừ vào chiều fit khi chọn vế này (-2..+2)
+        },
+      ],
+    },
+  ],
 }
 ```
 
@@ -1019,10 +1056,10 @@ Một dòng mỗi nghề (đủ 221). Cột: `role_code`, `role_name_vn`, `envir
 
 **Hiện có:**
 
-| File | Tiêu đề | Band | Archetype | Activity | Kết cục |
-|---|---|---|---|---|---|
-| `SWE_BACKEND/L1_S_EXEC.json` | Tham gia fix các bug mức độ ưu tiên thấp | L1 | `S_EXEC` | PRIORITIZING → CHOICE → ORDERING → FREETEXT | SECRET, GOOD, PARTIAL, BAD |
-| `SWE_BACKEND/L3_S_INCIDENT.json` | Tối ưu hóa các API bị chậm (**golden anchor**) | L3 | `S_INCIDENT` | CHOICE → FREETEXT × 3 | SECRET, GOOD, PARTIAL × 2, BAD |
+| File                             | Tiêu đề                                        | Band | Archetype    | Activity                                    | Kết cục                        |
+| -------------------------------- | ---------------------------------------------- | ---- | ------------ | ------------------------------------------- | ------------------------------ |
+| `SWE_BACKEND/L1_S_EXEC.json`     | Tham gia fix các bug mức độ ưu tiên thấp       | L1   | `S_EXEC`     | PRIORITIZING → CHOICE → ORDERING → FREETEXT | SECRET, GOOD, PARTIAL, BAD     |
+| `SWE_BACKEND/L3_S_INCIDENT.json` | Tối ưu hóa các API bị chậm (**golden anchor**) | L3   | `S_INCIDENT` | CHOICE → FREETEXT × 3                       | SECRET, GOOD, PARTIAL × 2, BAD |
 
 **Ai dùng:** `docs/data/build.mjs` (khai trong danh sách `SCENARIOS`), `scripts/build_skill_taxonomy.py`, runtime game (`packages/game-core`).
 
@@ -1190,18 +1227,18 @@ Một dòng mỗi nghề (đủ 221). Cột: `role_code`, `role_name_vn`, `envir
 
 ## 11. Những chỗ lệch / lỗi dữ liệu phát hiện khi đọc
 
-| # | File | Vấn đề | Ảnh hưởng |
-|---|---|---|---|
-| 1 | `specs/` | Spec bắt buộc `role_code` phải có trong `datasets/roles.csv`, nhưng file này đã chuyển vào `_archive/occupation-data/roles.csv` | Bước kiểm tra `role_code` trong hướng dẫn sinh kịch bản không chạy được |
-| 2 | `roles_18_playable.json` ↔ `final_22_roles.json` | 18 **không** nằm trọn trong 22. Có ở 18 mà không có ở 22: `QA_AUTO`, `DATA_ML`, `SEC_SOC`. Có ở 22 mà không có ở 18: `SWE_ARCH_SOL`, `SWE_TECHLEAD`, `SWE_EM`, `DATA_AI`, `SEC_ENG`, `INFRA_ERP`, `INFRA_NETWORK` | Mâu thuẫn với mô tả "78 → 22 → 18" |
-| 3 | `final_22_roles.json` | `work_life.top_reasons_to_apply[].label` **đều là chuỗi phần trăm** (75/75, vd `"50.5%"`) thay vì tên lý do | Mất nội dung lý do nộp đơn; lỗi lúc trích từ PDF |
-| 4 | `final_22_roles.json` | `top_universities_graduated` có tên bị cắt, vd `"(HUST)"`, `"(HCMUT)"`, `"Technology (VNU-UET)"` | Hiển thị xấu nếu đưa lên UI |
-| 5 | `final_22_roles.json`, `role_graph.json` | 7/22 nghề không có skill → mọi cạnh `PROGRESSES_TO` chạm tới chúng có `distance = 1.0` (14/28 cạnh) | Khoảng cách không phản ánh thực tế cho nửa số cạnh thăng tiến |
-| 6 | `skills_taxonomy.json`, 2 kịch bản | Trỏ tới `9_roles_tier1_pass2.json` (đã xoá), `output/dataset_final_merged.json`, `scenario-golden/*.json` (đường dẫn cũ) | Chạy lại script sẽ ra ít skill hơn bản hiện tại |
-| 7 | `78_roles_unmerged.json` | Cùng một field nhưng khác kiểu: `branching` (chuỗi ở 28 role, object ở 50) · `levels[].skills_soft[]` (chuỗi hoặc object) · `certifications` (chuỗi trong `levels`, object trong `destination_profile`) · `tasks` (chuỗi trong `levels`, object trong `destination_profile`) · `verification_flags[]` (2 dạng) | Code đọc file phải xử lý cả hai kiểu |
-| 8 | `78_roles_unmerged.json` | `education_path_ids` dùng mã `EDU_*` nhưng **không có file định nghĩa** trong folder | Chưa rõ nghĩa chính thức của từng mã |
-| 9 | `role_graph.json` | Field viết **camelCase** (`roleCode`, `nameVn`), các file khác viết **snake_case** (`role_code`, `role_name_vn`) | Dễ nhầm khi join dữ liệu |
-| 10 | `final_22_roles.json` | `compensation._context` lặp y hệt ở 22 role (trừ 3 field), và `compensation.by_band` là lương chung toàn ngành chứ không riêng nghề | File phình to; dễ hiểu nhầm là lương riêng |
+| #   | File                                             | Vấn đề                                                                                                                                                                                                                                                                                                         | Ảnh hưởng                                                               |
+| --- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 1   | `specs/`                                         | Spec bắt buộc `role_code` phải có trong `datasets/roles.csv`, nhưng file này đã chuyển vào `_archive/occupation-data/roles.csv`                                                                                                                                                                                | Bước kiểm tra `role_code` trong hướng dẫn sinh kịch bản không chạy được |
+| 2   | `roles_18_playable.json` ↔ `final_22_roles.json` | 18 **không** nằm trọn trong 22. Có ở 18 mà không có ở 22: `QA_AUTO`, `DATA_ML`, `SEC_SOC`. Có ở 22 mà không có ở 18: `SWE_ARCH_SOL`, `SWE_TECHLEAD`, `SWE_EM`, `DATA_AI`, `SEC_ENG`, `INFRA_ERP`, `INFRA_NETWORK`                                                                                              | Mâu thuẫn với mô tả "78 → 22 → 18"                                      |
+| 3   | `final_22_roles.json`                            | `work_life.top_reasons_to_apply[].label` **đều là chuỗi phần trăm** (75/75, vd `"50.5%"`) thay vì tên lý do                                                                                                                                                                                                    | Mất nội dung lý do nộp đơn; lỗi lúc trích từ PDF                        |
+| 4   | `final_22_roles.json`                            | `top_universities_graduated` có tên bị cắt, vd `"(HUST)"`, `"(HCMUT)"`, `"Technology (VNU-UET)"`                                                                                                                                                                                                               | Hiển thị xấu nếu đưa lên UI                                             |
+| 5   | `final_22_roles.json`, `role_graph.json`         | 7/22 nghề không có skill → mọi cạnh `PROGRESSES_TO` chạm tới chúng có `distance = 1.0` (14/28 cạnh)                                                                                                                                                                                                            | Khoảng cách không phản ánh thực tế cho nửa số cạnh thăng tiến           |
+| 6   | `skills_taxonomy.json`, 2 kịch bản               | Trỏ tới `9_roles_tier1_pass2.json` (đã xoá), `output/dataset_final_merged.json`, `scenario-golden/*.json` (đường dẫn cũ)                                                                                                                                                                                       | Chạy lại script sẽ ra ít skill hơn bản hiện tại                         |
+| 7   | `78_roles_unmerged.json`                         | Cùng một field nhưng khác kiểu: `branching` (chuỗi ở 28 role, object ở 50) · `levels[].skills_soft[]` (chuỗi hoặc object) · `certifications` (chuỗi trong `levels`, object trong `destination_profile`) · `tasks` (chuỗi trong `levels`, object trong `destination_profile`) · `verification_flags[]` (2 dạng) | Code đọc file phải xử lý cả hai kiểu                                    |
+| 8   | `78_roles_unmerged.json`                         | `education_path_ids` dùng mã `EDU_*` nhưng **không có file định nghĩa** trong folder                                                                                                                                                                                                                           | Chưa rõ nghĩa chính thức của từng mã                                    |
+| 9   | `role_graph.json`                                | Field viết **camelCase** (`roleCode`, `nameVn`), các file khác viết **snake_case** (`role_code`, `role_name_vn`)                                                                                                                                                                                               | Dễ nhầm khi join dữ liệu                                                |
+| 10  | `final_22_roles.json`                            | `compensation._context` lặp y hệt ở 22 role (trừ 3 field), và `compensation.by_band` là lương chung toàn ngành chứ không riêng nghề                                                                                                                                                                            | File phình to; dễ hiểu nhầm là lương riêng                              |
 
 ---
 
@@ -1211,34 +1248,38 @@ Một dòng mỗi nghề (đủ 221). Cột: `role_code`, `role_name_vn`, `envir
 
 **Không có:** lương Việt Nam, JD, thang cấp L1–L10, sự kiện role-play, mã môi trường làm việc (loại hình nơi làm nằm ở `decisions/occupation_work_environments.csv`, §6). Các field còn lại giữ đúng tên như ở `final_22_roles.json` nhưng để rỗng hoặc `null`. Môi trường làm việc, câu "hợp với ai" và lộ trình nghề có bản nháp sinh từ O\*NET (field `work_environment_onet`, `fit_summary`, `career_path`).
 
-| File | Là gì | Sửa tay? |
-|---|---|---|
-| `decisions/onet_merge/<nhóm>.json` | Quyết định giữ, gộp, loại của từng nhóm SOC (22 file) | ✅ |
-| `decisions/onet_to_catalogue.csv` | Bảng quyết định cùng cột với `78_to_22_roles.csv`, 846 dòng | ❌ script sinh |
-| `datasets/onet_vi/_terms.json` | 22 hồ sơ nhóm (kèm `manager_role` của 10 nhóm), 5 mức chuẩn bị (Job Zone), câu mặt trái và câu môi trường theo từng mục Work Context, câu mẫu cho 6 chiều RIASEC, tên tiếng Việt của 35 skill và 33 knowledge | ✅ |
-| `datasets/onet_vi/<nhóm>.json` | Bản dịch theo mã O\*NET: `title_vi`, `description_vi`, `tasks_vi` | ✅ |
-| `generated/onet_all_roles.json`, `.md` | Danh mục 199 nghề | ❌ `scripts/build_all_onet_profiles.py` |
-| `decisions/onet_to_vsco_overrides.json` | Mã nghề Việt Nam sửa tay cho 61 nghề, kèm lý do và độ tin cậy (§12.3) | ✅ |
-| `decisions/onet_to_vsco.csv`, `generated/onet_to_vsco.md` | 221 nghề nối với mã cấp 4 của Danh mục nghề nghiệp Việt Nam (§12.3) | ❌ `scripts/build_onet_to_vsco.py` |
+| File                                                      | Là gì                                                                                                                                                                                                         | Sửa tay?                                |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| `decisions/onet_merge/<nhóm>.json`                        | Quyết định giữ, gộp, loại của từng nhóm SOC (22 file)                                                                                                                                                         | ✅                                      |
+| `decisions/onet_to_catalogue.csv`                         | Bảng quyết định cùng cột với `78_to_22_roles.csv`, 846 dòng                                                                                                                                                   | ❌ script sinh                          |
+| `datasets/onet_vi/_terms.json`                            | 22 hồ sơ nhóm (kèm `manager_role` của 10 nhóm), 5 mức chuẩn bị (Job Zone), câu mặt trái và câu môi trường theo từng mục Work Context, câu mẫu cho 6 chiều RIASEC, tên tiếng Việt của 35 skill và 33 knowledge | ✅                                      |
+| `datasets/onet_vi/<nhóm>.json`                            | Bản dịch theo mã O\*NET: `title_vi`, `description_vi`, `tasks_vi`                                                                                                                                             | ✅                                      |
+| `generated/onet_all_roles.json`, `.md`                    | Danh mục 199 nghề                                                                                                                                                                                             | ❌ `scripts/build_all_onet_profiles.py` |
+| `decisions/onet_to_vsco_overrides.json`                   | Mã nghề Việt Nam sửa tay cho 61 nghề, kèm lý do và độ tin cậy (§12.3)                                                                                                                                         | ✅                                      |
+| `decisions/onet_to_vsco.csv`, `generated/onet_to_vsco.md` | 221 nghề nối với mã cấp 4 của Danh mục nghề nghiệp Việt Nam (§12.3)                                                                                                                                           | ❌ `scripts/build_onet_to_vsco.py`      |
 
 ### 12.1 `decisions/onet_merge/<nhóm>.json`
 
 ```jsonc
 {
-  "group": "29",                        // Nhóm SOC 2 chữ số
-  "_note": "string",                    // (tuỳ chọn) Mã của nhóm này được gộp sang nhóm khác
+  "group": "29", // Nhóm SOC 2 chữ số
+  "_note": "string", // (tuỳ chọn) Mã của nhóm này được gộp sang nhóm khác
   "keep": [
     {
-      "code": "29-1215.00",             // Mã chính: lấy mô tả, task, mức chuẩn bị từ mã này
-      "name_vi": "Bác sĩ",              // Tên nghề trong danh mục (role_name_vn)
-      "description_vi": "string",       // (tuỳ chọn) Ghi đè mô tả khi mã chính quá hẹp so với nghề đã gộp
-      "absorbs": ["29-1211.00"],        // Mã gộp vào nghề này, có thể thuộc nhóm khác
-      "merge_reason": "string"          // Lý do gộp, dùng chung cho cả cụm
-    }
+      "code": "29-1215.00", // Mã chính: lấy mô tả, task, mức chuẩn bị từ mã này
+      "name_vi": "Bác sĩ", // Tên nghề trong danh mục (role_name_vn)
+      "description_vi": "string", // (tuỳ chọn) Ghi đè mô tả khi mã chính quá hẹp so với nghề đã gộp
+      "absorbs": ["29-1211.00"], // Mã gộp vào nghề này, có thể thuộc nhóm khác
+      "merge_reason": "string", // Lý do gộp, dùng chung cho cả cụm
+    },
   ],
   "remove": [
-    { "code": "39-3011.00", "reason_group": "Không phù hợp với Việt Nam", "reason": "string" }
-  ]
+    {
+      "code": "39-3011.00",
+      "reason_group": "Không phù hợp với Việt Nam",
+      "reason": "string",
+    },
+  ],
 }
 ```
 
@@ -1316,6 +1357,7 @@ Cấp gốc gồm `_meta`, `groups` (22 hồ sơ nhóm từ `_terms.json`) và `
 ```
 
 **Lưu ý:**
+
 - Mặt trái lấy trung bình Work Context của mọi mã trong nghề. Tầng `work_context` là mục cao hơn mặt bằng mọi nghề từ 1 độ lệch chuẩn (giá trị ≥ 3); `work_context_moderate` từ 0,5 độ lệch chuẩn; `group` là mặt trái chung của nhóm, chỉ dùng khi hai tầng trên chưa đủ 3 mục.
 - Task chỉ lấy của mã chính, theo thứ tự trong `task_statements.csv`, vì chưa tải thang Importance của task.
 - Mã IT trong `similar_ranked` dùng `role_code` của 22 nghề (ví dụ `SWE_BACKEND`) và có `it_role: true`.
@@ -1328,16 +1370,16 @@ Nối 221 nghề (22 IT và 199 ngoài IT) với mã cấp 4 của Danh mục ng
 
 Danh mục Việt Nam không trùng ISCO-08 ở mọi chỗ: nhóm 0 (quân đội, công an) và nhóm 1 (lãnh đạo, quản lý) đánh số riêng; giáo dục, văn phòng, bảo vệ, lắp ráp và lao động giản đơn nông nghiệp tách hoặc đánh số lại. Có mã cùng số nhưng khác nghĩa (ISCO 3355 là thanh tra cảnh sát, mã 3355 của Việt Nam là Kiểm lâm). Vì vậy cả 221 dòng đã duyệt tay; 61 dòng sai được ghi đè ở `onet_to_vsco_overrides.json`.
 
-| Cột | Nghĩa |
-|---|---|
-| `role_code`, `role_name_vn`, `role_group_vn` | Nghề trong danh mục (`IT` cho 22 nghề IT) |
-| `onet_main`, `onet_codes` | Mã O\*NET chính và mọi mã của nghề, ngăn bằng `;` |
-| `vsco_code`, `vsco_name` | Mã cấp 4 và tên nghề Việt Nam |
-| `vsco_level5` | Các mã cấp 5 dưới mã đó, để chọn chi tiết hơn khi cần |
-| `basis` | `tu_dong` (giữ đề xuất sau khi duyệt) hoặc `sua_tay` |
-| `confidence` | `cao`, `vua`, `thap`. Dòng tự động: `cao` khi mã chiếm từ 50% liên kết ESCO của mã O\*NET chính, còn lại `vua`. Dòng sửa tay: theo file overrides |
-| `reason` | Lý do sửa tay |
-| `isco08_auto`, `share_auto`, `alternatives_auto`, `n_links` | Đề xuất tự động và các mã ISCO khác, để duyệt lại |
+| Cột                                                         | Nghĩa                                                                                                                                             |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `role_code`, `role_name_vn`, `role_group_vn`                | Nghề trong danh mục (`IT` cho 22 nghề IT)                                                                                                         |
+| `onet_main`, `onet_codes`                                   | Mã O\*NET chính và mọi mã của nghề, ngăn bằng `;`                                                                                                 |
+| `vsco_code`, `vsco_name`                                    | Mã cấp 4 và tên nghề Việt Nam                                                                                                                     |
+| `vsco_level5`                                               | Các mã cấp 5 dưới mã đó, để chọn chi tiết hơn khi cần                                                                                             |
+| `basis`                                                     | `tu_dong` (giữ đề xuất sau khi duyệt) hoặc `sua_tay`                                                                                              |
+| `confidence`                                                | `cao`, `vua`, `thap`. Dòng tự động: `cao` khi mã chiếm từ 50% liên kết ESCO của mã O\*NET chính, còn lại `vua`. Dòng sửa tay: theo file overrides |
+| `reason`                                                    | Lý do sửa tay                                                                                                                                     |
+| `isco08_auto`, `share_auto`, `alternatives_auto`, `n_links` | Đề xuất tự động và các mã ISCO khác, để duyệt lại                                                                                                 |
 
 28 mã Việt Nam được nhiều nghề dùng chung (phủ 67 nghề), ví dụ 2512 cho Back-end, Mobile, Game, nhúng và Tech Lead. Số liệu Việt Nam theo mã sẽ giống nhau giữa các nghề này.
 
@@ -1347,22 +1389,23 @@ Danh mục Việt Nam không trùng ISCO-08 ở mọi chỗ: nhóm 0 (quân đ�
 
 **Là gì:** hồ sơ để người chơi đọc trên trang hồ sơ nghề và để module gợi ý nghề dùng, **cùng một khuôn cho cả 221 nghề** (22 IT + 199 ngoài IT). Đây là nơi duy nhất gom kỹ năng, lương, đường học, nhu cầu tuyển của một nghề; không còn field hay file phụ cho từng nguồn. Script `scripts/build_occupation_profiles.py` dựng từ các file gốc dưới đây, **không sửa tay**. `final_22_roles.json` vẫn là dữ liệu của game (sự kiện, band, archetype) và app chưa đọc file này.
 
-| File gốc | Là gì | Sửa tay? |
-|---|---|---|
-| `datasets/vn/lfs_2024.json` | Số người làm và thu nhập bình quân theo 9 nhóm nghề, 21 ngành, trình độ (Báo cáo điều tra lao động việc làm 2024, Cục Thống kê) | ✅ gõ lại từ PDF |
-| `datasets/vn/public_pay.json` | Lương cơ sở, lương tối thiểu vùng, hệ số lương của giáo viên, giảng viên, bác sĩ, điều dưỡng, công chức, công an; nghề nào dùng thang nào | ✅ |
-| `datasets/vn/education_majors.json` | 434 ngành đại học (Thông tư 74/2026/TT-BGDĐT) và 652 ngành nghề cao đẳng, trung cấp (Thông tư 77/2026/TT-BGDĐT) | ✅ gõ lại và tách từ PDF |
-| `decisions/education_map.json` | Nghề → ngành học, giấy phép hành nghề | ✅ |
-| `decisions/vietjobs_title_rules.json` | Luật khớp chức danh tin tuyển dụng với nghề | ✅ |
-| `generated/vietjobs_stats.json`, `.md` | Lương rao, số tin và lịch làm rao (`schedule`: thứ 7, Chủ nhật, làm ca, giờ một tuần) theo nghề từ bộ VietJobs | ❌ `scripts/build_vietjobs_stats.py` |
-| `datasets/work_settings.json` | 9 nơi làm việc (văn phòng, hiện trường, nhà máy…) và luật gán | ✅ |
-| `datasets/work_environments.json`, `decisions/occupation_work_environments.csv` | 110 loại hình nơi làm (§6) và nghề nào thuộc loại hình nào | ✅ |
-| `datasets/onet_vi/it.json` | Bản dịch task O\*NET cho nghề IT chưa có task từ JD | ✅ |
-| `datasets/vn/it_postings.json` | Số tin đang mở trên ITviec của 22 nghề IT, đếm cùng ngày 21/10/2026 | ✅ |
-| `datasets/vn/it_jd_tasks.json` | Task theo cấp tóm từ JD ở Việt Nam cho 6 nghề IT (Game, nhúng, Tech Lead, Cloud, ERP, Network), kèm link JD | ✅ |
-| `datasets/vn/salary_reference.json` | Lương tham khảo đã duyệt cho 96 nghề ngoài IT, kèm nguồn, ngày, chất lượng; mục `unverified` là số chưa xác nhận, script không dùng | ✅ |
-| `generated/occupation_profiles.md` | Bảng độ phủ từng mục | ❌ script sinh |
-| `generated/occupation_profiles_review.md` | Lý do của từng quyết định theo từng nghề, có ô đánh dấu để duyệt | ❌ script sinh |
+| File gốc                                                                        | Là gì                                                                                                                                     | Sửa tay?                                                                                                           |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `datasets/vn/lfs_2024.json`                                                     | Số người làm và thu nhập bình quân theo 9 nhóm nghề, 21 ngành, trình độ (Báo cáo điều tra lao động việc làm 2024, Cục Thống kê)           | ✅ gõ lại từ PDF                                                                                                   |
+| `datasets/vn/public_pay.json`                                                   | Lương cơ sở, lương tối thiểu vùng, hệ số lương của giáo viên, giảng viên, bác sĩ, điều dưỡng, công chức, công an; nghề nào dùng thang nào | ✅                                                                                                                 |
+| `datasets/vn/education_majors.json`                                             | 434 ngành đại học (Thông tư 74/2026/TT-BGDĐT) và 652 ngành nghề cao đẳng, trung cấp (Thông tư 77/2026/TT-BGDĐT)                           | ✅ gõ lại và tách từ PDF                                                                                           |
+| `decisions/education_map.json`                                                  | Nghề → ngành học, giấy phép hành nghề                                                                                                     | ✅                                                                                                                 |
+| `decisions/vietjobs_title_rules.json`                                           | Luật khớp chức danh tin tuyển dụng với nghề                                                                                               | ✅                                                                                                                 |
+| `generated/vietjobs_stats.json`, `.md`                                          | Lương rao, số tin và lịch làm rao (`schedule`: thứ 7, Chủ nhật, làm ca, giờ một tuần) theo nghề từ bộ VietJobs                            | ❌ `scripts/build_vietjobs_stats.py`                                                                               |
+| `datasets/work_settings.json`                                                   | 9 nơi làm việc (văn phòng, hiện trường, nhà máy…) và luật gán                                                                             | ✅                                                                                                                 |
+| `datasets/work_environments.json`, `decisions/occupation_work_environments.csv` | 110 loại hình nơi làm (§6) và nghề nào thuộc loại hình nào                                                                                | ✅                                                                                                                 |
+| `datasets/onet_vi/it.json`                                                      | Bản dịch task O\*NET cho nghề IT chưa có task từ JD                                                                                       | ✅                                                                                                                 |
+| `datasets/vn/it_postings.json`                                                  | Số tin đang mở trên ITviec của 22 nghề IT, đếm cùng ngày 21/10/2026                                                                       | ✅                                                                                                                 |
+| `datasets/vn/it_jd_tasks.json`                                                  | Task theo cấp tóm từ JD ở Việt Nam cho 6 nghề IT (Game, nhúng, Tech Lead, Cloud, ERP, Network), kèm link JD                               | ✅                                                                                                                 |
+| `datasets/vn/salary_reference.json`                                             | Lương tham khảo đã duyệt cho 96 nghề ngoài IT, kèm nguồn, ngày, chất lượng; mục `unverified` là số chưa xác nhận, script không dùng       | ✅                                                                                                                 |
+| `datasets/vn/salary_by_level.json`                                              | Lương đã kiểm nguồn của từng cấp, 221 nghề, 1.318 cấp (D-147), kèm cách ra số và nguồn                                                    | ❌ `research/research_notes/Kinh tế và sức khoẻ/luong_quy_xu.py` sinh từ các file `kiem_luong_*.json` cùng thư mục |
+| `generated/occupation_profiles.md`                                              | Bảng độ phủ từng mục                                                                                                                      | ❌ script sinh                                                                                                     |
+| `generated/occupation_profiles_review.md`                                       | Lý do của từng quyết định theo từng nghề, có ô đánh dấu để duyệt                                                                          | ❌ script sinh                                                                                                     |
 
 ### 13.1 Khuôn một hồ sơ
 
@@ -1419,7 +1462,7 @@ Mục không có dữ liệu thì **không có mặt** trong hồ sơ (không đ
     "similar": [ { "role_code": "string", "role_name_vn": "string", "why": "string" } ]
   },
   "pay": {
-    "basis": "itviec | job_postings | public_scale | reference | group_average",
+    "basis": "itviec | job_postings | public_scale | reference | group_average | by_level",  // by_level: chỉ có số theo cấp (4 nghề IT)
     "source": "string",                      // Tên nguồn của số này (mọi basis)
     "data_year": "2026",                     // Năm của số liệu; VietJobs ghi "trước 3/2026 …", bài không ghi ngày ghi "không ghi năm"
     "collected": "2026-10-21",               // (reference) ngày nhóm đọc số
@@ -1432,7 +1475,10 @@ Mục không có dữ liệu thì **không có mặt** trong hồ sơ (không đ
     "by_years": [ { "years": "<1 năm", "median": 12400000 } ],  // (itviec) trung vị theo số năm kinh nghiệm của đúng vị trí; bỏ mốc trống
     "public_sector": { "label_vn": "string", "monthly_vnd": { "low": 0, "high": 0 }, "law": "string",
                        "status": "van_ban | bai_phan_tich", "excludes": "string", "allowance_note": "string" },
-    "note": "string"
+    "note": "string",
+    "by_level": [ { "level": 1, "monthly_vnd": 4300000, "training": true,     // (mọi nghề) lương đã kiểm của từng cấp, D-147
+                    "method": "intern_it", "note": "string" } ],              // method: phiên kiểm hoặc luật gộp; note: cách ra số
+    "by_level_sources": [ { "source": "string", "url": "string", "date": "2026-05-17", "kind": "string", "quality": "tot | vua | yeu" } ]
   },
   "outlook": {
     "open_postings": 91, "board": "ITviec", "keyword": "backend-developer", "measured_at": "2026-10-21",
@@ -1448,6 +1494,7 @@ Mục không có dữ liệu thì **không có mặt** trong hồ sơ (không đ
 ### 13.2 Lương, nhu cầu tuyển và luật bỏ phần kém tin cậy
 
 **Lương nghề ngoài IT** lấy theo thứ tự, gặp nguồn nào trước thì dùng nguồn đó:
+
 1. `job_postings`: lương rao trong bộ VietJobs, khi nghề có từ 20 tin có lương. Ghi P25, trung vị, P75 của trung điểm khoảng lương.
 2. `public_scale`: hệ số lương × lương cơ sở 2.530.000 đ, cho nghề chủ yếu ở khu vực nhà nước (giáo viên, bác sĩ, điều dưỡng, công chức, công an). Chưa gồm phụ cấp.
 3. `reference`: lương tham khảo trong `datasets/vn/salary_reference.json`, chỉ nhận số mà người tìm đã mở trang và đọc được, từ năm 2022 trở lại đây. Có khoảng lương, số trung bình hoặc số theo năm kinh nghiệm, kèm nguồn, ngày và chất lượng `tot` / `vua` / `yeu`. Nghề chỉ có số mô hình của WageIndicator hay số của ngành rộng hơn bị chấm `yeu`.
@@ -1457,11 +1504,14 @@ Nghề có thang nhà nước nhưng đã dùng lương rao (ví dụ điều d�
 
 **Lương nghề IT** (D-126): nghề có dòng trong bảng "IT POSITION / YEARS OF EXPERIENCE" của ITviec 2025–2026 (14 nghề) lấy trung vị chung (`monthly_vnd.median`) và trung vị theo số năm kinh nghiệm (`by_years`) của đúng dòng đó. Nghề không có dòng lấy số ở mục khác của báo cáo (`monthly_vnd.average`, 4 nghề) hoặc không có mục lương (UI/UX, DevOps, Cloud, Mạng). Không còn lương theo cấp của toàn ngành. Mốc năm kinh nghiệm không phải cấp bậc. Back-end có thêm `public_sector` theo thang viên chức công nghệ thông tin (Thông tư 08/2022/TT-BTTTT).
 
+**Lương theo cấp đã kiểm** (D-147, kiểm 19/11/2026): mọi nghề có `pay.by_level`, một dòng một cấp, lấy từ `datasets/vn/salary_by_level.json`. Đây là số game quy ra xu (`xu = max(30, 100 × (lương ÷ 13 triệu)^0,7)`); `monthly_vnd` ở trên giữ số của nguồn cho cả nghề. Luật ra số (cấp đào tạo, nghề theo hạng viên chức, lên cấp không giảm lương) ở `research/reports/Kinh tế và sức khoẻ JobQuest.md`, B2.12 mục 5. `method` là phiên kiểm cho số (`it`, `noi_suy`, `nguon_yeu`, `vien_chuc`, `dao_tao`) hoặc luật gộp (`thuc_hanh_y`, `intern_it`, `tam_4tr`, `tap_su_vien_chuc`, `noi_suy_kiem`, `neo_ti_le`, `giu`); hậu tố `+giu_thu_tu` là đã kẹp bằng cấp trước.
+
 **Nhu cầu tuyển nghề ngoài IT** là số tin của nghề trên 10.000 tin trong bộ VietJobs. `level` chia ba mức theo tam phân vị của các nghề có từ 5 tin. Nghề chủ yếu tuyển qua thi công chức, công an không có mục này. Bộ VietJobs không có ngày đăng của từng tin và chưa ghi giấy phép dữ liệu.
 
 **Mức chứng cứ** (`sources.*.evidence`): A là số liệu Việt Nam đã kiểm hoặc văn bản chính thức; B là O\*NET (Mỹ), lương rao, hoặc số của nhóm rộng hơn; C là nhóm soạn hoặc dịch, chưa duyệt.
 
 **Bỏ khỏi hồ sơ** (vẫn còn trong file gốc):
+
 - Công cụ (ngôn ngữ, framework) và lý do nghỉ việc của báo cáo ITviec: chỉ nghề IT có, bỏ để hồ sơ 221 nghề cùng khuôn (D-126). Vẫn còn trong `final_22_roles.json`.
 - Mã nghề Việt Nam độ tin cậy `thap` (4 nghề).
 - Phần O\*NET của nghề IT có **cùng bộ mã** O\*NET với nghề đứng trước trong `ROLES` (chỉ Mobile, giống Back-end): câu môi trường, câu "hợp với ai", kỹ năng và kiến thức O\*NET. Giữ `interests` vì module gợi ý cần. Nghề chỉ trùng **mã chính** (Game, nhúng, Tech Lead, Cloud, ERP) vẫn giữ các phần này vì chúng là trung bình của mọi mã, nhưng không dùng task O\*NET (task chỉ lấy từ mã chính); task của các nghề này lấy từ JD (`datasets/vn/it_jd_tasks.json`).
@@ -1477,30 +1527,42 @@ Nghề có thang nhà nước nhưng đã dùng lương rao (ví dụ điều d�
 
 ```jsonc
 {
-  "attribution": ["string"],                 // Dòng ghi nguồn O*NET, phải hiện khi dùng số liệu
-  "roles": [ {
-    "role_code": "SWE_TECHLEAD", "name_vn": "string", "is_it": true, "group_vn": "string",  // group_vn chỉ nghề ngoài IT
-    "onet": ["15-1252.00", "11-3021.00"],
-    "k": 1.77, "tier": "dễ | vừa | khó | rất khó",            // Độ khó nghề (D-115)
-    "weights": { "giao_tiep_hop_tac": 0.62, "...": 0 },        // Trọng số 7 nhóm soft skill của nghề (0–1)
-    "top3": ["tu_duy_giai_quyet_van_de", "..."],
-    "prerequisite": {                         // (chỉ 12 nghề cấp cao và nghề chuyển ngang) cấp đầu không mở sẵn
-      "type": "cap_cao | chuyen_ngang",
-      "band": "L5",                           // Phải đã xong một cấp có band_equivalent ≥ giá trị này…
-      "careers": ["SWE_BACKEND", "..."]       // …ở một trong các nghề này (nghề đi trước)
+  "attribution": ["string"], // Dòng ghi nguồn O*NET, phải hiện khi dùng số liệu
+  "roles": [
+    {
+      "role_code": "SWE_TECHLEAD",
+      "name_vn": "string",
+      "is_it": true,
+      "group_vn": "string", // group_vn chỉ nghề ngoài IT
+      "onet": ["15-1252.00", "11-3021.00"],
+      "k": 1.77,
+      "tier": "dễ | vừa | khó | rất khó", // Độ khó nghề (D-115)
+      "weights": { "giao_tiep_hop_tac": 0.62, "...": 0 }, // Trọng số 7 nhóm soft skill của nghề (0–1)
+      "top3": ["tu_duy_giai_quyet_van_de", "..."],
+      "prerequisite": {
+        // (chỉ 12 nghề cấp cao và nghề chuyển ngang) cấp đầu không mở sẵn
+        "type": "cap_cao | chuyen_ngang",
+        "band": "L5", // Phải đã xong một cấp có band_equivalent ≥ giá trị này…
+        "careers": ["SWE_BACKEND", "..."], // …ở một trong các nghề này (nghề đi trước)
+      },
+      "arrival_points": { "giao_tiep_hop_tac": 1910, "...": 0 }, // (cùng điều kiện với prerequisite) quỹ ít nhất mỗi nhóm khi đi tới đó; đã cộng vào điều kiện các cấp
+      "career_budget": { "giao_tiep_hop_tac": 7420, "...": 0 }, // Tổng quỹ các cấp của chính nghề
+      "levels": [
+        {
+          "band": "L6", // Band đánh số liền trong nghề
+          "band_equivalent": "L6", // Band thật để so với nghề khác
+          "title_vn": "string",
+          "years_experience": "string",
+          "core_output": "string",
+          "basis": "string",
+          "evidence": "A | B | C", // (chỉ nghề ngoài IT) nguồn của cấp
+          "focus": ["lanh_dao_kinh_doanh", "..."], // 2 nhóm trọng tâm của cấp
+          "budget": { "giao_tiep_hop_tac": 1130, "...": 0 }, // Quỹ điểm tối đa mỗi nhóm ở cấp này
+          "requirement": { "tu_duy_giai_quyet_van_de": 3, "...": 0 }, // Bậc 1–5 cần để vào cấp; nhóm cần bậc 0 không có mặt
+        },
+      ],
     },
-    "arrival_points": { "giao_tiep_hop_tac": 1910, "...": 0 },  // (cùng điều kiện với prerequisite) quỹ ít nhất mỗi nhóm khi đi tới đó; đã cộng vào điều kiện các cấp
-    "career_budget": { "giao_tiep_hop_tac": 7420, "...": 0 },  // Tổng quỹ các cấp của chính nghề
-    "levels": [ {
-      "band": "L6",                           // Band đánh số liền trong nghề
-      "band_equivalent": "L6",                // Band thật để so với nghề khác
-      "title_vn": "string", "years_experience": "string",
-      "core_output": "string", "basis": "string", "evidence": "A | B | C",  // (chỉ nghề ngoài IT) nguồn của cấp
-      "focus": ["lanh_dao_kinh_doanh", "..."],  // 2 nhóm trọng tâm của cấp
-      "budget": { "giao_tiep_hop_tac": 1130, "...": 0 },     // Quỹ điểm tối đa mỗi nhóm ở cấp này
-      "requirement": { "tu_duy_giai_quyet_van_de": 3, "...": 0 }  // Bậc 1–5 cần để vào cấp; nhóm cần bậc 0 không có mặt
-    } ]
-  } ]
+  ],
 }
 ```
 
@@ -1538,6 +1600,7 @@ Nghề có thang nhà nước nhưng đã dùng lương rao (ví dụ điều d�
 ```
 
 **Cách tính nhảy nghề** (code phải làm đúng như `lift`, `coverage`, `can_jump` trong script; chỉ dùng keyword người chơi thấy được, D-124):
+
 1. **Mức đang có theo nhóm:** với mỗi keyword người chơi đã đạt, gán mức của nó cho mọi nhóm trong `groups` (keyword không có nhóm thì dùng chính URI), lấy mức lớn nhất.
 2. **Giá trị cho một nhóm đích g:** lớn nhất giữa mức đang có ở g và (mức ở nhóm a × `group_conversion[a][g].credit`) với mọi a đang có.
 3. **Độ phủ của một cấp đích** = Σ min(giá trị tốt nhất trong các nhóm của keyword, mức cần) / Σ mức cần, chạy trên `entry` của cấp đó (mỗi keyword cần lấy nhóm tốt nhất của nó).

@@ -144,8 +144,8 @@ ONET-21-1021.00,L3,"Công tác xã hội viên (bậc 3, tương đương hạng
 ONET-21-1021.00,L5,"Công tác xã hội viên chính (bậc 4, tương đương hạng II cũ)",5–9,"Xử lý ca phức tạp (bạo lực, xâm hại), kết nối liên ngành và hướng dẫn nghiệp vụ cho đồng nghiệp.",vien_chuc,A
 ONET-21-1021.00,L6,"Trưởng phòng công tác xã hội (bệnh viện, trung tâm)",7+,"Quản lý đội công tác xã hội và quy trình hỗ trợ người bệnh, đối tượng của đơn vị.",vien_chuc,B
 ONET-21-1021.00,L7,Giám đốc trung tâm/cơ sở trợ giúp xã hội,10+,"Điều hành dịch vụ, nhân sự và ngân sách của cơ sở trợ giúp xã hội.",vien_chuc,B
-ONET-21-1094.00,L1,"Cộng tác viên dân số – y tế ở thôn, tổ dân phố",0–1,"Tuyên truyền, phát tài liệu và báo cáo số liệu sức khỏe, dân số của các hộ được giao.",vien_chuc,B
-ONET-21-1094.00,L2,"Nhân viên y tế thôn, bản (đã qua đào tạo từ 3 tháng)",0–2,"Sơ cứu ban đầu, theo dõi bà mẹ, trẻ em và vận động tiêm chủng trong thôn, bản.",vien_chuc,A
+ONET-21-1094.00,L1,"Nhân viên y tế hạng IV mới vào ở trạm y tế xã",0–1,"Tuyên truyền, phát tài liệu và báo cáo số liệu sức khỏe, dân số của các thôn được giao.",vien_chuc,B
+ONET-21-1094.00,L2,"Nhân viên y tế hạng IV phụ trách y tế thôn, bản",0–2,"Sơ cứu ban đầu, theo dõi bà mẹ, trẻ em và vận động tiêm chủng ở các thôn, bản được giao.",vien_chuc,B
 ONET-21-1094.00,L3,Viên chức y tế/dân số tại trạm y tế xã,1–3,"Thực hiện các chương trình y tế cộng đồng, quản lý sổ sách và số liệu của xã.",vien_chuc,B
 ONET-21-1094.00,L5,Cán bộ chuyên trách chương trình y tế cộng đồng/cán bộ dự án chính,4–8,"Lập kế hoạch, giám sát và đánh giá một chương trình (dinh dưỡng, lao, HIV...) trên nhiều xã.",vien_chuc,C
 ONET-21-1094.00,L6,Trưởng trạm y tế xã/điều phối dự án y tế cộng đồng,6–10,Điều hành nhân sự và toàn bộ hoạt động chăm sóc sức khỏe ban đầu của một xã hoặc một dự án.,vien_chuc,C

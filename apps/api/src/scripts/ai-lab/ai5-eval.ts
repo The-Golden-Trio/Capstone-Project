@@ -16,11 +16,11 @@ import {
   decisionSelection,
   gradeDecisionPanel,
 } from '../../ai/judge/decision-panel';
+import { fakeChecklistService } from '../../ai/judge/fake-checklist';
 import { JudgePanelService } from '../../ai/judge/judge-panel.service';
 import { loadPlaythrough } from './playthrough';
 import { createPorts, fakeRuntime, type Runtime } from './ports';
 import { runPlaythrough } from './runner';
-import { fakeService } from './stages/judge';
 
 const segmentSchema = z.object({
   id: z.string().min(1),
@@ -204,7 +204,7 @@ export async function runAi5Eval(
   const llmService =
     live && runtime.gateway
       ? new JudgePanelService(runtime.gateway, runtime.judgeSlots)
-      : fakeService(input.segments, identity);
+      : fakeChecklistService(input.segments, identity);
   const started = performance.now();
   const llm = await llmService.gradeChecklist({
     ...input,

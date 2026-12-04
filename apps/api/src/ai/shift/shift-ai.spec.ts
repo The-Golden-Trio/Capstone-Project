@@ -2,6 +2,8 @@ import { PLAYER_SPEAKER, shift } from '@datn/game-core';
 import { fixtureShiftContext } from '@datn/game-core/testing';
 import { CircuitBreaker } from '../gateway/circuit-breaker';
 import type { ModelGateway } from '../gateway/model-gateway';
+import { judgePanel } from '../gateway/models';
+import { buildSceneMessages } from '../narrator/scene.prompt';
 import { toSceneTurn } from '../../assessment/shift-scene';
 import {
   buildCheckerMessages,
@@ -71,6 +73,12 @@ describe('ca làm → AI-4 theo nhịp (SceneTurn)', () => {
       ctx.seed.facts.find((f) => f.id === 'f1')?.text,
     );
   });
+
+  it('mã nút nội bộ dùng cho AI giả không xuất hiện trong prompt AI-4', () => {
+    const node = 'id-noi-bo-cua-nut';
+    const messages = buildSceneMessages(toSceneTurn({ ...request, node }, ctx));
+    expect(JSON.stringify(messages)).not.toContain(node);
+  });
 });
 
 describe('bộ phán có/không', () => {
@@ -134,6 +142,25 @@ describe('bộ phán có/không', () => {
       status: 'unavailable',
       reason: 'no_model',
     });
+  });
+
+  it('bộ phán gọi bậc nhỏ trước, bậc mid của panel chỉ để dự phòng (D-153)', () => {
+    const { slots } = judgePanel({
+      openrouter: { apiKey: 'or' },
+      allowUnconfirmedProviders: false,
+    });
+    const gateway = { complete: async () => ({}) } as unknown as ModelGateway;
+    const checker = new ShiftCheckerService(
+      gateway,
+      new CircuitBreaker(),
+      slots,
+    );
+    expect(
+      checker
+        .chain()
+        .slice(0, 2)
+        .map((m) => m.model),
+    ).toEqual(['anthropic/claude-haiku-5.5', 'anthropic/claude-sonnet-5.5']);
   });
 
   it('chỉ gửi câu hỏi và lời người chơi', () => {

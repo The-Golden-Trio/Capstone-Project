@@ -10,8 +10,9 @@ import type {
   PlayEvent,
   PlayService,
 } from '../port';
-import { ApiError } from '../port';
+import { ApiError, createTurnId } from '../port';
 import type {
+  ChecklistGrade,
   Me,
   RatingForm,
   SceneView,
@@ -208,6 +209,13 @@ export const liveAccount: AccountService = {
 
 /* ── Ca làm ────────────────────────────────────────────────────────── */
 
+/** Khối `grading` của `GET /shift-runs/:id/summary` (đề xuất, chưa vào hợp đồng). */
+interface LiveGrading {
+  status: 'PENDING' | 'READY' | 'NOT_AVAILABLE';
+  subs: ChecklistGrade['subs'];
+  flags: Array<ChecklistGrade['flags'][number] & { segment: string }>;
+}
+
 interface LiveRun {
   id: string;
   status: string;
@@ -254,11 +262,6 @@ function toRun(r: LiveRun, enrolmentId: string | null = null): ShiftRun {
     enrolmentId,
   };
 }
-
-const uuid = () =>
-  typeof crypto !== 'undefined' && 'randomUUID' in crypto
-    ? crypto.randomUUID()
-    : `${Date.now().toString(16)}-${Math.random().toString(16).slice(2)}`;
 
 /**
  * SSE có Bearer: EventSource không gửi được header, nên đọc luồng bằng
@@ -350,8 +353,7 @@ export const livePlay: PlayService = {
     http<TranscriptLine[] | { lines: TranscriptLine[] }>(
       `/shift-runs/${runId}/transcript${after !== undefined ? `?after=${after}` : ''}`,
     ).then((r) => (Array.isArray(r) ? r : r.lines)),
-  turn: async (runId, input): Promise<TurnResult> => {
-    const turnId = uuid();
+  turn: async (runId, input, turnId = createTurnId()): Promise<TurnResult> => {
     const body = await http<{
       turnId: string;
       lines: TranscriptLine[];
@@ -427,11 +429,14 @@ export const livePlay: PlayService = {
   summary: async (runId) => {
     const [run, story] = await Promise.all([
       http<LiveRun>(`/shift-runs/${runId}`),
-      http<import('@datn/game-core').shift.ShiftSummary>(
-        `/shift-runs/${runId}/summary`,
-      ),
+      http<
+        import('@datn/game-core').shift.ShiftSummary & {
+          grading: LiveGrading;
+        }
+      >(`/shift-runs/${runId}/summary`),
     ]);
     const { code, band } = seedPath(run.seedId);
+    const { grading, ...storyOnly } = story;
     return {
       runId,
       title: run.title,
@@ -439,16 +444,17 @@ export const livePlay: PlayService = {
       occupationName: null,
       levelNo: band,
       enrolmentId: null,
-      story,
+      story: storyOnly,
       reflection: { prompts: [], answered: true },
-      // Luồng ca làm chưa chấm điểm (đề xuất API 11/11, mục "Chưa có").
+      // AI-5 chấm theo checklist từng đoạn; chưa có điểm số (thiếu trần nhóm).
       grade: {
-        status: 'NOT_AVAILABLE',
+        status: grading.status,
         score: null,
         ending: null,
         feedback: null,
         softSkills: [],
         keywordsGained: [],
+        checklist: { subs: grading.subs, flags: grading.flags },
       },
     };
   },

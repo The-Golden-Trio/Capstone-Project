@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generated_at": "2026-11-14",
+    "generated_at": "2026-12-02",
     "source_dataset": "occupation-data/datasets/final_22_roles.json",
     "group": "Software Engineering & Architecture",
     "note": "SINH TU DONG. Sinh lai: node docs/data/build.mjs"
@@ -300,48 +300,48 @@
       "salary_by_band": [
         {
           "band": "L1",
-          "label": "Thực tập sinh",
-          "salary_avg": 6900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Frontend Engineer Intern",
+          "salary_avg": 4300000,
+          "evidence_level": "intern_it"
         },
         {
           "band": "L2",
-          "label": "Mới ra trường / dưới 1 năm",
-          "salary_avg": 14700000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Fresher Frontend Engineer",
+          "salary_avg": 8200000,
+          "evidence_level": "it"
         },
         {
           "band": "L3",
-          "label": "Junior 1-3 năm",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Junior Frontend Engineer",
+          "salary_avg": 19200000,
+          "evidence_level": "it"
         },
         {
           "band": "L4",
-          "label": "Junior cao / chuyển tiếp Senior",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Middle Frontend Engineer",
+          "salary_avg": 32600000,
+          "evidence_level": "it"
         },
         {
           "band": "L5",
-          "label": "Senior 3-5 năm",
-          "salary_avg": 31200000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior Frontend Engineer",
+          "salary_avg": 38100000,
+          "evidence_level": "it"
         },
         {
           "band": "L6",
-          "label": "Senior 5-8 năm / Lead",
-          "salary_avg": 41900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Lead Frontend Engineer",
+          "salary_avg": 44400000,
+          "evidence_level": "it"
         },
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Principal Frontend Engineer",
+          "salary_avg": 44400000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "Chiếm 31,3% tổng nhu cầu tuyển dụng",
+      "salary_note": "ITviec, Vietnam IT Salary & Recruitment Market Report 2025-2026, bảng MEDIAN SALARY (MILLION VND) (D-147)",
       "reasons_to_leave": [
         {
           "label": "Career transition to a startup, freelancing, or a new job direction",
@@ -378,25 +378,17 @@
           "role_name": "Mobile Developer",
           "weight": 0.385,
           "why": "Cùng làm giao diện; React Native khiến hai nghề chồng lấn mạnh",
-          "shared_skills_top": [
-            "dart",
-            "react native"
-          ]
+          "shared_skills_top": ["dart", "react native"]
         },
         {
           "role_code": "SWE_BACKEND",
           "role_name": "Backend Developer",
           "weight": 0.284,
           "why": "Hai nửa của một ứng dụng web, thường làm việc cặp với nhau",
-          "shared_skills_top": [
-            "apl"
-          ]
+          "shared_skills_top": ["apl"]
         }
       ],
-      "progresses_to": [
-        "SWE_ARCH_SOL",
-        "SWE_TECHLEAD"
-      ],
+      "progresses_to": ["SWE_ARCH_SOL", "SWE_TECHLEAD"],
       "events": [
         {
           "event_id": "SWE_FRONTEND_01",
@@ -404,15 +396,8 @@
           "scope": "role_specific",
           "title": "Designer gửi bản thiết kế không thể hiện thực được",
           "setup": "Bản Figma có hiệu ứng đổ bóng và animation mà trình duyệt không render mượt trên máy yếu.",
-          "measures": [
-            "PEOPLE",
-            "VISIBLE"
-          ],
-          "band_range": [
-            "L3",
-            "L4",
-            "L5"
-          ],
+          "measures": ["PEOPLE", "VISIBLE"],
+          "band_range": ["L3", "L4", "L5"],
           "frequency": "weekly",
           "choices": [
             {
@@ -448,14 +433,8 @@
           "scope": "role_specific",
           "title": "Trang chạy chậm nhưng không rõ vì đâu",
           "setup": "Người dùng phàn nàn trang tải lâu. Bạn mở DevTools và thấy hàng trăm request.",
-          "measures": [
-            "DEEP_WORK",
-            "DETAIL"
-          ],
-          "band_range": [
-            "L4",
-            "L5"
-          ],
+          "measures": ["DEEP_WORK", "DETAIL"],
+          "band_range": ["L4", "L5"],
           "frequency": "monthly",
           "choices": [
             {
@@ -493,14 +472,8 @@
           "scope": "role_specific",
           "title": "Cùng một nút bấm, mỗi trang một kiểu",
           "setup": "Codebase có 7 phiên bản nút 'Xác nhận' khác nhau do nhiều người viết ở nhiều thời điểm.",
-          "measures": [
-            "DETAIL",
-            "DEEP_WORK"
-          ],
-          "band_range": [
-            "L4",
-            "L5"
-          ],
+          "measures": ["DETAIL", "DEEP_WORK"],
+          "band_range": ["L4", "L5"],
           "frequency": "monthly",
           "choices": [
             {
@@ -536,14 +509,8 @@
           "scope": "role_specific",
           "title": "Khách hàng dùng trình duyệt cũ từ 2019",
           "setup": "5% người dùng vẫn dùng phiên bản trình duyệt không hỗ trợ tính năng bạn vừa viết.",
-          "measures": [
-            "DETAIL",
-            "AMBIGUITY"
-          ],
-          "band_range": [
-            "L3",
-            "L4"
-          ],
+          "measures": ["DETAIL", "AMBIGUITY"],
+          "band_range": ["L3", "L4"],
           "frequency": "monthly",
           "choices": [
             {
@@ -598,48 +565,48 @@
       "salary_by_band": [
         {
           "band": "L1",
-          "label": "Thực tập sinh",
-          "salary_avg": 6900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Backend Engineer Intern",
+          "salary_avg": 4300000,
+          "evidence_level": "intern_it"
         },
         {
           "band": "L2",
-          "label": "Mới ra trường / dưới 1 năm",
-          "salary_avg": 14700000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Fresher Backend Engineer",
+          "salary_avg": 12400000,
+          "evidence_level": "it"
         },
         {
           "band": "L3",
-          "label": "Junior 1-3 năm",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Junior Backend Engineer",
+          "salary_avg": 25400000,
+          "evidence_level": "it"
         },
         {
           "band": "L4",
-          "label": "Junior cao / chuyển tiếp Senior",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Middle Backend Engineer",
+          "salary_avg": 28900000,
+          "evidence_level": "it"
         },
         {
           "band": "L5",
-          "label": "Senior 3-5 năm",
-          "salary_avg": 31200000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior Backend Engineer",
+          "salary_avg": 36600000,
+          "evidence_level": "it"
         },
         {
           "band": "L6",
-          "label": "Senior 5-8 năm / Lead",
-          "salary_avg": 41900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Lead Backend Engineer",
+          "salary_avg": 44200000,
+          "evidence_level": "it"
         },
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Principal Backend Engineer / Staff Engineer",
+          "salary_avg": 54900000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "Chiếm 54,2% tổng nhu cầu tuyển dụng — cao nhất thị trường",
+      "salary_note": "ITviec, Vietnam IT Salary & Recruitment Market Report 2025-2026, bảng MEDIAN SALARY (MILLION VND) (D-147)",
       "reasons_to_leave": [
         {
           "label": "The salary is less than expected",
@@ -709,15 +676,8 @@
           "scope": "role_specific",
           "title": "Truy vấn chạy 30 giây trên dữ liệu thật",
           "setup": "Trên môi trường test với 1.000 bản ghi thì nhanh. Production có 8 triệu bản ghi.",
-          "measures": [
-            "DEEP_WORK",
-            "DETAIL"
-          ],
-          "band_range": [
-            "L3",
-            "L4",
-            "L5"
-          ],
+          "measures": ["DEEP_WORK", "DETAIL"],
+          "band_range": ["L3", "L4", "L5"],
           "frequency": "monthly",
           "choices": [
             {
@@ -753,14 +713,8 @@
           "scope": "role_specific",
           "title": "Hệ thống cũ không có tài liệu, người viết đã nghỉ",
           "setup": "Bạn phải sửa một module 4.000 dòng, không comment, không test, không ai hiểu.",
-          "measures": [
-            "AMBIGUITY",
-            "DEEP_WORK"
-          ],
-          "band_range": [
-            "L4",
-            "L5"
-          ],
+          "measures": ["AMBIGUITY", "DEEP_WORK"],
+          "band_range": ["L4", "L5"],
           "frequency": "monthly",
           "choices": [
             {
@@ -797,15 +751,8 @@
           "scope": "role_specific",
           "title": "API của bạn làm sập ứng dụng mobile",
           "setup": "Bạn đổi tên một trường trong phản hồi. App mobile crash với 40.000 người dùng.",
-          "measures": [
-            "PRESSURE",
-            "PEOPLE"
-          ],
-          "band_range": [
-            "L3",
-            "L4",
-            "L5"
-          ],
+          "measures": ["PRESSURE", "PEOPLE"],
+          "band_range": ["L3", "L4", "L5"],
           "frequency": "rare",
           "choices": [
             {
@@ -842,14 +789,8 @@
           "scope": "role_specific",
           "title": "PM muốn tính năng xong trong 3 ngày, bạn ước tính 2 tuần",
           "setup": "Áp lực từ khách hàng. PM hỏi có cách nào nhanh hơn không.",
-          "measures": [
-            "PEOPLE",
-            "PRESSURE"
-          ],
-          "band_range": [
-            "L4",
-            "L5"
-          ],
+          "measures": ["PEOPLE", "PRESSURE"],
+          "band_range": ["L4", "L5"],
           "frequency": "weekly",
           "choices": [
             {
@@ -906,48 +847,48 @@
       "salary_by_band": [
         {
           "band": "L1",
-          "label": "Thực tập sinh",
-          "salary_avg": 6900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Mobile Developer Intern (iOS/Android/Flutter)",
+          "salary_avg": 4300000,
+          "evidence_level": "intern_it"
         },
         {
           "band": "L2",
-          "label": "Mới ra trường / dưới 1 năm",
-          "salary_avg": 14700000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Fresher Mobile Developer",
+          "salary_avg": 14200000,
+          "evidence_level": "it"
         },
         {
           "band": "L3",
-          "label": "Junior 1-3 năm",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Junior Mobile Developer (iOS hoặc Android hoặc Flutter)",
+          "salary_avg": 28800000,
+          "evidence_level": "it"
         },
         {
           "band": "L4",
-          "label": "Junior cao / chuyển tiếp Senior",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Middle Mobile Developer",
+          "salary_avg": 29000000,
+          "evidence_level": "it"
         },
         {
           "band": "L5",
-          "label": "Senior 3-5 năm",
-          "salary_avg": 31200000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior Mobile Developer",
+          "salary_avg": 34600000,
+          "evidence_level": "it"
         },
         {
           "band": "L6",
-          "label": "Senior 5-8 năm / Lead",
-          "salary_avg": 41900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Lead Mobile Engineer",
+          "salary_avg": 39700000,
+          "evidence_level": "it"
         },
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Principal Mobile Engineer",
+          "salary_avg": 45700000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "Số cho Mobile Developer 1-2 năm kinh nghiệm",
+      "salary_note": "ITviec, Vietnam IT Salary & Recruitment Market Report 2025-2026, bảng MEDIAN SALARY (MILLION VND) (D-147)",
       "reasons_to_leave": [
         {
           "label": "Salary is lower than expected",
@@ -977,10 +918,7 @@
           "role_name": "Frontend Developer",
           "weight": 0.385,
           "why": "Cùng làm giao diện; React Native khiến hai nghề chồng lấn mạnh",
-          "shared_skills_top": [
-            "dart",
-            "react native"
-          ]
+          "shared_skills_top": ["dart", "react native"]
         },
         {
           "role_code": "SWE_BACKEND",
@@ -990,9 +928,7 @@
           "shared_skills_top": []
         }
       ],
-      "progresses_to": [
-        "SWE_TECHLEAD"
-      ],
+      "progresses_to": ["SWE_TECHLEAD"],
       "events": [
         {
           "event_id": "SWE_MOBILE_01",
@@ -1000,15 +936,8 @@
           "scope": "role_specific",
           "title": "App bị Apple từ chối duyệt lần thứ ba",
           "setup": "Lý do mơ hồ: 'không tuân thủ hướng dẫn 4.3'. Bản cập nhật đã trễ 2 tuần.",
-          "measures": [
-            "AMBIGUITY",
-            "PRESSURE"
-          ],
-          "band_range": [
-            "L3",
-            "L4",
-            "L5"
-          ],
+          "measures": ["AMBIGUITY", "PRESSURE"],
+          "band_range": ["L3", "L4", "L5"],
           "frequency": "monthly",
           "choices": [
             {
@@ -1044,15 +973,8 @@
           "scope": "role_specific",
           "title": "App chạy mượt trên máy bạn, giật trên máy người dùng",
           "setup": "Bạn dùng iPhone đời mới. 60% người dùng dùng Android tầm trung 3 năm tuổi.",
-          "measures": [
-            "DETAIL",
-            "DEEP_WORK"
-          ],
-          "band_range": [
-            "L3",
-            "L4",
-            "L5"
-          ],
+          "measures": ["DETAIL", "DEEP_WORK"],
+          "band_range": ["L3", "L4", "L5"],
           "frequency": "monthly",
           "choices": [
             {
@@ -1088,14 +1010,8 @@
           "scope": "role_specific",
           "title": "Người dùng đánh giá 1 sao vì lỗi bạn đã sửa",
           "setup": "Bản vá đã phát hành nhưng nhiều người chưa cập nhật, vẫn đánh giá xấu.",
-          "measures": [
-            "PEOPLE",
-            "VISIBLE"
-          ],
-          "band_range": [
-            "L4",
-            "L5"
-          ],
+          "measures": ["PEOPLE", "VISIBLE"],
+          "band_range": ["L4", "L5"],
           "frequency": "monthly",
           "choices": [
             {
@@ -1131,14 +1047,8 @@
           "scope": "role_specific",
           "title": "Phải hỗ trợ cả iOS và Android với một mình bạn",
           "setup": "Đội chỉ có bạn làm mobile. Hai nền tảng, hai bộ lỗi khác nhau.",
-          "measures": [
-            "PRESSURE",
-            "DEEP_WORK"
-          ],
-          "band_range": [
-            "L3",
-            "L4"
-          ],
+          "measures": ["PRESSURE", "DEEP_WORK"],
+          "band_range": ["L3", "L4"],
           "frequency": "weekly",
           "choices": [
             {
@@ -1195,48 +1105,48 @@
       "salary_by_band": [
         {
           "band": "L1",
-          "label": "Thực tập sinh",
-          "salary_avg": 6900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Game Developer Intern",
+          "salary_avg": 4300000,
+          "evidence_level": "intern_it"
         },
         {
           "band": "L2",
-          "label": "Mới ra trường / dưới 1 năm",
-          "salary_avg": 14700000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Fresher Game Developer",
+          "salary_avg": 17700000,
+          "evidence_level": "it"
         },
         {
           "band": "L3",
-          "label": "Junior 1-3 năm",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Junior Game Developer",
+          "salary_avg": 26500000,
+          "evidence_level": "it"
         },
         {
           "band": "L4",
-          "label": "Junior cao / chuyển tiếp Senior",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Middle Game Developer",
+          "salary_avg": 36900000,
+          "evidence_level": "it"
         },
         {
           "band": "L5",
-          "label": "Senior 3-5 năm",
-          "salary_avg": 31200000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior Game Developer",
+          "salary_avg": 52000000,
+          "evidence_level": "it"
         },
         {
           "band": "L6",
-          "label": "Senior 5-8 năm / Lead",
-          "salary_avg": 41900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Lead Game Developer",
+          "salary_avg": 57900000,
+          "evidence_level": "it"
         },
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Principal Game Engineer",
+          "salary_avg": 57900000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "Chưa có số riêng trong báo cáo",
+      "salary_note": "ITviec, Vietnam IT Salary & Recruitment Market Report 2025-2026, bảng MEDIAN SALARY (MILLION VND) (D-147)",
       "reasons_to_leave": [
         {
           "label": "Have better job opportunities",
@@ -1274,9 +1184,7 @@
           "role_name": "Embedded Engineer",
           "weight": 0.248,
           "why": "Cùng phải tối ưu hiệu năng sát phần cứng",
-          "shared_skills_top": [
-            "pandas"
-          ]
+          "shared_skills_top": ["pandas"]
         }
       ],
       "progresses_to": [],
@@ -1287,16 +1195,8 @@
           "scope": "role_specific",
           "title": "Game vui khi bạn chơi, người mới không hiểu gì",
           "setup": "Buổi playtest đầu tiên: 8/10 người thử không qua nổi màn 1 và bỏ cuộc.",
-          "measures": [
-            "AMBIGUITY",
-            "VISIBLE",
-            "PEOPLE"
-          ],
-          "band_range": [
-            "L3",
-            "L4",
-            "L5"
-          ],
+          "measures": ["AMBIGUITY", "VISIBLE", "PEOPLE"],
+          "band_range": ["L3", "L4", "L5"],
           "frequency": "monthly",
           "choices": [
             {
@@ -1331,14 +1231,8 @@
           "scope": "role_specific",
           "title": "Sếp muốn thêm cơ chế nạp tiền vào game",
           "setup": "Bạn thấy nó sẽ phá vỡ cân bằng gameplay mình đã tinh chỉnh 3 tháng.",
-          "measures": [
-            "PEOPLE",
-            "AMBIGUITY"
-          ],
-          "band_range": [
-            "L4",
-            "L5"
-          ],
+          "measures": ["PEOPLE", "AMBIGUITY"],
+          "band_range": ["L4", "L5"],
           "frequency": "rare",
           "choices": [
             {
@@ -1373,15 +1267,8 @@
           "scope": "role_specific",
           "title": "Hiệu ứng đẹp nhưng làm game tụt xuống 20 khung hình/giây",
           "setup": "Bạn vừa làm xong hệ thống hạt lửa rất đẹp. Máy tầm trung không chịu nổi.",
-          "measures": [
-            "DETAIL",
-            "VISIBLE"
-          ],
-          "band_range": [
-            "L3",
-            "L4",
-            "L5"
-          ],
+          "measures": ["DETAIL", "VISIBLE"],
+          "band_range": ["L3", "L4", "L5"],
           "frequency": "weekly",
           "choices": [
             {
@@ -1418,14 +1305,8 @@
           "scope": "role_specific",
           "title": "Crunch trước ngày phát hành",
           "setup": "Còn 2 tuần đến ngày ra mắt đã công bố. Còn 40 lỗi chưa sửa, đội bắt đầu làm đến 10 giờ tối.",
-          "measures": [
-            "PRESSURE"
-          ],
-          "band_range": [
-            "L3",
-            "L4",
-            "L5"
-          ],
+          "measures": ["PRESSURE"],
+          "band_range": ["L3", "L4", "L5"],
           "frequency": "rare",
           "choices": [
             {
@@ -1482,48 +1363,48 @@
       "salary_by_band": [
         {
           "band": "L1",
-          "label": "Thực tập sinh",
-          "salary_avg": 6900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "UI/UX Design Intern",
+          "salary_avg": 4300000,
+          "evidence_level": "intern_it"
         },
         {
           "band": "L2",
-          "label": "Mới ra trường / dưới 1 năm",
-          "salary_avg": 14700000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Fresher UI/UX Designer",
+          "salary_avg": 11000000,
+          "evidence_level": "it"
         },
         {
           "band": "L3",
-          "label": "Junior 1-3 năm",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Junior UI/UX Designer",
+          "salary_avg": 17900000,
+          "evidence_level": "it"
         },
         {
           "band": "L4",
-          "label": "Junior cao / chuyển tiếp Senior",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Middle UI/UX Designer",
+          "salary_avg": 24700000,
+          "evidence_level": "it"
         },
         {
           "band": "L5",
-          "label": "Senior 3-5 năm",
-          "salary_avg": 31200000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior UI/UX Designer",
+          "salary_avg": 35000000,
+          "evidence_level": "it"
         },
         {
           "band": "L6",
-          "label": "Senior 5-8 năm / Lead",
-          "salary_avg": 41900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Lead UI/UX Designer",
+          "salary_avg": 50000000,
+          "evidence_level": "it"
         },
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Principal UI/UX Designer / Head of Design",
+          "salary_avg": 77500000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "15,5 triệu (mới ra trường) đến 53 triệu (cấp quản lý). Chiếm 14,1% kế hoạch tuyển 2026",
+      "salary_note": "ITviec, Mức lương & mong đợi nghề nghiệp của các chuyên gia IT 2023-2024, tr.24 'Mức lương trung vị theo vị trí IT & khoảng năm kinh nghiệm' (gross, không gồm thưởng; năm ở vị trí tương ứng; khảo sát 19/9–10/10/2023, n=2.207) (D-147)",
       "reasons_to_leave": [],
       "work_life_evidence": "C_INFERRED",
       "similar_ranked": [
@@ -1549,9 +1430,7 @@
           "shared_skills_top": []
         }
       ],
-      "progresses_to": [
-        "PROD_PM"
-      ],
+      "progresses_to": ["PROD_PM"],
       "events": [
         {
           "event_id": "SWE_UIUX_01",
@@ -1559,15 +1438,8 @@
           "scope": "role_specific",
           "title": "Sếp bảo 'làm cho nó đẹp hơn' mà không nói rõ là gì",
           "setup": "Bạn đã sửa 4 lần, lần nào sếp cũng nói 'chưa đúng ý' nhưng không mô tả được ý là gì.",
-          "measures": [
-            "AMBIGUITY",
-            "PEOPLE"
-          ],
-          "band_range": [
-            "L2",
-            "L3",
-            "L4"
-          ],
+          "measures": ["AMBIGUITY", "PEOPLE"],
+          "band_range": ["L2", "L3", "L4"],
           "frequency": "weekly",
           "choices": [
             {
@@ -1603,14 +1475,8 @@
           "scope": "role_specific",
           "title": "Kết quả nghiên cứu người dùng trái với ý sếp",
           "setup": "Bạn phỏng vấn 12 người dùng, tất cả đều thấy tính năng sếp muốn là không cần thiết.",
-          "measures": [
-            "PEOPLE",
-            "DETAIL"
-          ],
-          "band_range": [
-            "L4",
-            "L5"
-          ],
+          "measures": ["PEOPLE", "DETAIL"],
+          "band_range": ["L4", "L5"],
           "frequency": "monthly",
           "choices": [
             {
@@ -1647,14 +1513,8 @@
           "scope": "role_specific",
           "title": "Dev nói thiết kế của bạn mất 3 tuần để làm",
           "setup": "Bạn nghĩ nó đơn giản. Dev giải thích phần animation cần viết lại toàn bộ hệ thống hiển thị.",
-          "measures": [
-            "PEOPLE",
-            "AMBIGUITY"
-          ],
-          "band_range": [
-            "L3",
-            "L4"
-          ],
+          "measures": ["PEOPLE", "AMBIGUITY"],
+          "band_range": ["L3", "L4"],
           "frequency": "weekly",
           "choices": [
             {
@@ -1690,14 +1550,8 @@
           "scope": "role_specific",
           "title": "Không ai đo được thiết kế của bạn có tốt hơn không",
           "setup": "Bạn thiết kế lại luồng đăng ký, nhưng công ty không có công cụ đo tỷ lệ hoàn thành.",
-          "measures": [
-            "AMBIGUITY",
-            "VISIBLE"
-          ],
-          "band_range": [
-            "L4",
-            "L5"
-          ],
+          "measures": ["AMBIGUITY", "VISIBLE"],
+          "band_range": ["L4", "L5"],
           "frequency": "monthly",
           "choices": [
             {
@@ -1753,48 +1607,48 @@
       "salary_by_band": [
         {
           "band": "L1",
-          "label": "Thực tập sinh",
-          "salary_avg": 6900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Embedded Software Engineer Intern",
+          "salary_avg": 4300000,
+          "evidence_level": "intern_it"
         },
         {
           "band": "L2",
-          "label": "Mới ra trường / dưới 1 năm",
-          "salary_avg": 14700000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Fresher Embedded Engineer",
+          "salary_avg": 21400000,
+          "evidence_level": "it"
         },
         {
           "band": "L3",
-          "label": "Junior 1-3 năm",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Junior Embedded Engineer",
+          "salary_avg": 23900000,
+          "evidence_level": "it"
         },
         {
           "band": "L4",
-          "label": "Junior cao / chuyển tiếp Senior",
-          "salary_avg": 19800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Middle Embedded Engineer",
+          "salary_avg": 27300000,
+          "evidence_level": "it"
         },
         {
           "band": "L5",
-          "label": "Senior 3-5 năm",
-          "salary_avg": 31200000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior Embedded Engineer",
+          "salary_avg": 35700000,
+          "evidence_level": "it"
         },
         {
           "band": "L6",
-          "label": "Senior 5-8 năm / Lead",
-          "salary_avg": 41900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Lead Embedded Engineer",
+          "salary_avg": 45500000,
+          "evidence_level": "it"
         },
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Principal Embedded Engineer",
+          "salary_avg": 60600000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "Từ 21,4 triệu (dưới 1 năm) lên 60,65 triệu (chuyên viên). Lộ trình tăng lương rõ ràng nhất",
+      "salary_note": "ITviec, Vietnam IT Salary & Recruitment Market Report 2025-2026, bảng MEDIAN SALARY (MILLION VND) (D-147)",
       "reasons_to_leave": [],
       "work_life_evidence": "A_VERIFIED",
       "similar_ranked": [
@@ -1810,9 +1664,7 @@
           "role_name": "Game Developer",
           "weight": 0.248,
           "why": "Cùng phải tối ưu hiệu năng sát phần cứng",
-          "shared_skills_top": [
-            "pandas"
-          ]
+          "shared_skills_top": ["pandas"]
         }
       ],
       "progresses_to": [],
@@ -1823,15 +1675,8 @@
           "scope": "role_specific",
           "title": "Lỗi chỉ xuất hiện sau 6 tiếng chạy liên tục",
           "setup": "Thiết bị chạy ổn trong test 1 tiếng. Khách hàng báo treo sau nửa ngày.",
-          "measures": [
-            "DEEP_WORK",
-            "DETAIL",
-            "PRESSURE"
-          ],
-          "band_range": [
-            "L4",
-            "L5"
-          ],
+          "measures": ["DEEP_WORK", "DETAIL", "PRESSURE"],
+          "band_range": ["L4", "L5"],
           "frequency": "monthly",
           "choices": [
             {
@@ -1867,14 +1712,8 @@
           "scope": "role_specific",
           "title": "Chỉ còn 2KB bộ nhớ, cần thêm một tính năng",
           "setup": "Vi điều khiển đã dùng 62/64KB. Khách hàng muốn thêm chức năng ghi nhật ký.",
-          "measures": [
-            "DEEP_WORK",
-            "DETAIL"
-          ],
-          "band_range": [
-            "L4",
-            "L5"
-          ],
+          "measures": ["DEEP_WORK", "DETAIL"],
+          "band_range": ["L4", "L5"],
           "frequency": "monthly",
           "choices": [
             {
@@ -1910,14 +1749,8 @@
           "scope": "role_specific",
           "title": "Phải nạp lại firmware cho 200 thiết bị đã bán",
           "setup": "Phát hiện lỗi sau khi hàng đã ra thị trường. Thiết bị không hỗ trợ cập nhật từ xa.",
-          "measures": [
-            "PRESSURE",
-            "REPETITION"
-          ],
-          "band_range": [
-            "L4",
-            "L5"
-          ],
+          "measures": ["PRESSURE", "REPETITION"],
+          "band_range": ["L4", "L5"],
           "frequency": "rare",
           "choices": [
             {
@@ -1952,14 +1785,8 @@
           "scope": "role_specific",
           "title": "Không có công cụ gỡ lỗi, chỉ có một đèn LED",
           "setup": "Chip đang dùng không hỗ trợ debug. Cách duy nhất biết chương trình chạy tới đâu là nháy đèn.",
-          "measures": [
-            "DEEP_WORK",
-            "AMBIGUITY"
-          ],
-          "band_range": [
-            "L3",
-            "L4"
-          ],
+          "measures": ["DEEP_WORK", "AMBIGUITY"],
+          "band_range": ["L3", "L4"],
           "frequency": "weekly",
           "choices": [
             {
@@ -2016,24 +1843,24 @@
       "salary_by_band": [
         {
           "band": "L6",
-          "label": "Senior 5-8 năm / Lead",
-          "salary_avg": 41900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Solution Architect",
+          "salary_avg": 50500000,
+          "evidence_level": "it"
         },
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior Solution Architect",
+          "salary_avg": 60000000,
+          "evidence_level": "it"
         },
         {
           "band": "L8",
-          "label": "Trên 8 năm / Senior Manager",
-          "salary_avg": 52400000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Principal / Lead Solution Architect",
+          "salary_avg": 85000000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "Trên 5 năm kinh nghiệm. Top 5 vị trí khó tuyển dụng",
+      "salary_note": "ITviec, Mức lương & mong đợi nghề nghiệp của các chuyên gia IT 2023-2024, tr.24 'Mức lương trung vị theo vị trí IT & khoảng năm kinh nghiệm' (gross, không gồm thưởng; năm ở vị trí tương ứng; khảo sát 19/9–10/10/2023, n=2.207) (D-147)",
       "reasons_to_leave": [
         {
           "label": "Career transition to a startup, freelancing, or a new job direction",
@@ -2063,10 +1890,7 @@
           "role_name": "Tech Lead",
           "weight": 0.438,
           "why": "Cùng nhánh IC cấp cao, khác phạm vi: một đội và một hệ thống",
-          "shared_skills_top": [
-            "spring",
-            "next.js"
-          ]
+          "shared_skills_top": ["spring", "next.js"]
         },
         {
           "role_code": "CLOUD_ENG",
@@ -2083,9 +1907,7 @@
           "shared_skills_top": []
         }
       ],
-      "progresses_to": [
-        "SWE_EM"
-      ],
+      "progresses_to": ["SWE_EM"],
       "events": [
         {
           "event_id": "SWE_ARCH_SOL_01",
@@ -2093,15 +1915,8 @@
           "scope": "role_specific",
           "title": "Chọn giữa giải pháp mua sẵn và tự phát triển",
           "setup": "Mua thì nhanh 3 tháng nhưng phụ thuộc nhà cung cấp. Tự làm mất 9 tháng nhưng chủ động.",
-          "measures": [
-            "AMBIGUITY",
-            "DETAIL"
-          ],
-          "band_range": [
-            "L6",
-            "L7",
-            "L8"
-          ],
+          "measures": ["AMBIGUITY", "DETAIL"],
+          "band_range": ["L6", "L7", "L8"],
           "frequency": "monthly",
           "choices": [
             {
@@ -2137,14 +1952,8 @@
           "scope": "role_specific",
           "title": "Kiến trúc bạn thiết kế bị đội phát triển phàn nàn là quá phức tạp",
           "setup": "Bạn thiết kế cho quy mô 5 năm tới. Đội nói hiện tại chỉ cần 1/10 mức đó.",
-          "measures": [
-            "PEOPLE",
-            "AMBIGUITY"
-          ],
-          "band_range": [
-            "L6",
-            "L7"
-          ],
+          "measures": ["PEOPLE", "AMBIGUITY"],
+          "band_range": ["L6", "L7"],
           "frequency": "monthly",
           "choices": [
             {
@@ -2181,14 +1990,8 @@
           "scope": "role_specific",
           "title": "Phải trình bày kiến trúc cho ban lãnh đạo không có nền kỹ thuật",
           "setup": "Bạn có 15 phút để giải thích vì sao cần đầu tư 4 tỷ vào hạ tầng.",
-          "measures": [
-            "PEOPLE",
-            "AMBIGUITY"
-          ],
-          "band_range": [
-            "L7",
-            "L8"
-          ],
+          "measures": ["PEOPLE", "AMBIGUITY"],
+          "band_range": ["L7", "L8"],
           "frequency": "monthly",
           "choices": [
             {
@@ -2224,16 +2027,8 @@
           "scope": "role_specific",
           "title": "Ba hệ thống của ba đội không nói chuyện được với nhau",
           "setup": "Mỗi đội tự chọn công nghệ. Giờ cần tích hợp mà định dạng dữ liệu khác nhau hoàn toàn.",
-          "measures": [
-            "AMBIGUITY",
-            "PEOPLE",
-            "DEEP_WORK"
-          ],
-          "band_range": [
-            "L6",
-            "L7",
-            "L8"
-          ],
+          "measures": ["AMBIGUITY", "PEOPLE", "DEEP_WORK"],
+          "band_range": ["L6", "L7", "L8"],
           "frequency": "monthly",
           "choices": [
             {
@@ -2290,18 +2085,18 @@
       "salary_by_band": [
         {
           "band": "L6",
-          "label": "Senior 5-8 năm / Lead",
-          "salary_avg": 41900000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Tech Lead",
+          "salary_avg": 45300000,
+          "evidence_level": "it"
         },
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior Tech Lead",
+          "salary_avg": 51700000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "Số công bố trực tiếp cho Tech Lead",
+      "salary_note": "ITviec, Vietnam IT Salary & Recruitment Market Report 2025-2026, bảng MEDIAN SALARY (MILLION VND) (D-147)",
       "reasons_to_leave": [
         {
           "label": "Career transition to a startup, freelancing, or a new job direction",
@@ -2338,16 +2133,10 @@
           "role_name": "Solution Architect",
           "weight": 0.438,
           "why": "Cùng nhánh IC cấp cao, khác phạm vi: một đội và một hệ thống",
-          "shared_skills_top": [
-            "spring",
-            "next.js"
-          ]
+          "shared_skills_top": ["spring", "next.js"]
         }
       ],
-      "progresses_to": [
-        "SWE_ARCH_SOL",
-        "SWE_EM"
-      ],
+      "progresses_to": ["SWE_ARCH_SOL", "SWE_EM"],
       "events": [
         {
           "event_id": "SWE_TECHLEAD_01",
@@ -2355,14 +2144,8 @@
           "scope": "role_specific",
           "title": "Hai thành viên trong đội bất đồng gay gắt về kiến trúc",
           "setup": "Cuộc họp căng thẳng. Cả hai đều có lý và không ai nhường.",
-          "measures": [
-            "PEOPLE",
-            "AMBIGUITY"
-          ],
-          "band_range": [
-            "L6",
-            "L7"
-          ],
+          "measures": ["PEOPLE", "AMBIGUITY"],
+          "band_range": ["L6", "L7"],
           "frequency": "monthly",
           "choices": [
             {
@@ -2399,14 +2182,8 @@
           "scope": "role_specific",
           "title": "Bạn không còn thời gian để code",
           "setup": "Lịch họp kín tuần. Task kỹ thuật của bạn không ai làm.",
-          "measures": [
-            "PEOPLE",
-            "DEEP_WORK"
-          ],
-          "band_range": [
-            "L6",
-            "L7"
-          ],
+          "measures": ["PEOPLE", "DEEP_WORK"],
+          "band_range": ["L6", "L7"],
           "frequency": "weekly",
           "choices": [
             {
@@ -2443,14 +2220,8 @@
           "scope": "role_specific",
           "title": "Thành viên giỏi nhất đội xin nghỉ",
           "setup": "Bạn ấy nhận offer lương cao hơn 40%. Đội đang giữa dự án quan trọng.",
-          "measures": [
-            "PEOPLE",
-            "PRESSURE"
-          ],
-          "band_range": [
-            "L6",
-            "L7"
-          ],
+          "measures": ["PEOPLE", "PRESSURE"],
+          "band_range": ["L6", "L7"],
           "frequency": "rare",
           "choices": [
             {
@@ -2487,14 +2258,8 @@
           "scope": "role_specific",
           "title": "Kiến trúc bạn chọn năm ngoái giờ đang cản trở đội",
           "setup": "Quyết định hồi đó hợp lý với quy mô cũ. Giờ hệ thống lớn gấp 5 lần và kiến trúc đó thành gánh nặng.",
-          "measures": [
-            "AMBIGUITY",
-            "PEOPLE"
-          ],
-          "band_range": [
-            "L6",
-            "L7"
-          ],
+          "measures": ["AMBIGUITY", "PEOPLE"],
+          "band_range": ["L6", "L7"],
           "frequency": "rare",
           "choices": [
             {
@@ -2551,18 +2316,24 @@
       "salary_by_band": [
         {
           "band": "L7",
-          "label": "Tech Lead / Manager / Principal",
-          "salary_avg": 51800000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Engineering Manager",
+          "salary_avg": 46600000,
+          "evidence_level": "it"
         },
         {
           "band": "L8",
-          "label": "Trên 8 năm / Senior Manager",
-          "salary_avg": 52400000,
-          "evidence_level": "B_TITLE_SEEN"
+          "label": "Senior Engineering Manager",
+          "salary_avg": 47800000,
+          "evidence_level": "it"
+        },
+        {
+          "band": "L9",
+          "label": "Head of Engineering / Director of Engineering",
+          "salary_avg": 101200000,
+          "evidence_level": "it"
         }
       ],
-      "salary_note": "Số công bố cho IT Manager",
+      "salary_note": "ITviec, Vietnam IT Salary & Recruitment Market Report 2025-2026, bảng MEDIAN SALARY (MILLION VND) (D-147)",
       "reasons_to_leave": [
         {
           "label": "Career transition to a startup, freelancing, or a new job direction",
@@ -2599,9 +2370,7 @@
           "role_name": "Product Manager",
           "weight": 0.277,
           "why": "Cùng cấp quản lý: PM quản sản phẩm, EM quản con người",
-          "shared_skills_top": [
-            "asp.net"
-          ]
+          "shared_skills_top": ["asp.net"]
         }
       ],
       "progresses_to": [],
@@ -2612,14 +2381,8 @@
           "scope": "role_specific",
           "title": "Phải đánh giá hiệu suất thấp cho một người bạn quý",
           "setup": "Bạn ấy cố gắng nhưng kết quả không đạt. Đây là kỳ đánh giá thứ hai liên tiếp.",
-          "measures": [
-            "PEOPLE",
-            "PRESSURE"
-          ],
-          "band_range": [
-            "L7",
-            "L8"
-          ],
+          "measures": ["PEOPLE", "PRESSURE"],
+          "band_range": ["L7", "L8"],
           "frequency": "rare",
           "choices": [
             {
@@ -2656,14 +2419,8 @@
           "scope": "role_specific",
           "title": "Công ty cắt 20% ngân sách, bạn phải chọn ai nghỉ",
           "setup": "Đội 10 người, phải giảm 2. Ai cũng có đóng góp.",
-          "measures": [
-            "PEOPLE",
-            "PRESSURE"
-          ],
-          "band_range": [
-            "L7",
-            "L8"
-          ],
+          "measures": ["PEOPLE", "PRESSURE"],
+          "band_range": ["L7", "L8"],
           "frequency": "rare",
           "choices": [
             {
@@ -2700,14 +2457,8 @@
           "scope": "role_specific",
           "title": "Bạn không còn hiểu chi tiết kỹ thuật đội đang làm",
           "setup": "Đã 2 năm bạn không code. Trong họp kỹ thuật bạn bắt đầu không theo kịp.",
-          "measures": [
-            "AMBIGUITY",
-            "PEOPLE"
-          ],
-          "band_range": [
-            "L7",
-            "L8"
-          ],
+          "measures": ["AMBIGUITY", "PEOPLE"],
+          "band_range": ["L7", "L8"],
           "frequency": "monthly",
           "choices": [
             {
@@ -2743,14 +2494,8 @@
           "scope": "role_specific",
           "title": "Đội làm tốt nhưng sếp trên chỉ thấy vấn đề",
           "setup": "Sếp chỉ nhắc tới 1 sự cố trong quý, không nói gì tới 8 tính năng giao đúng hạn.",
-          "measures": [
-            "PEOPLE",
-            "VISIBLE"
-          ],
-          "band_range": [
-            "L7",
-            "L8"
-          ],
+          "measures": ["PEOPLE", "VISIBLE"],
+          "band_range": ["L7", "L8"],
           "frequency": "monthly",
           "choices": [
             {
@@ -2802,17 +2547,8 @@
       "scope": "shared",
       "title": "Công ty cắt giảm nhân sự",
       "setup": "Sáng thứ Hai, quản lý gọi họp toàn bộ phận. Công ty gặp khó khăn, 15% nhân sự sẽ nghỉ. Bạn chưa biết mình có trong danh sách không.",
-      "measures": [
-        "PRESSURE"
-      ],
-      "band_range": [
-        "L2",
-        "L3",
-        "L4",
-        "L5",
-        "L6",
-        "L7"
-      ],
+      "measures": ["PRESSURE"],
+      "band_range": ["L2", "L3", "L4", "L5", "L6", "L7"],
       "frequency": "rare",
       "choices": [
         {
@@ -2847,16 +2583,8 @@
       "scope": "shared",
       "title": "Nhận offer từ công ty khác",
       "setup": "Một công ty khác mời bạn với lương cao hơn 30%. Nhưng dự án hiện tại đang giữa chừng và đội đang thiếu người.",
-      "measures": [
-        "PEOPLE",
-        "PRESSURE"
-      ],
-      "band_range": [
-        "L3",
-        "L4",
-        "L5",
-        "L6"
-      ],
+      "measures": ["PEOPLE", "PRESSURE"],
+      "band_range": ["L3", "L4", "L5", "L6"],
       "frequency": "rare",
       "choices": [
         {
@@ -2890,16 +2618,8 @@
       "scope": "shared",
       "title": "Bất đồng kỹ thuật với người có kinh nghiệm hơn",
       "setup": "Bạn tin cách làm của mình tốt hơn. Senior trong đội không đồng ý và đã quyết theo hướng của họ.",
-      "measures": [
-        "PEOPLE",
-        "AMBIGUITY"
-      ],
-      "band_range": [
-        "L2",
-        "L3",
-        "L4",
-        "L5"
-      ],
+      "measures": ["PEOPLE", "AMBIGUITY"],
+      "band_range": ["L2", "L3", "L4", "L5"],
       "frequency": "monthly",
       "choices": [
         {
@@ -2935,16 +2655,8 @@
       "scope": "shared",
       "title": "Deadline trùng dịp gia đình",
       "setup": "Sprint kết thúc thứ Sáu. Chủ Nhật là sinh nhật mẹ bạn, cả nhà đã đặt bàn. Còn 2 task chưa xong.",
-      "measures": [
-        "PRESSURE",
-        "PEOPLE"
-      ],
-      "band_range": [
-        "L2",
-        "L3",
-        "L4",
-        "L5"
-      ],
+      "measures": ["PRESSURE", "PEOPLE"],
+      "band_range": ["L2", "L3", "L4", "L5"],
       "frequency": "monthly",
       "choices": [
         {
@@ -2979,16 +2691,8 @@
       "scope": "shared",
       "title": "Công ty đổi công nghệ đang dùng",
       "setup": "Quản lý thông báo đội sẽ chuyển toàn bộ sang một công nghệ mới trong 3 tháng. Bạn vừa mới thành thạo cái cũ.",
-      "measures": [
-        "AMBIGUITY",
-        "PRESSURE"
-      ],
-      "band_range": [
-        "L3",
-        "L4",
-        "L5",
-        "L6"
-      ],
+      "measures": ["AMBIGUITY", "PRESSURE"],
+      "band_range": ["L3", "L4", "L5", "L6"],
       "frequency": "rare",
       "choices": [
         {
@@ -3023,15 +2727,8 @@
       "scope": "shared",
       "title": "Người mới vào đội, bạn được giao kèm",
       "setup": "Đội tuyển một bạn fresher. Quản lý giao bạn kèm cặp trong 2 tháng, song song với việc của mình.",
-      "measures": [
-        "PEOPLE",
-        "REPETITION"
-      ],
-      "band_range": [
-        "L4",
-        "L5",
-        "L6"
-      ],
+      "measures": ["PEOPLE", "REPETITION"],
+      "band_range": ["L4", "L5", "L6"],
       "frequency": "rare",
       "choices": [
         {
@@ -3067,16 +2764,8 @@
       "scope": "shared",
       "title": "Bị đánh giá hiệu suất thấp hơn kỳ vọng",
       "setup": "Kỳ đánh giá cuối năm, bạn nghĩ mình làm tốt nhưng nhận mức 'đạt yêu cầu' chứ không phải 'vượt'.",
-      "measures": [
-        "PEOPLE",
-        "PRESSURE"
-      ],
-      "band_range": [
-        "L3",
-        "L4",
-        "L5",
-        "L6"
-      ],
+      "measures": ["PEOPLE", "PRESSURE"],
+      "band_range": ["L3", "L4", "L5", "L6"],
       "frequency": "rare",
       "choices": [
         {
@@ -3113,9 +2802,7 @@
         "generated_at": "2026-09-14",
         "source_dataset": "9_roles_tier1_pass2.json",
         "fallback_tier": 2,
-        "golden_used": [
-          "scenarios/SWE_BACKEND/L3_S_INCIDENT.json"
-        ],
+        "golden_used": ["scenarios/SWE_BACKEND/L3_S_INCIDENT.json"],
         "note": "Kịch bản mở màn của nghề Back-end. Cố ý phủ cả bốn loại activity (PRIORITIZING, CHOICE, ORDERING, FREETEXT) vì L1 là chỗ các loại đóng hợp lý nhất — intern nhận việc đã chia sẵn, phần lớn quyết định là chọn và sắp xếp trong phạm vi đã giới hạn."
       },
       "scenario_title": "Tham gia fix các bug mức độ ưu tiên thấp",
@@ -3132,14 +2819,8 @@
       "context": {
         "scenario_archetype": "S_EXEC",
         "task": "Tham gia fix các bug mức độ ưu tiên thấp",
-        "skills_hard": [
-          "SQL (MySQL/PostgreSQL)",
-          "Git"
-        ],
-        "skills_soft": [
-          "Chủ động học hỏi",
-          "Giao tiếp cơ bản trong team"
-        ],
+        "skills_hard": ["SQL (MySQL/PostgreSQL)", "Git"],
+        "skills_soft": ["Chủ động học hỏi", "Giao tiếp cơ bản trong team"],
         "company_type": "product_local",
         "work_environment_id": "WE_HYBRID_PRODUCT",
         "situation": "8:50 sáng thứ Hai, tại một công ty product tầm trung. Hà bên QA vừa gán cho bạn năm bug mức thấp còn tồn từ tuần trước. An — người kèm bạn — đang họp sprint planning tới 10 giờ. Sprint này bạn được giao đúng nhóm bug đó, không có việc nào khác.",
@@ -3170,9 +2851,7 @@
           "isOrigin": true,
           "forward_to": "a2",
           "context": {
-            "skills_in_play": [
-              "Chủ động học hỏi"
-            ],
+            "skills_in_play": ["Chủ động học hỏi"],
             "company_flavour": "Công ty product không có quy trình phân loại mức độ nghiêm trọng chính thức — mọi bug đều gắn nhãn 'thấp', người làm phải tự đọc mô tả để biết cái nào thật sự chạm tới người dùng.",
             "job_scope": "L1 ĐƯỢC tự chọn thứ tự làm trong đúng nhóm bug đã được giao. KHÔNG ĐƯỢC tự nhận thêm việc ngoài nhóm này, cũng không được tự ý refactor code không nằm trong bug nào."
           },
@@ -3208,15 +2887,9 @@
             }
           ],
           "pick_count": 2,
-          "must_pick": [
-            "i2"
-          ],
-          "should_pick": [
-            "i3"
-          ],
-          "must_not_pick": [
-            "i5"
-          ],
+          "must_pick": ["i2"],
+          "should_pick": ["i3"],
+          "must_not_pick": ["i5"],
           "quick_action": false,
           "time_limit_seconds": null,
           "hints": [
@@ -3248,9 +2921,7 @@
           "isOrigin": false,
           "forward_to": "a3",
           "context": {
-            "skills_in_play": [
-              "SQL (MySQL/PostgreSQL)"
-            ],
+            "skills_in_play": ["SQL (MySQL/PostgreSQL)"],
             "company_flavour": "Tự chủ tech stack nên không có chuẩn code cứng cho việc xử lý giá trị rỗng — mỗi người làm một kiểu, và đó chính là lý do bug này tồn tại.",
             "job_scope": "L1 ĐƯỢC sửa câu truy vấn và code xử lý trong đúng endpoint được giao. KHÔNG ĐƯỢC đổi schema bảng hay thêm ràng buộc mới — theo core_output, quyết định về schema chưa thuộc về bạn."
           },
@@ -3262,11 +2933,7 @@
             "Thêm một dòng ảnh mặc định vào bảng avatars cho mọi tài khoản đang thiếu",
             "Bọc đoạn gọi đó trong try-catch, lỗi thì trả về ảnh mặc định"
           ],
-          "optionGrade": [
-            "+2",
-            "-1",
-            "0"
-          ],
+          "optionGrade": ["+2", "-1", "0"],
           "optionWhy": [
             "Sửa đúng nguyên nhân: quan hệ giữa hai bảng vốn là tùy chọn, nên phép nối cũng phải là tùy chọn",
             "Đụng vào dữ liệu của bảng khác để lách một lỗi code — vượt phạm vi của L1 và để lại dữ liệu rác",
@@ -3298,9 +2965,7 @@
           "isOrigin": false,
           "forward_to": "a4",
           "context": {
-            "skills_in_play": [
-              "Git"
-            ],
+            "skills_in_play": ["Git"],
             "company_flavour": "Nhánh chính khoá lại, mọi thay đổi đều phải qua pull request và ít nhất một người duyệt — kể cả sửa một dòng.",
             "job_scope": "L1 ĐƯỢC tự tạo nhánh, commit và mở pull request. KHÔNG ĐƯỢC tự merge vào nhánh chính — luôn cần An duyệt trước."
           },
@@ -3330,13 +2995,7 @@
               "text": "Commit và đẩy nhánh lên, mở pull request gán cho An"
             }
           ],
-          "correct_order": [
-            "s1",
-            "s2",
-            "s3",
-            "s4",
-            "s5"
-          ],
+          "correct_order": ["s1", "s2", "s3", "s4", "s5"],
           "quick_action": false,
           "time_limit_seconds": null,
           "hints": [
@@ -3368,9 +3027,7 @@
           "isOrigin": false,
           "forward_to": "END",
           "context": {
-            "skills_in_play": [
-              "Giao tiếp cơ bản trong team"
-            ],
+            "skills_in_play": ["Giao tiếp cơ bản trong team"],
             "company_flavour": "Không có mẫu báo cáo nào cả — một tin nhắn trong nhóm là toàn bộ thủ tục bàn giao.",
             "job_scope": "L1 ĐƯỢC tự viết tin nhắn và tự nêu chỗ mình chưa chắc. KHÔNG ĐƯỢC tự quyết bao giờ merge — đó là việc của An."
           },
@@ -3501,14 +3158,8 @@
       "context": {
         "scenario_archetype": "S_INCIDENT",
         "task": "Tối ưu hóa các API bị chậm",
-        "skills_hard": [
-          "Redis",
-          "RESTful API Design"
-        ],
-        "skills_soft": [
-          "Giải quyết vấn đề",
-          "Làm việc độc lập"
-        ],
+        "skills_hard": ["Redis", "RESTful API Design"],
+        "skills_soft": ["Giải quyết vấn đề", "Làm việc độc lập"],
         "company_type": "product_local",
         "work_environment_id": "WE_HYBRID_PRODUCT",
         "situation": "9:40 sáng thứ Ba, tại một công ty product tầm trung. API /orders/history trả về chậm hẳn từ 8:00, p95 nhảy từ 200ms lên 4.2s. Chưa sập, nhưng app mobile đang hiện spinner rất lâu và bộ phận support bắt đầu nhận phàn nàn. Bạn là người viết endpoint này ba tuần trước.",
@@ -3539,9 +3190,7 @@
           "isOrigin": true,
           "forward_to": "a2",
           "context": {
-            "skills_in_play": [
-              "Làm việc độc lập"
-            ],
+            "skills_in_play": ["Làm việc độc lập"],
             "company_flavour": "Công ty product tự chủ tech stack nên không có quy trình incident cứng: không ai gán việc, người viết endpoint tự nhận lấy.",
             "job_scope": "L3 ĐƯỢC tự quyết nước đi đầu tiên trên chính endpoint mình viết. KHÔNG ĐƯỢC đụng vào cấu hình hạ tầng hay restart service của người khác."
           },
@@ -3552,11 +3201,7 @@
             "Nhắn An ngay: 'anh ơi API /orders/history chậm, anh xem giúp em với'",
             "Restart service, xem có hết không rồi tính tiếp"
           ],
-          "optionGrade": [
-            "+2",
-            "-1",
-            "0"
-          ],
+          "optionGrade": ["+2", "-1", "0"],
           "optionWhy": [
             "Tự khoanh vùng bằng dữ liệu trước khi gọi người khác",
             "Ném vấn đề sang senior khi chưa tự xem gì",
@@ -3589,10 +3234,7 @@
           "isOrigin": false,
           "forward_to": "a3",
           "context": {
-            "skills_in_play": [
-              "Giải quyết vấn đề",
-              "RESTful API Design"
-            ],
+            "skills_in_play": ["Giải quyết vấn đề", "RESTful API Design"],
             "company_flavour": "Product local focus vào scale, nên câu hỏi 'còn ai nữa sẽ dính' là câu An mong đợi chứ không phải câu thừa.",
             "job_scope": "L3 ĐƯỢC đề xuất cách sửa và được nêu ý kiến về hợp đồng API. KHÔNG ĐƯỢC tự đổi hợp đồng API đang chạy — phải qua An duyệt."
           },
@@ -3640,9 +3282,7 @@
           "isOrigin": false,
           "forward_to": "a4",
           "context": {
-            "skills_in_play": [
-              "Redis"
-            ],
+            "skills_in_play": ["Redis"],
             "company_flavour": "Tự chủ tech stack nên Redis có sẵn, thêm cache không phải xin phép hạ tầng — nhưng vẫn phải giải thích được lý do.",
             "job_scope": "L3 KHÔNG tự quyết chiến lược cache cho toàn hệ thống. Ở đây An là người gợi ý, người chơi chỉ ĐƯỢC quyết trong phạm vi endpoint của chính mình. Skill Redis ở L3 là mức 'familiar' nên chỉ đòi hiểu đúng chỗ dùng, không đòi thiết kế phương án cache."
           },
@@ -3681,9 +3321,7 @@
           "isOrigin": false,
           "forward_to": "END",
           "context": {
-            "skills_in_play": [
-              "Giải quyết vấn đề"
-            ],
+            "skills_in_play": ["Giải quyết vấn đề"],
             "company_flavour": "Không có quy trình incident report chính thức: một tin nhắn cho lead là toàn bộ thủ tục.",
             "job_scope": "L3 ĐƯỢC tự viết báo cáo và tự đưa mốc thời gian. KHÔNG ĐƯỢC quyết bao giờ deploy lên prod — đó là việc của Linh."
           },
