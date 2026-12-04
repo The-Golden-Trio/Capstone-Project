@@ -418,7 +418,7 @@ NPC là cấp trên, hoặc lớn hơn người chơi từ 5 tuổi ở vai khô
 
 Engine tính `{tu_xung, goi}` rồi đưa kết quả vào thẻ. **AI-4 không nhận trường này**, chỉ nhận cặp xưng hô đã tính. Nhờ vậy lựa chọn anh hay chị chỉ đổi xưng hô, không đổi được giọng điệu, nội dung hay cách NPC đối xử. Bài thử thiên vị ở mục 9 kiểm điều này.
 
-Giới của NPC lấy theo danh sách tên đã chốt (anh Sang, chị Nam, …). Trong game, xưng hô của NPC theo **vai vế rồi tới tuổi**, không theo nhãn đó: Bảo 16 tuổi nên xưng "em".
+Giới của NPC lấy theo danh sách tên đã chốt (anh Sang, anh Nam, …). Trong game, xưng hô của NPC theo **vai vế rồi tới tuổi**, không theo nhãn đó: Bảo 16 tuổi nên xưng "em".
 
 | Trường hợp                                                | NPC tự xưng                                                                                                                                    | NPC gọi người chơi                                                                      |
 | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
@@ -813,7 +813,7 @@ Hồ sơ đủ 22 lá nằm trong hai file dữ liệu (YAML):
 | V Giáo Hoàng         | Minh   | 58   | bác (trong màn), thầy (ngoài giờ) | Hà Nam                    | Thầy cũ, tư vấn hướng nghiệp             | Danh thiếp, người mới | phòng khác, khách, cấp trên             |
 | VI Tình Nhân         | Lộc    | 23   | anh                               | Quận 8                    | Bạn thân từ cấp ba                       | Sẵn                   | ngang hàng, phòng khác, khách, cấp dưới |
 | VII Cỗ Xe            | Mạnh   | 27   | anh                               | Biên Hoà                  | Bạn tập gym                              | Danh thiếp, người mới | ngang hàng, cấp trên, phòng khác, khách |
-| VIII Sức Mạnh        | Nam    | 31   | chị                               | Cần Thơ                   | Điều dưỡng, dạy bơi                      | Danh thiếp, người mới | cấp trên, ngang hàng, phòng khác, khách |
+| VIII Sức Mạnh        | Nam    | 31   | anh                               | Cần Thơ                   | Điều dưỡng, dạy bơi                      | Danh thiếp, người mới | cấp trên, ngang hàng, phòng khác, khách |
 | IX Ẩn Sĩ             | Hiếu   | 43   | anh                               | Thái Bình                 | Thợ sửa đồng hồ                          | Danh thiếp, người mới | phòng khác, cấp trên, khách             |
 | X Bánh Xe Số Phận    | Tiên   | 29   | chị                               | Quận 5, gốc Hoa           | Người đọc bài ở quán cà phê              | Cột mốc               | khách, ngang hàng, phòng khác           |
 | XI Công Lý           | Đạt    | 38   | anh                               | Hải Phòng                 | Tư vấn pháp lý cho người lao động        | Danh thiếp, người mới | cấp trên, ngang hàng, phòng khác, khách |
@@ -828,7 +828,7 @@ Hồ sơ đủ 22 lá nằm trong hai file dữ liệu (YAML):
 | XX Phán Xét          | Thảo   | 37   | chị                               | Quận 3                    | Chuyên viên tuyển dụng                   | Danh thiếp, người mới | phòng khác, cấp trên, khách             |
 | XXI Thế Giới         | Ngọc   | 62   | chú                               | Quận 4                    | Kỹ sư đóng tàu nghỉ hưu                  | Cột mốc               | cấp trên, phòng khác, khách             |
 
-Cột "Nhãn tên" là nhãn trong danh sách tên đã chốt (anh Sang, chị Nam…), dùng để biết giới. Cách NPC xưng và gọi thật do engine tính (mục 4).
+Cột "Nhãn tên" là nhãn trong danh sách tên đã chốt (anh Sang, anh Nam…), dùng để biết giới. Cách NPC xưng và gọi thật do engine tính (mục 4).
 
 **Chọn tên cho lá.** Danh sách tên không gắn lá nào, nên tên được gán theo tuổi và vai:
 

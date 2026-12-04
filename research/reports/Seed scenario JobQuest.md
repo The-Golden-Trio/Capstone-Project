@@ -380,7 +380,7 @@ Trường cũ đổi như sau: `isOrigin` và `forward_to` thay bằng `kind` v�
 
 ### E1 · Chấm cái gì, ở đâu, theo thang nào (đã chốt)
 
-**1. Mỗi màn khai 3–6 mục con** trong 42 mục con của 7 nhóm, ưu tiên 2 nhóm trọng tâm của cấp (D-114). Mỗi mục con ghi bằng chứng lấy ở đâu (`from`: nút nào, hay cả pha).
+**1. Mỗi màn khai 3–6 mục con** trong 43 mục con của 7 nhóm (D-143), ưu tiên 2 nhóm trọng tâm của cấp (D-114). Mỗi mục con ghi bằng chứng lấy ở đâu (`from`: nút nào, cả pha, hay "Nhìn lại ca" với từ khoá `review`, D-144).
 
 ```jsonc
 "observes": [
@@ -396,7 +396,7 @@ Trường cũ đổi như sau: `isOrigin` và `forward_to` thay bằng `kind` v�
 - **Hai lớp hướng dẫn cho judge.** Lớp chung lấy từ thư viện (viết một lần cho mọi màn, mọi nghề) giữ một chuẩn chấm, nên điểm giữa các màn và các nghề so sánh được. Lớp riêng (`signs`) cho biết A, B, C trông thế nào trong đúng tình huống này.
 - **Signs là ví dụ minh hoạ, không phải danh sách đáp án.** Câu hỏi chung quyết định; người chơi nói kiểu gì cũng được, miễn đúng ý. Signs ghi thêm ví dụ **không tính**, để tránh chấm nhầm "có". Cách làm này giống hướng dẫn chấm của PISA: tiêu chí chung kèm câu trả lời mẫu. Màn không có signs thì judge dùng câu hỏi chung.
 - **Mỗi chữ "có" phải trích lại câu của người chơi.** Code kiểm câu trích có đúng là lời người chơi không.
-- **Chấm theo đoạn bằng chứng**, không theo từng tin nhắn. Với nút: câu trả lời cộng follow-up. Với pha: cả pha. Mỗi đoạn chấm một lần cho mỗi mục con, rồi lấy trung bình.
+- **Chấm theo đoạn bằng chứng**, không theo từng tin nhắn. Với nút: câu trả lời cộng follow-up. Với pha: cả pha, gồm cả ô gõ của artefact nộp trong pha như mô tả bản vá (D-144). Với "Nhìn lại ca": các mục đã bật, câu hỏi của NPC cộng lời đáp; màn không bật mục nào thì mục con "không xét" ở đoạn này. Mỗi đoạn chấm một lần cho mỗi mục con, rồi lấy trung bình.
 - **Ca lạ:** hành vi đạt yêu cầu mà signs không lường trước thì vẫn chấm "có" và ghi chú "khác ví dụ". Các ca này gom cho người soạn bổ sung signs. Ca judge không chắc thì các judge khác trong panel AI-5 cùng xét.
 - `observes` và `signs` **AI-4 không bao giờ thấy**; AI-5 thấy; người chơi chỉ thấy sau màn, trong phần nhận xét. `skills_hard`, `skills_soft` cũ bỏ, chip kỹ năng suy ra từ `observes`. Keyword không chấm theo màn (D-114).
 
@@ -453,18 +453,18 @@ Trường cũ đổi như sau: `isOrigin` và `forward_to` thay bằng `kind` v�
 
 ## Chưa chốt và hàng chờ
 
-| #   | Việc                                                  | Ghi chú                                                                                                                                        |
-| --- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| E2  | Thư viện câu hỏi có/không cho 42 mục con, 13 cờ chung | Bản mẫu nhóm 7 chờ duyệt; 6 nhóm còn lại soạn sau khi duyệt                                                                                    |
-| —   | Kết cục và sự kiện ngẫu nhiên                         | Mỗi kết cục có một câu "điều bạn nhận ra về nghề" (thay `takeaway`); thang cũ `min_plus2`, `max_minus1` phải đổi theo thang 0/1/2              |
-| —   | Vòng đời seed, phiên bản, quy trình soạn và duyệt     | AI-1 phỏng vấn DE, AI-2 dựng nháp, DE đặt khoá chấm (D-90, D-99); chơi thử với người ngoài nghề (INACSL, tiêu chí 11)                          |
-| H1  | Keyword chia cho cấp không khớp việc thật của cấp     | Ví dụ Back-end L3 tối ưu API nhưng keyword nâng là quản lý dự án; cần tách "keyword trải nghiệm trong màn" khỏi "keyword lên mức khi xong cấp" |
-| H5  | Cá nhân hoá theo lịch sử chơi                         | Để sau                                                                                                                                         |
-| —   | Kế hoạch đánh giá D-106                               | Cần S_EXEC L1 và S_AMBIG L2 cho cả 3 nghề, nhưng DevOps bắt đầu từ L3 và BA không có việc ở L1                                                 |
-| —   | Con số                                                | Điểm thời gian mỗi màn, cỡ fact sheet, trọng số hint, ngưỡng quy đổi sắp thứ tự                                                                |
-| —   | Audit lời thoại                                       | Mọi lời mẫu trong file cần người viết bản ngữ duyệt                                                                                            |
-| —   | Code và schema                                        | `packages/game-core/src/data/schema.ts` và hai kịch bản mẫu chưa đổi theo file này                                                             |
-| —   | Ghi vào hub                                           | Các quyết định trong file chưa được ghi vào `docs/project-hub/02-quyet-dinh.md`                                                                |
+| #   | Việc                                                          | Ghi chú                                                                                                                                        |
+| --- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| E2  | Thư viện câu hỏi có/không cho 43 mục con (D-143), 13 cờ chung | Bản mẫu nhóm 7 chờ duyệt; 6 nhóm còn lại soạn sau khi duyệt                                                                                    |
+| —   | Kết cục và sự kiện ngẫu nhiên                                 | Mỗi kết cục có một câu "điều bạn nhận ra về nghề" (thay `takeaway`); thang cũ `min_plus2`, `max_minus1` phải đổi theo thang 0/1/2              |
+| —   | Vòng đời seed, phiên bản, quy trình soạn và duyệt             | AI-1 phỏng vấn DE, AI-2 dựng nháp, DE đặt khoá chấm (D-90, D-99); chơi thử với người ngoài nghề (INACSL, tiêu chí 11)                          |
+| H1  | Keyword chia cho cấp không khớp việc thật của cấp             | Ví dụ Back-end L3 tối ưu API nhưng keyword nâng là quản lý dự án; cần tách "keyword trải nghiệm trong màn" khỏi "keyword lên mức khi xong cấp" |
+| H5  | Cá nhân hoá theo lịch sử chơi                                 | Để sau                                                                                                                                         |
+| —   | Kế hoạch đánh giá D-106                                       | Cần S_EXEC L1 và S_AMBIG L2 cho cả 3 nghề, nhưng DevOps bắt đầu từ L3 và BA không có việc ở L1                                                 |
+| —   | Con số                                                        | Điểm thời gian mỗi màn, cỡ fact sheet, trọng số hint, ngưỡng quy đổi sắp thứ tự                                                                |
+| —   | Audit lời thoại                                               | Mọi lời mẫu trong file cần người viết bản ngữ duyệt                                                                                            |
+| —   | Code và schema                                                | `packages/game-core/src/data/schema.ts` và hai kịch bản mẫu chưa đổi theo file này                                                             |
+| —   | Ghi vào hub                                                   | Các quyết định trong file chưa được ghi vào `docs/project-hub/02-quyet-dinh.md`                                                                |
 
 ## Nguồn
 
