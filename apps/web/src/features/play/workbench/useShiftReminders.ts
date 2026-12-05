@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { shift } from '@datn/game-core';
-import { useToast } from '@datn/ui';
 import type { SceneView } from '../../../api/types';
 
-interface ShiftReminder {
+export interface ShiftReminder {
   id: string;
   time: string;
   title: string;
@@ -14,6 +13,7 @@ interface ShiftReminder {
 export interface ShiftReminders {
   items: ShiftReminder[];
   dueCount: number;
+  notice?: ShiftReminder;
   add: (time: string, title: string) => void;
   complete: (id: string) => void;
   remove: (id: string) => void;
@@ -43,67 +43,78 @@ function readReminders(runId: string): ShiftReminder[] {
   }
 }
 
+export function saveShiftReminders(runId: string, items: ShiftReminder[]) {
+  try {
+    localStorage.setItem(storageKey(runId), JSON.stringify(items));
+  } catch {
+    // Reminders still work during the current session when storage is unavailable.
+  }
+}
+
 export function useShiftReminders(
   runId: string,
   scene: Pick<SceneView, 'clock' | 'ended'> | null | undefined,
 ): ShiftReminders {
-  const [data, setData] = useState(() => ({
+  const [data, setData] = useState<{
+    runId: string;
+    items: ShiftReminder[];
+    notices: ShiftReminder[];
+  }>(() => ({
     runId,
     items: readReminders(runId),
+    notices: [],
   }));
-  const { toast } = useToast();
-  const announced = useRef(new Set<string>());
   const items = data.runId === runId ? data.items : EMPTY_REMINDERS;
   const now = scene ? shift.toMinutes(scene.clock.time) : -1;
   const ended = scene?.ended ?? false;
+  const notice = !ended && data.runId === runId ? data.notices[0] : undefined;
 
   useEffect(() => {
     setData((current) =>
       current.runId === runId
         ? current
-        : { runId, items: readReminders(runId) },
+        : { runId, items: readReminders(runId), notices: [] },
     );
   }, [runId]);
 
   useEffect(() => {
     if (data.runId !== runId) return;
-    try {
-      localStorage.setItem(storageKey(runId), JSON.stringify(data.items));
-    } catch {
-      // Reminders still work during the current session when storage is unavailable.
-    }
-  }, [data, runId]);
+    saveShiftReminders(runId, items);
+  }, [data.runId, items, runId]);
 
   useEffect(() => {
-    if (ended) return;
-    const due = items.filter(
-      (item) =>
-        !item.completed &&
-        !item.notified &&
-        now >= shift.toMinutes(item.time) &&
-        !announced.current.has(item.id),
-    );
-    if (!due.length) return;
-    const ids = new Set(due.map((item) => item.id));
-    for (const item of due) {
-      announced.current.add(item.id);
-      toast({
-        tone: 'gold',
-        title: 'Đến giờ hẹn · ' + item.time,
-        description: item.title,
-      });
-    }
-    setData((current) =>
-      current.runId === runId
-        ? {
-            ...current,
-            items: current.items.map((item) =>
-              ids.has(item.id) ? { ...item, notified: true } : item,
-            ),
-          }
-        : current,
-    );
-  }, [ended, items, now, runId, toast]);
+    if (ended || now < 0) return;
+    setData((current) => {
+      if (current.runId !== runId) return current;
+      const due = current.items.filter(
+        (item) =>
+          !item.completed &&
+          !item.notified &&
+          now >= shift.toMinutes(item.time),
+      );
+      if (!due.length) return current;
+      const ids = new Set(due.map((item) => item.id));
+      return {
+        ...current,
+        items: current.items.map((item) =>
+          ids.has(item.id) ? { ...item, notified: true } : item,
+        ),
+        notices: [...current.notices, ...due],
+      };
+    });
+  }, [ended, items, now, runId]);
+
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => {
+      setData((current) =>
+        current.notices[0] === notice
+          ? { ...current, notices: current.notices.slice(1) }
+          : current,
+      );
+    }, 6500);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
 
   const update = (change: (items: ShiftReminder[]) => ShiftReminder[]) => {
     setData((current) =>
@@ -115,6 +126,7 @@ export function useShiftReminders(
 
   return {
     items,
+    notice,
     dueCount: ended
       ? 0
       : items.filter(

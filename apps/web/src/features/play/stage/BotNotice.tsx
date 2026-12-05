@@ -1,4 +1,12 @@
-import { Bot, MessageCircle, PhoneIncoming } from 'lucide-react';
+import {
+  AlarmClock,
+  Bot,
+  MessageCircle,
+  PhoneIncoming,
+  type LucideIcon,
+} from 'lucide-react';
+import { cn } from '@datn/ui';
+import type { ShiftReminder } from '../workbench/useShiftReminders';
 import { BotAvatar } from './Avatar';
 
 export function BotNotice({
@@ -7,20 +15,35 @@ export function BotNotice({
   art,
   label = 'Thông báo',
   channel,
+  icon,
+  className,
+  alignLeft = false,
 }: {
   name: string;
   text: string;
   art?: string;
   label?: string;
   channel?: 'chat' | 'call' | 'meet' | 'group';
+  icon?: LucideIcon;
+  className?: string;
+  alignLeft?: boolean;
 }) {
   const Icon =
-    channel === 'call' ? PhoneIncoming : channel ? MessageCircle : Bot;
+    icon ??
+    (channel === 'call' ? PhoneIncoming : channel ? MessageCircle : Bot);
   return (
-    <div className="pointer-events-none absolute left-[9.5rem] right-[4.5rem] top-3 z-30 @md:right-24">
+    <div
+      className={cn(
+        'pointer-events-none absolute',
+        className ?? 'left-[9.5rem] right-[4.5rem] top-3 z-30 @md:right-24',
+      )}
+    >
       <div
         role="status"
-        className="mx-auto flex w-full max-w-sm motion-safe:animate-[stage-notice-drop_320ms_ease-out_both] items-center gap-1.5 rounded-xl border-[3px] border-toon-ink bg-[#e2eeef] px-2 py-1.5 text-toon-ink shadow-toon-sm @md:gap-2.5 @md:px-3"
+        className={cn(
+          'flex w-full max-w-sm motion-safe:animate-[stage-notice-drop_320ms_ease-out_both] items-center gap-1.5 rounded-xl border-[3px] border-toon-ink bg-[#e2eeef] px-2 py-1.5 text-toon-ink shadow-toon-sm @md:gap-2.5 @md:px-3',
+          !alignLeft && 'mx-auto',
+        )}
       >
         {art ? (
           <span className="hidden shrink-0 @md:block">
@@ -39,5 +62,28 @@ export function BotNotice({
         </div>
       </div>
     </div>
+  );
+}
+
+export function ReminderNotice({
+  reminder,
+  workbenchOnMobile,
+}: {
+  reminder: ShiftReminder;
+  workbenchOnMobile: boolean;
+}) {
+  return (
+    <BotNotice
+      key={reminder.id}
+      label="Đến giờ hẹn"
+      name={reminder.time}
+      text={reminder.title}
+      icon={AlarmClock}
+      alignLeft
+      className={cn(
+        '@container right-3 top-3 z-50 lg:left-44 lg:top-[1.625rem]',
+        workbenchOnMobile ? 'left-3' : 'left-40',
+      )}
+    />
   );
 }

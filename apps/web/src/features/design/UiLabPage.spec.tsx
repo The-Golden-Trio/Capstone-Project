@@ -350,8 +350,19 @@ describe('UiLabPage (/ui-lab)', () => {
     );
     fireEvent.click(sidebar.getByRole('button', { name: 'Mở bảng UI Lab' }));
     fireEvent.click(sidebar.getByRole('button', { name: /Giữa ca/ }));
-    expect(await screen.findByText('Đến giờ hẹn · 10:30')).toBeTruthy();
+    const noticeTitle = await screen.findByText('Đến giờ hẹn · 10:30');
+    const notice = noticeTitle.closest('[role="status"]');
+    expect(notice?.textContent).toContain('Kiểm tra staging');
+    expect(screen.queryByRole('button', { name: 'Đóng thông báo' })).toBeNull();
     fireEvent.click(sidebar.getByRole('button', { name: 'Đóng bảng UI Lab' }));
+
+    fireEvent.click(screen.getByRole('tab', { name: /Chat/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Thông báo' }));
+    const notifications = within(
+      screen.getByRole('list', { name: 'Lịch sử thông báo' }),
+    );
+    expect(notifications.getByText('Đến giờ hẹn')).toBeTruthy();
+    expect(notifications.getByText('Kiểm tra staging')).toBeTruthy();
 
     fireEvent.click(screen.getByRole('tab', { name: /Sổ tay/ }));
     fireEvent.click(screen.getByRole('tab', { name: /Hẹn giờ/ }));

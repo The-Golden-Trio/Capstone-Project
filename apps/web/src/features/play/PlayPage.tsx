@@ -40,6 +40,7 @@ import { useLiveReplyClock } from './LiveReplyTimer';
 import { Hud } from './Hud';
 import { Notebook } from './Notebook';
 import { Stage } from './Stage';
+import { ReminderNotice } from './stage/BotNotice';
 import { usePlaySession } from './usePlaySession';
 import { usePlayDesktop } from './usePlayDesktop';
 import { Avatar } from './Stage';
@@ -65,10 +66,10 @@ export default function PlayPage() {
 function RunPlayPage({ runId }: { runId: string }) {
   const run = useRun(runId);
   const s = usePlaySession(runId);
-  const reminders = useShiftReminders(runId, s.scene);
   const navigate = useNavigate();
   const qc = useQueryClient();
   const [intro, setIntro] = useState(true);
+  const reminders = useShiftReminders(runId, intro ? null : s.scene);
   const desktop = usePlayDesktop(s, intro, runId);
   const viewing = desktop.windows[desktop.windows.length - 1] ?? null;
   const [tab, setTab] = useState<WorkbenchTab>('work');
@@ -310,6 +311,8 @@ function RunPlayPage({ runId }: { runId: string }) {
   const phoneEditor = viewing?.kind === 'editor' && viewing.type === 'channel';
   const desktopOverlay = Boolean(viewing && !phoneEditor);
   const showWorkbench = phoneEditor || (!mobileScene && !desktopOverlay);
+  const reminderNotice =
+    !intro && !ringingCaller ? reminders.notice : undefined;
   const openTab = (next: WorkbenchTab) => {
     setTab(next);
     setMobileScene(false);
@@ -515,6 +518,12 @@ function RunPlayPage({ runId }: { runId: string }) {
         />
 
         <div className="relative mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 lg:gap-3 lg:p-3">
+          {reminderNotice && (
+            <ReminderNotice
+              reminder={reminderNotice}
+              workbenchOnMobile={showWorkbench}
+            />
+          )}
           <main
             className={cn(
               '@container relative flex min-w-0 flex-1 flex-col overflow-hidden bg-toon-cream lg:rounded-[20px] lg:border-[3px] lg:border-toon-ink lg:shadow-toon',
@@ -526,6 +535,7 @@ function RunPlayPage({ runId }: { runId: string }) {
               clock={scene.clock}
               phone={phoneActive}
               chatOpen={activeTab === 'people'}
+              reminderOpen={!!reminderNotice}
               ringingCaller={ringingCaller}
               lines={s.shown}
               bots={scene.bots}
@@ -633,6 +643,7 @@ function RunPlayPage({ runId }: { runId: string }) {
               <PhonePanel
                 run={r}
                 scene={scene}
+                reminders={reminders.items}
                 lines={s.shown}
                 current={s.current}
                 queued={s.queued}

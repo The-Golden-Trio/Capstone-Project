@@ -91,6 +91,7 @@ export function Stage({
   replyBubble = false,
   playerTurn = false,
   chatOpen = false,
+  reminderOpen = false,
   ringingCaller,
   periodOverride,
   onReadComplete,
@@ -118,6 +119,7 @@ export function Stage({
   replyBubble?: boolean;
   playerTurn?: boolean;
   chatOpen?: boolean;
+  reminderOpen?: boolean;
   ringingCaller?: string;
   periodOverride?: StagePeriod;
   onReadComplete?: (seq: number) => void;
@@ -160,6 +162,7 @@ export function Stage({
     return () => window.clearTimeout(timer);
   }, [pushSequence]);
   const showPush =
+    !reminderOpen &&
     push &&
     push.channel !== 'call' &&
     push.seq === latestLine?.seq &&

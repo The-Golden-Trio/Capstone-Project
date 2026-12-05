@@ -15,6 +15,7 @@ import {
   threadLines,
 } from '../stage/form';
 import { PeoplePanel } from './Panels';
+import type { ShiftReminder } from './useShiftReminders';
 
 export function PhonePanel({
   run,
@@ -30,10 +31,12 @@ export function PhonePanel({
   footer,
   editor,
   onAdvance,
+  onReadComplete,
   onEnd,
   onPick,
   onSwitchChannel,
   incomingCall,
+  reminders,
 }: {
   run: ShiftRun;
   scene: SceneView;
@@ -48,21 +51,43 @@ export function PhonePanel({
   footer: ReactNode;
   editor?: ReactNode;
   onAdvance: () => void;
+  onReadComplete?: (seq: number) => void;
   onEnd: () => void;
   onPick: (action: SceneView['actions'][number]) => void;
   onSwitchChannel?: (channel: 'chat' | 'call') => void;
   incomingCall?: { onAccept: () => void; onDecline?: () => void };
+  reminders?: readonly ShiftReminder[];
 }) {
-  const cast = useMemo(() => castCharacters(run.cast), [run.cast]);
+  const cast = useMemo(
+    () => castCharacters(run.cast, run.taskId),
+    [run.cast, run.taskId],
+  );
   const botNames = useMemo(
     () => new Map(scene.bots.map((bot) => [bot.id, bot.name])),
     [scene.bots],
   );
   const [showNotifications, setShowNotifications] = useState(false);
-  const notifications = useMemo(
-    () => phoneNotifications(lines, botNames, run.cast).reverse(),
-    [lines, botNames, run.cast],
-  );
+  const notifications = useMemo(() => {
+    const transcript = phoneNotifications(lines, botNames, run.cast)
+      .reverse()
+      .map((item) => ({
+        key: `line-${item.seq}`,
+        label: `${item.label} · ${item.name}`,
+        time: clockTimeOf(scene.clock, item.at) ?? '',
+        text: item.text,
+      }));
+    const appointments = (reminders ?? [])
+      .filter((item) => item.notified)
+      .map((item) => ({
+        key: `reminder-${item.id}`,
+        label: 'Đến giờ hẹn',
+        time: item.time,
+        text: item.title,
+      }));
+    return [...transcript, ...appointments].sort((a, b) =>
+      b.time.localeCompare(a.time),
+    );
+  }, [lines, botNames, run.cast, scene.clock, reminders]);
   const botIds = useMemo(() => new Set(botNames.keys()), [botNames]);
   const conversation = scene.conversation;
   const channel = conversation?.channel ?? scene.node?.channel;
@@ -164,16 +189,12 @@ export function PhonePanel({
               <ul aria-label="Lịch sử thông báo" className="grid gap-2">
                 {notifications.map((item) => (
                   <li
-                    key={item.seq}
+                    key={item.key}
                     className="rounded-xl border-2 border-toon-ink bg-toon-cream px-3 py-2 text-sm text-toon-ink"
                   >
                     <div className="flex justify-between gap-2 font-bold">
-                      <span>
-                        {item.label} · {item.name}
-                      </span>
-                      <span className="shrink-0 tabular-nums">
-                        {clockTimeOf(scene.clock, item.at)}
-                      </span>
+                      <span>{item.label}</span>
+                      <span className="shrink-0 tabular-nums">{item.time}</span>
                     </div>
                     <p className="mt-0.5 wrap-break-word">{item.text}</p>
                   </li>

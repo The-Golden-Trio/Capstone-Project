@@ -43,6 +43,7 @@ import { Hud } from '../play/Hud';
 import { Notebook, type NotebookNotesAdapter } from '../play/Notebook';
 import { IntroOverlay } from '../play/PlayPage';
 import { Stage, type StagePeriod } from '../play/Stage';
+import { ReminderNotice } from '../play/stage/BotNotice';
 import {
   DocumentPane,
   iconOf,
@@ -893,7 +894,9 @@ export default function UiLabPage() {
   );
   const showWorkbench = phoneEditor || (!mobileScene && !desktopOverlay);
 
-  const reminders = useShiftReminders(run.runId, scene);
+  const reminders = useShiftReminders(run.runId, introOpen ? null : scene);
+  const reminderNotice =
+    !introOpen && !incomingCall.ringing ? reminders.notice : undefined;
   const unreadPhone = useUnreadMessages(
     lines,
     tab === 'people' &&
@@ -1470,6 +1473,12 @@ export default function UiLabPage() {
         />
 
         <div className="relative mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 lg:gap-3 lg:p-3">
+          {reminderNotice && (
+            <ReminderNotice
+              reminder={reminderNotice}
+              workbenchOnMobile={showWorkbench}
+            />
+          )}
           <main
             className={cn(
               '@container relative flex min-w-0 flex-1 flex-col overflow-hidden bg-toon-cream lg:rounded-[20px] lg:border-[3px] lg:border-toon-ink lg:shadow-toon',
@@ -1481,6 +1490,7 @@ export default function UiLabPage() {
               clock={scene.clock}
               phone={phoneActive}
               chatOpen={activeTab === 'people'}
+              reminderOpen={!!reminderNotice}
               ringingCaller={
                 incomingCall.ringing
                   ? scene.conversation?.people[0]?.name
@@ -1586,6 +1596,7 @@ export default function UiLabPage() {
               <PhonePanel
                 run={run}
                 scene={scene}
+                reminders={reminders.items}
                 lines={lines}
                 current={currentBeat}
                 queued={queuedBeats}
