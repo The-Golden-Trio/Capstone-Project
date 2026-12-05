@@ -946,6 +946,13 @@ export async function demoFetch(
     return json(list);
   }
   if (seg[1] === 'assets') {
+    if (seg[2] === 'npc-showcase') {
+      return problem(
+        503,
+        'NPC_SHOWCASE_UNAVAILABLE',
+        'Showcase NPC cần kết nối với kho ảnh qua API.',
+      );
+    }
     if (method === 'POST' && init.body instanceof FormData) {
       const file = init.body.get('file');
       const asset: Asset = {

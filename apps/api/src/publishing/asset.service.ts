@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
+import { z } from 'zod';
 import { Problem } from '../core/problem';
 import { STORAGE, type StorageService } from '../core/storage/storage.port';
 import type { AssetKind } from '../generated/prisma/enums';
@@ -7,6 +8,14 @@ import { PrismaService } from '../prisma/prisma.service';
 
 export const MAX_ASSET_BYTES = 5 * 1024 * 1024;
 const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+const NPC_SHOWCASE_ROOT = 'assets/npc-showcase';
+const npcImagePath =
+  /^(?:0|[IVX]{1,5})\/(?:(?:body_company|body_off|portrait|card|avatar|ref_sheet)|face\/(?:binh_thuong|vui|cuoi_lon|ngac_nhien|suy_nghi|lo_lang|kho_chiu|buon))\.png$/;
+const NpcShowcaseManifest = z.object({
+  revision: z.string().regex(/^[a-f0-9]{20}$/),
+  files: z.array(z.string().regex(npcImagePath)).min(1),
+});
 
 /** openapi `Asset`. */
 export interface AssetView {
@@ -33,6 +42,32 @@ export class AssetService {
         'STORAGE_UNAVAILABLE',
         'Chưa cấu hình kho lưu ảnh (S3_ENDPOINT)',
       );
+  }
+
+  async listNpcShowcase(): Promise<{ assets: Record<string, string> }> {
+    this.requireStorage();
+    try {
+      const text = await this.storage.readText(
+        `${NPC_SHOWCASE_ROOT}/current.json`,
+        64 * 1024,
+      );
+      const manifest = NpcShowcaseManifest.parse(JSON.parse(text));
+      const entries = await Promise.all(
+        [...new Set(manifest.files)].map(async (file) => [
+          file,
+          await this.storage.signedUrl(
+            `${NPC_SHOWCASE_ROOT}/${manifest.revision}/${file}`,
+          ),
+        ]),
+      );
+      return { assets: Object.fromEntries(entries) };
+    } catch {
+      throw new Problem(
+        503,
+        'NPC_SHOWCASE_UNAVAILABLE',
+        'Chưa tải được danh mục ảnh NPC từ kho lưu trữ.',
+      );
+    }
   }
 
   async toView(row: {
