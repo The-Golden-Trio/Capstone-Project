@@ -14,6 +14,7 @@ export interface ShiftSummary {
   goal: string;
   endedAt: string;
   graded: false;
+  epilogue?: Array<{ speaker?: string; text: string }>;
   nodes: Array<{
     id: string;
     kind: string;
@@ -168,6 +169,14 @@ export function shiftSummary(s: ShiftState, ctx: ShiftContext): ShiftSummary {
     goal: seed.goal,
     endedAt: at(s.points),
     graded: false,
+    epilogue: s.transcript
+      .filter((line) => line.context === 'epilogue' && line.kind !== 'player')
+      .map((line) => ({
+        speaker:
+          seed.cast.find((person) => person.slot === line.speaker)?.name ??
+          seed.bots.find((bot) => bot.id === line.speaker)?.name,
+        text: line.text,
+      })),
     nodes: seed.nodes.map((n) => {
       const p = s.nodes[n.id];
       return {

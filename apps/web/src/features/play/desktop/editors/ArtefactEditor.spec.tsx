@@ -139,6 +139,7 @@ it('soạn email theo từng mục và giữ nhiều đoạn trong cùng một m
           {
             id: 'huong_xu_ly',
             label: 'Hướng xử lý',
+            multiline: true,
             placeholder: 'Em đề xuất…',
           },
           { id: 'tieu_de', label: 'Tiêu đề', multiline: false },
@@ -193,8 +194,8 @@ it('khôi phục cả phần cuối của bản nháp email cũ', () => {
         view: { type: 'mail', to: 'anh An', subject_field: 'tieu_de' },
         fields: [
           { id: 'tieu_de', label: 'Tiêu đề', multiline: false },
-          { id: 'nguyen_nhan', label: 'Nguyên nhân' },
-          { id: 'huong_xu_ly', label: 'Hướng xử lý' },
+          { id: 'nguyen_nhan', label: 'Nguyên nhân', multiline: true },
+          { id: 'huong_xu_ly', label: 'Hướng xử lý', multiline: true },
         ],
         prefill: {
           fields: {

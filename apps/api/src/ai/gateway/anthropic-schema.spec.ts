@@ -181,7 +181,8 @@ describe('OpenRouter — body theo họ judge', () => {
     });
     expect(rest(0).others).toMatchObject({ max_tokens: 800, stream: false });
     expect(rest(0).others).not.toHaveProperty('temperature');
-    expect(openRouterAdapter.body(request(0))['reasoning']).toEqual({
+    // Haiku, model bộ phán gọi trước, tắt hẳn suy nghĩ.
+    expect(openRouterAdapter.body(request(0, 1))['reasoning']).toEqual({
       effort: 'none',
     });
   });

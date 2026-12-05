@@ -1,3 +1,4 @@
+import { LoadingBlock } from '@datn/ui';
 import { createBrowserRouter } from 'react-router-dom';
 import { CataloguePage } from '../pages/ca/CataloguePage';
 import { ReferenceImportPage } from '../pages/ca/ReferenceImportPage';
@@ -48,6 +49,15 @@ export const routes = [
           }, // C04
           { path: 'scenarios/:scenarioId/gamify', element: <GamifyPage /> }, // C06
           { path: 'assets', element: <AssetLibraryPage /> }, // C07
+          {
+            path: 'assets/npc-showcase',
+            HydrateFallback: LoadingBlock,
+            lazy: async () => {
+              const { NpcAssetShowcasePage } =
+                await import('../features/npc-assets/NpcAssetShowcasePage');
+              return { Component: NpcAssetShowcasePage };
+            },
+          },
           { path: 'catalogue', element: <CataloguePage /> }, // C02
           {
             path: 'catalogue/imports/:importId?',

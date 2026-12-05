@@ -19,10 +19,12 @@
  * Tuỳ chọn:
  *     --play=<tên>|a,b|all|<file.json>  kịch bản trong `game-core/src/shift/playthroughs/` hoặc đường dẫn file (mặc định all)
  *     --play=interactive      tester tự chơi; thêm --seed=<mã> (mặc định SWE_BACKEND.L3.m2), xem `ai-lab/interactive/play.ts`
+ *     --play=persona          chạy batch persona. Xem tài liệu tích hợp AI-4/AI-5 cho tùy chọn cohort và ngân sách batch.
+ *     --play=ai5-eval         so panel LLM với Decisions API trên cùng snapshot bằng chứng
  *     --only=narrator|checker|judge  chỉ thử riêng một service; các service còn lại chạy bản giả
  *     --out=thư/mục           ghi nhật ký JSON từng lượt gọi (request, response nguyên văn, không có key);
  *                             chơi tay ghi thêm kịch bản `.json` chạy lại được và báo cáo `.md`
- *     --budget=0.25           trần chi phí AI mỗi kịch bản, USD (NFR-11)
+ *     --budget=0.35           trần chi phí AI mỗi kịch bản, USD (NFR-11)
  *
  * Kịch bản người chơi là câu giả do nhóm viết, không phải người chơi thật.
  * Mỗi việc đi qua `shift.step` của game-core rồi vòng giải `pendingRequest`
@@ -36,6 +38,7 @@ import { aiSettingsFromEnv } from '../ai/ai.module';
 import { keyWarnings } from '../ai/gateway/diagnose';
 import type { AiSettings } from '../ai/gateway/models';
 import { loadAiEnv } from '../config/env';
+import { runAi5Eval } from './ai-lab/ai5-eval';
 import { parseBudgetUsd } from './ai-lab/budget';
 import { runCheck } from './ai-lab/check';
 import {
@@ -48,6 +51,7 @@ import {
 } from './ai-lab/ports';
 import { createLineReader } from './ai-lab/interactive/lineReader';
 import { DEFAULT_SEED, playInteractive } from './ai-lab/interactive/play';
+import { runPersonaBatch } from './ai-lab/persona-batch';
 import { selectPlaythroughs } from './ai-lab/playthrough';
 import { printResult, printingObserver, rule, writeLog } from './ai-lab/report';
 import { runPlaythrough, type RunResult } from './ai-lab/runner';
@@ -165,7 +169,7 @@ async function main(): Promise<void> {
   const budgetUsd = parseBudgetUsd(args.get('budget'));
   if (budgetUsd === null) {
     console.error(
-      `--budget phải là số USD lớn hơn 0, ví dụ --budget=0.25 (đang là "${args.get('budget')}")`,
+      `--budget phải là số USD lớn hơn 0, ví dụ --budget=0.35 (đang là "${args.get('budget')}")`,
     );
     process.exitCode = 1;
     return;
@@ -178,10 +182,21 @@ async function main(): Promise<void> {
   }
 
   const play = args.get('play') ?? 'all';
+  if (play === 'ai5-eval') {
+    if (only) throw new Error('--play=ai5-eval không dùng --only.');
+    const settings = mode === 'live' ? loadSettings() : null;
+    if (mode === 'live' && !settings) return;
+    const runtime = settings
+      ? liveRuntime(settings)
+      : fakeRuntime({ allowUnconfirmedProviders: false });
+    if (!(await runAi5Eval(args, runtime, IDENTITY, budgetUsd)))
+      process.exitCode = 1;
+    return;
+  }
   const interactive = play === 'interactive';
-  const playthroughs = interactive
-    ? []
-    : selectPlaythroughs(PLAYTHROUGH_DIR, play);
+  const persona = play === 'persona';
+  const playthroughs =
+    interactive || persona ? [] : selectPlaythroughs(PLAYTHROUGH_DIR, play);
   const outDir = args.get('out');
 
   let runtime: Runtime;
@@ -200,6 +215,19 @@ async function main(): Promise<void> {
     if (only) console.log('(--only không có tác dụng ở chế độ fake)');
     runtime = fakeRuntime({ allowUnconfirmedProviders: false });
   }
+  if (persona) {
+    if (
+      !(await runPersonaBatch(args, {
+        runtime,
+        only,
+        budgetUsd,
+        identity: IDENTITY,
+      }))
+    )
+      process.exitCode = 1;
+    return;
+  }
+
   const ports = createPorts(runtime, only);
   console.log(
     `Chế độ ${mode}: dẫn truyện ${ports.narratorMode}, bộ phán ${ports.checkerMode}.`,

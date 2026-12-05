@@ -15,3 +15,6 @@ packages/game-core/data/shift-seeds.json
 docs/project-hub/02-quyet-dinh.md
 # Vấn đề mở: cùng lý do, bảng viết tay dài, dàn cột làm file phình 43 KB → 130 KB
 docs/project-hub/07-van-de-mo.md
+# Báo cáo master: md2tex chỉ hiểu *nghiêng*; Prettier đổi sang _nghiêng_ làm
+# bản LaTeX in ra dấu gạch dưới
+reports/master/report.md

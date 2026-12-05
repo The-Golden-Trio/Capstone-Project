@@ -1,0 +1,2045 @@
+{
+  "_meta": {
+    "nhom": "nguon_yeu",
+    "ngay": "2026-11-19",
+    "trang_thai": "xong 42/42 nghề",
+    "pham_vi": "Nghề ngoài IT có cờ nguon_yeu, tb_nhom_nganh hoặc nam_cu trong kiem_luong.csv, trừ nghề có thêm cờ noi_suy_lech hoặc ngoai_le. Không xét cấp đào tạo."
+  },
+  "roles": [
+    {
+      "role_code": "ONET-11-9032.00",
+      "ten_nghe": "Quản lý giáo dục (hiệu trưởng, trưởng khoa)",
+      "co": ["nguon_yeu"],
+      "ket_luan": "chua_ro",
+      "nguon": [
+        {
+          "source": "Thông tư 31/2026/TT-BGDĐT (Công báo số 256), xếp lương nhà giáo công lập",
+          "url": "https://thpt-ngogiatu-daklak.edu.vn/wp-content/uploads/2026/05/2026_256_31_2026_TT-BGDDT.pdf",
+          "date": "2026-04-14",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "giáo viên hạng I A2.1; hạng II A2.2; hạng III A1"
+        },
+        {
+          "source": "Giáo dục và Thời đại, phụ cấp chức vụ theo TT 33/2005/TT-BGDĐT",
+          "url": "https://giaoduc.net.vn/nhung-quy-dinh-ve-phu-cap-chuc-vu-hien-nay-can-bo-quan-ly-va-giao-vien-nen-biet-post238683.gd",
+          "date": "2023-10-19",
+          "kind": "official_scale",
+          "quality": "vua",
+          "trich": "hiệu trưởng THPT 0,45–0,70; tổ trưởng chuyên môn 0,20–0,25"
+        },
+        {
+          "source": "VnEconomy, phụ cấp ưu đãi nghề nhà giáo (NĐ 182/2026/NĐ-CP)",
+          "url": "https://vneconomy.vn/phu-cap-uu-dai-theo-nghe-doi-voi-nha-giao-can-bo-nhan-vien-co-so-giao-duc-cong-lap.htm",
+          "date": "2026-05-25",
+          "kind": "news",
+          "quality": "vua",
+          "trich": "THCS, THPT 40%; mầm non, tiểu học 45%"
+        },
+        {
+          "source": "LSVN, dự thảo điều chỉnh phụ cấp chức vụ cán bộ quản lý giáo dục",
+          "url": "https://lsvn.vn/bo-gd-dt-du-kien-dieu-chinh-phu-cap-chuc-vu-voi-can-bo-quan-ly-giao-duc-a179447.html",
+          "date": "2026-10-12",
+          "kind": "news",
+          "quality": "yeu",
+          "trich": "dự thảo: hiệu trưởng THPT 0,70 (chưa ban hành)"
+        }
+      ],
+      "ghi_chu": "Không có khảo sát có mẫu. Tính từ thang nhà nước, chỉ lương hệ số và phụ cấp chức vụ: hiệu trưởng THPT, giáo viên hạng I bậc 1, (4,40 + 0,70) × 2,53 ≈ 12,9tr; THCS ≈ 12,5tr. Chưa gồm phụ cấp ưu đãi nghề 40–45% (chưa xác nhận cách áp cho cán bộ quản lý) và thâm niên nhà giáo. Nếu cộng ưu đãi thì số công lập gần REF 15–25tr, nên chưa kết luận lệch. REF (JobsGO, chủ yếu trường tư) là khu vực tư. JobsGO, TopCV trả 403; VietnamWorks chỉ có 1 tin hiệu trưởng mầm non không ghi lương."
+    },
+    {
+      "role_code": "ONET-11-9111.00",
+      "ten_nghe": "Quản lý bệnh viện, cơ sở y tế",
+      "co": ["nguon_yeu"],
+      "ket_luan": "chua_ro",
+      "nguon": [
+        {
+          "source": "LuatVietnam, phụ cấp chức vụ lãnh đạo ngành y (TT 06/2024/TT-BYT)",
+          "url": "https://luatvietnam.vn/tin-van-ban-moi/muc-phu-cap-chuc-vu-lanh-dao-nganh-y-186-97766-article.html",
+          "date": "2024",
+          "kind": "official_scale",
+          "quality": "vua",
+          "trich": "giám đốc: hạng đặc biệt 1,1, hạng I 1,0, hạng II 0,8"
+        },
+        {
+          "source": "LuatVietnam, Bảng lương cán bộ, công chức, viên chức năm 2026",
+          "url": "https://luatvietnam.vn/can-bo-cong-chuc/bang-luong-can-bo-cong-chuc-vien-chuc-nam-2026-566-107608-article.html",
+          "date": "2026-05-17",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "A2.1: 4,4 đến 6,78; A3.1: 6,2 đến 8,0"
+        }
+      ],
+      "ghi_chu": "Không có khảo sát hay tin có lương (tin giám đốc, phó giám đốc bệnh viện tư trên JobsGO, VietnamWorks, Joboko đều ghi thoả thuận). REF là số mô hình WageIndicator. Mô hình thang nhà nước (chỉ lương hệ số + phụ cấp chức vụ, bệnh viện hạng I, cấp 6 hạng đặc biệt): cấp 1 ≈8,0tr; cấp 2 ≈9,1; cấp 3 ≈12,7; cấp 4 ≈14,0; cấp 5 ≈16,2; cấp 6 ≈19,4tr, thấp hơn REF 17–29% nhưng chưa gồm phụ cấp ưu đãi nghề y tế, trách nhiệm, thu nhập tăng thêm, nên không so được. Cần văn bản về ưu đãi nghề cho cán bộ quản lý bệnh viện."
+    },
+    {
+      "role_code": "ONET-11-9013.00",
+      "ten_nghe": "Chủ trang trại, quản lý nông nghiệp",
+      "co": ["nguon_yeu"],
+      "ket_luan": "giu",
+      "nguon": [
+        {
+          "source": "CareerViet, việc làm Kỹ sư nông nghiệp (khung lương theo cấp)",
+          "url": "https://careerviet.vn/viec-lam/ky-su-nong-nghiep-k-vi.html",
+          "date": "2026-11-19 (ngày đọc)",
+          "kind": "career_guide",
+          "quality": "vua",
+          "trich": "1–3 năm 9–14tr; 3–5 năm 14–22tr; quản lý trang trại 22–35tr"
+        },
+        {
+          "source": "CareerLink, Kỹ sư nông nghiệp là gì",
+          "url": "https://www.careerlink.vn/cam-nang-viec-lam/tu-van-nghe-nghiep/ky-su-nong-nghiep-la-gi",
+          "date": "không ghi ngày",
+          "kind": "career_guide",
+          "quality": "yeu",
+          "trich": "3–5 năm khoảng 12–18tr; quản lý trên 20tr"
+        }
+      ],
+      "ghi_chu": "Hai nguồn độc lập với WageIndicator khớp REF trong ±20%: 1–3 năm (REF 9,7tr; nguồn 9–14tr), 3–6 năm (REF 13,6tr; 12–18tr), quản lý (REF 21,5–25,4tr; 22–35tr, REF sát cận dưới). Giữ, nâng lên vừa. Đều là khung kỹ sư nông nghiệp, quản lý trang trại, không phải khảo sát có mẫu; thu nhập chủ trang trại là lợi nhuận nên cấp 3 chỉ là ước. Cấp giám đốc doanh nghiệp có thể cao hơn 25,4tr."
+    },
+    {
+      "role_code": "ONET-13-2099.01",
+      "ten_nghe": "Chuyên viên phân tích tài chính định lượng (quant)",
+      "co": ["nguon_yeu"],
+      "ket_luan": "chua_ro",
+      "nguon": [
+        {
+          "source": "Joboko, Quantitative Researcher, Pi Associates (TP.HCM)",
+          "url": "https://vn.joboko.com/viec-lam-viec-lam-quantitative-researcher-tai-tphcm-pi-associates-xvi5548206?amp=1",
+          "date": "2025-02-28",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "thu nhập 10.000.000 - 30.000.000 VNĐ"
+        },
+        {
+          "source": "Joboko, Quantitative Analyst, BIDV (Hà Nội, 2 năm)",
+          "url": "https://vn.joboko.com/viec-lam-quantitative-analyst-xvi6791376",
+          "date": "2026-12-22 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "mức lương: thoả thuận"
+        },
+        {
+          "source": "Joboko, Quantitative Developer (Junior), WorldQuant Việt Nam",
+          "url": "https://vn.joboko.com/viec-lam-quantitative-developer-xvi6638311",
+          "date": "2026-10-13 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "lương thoả thuận"
+        }
+      ],
+      "ghi_chu": "Chỉ 1/4 tin quant có số (Pi Associates 10–30tr, cấp mới vào); eFinancialCareers liệt kê 15 tin, không tin nào có lương. Một tin không đủ để khẳng định hay bác REF (cấp 2 9,2tr, cấp 5 15,7tr nằm trong khoảng). Robert Walters, Michael Page không có số riêng quant; PayScale, Paylab không đọc được. Giữ số hiện tại (vẫn là số phân tích tài chính nói chung)."
+    },
+    {
+      "role_code": "ONET-15-2031.00",
+      "ten_nghe": "Chuyên viên nghiên cứu vận trù",
+      "co": ["nguon_yeu"],
+      "ket_luan": "chua_ro",
+      "nguon": [
+        {
+          "source": "Joboko, Senior Supply Chain Analyst, The Vigo (TP.HCM, từ 5 năm)",
+          "url": "https://vn.joboko.com/viec-lam-senior-supply-chain-analyst-xvi6142245?amp=1",
+          "date": "2025-12-31",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "lương 30–40 triệu VND/tháng"
+        }
+      ],
+      "ghi_chu": "Không có tin 'Operations Research', 'Optimization' có lương. Chỉ 1 tin liền kề (phân tích chuỗi cung ứng senior 5 năm trở lên, 30–40tr), cao gần gấp đôi REF ở cấp 4 (4–7 năm: 15,0tr); một tin không đủ để sửa nhưng gợi ý cấp cao đang thấp. Đã tìm Joboko, vieclam.tuoitre, VietnamWorks; TopCV, JobsGO trả 403."
+    },
+    {
+      "role_code": "ONET-17-2031.00",
+      "ten_nghe": "Kỹ sư y sinh",
+      "co": ["nguon_yeu"],
+      "ket_luan": "giu",
+      "nguon": [
+        {
+          "source": "HOCMAI Hướng nghiệp, ngành Công nghệ kỹ thuật điện tử y sinh",
+          "url": "https://huongnghiep.hocmai.vn/danh-sach-nganh/cong-nghe-ky-thuat-dien-tu-y-sinh",
+          "date": "2025-12-22",
+          "kind": "career_guide",
+          "quality": "yeu",
+          "trich": "kỹ sư bảo trì thiết bị y tế mới ra trường 10–15 triệu"
+        },
+        {
+          "source": "CareerViet, việc làm thiết bị y tế (khung lương ngành)",
+          "url": "https://careerviet.vn/viec-lam/thiet-bi-y-te-k-vi.html",
+          "date": "2026-11-19 (ngày đọc)",
+          "kind": "career_guide",
+          "quality": "yeu",
+          "trich": "0–1 năm 8–12tr; 2–4 năm 15–25tr; từ 5 năm 30–50tr"
+        }
+      ],
+      "ghi_chu": "Mốc mới vào khớp REF: HOCMAI 10–15tr, CareerViet 8–12tr so với cấp 2 12,4tr, cấp 3 13,5tr. Giữ cấp đầu. Cảnh báo: CareerViet (cả ngành thiết bị y tế, gồm kinh doanh) cho 2–4 năm 15–25tr, từ 5 năm 30–50tr, cao hơn REF cấp 4–7 (14,7–18,2tr) nhiều; không riêng kỹ sư y sinh nên chưa đủ để sửa, nhưng cấp cao có thể đang thấp. Không có khảo sát riêng."
+    },
+    {
+      "role_code": "ONET-19-1031.00",
+      "ten_nghe": "Chuyên viên lâm nghiệp và bảo tồn",
+      "co": ["nguon_yeu"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 4700000,
+        "median": 6800000,
+        "high": 12000000
+      },
+      "by_level": [
+        {
+          "cap": 2,
+          "trieu": 4.7,
+          "cach": "Kiểm lâm viên trung cấp, loại B bậc 1: 1,86 × 2,53 = 4,71tr; chưa gồm phụ cấp"
+        },
+        {
+          "cap": 3,
+          "trieu": 5.9,
+          "cach": "Kiểm lâm viên, A1 bậc 1: 2,34 × 2,53 = 5,92tr (1–4 năm, 3 năm/bậc)"
+        },
+        {
+          "cap": 4,
+          "trieu": 6.8,
+          "cach": "A1 bậc 2: 2,67 × 2,53 = 6,76tr (giữa 3–7 năm)"
+        },
+        {
+          "cap": 5,
+          "trieu": 11.1,
+          "cach": "Kiểm lâm viên chính, A2.1 bậc 1: 4,40 × 2,53 = 11,13tr; giả định lên ngạch chính khoảng 9–10 năm"
+        },
+        {
+          "cap": 6,
+          "trieu": 12.0,
+          "cach": "A2.1 bậc 2: 4,74 × 2,53 = 11,99tr; chưa gồm phụ cấp chức vụ"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Thông tư 08/2022/TT-BNNPTNT, Điều 24, LuatVietnam",
+          "url": "https://luatvietnam.vn/can-bo/thong-tu-08-2022-tt-bnnptnt-227888-d1.html",
+          "date": "2022-08-11",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "kiểm lâm viên chính A2.1; kiểm lâm viên A1; trung cấp B"
+        },
+        {
+          "source": "LuatVietnam, Bảng lương công chức, viên chức 2026",
+          "url": "https://luatvietnam.vn/can-bo-cong-chuc/bang-luong-can-bo-cong-chuc-vien-chuc-nam-2026-566-107608-article.html",
+          "date": "2026-05-17",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "A1 bậc 1 2,34; B bậc 1 1,86; A2.1 bậc 1 4,4"
+        },
+        {
+          "source": "VTC News, nhân viên viện nghiên cứu công thu nhập khoảng 10 triệu",
+          "url": "https://vtcnews.vn/ky-su-vu-tru-luong-duoi-10-trieu-khong-dam-mo-mua-nha-ha-noi-ar988867.html",
+          "date": "2025-12-01",
+          "kind": "news",
+          "quality": "yeu",
+          "trich": "khoảng 10 triệu đồng mỗi tháng, gồm lương, thưởng, dự án"
+        }
+      ],
+      "ghi_chu": "REF trải thang A1 (5,92–12,6tr) từ bậc 1 đến bậc 9 qua 6 cấp trong 12+ năm, trong khi A1 lên 1 bậc/3 năm và kiểm lâm viên trung cấp thuộc ngạch B. Lệch 24–35% ở cấp 2–4; cấp 5–6 gần REF. Số mới chỉ là lương hệ số, chưa gồm phụ cấp chức vụ, ưu đãi, khu vực. Chưa có nguồn khu vực tư, NGO bảo tồn. Nhất quán với đề xuất cho nghề Kiểm lâm (ONET-33-2022.00)."
+    },
+    {
+      "role_code": "ONET-19-1041.00",
+      "ten_nghe": "Nhà nghiên cứu y sinh, dịch tễ",
+      "co": ["nguon_yeu"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 5300000,
+        "median": 7200000,
+        "high": 15700000
+      },
+      "by_level": [
+        {
+          "cap": 2,
+          "trieu": 5.3,
+          "cach": "Trợ lý nghiên cứu hạng IV, loại A0 bậc 1: 2,10 × 2,53 = 5,31tr"
+        },
+        {
+          "cap": 3,
+          "trieu": 5.9,
+          "cach": "Nghiên cứu viên hạng III, A1 bậc 1: 5,92tr (1–4 năm, 3 năm/bậc)"
+        },
+        {
+          "cap": 4,
+          "trieu": 6.8,
+          "cach": "A1 bậc 2: 6,76tr"
+        },
+        {
+          "cap": 5,
+          "trieu": 7.6,
+          "cach": "A1 bậc 3: 7,59tr; chủ nhiệm đề tài không đổi hệ số"
+        },
+        {
+          "cap": 6,
+          "trieu": 11.1,
+          "cach": "Nghiên cứu viên chính hạng II, A2.1 bậc 1: 11,13tr; giả định lên hạng ở 10–12 năm"
+        },
+        {
+          "cap": 7,
+          "trieu": 15.7,
+          "cach": "Nghiên cứu viên cao cấp hạng I, A3.1 bậc 1: 15,69tr; giả định ≥6 năm ở hạng II"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Thông tư liên tịch 01/2016/TTLT-BKHCN-BNV, Điều 5, caselaw.vn",
+          "url": "https://caselaw.vn/van-ban-phap-luat/276819-thong-tu-lien-tich-01-2016-ttlt-bkhcn-bnv",
+          "date": "2016-01-11 (còn hiệu lực về hệ số)",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "cao cấp A3.1; chính A2.1; hạng III A1"
+        },
+        {
+          "source": "Thông tư 11/2024/TT-BKHCN, Điều 20, caselaw.vn",
+          "url": "https://caselaw.vn/van-ban-phap-luat/412429-thong-tu-so-11-2024-tt-bkhcn-ngay-30-12-2024",
+          "date": "2024-12-30",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "trợ lý nghiên cứu hạng IV áp dụng loại A0"
+        },
+        {
+          "source": "VTC News, nhân viên Trung tâm Vũ trụ Việt Nam thu nhập khoảng 10 triệu",
+          "url": "https://vtcnews.vn/ky-su-vu-tru-luong-duoi-10-trieu-khong-dam-mo-mua-nha-ha-noi-ar988867.html",
+          "date": "2025-12-01",
+          "kind": "news",
+          "quality": "yeu",
+          "trich": "khoảng 10 triệu đồng mỗi tháng, gồm lương, thưởng, dự án"
+        },
+        {
+          "source": "CareerViet, OUCRU tuyển Research Assistant (Hà Nội, 1–2 năm)",
+          "url": "https://careerviet.vn/en/search-job/research-assistant-in-antimicrobial-stewardship-jdhan-0225-001.35C339C9.html",
+          "date": "2025-04-14",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "25 to 35 million VND per month"
+        }
+      ],
+      "ghi_chu": "REF (CareerLink, ngành công nghệ sinh học, 10–20tr) nằm giữa hai cực. Thang nhà nước thấp hơn nhiều ở cấp đầu (hạng III bậc 1 5,9tr so với cấp 3 đang dùng 13,3tr: −55%); VTC 12/2025 cho thu nhập thực của nghiên cứu viên công trẻ khoảng 10tr gồm cả dự án. Đơn vị nghiên cứu quốc tế (OUCRU) trả 25–35tr cho trợ lý nghiên cứu 1–2 năm: khoảng trên, không dùng làm số chính. Số mới là lương hệ số (sàn), chưa gồm phụ cấp ưu đãi nghề y tế dự phòng (chưa đọc văn bản) và thu nhập tăng thêm. Tên cấp trong game là hạng viên chức nên áp thang; đây là quyết định khu vực công hay tư."
+    },
+    {
+      "role_code": "ONET-19-2012.00",
+      "ten_nghe": "Nhà vật lý",
+      "co": ["nguon_yeu"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 5300000,
+        "median": 7200000,
+        "high": 15700000
+      },
+      "by_level": [
+        {
+          "cap": 2,
+          "trieu": 5.3,
+          "cach": "Trợ lý nghiên cứu hạng IV, A0 bậc 1: 5,31tr"
+        },
+        {
+          "cap": 3,
+          "trieu": 5.9,
+          "cach": "Nghiên cứu viên hạng III, A1 bậc 1: 5,92tr"
+        },
+        {
+          "cap": 4,
+          "trieu": 6.8,
+          "cach": "A1 bậc 2: 6,76tr"
+        },
+        {
+          "cap": 5,
+          "trieu": 7.6,
+          "cach": "A1 bậc 3: 7,59tr"
+        },
+        {
+          "cap": 6,
+          "trieu": 11.1,
+          "cach": "Nghiên cứu viên chính hạng II, A2.1 bậc 1: 11,13tr"
+        },
+        {
+          "cap": 7,
+          "trieu": 15.7,
+          "cach": "Nghiên cứu viên cao cấp hạng I, A3.1 bậc 1: 15,69tr"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Thông tư liên tịch 01/2016/TTLT-BKHCN-BNV, Điều 5, caselaw.vn",
+          "url": "https://caselaw.vn/van-ban-phap-luat/276819-thong-tu-lien-tich-01-2016-ttlt-bkhcn-bnv",
+          "date": "2016-01-11 (còn hiệu lực về hệ số)",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "cao cấp A3.1; chính A2.1; hạng III A1"
+        },
+        {
+          "source": "Thông tư 11/2024/TT-BKHCN, Điều 20",
+          "url": "https://caselaw.vn/van-ban-phap-luat/412429-thong-tu-so-11-2024-tt-bkhcn-ngay-30-12-2024",
+          "date": "2024-12-30",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "trợ lý nghiên cứu hạng IV áp dụng loại A0"
+        },
+        {
+          "source": "VTC News, nhân viên viện nghiên cứu công thu nhập khoảng 10 triệu",
+          "url": "https://vtcnews.vn/ky-su-vu-tru-luong-duoi-10-trieu-khong-dam-mo-mua-nha-ha-noi-ar988867.html",
+          "date": "2025-12-01",
+          "kind": "news",
+          "quality": "yeu",
+          "trich": "khoảng 10 triệu đồng mỗi tháng, gồm lương, thưởng, dự án"
+        }
+      ],
+      "ghi_chu": "Nghiên cứu vật lý chủ yếu ở viện, trường công. REF (WageIndicator, số mô hình) cao hơn thang ở cấp đầu (cấp 3 12,9tr so với 5,9tr) và cấp cuối (21,1 so với 15,7tr; bậc cuối A3.1 là 20,2tr). Số mới là lương hệ số, chưa gồm phụ cấp và thu nhập dự án; VTC cho thấy thu nhập thực của nghiên cứu viên trẻ khoảng 10tr. Không có nguồn khu vực tư (bán dẫn, R&D). Ngạch giảng viên đại học chưa đọc."
+    },
+    {
+      "role_code": "ONET-19-2042.00",
+      "ten_nghe": "Nhà khoa học địa chất, khí tượng thuỷ văn",
+      "co": ["nguon_yeu"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 5300000,
+        "median": 7200000,
+        "high": 15700000
+      },
+      "by_level": [
+        {
+          "cap": 2,
+          "trieu": 5.3,
+          "cach": "Trợ lý nghiên cứu hạng IV, A0 bậc 1: 5,31tr"
+        },
+        {
+          "cap": 3,
+          "trieu": 5.9,
+          "cach": "Nghiên cứu viên hạng III, A1 bậc 1: 5,92tr"
+        },
+        {
+          "cap": 4,
+          "trieu": 6.8,
+          "cach": "A1 bậc 2: 6,76tr"
+        },
+        {
+          "cap": 5,
+          "trieu": 7.6,
+          "cach": "A1 bậc 3: 7,59tr"
+        },
+        {
+          "cap": 6,
+          "trieu": 11.1,
+          "cach": "Hạng II, A2.1 bậc 1: 11,13tr"
+        },
+        {
+          "cap": 7,
+          "trieu": 15.7,
+          "cach": "Hạng I, A3.1 bậc 1: 15,69tr"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Thông tư liên tịch 01/2016/TTLT-BKHCN-BNV (thang nghiên cứu viên, dùng làm đại diện)",
+          "url": "https://caselaw.vn/van-ban-phap-luat/276819-thong-tu-lien-tich-01-2016-ttlt-bkhcn-bnv",
+          "date": "2016-01-11 (còn hiệu lực về hệ số)",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "cao cấp A3.1; chính A2.1; hạng III A1"
+        },
+        {
+          "source": "123job, nhân viên khảo sát địa chất, địa hình (khu vực tư)",
+          "url": "https://123job.vn/viec-lam/nhan-vien-khao-sat-dia-chat-dia-hinh-BDnB4xljDR",
+          "date": "2026-04-19 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "mức lương: 9 - 15 triệu đồng"
+        },
+        {
+          "source": "Joboko, kỹ sư địa chất, Hưng Nghiệp (TP.HCM)",
+          "url": "https://vn.joboko.com/viec-lam-ky-su-dia-chat-xvi6594910",
+          "date": "2026-08-27 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "lương thoả thuận (tối thiểu 12tr)"
+        }
+      ],
+      "ghi_chu": "Viện công (nghiên cứu viên, dự báo viên khí tượng thuỷ văn) dùng thang nhà nước; hệ số nghiên cứu viên dùng làm đại diện, ngạch dự báo viên chưa đọc văn bản. REF chỉ là 1 tin tư nhân 10–20tr. Hai tin tư nhân mới: khảo sát địa chất 9–15tr (mới ra trường đến 1 năm), kỹ sư địa chất tối thiểu 12tr, khoảng gấp đôi sàn nhà nước ở cấp đầu. Nếu game muốn nghề này theo hướng kỹ sư địa chất công trình tư nhân thì cấp đầu nên 9–15tr; cấp 4 'dự báo viên chính / chủ trì khảo sát' trộn hai khu vực."
+    },
+    {
+      "role_code": "ONET-19-3041.00",
+      "ten_nghe": "Nhà nghiên cứu khoa học xã hội",
+      "co": ["nguon_yeu"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 5300000,
+        "median": 7200000,
+        "high": 15700000
+      },
+      "by_level": [
+        {
+          "cap": 2,
+          "trieu": 5.3,
+          "cach": "Trợ lý nghiên cứu hạng IV, A0 bậc 1: 5,31tr"
+        },
+        {
+          "cap": 3,
+          "trieu": 5.9,
+          "cach": "Nghiên cứu viên hạng III, A1 bậc 1: 5,92tr"
+        },
+        {
+          "cap": 4,
+          "trieu": 6.8,
+          "cach": "A1 bậc 2: 6,76tr"
+        },
+        {
+          "cap": 5,
+          "trieu": 7.6,
+          "cach": "A1 bậc 3: 7,59tr"
+        },
+        {
+          "cap": 6,
+          "trieu": 11.1,
+          "cach": "Nghiên cứu viên chính hạng II, A2.1 bậc 1: 11,13tr"
+        },
+        {
+          "cap": 7,
+          "trieu": 15.7,
+          "cach": "Nghiên cứu viên cao cấp hạng I, A3.1 bậc 1: 15,69tr"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Thông tư liên tịch 01/2016/TTLT-BKHCN-BNV, Điều 5, caselaw.vn",
+          "url": "https://caselaw.vn/van-ban-phap-luat/276819-thong-tu-lien-tich-01-2016-ttlt-bkhcn-bnv",
+          "date": "2016-01-11 (còn hiệu lực về hệ số)",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "cao cấp A3.1; chính A2.1; hạng III A1"
+        },
+        {
+          "source": "LuatVietnam, Bảng lương 2026 và lương cơ sở 2,53tr",
+          "url": "https://luatvietnam.vn/can-bo-cong-chuc/bang-luong-can-bo-cong-chuc-vien-chuc-nam-2026-566-107608-article.html",
+          "date": "2026-05-17",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "chỉ là lương cơ bản, chưa gồm phụ cấp"
+        }
+      ],
+      "ghi_chu": "Viện nghiên cứu xã hội và đại học công dùng thang nhà nước. REF WageIndicator 7,5–26,0tr cao hơn thang ở cấp đầu (cấp 3 13,7 so với 5,9tr) và cấp cuối (26,0 so với 15,7tr). Số mới là lương hệ số, chưa gồm phụ cấp, thu nhập đề tài, giảng dạy. Không có nguồn khu vực tư (nghiên cứu thị trường, NGO); bài Vietcetera về thu nhập nhà nghiên cứu không ghi năm nên không dùng."
+    },
+    {
+      "role_code": "ONET-21-1094.00",
+      "ten_nghe": "Nhân viên y tế cộng đồng",
+      "co": ["nguon_yeu"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 1300000,
+        "median": 6000000,
+        "high": 8000000
+      },
+      "by_level": [
+        {
+          "cap": 1,
+          "trieu": 1.3,
+          "cach": "NĐ 192/2026: hỗ trợ hằng tháng nhân viên y tế thôn, tổ dân phố 0,5 × 2,53tr = 1,27tr; cộng tác viên dân số không có số riêng, lấy mức thấp. Là hỗ trợ bán thời gian, không phải lương"
+        },
+        {
+          "cap": 2,
+          "trieu": 1.8,
+          "cach": "NĐ 192/2026: 0,7 × 2,53tr = 1,77tr cho thôn từ 350 hộ hoặc vùng khó khăn; người làm thường có nghề khác"
+        },
+        {
+          "cap": 3,
+          "trieu": 6.0,
+          "cach": "Viên chức y tế công cộng hạng III (A1) bậc 1: 2,34 × 2,53 = 5,92tr; chưa gồm phụ cấp ưu đãi nghề, phụ cấp trực"
+        },
+        {
+          "cap": 4,
+          "trieu": 7.2,
+          "cach": "A1 bậc 2–3 (4–8 năm): 6,76–7,59tr, lấy giữa; chưa gồm phụ cấp"
+        },
+        {
+          "cap": 5,
+          "trieu": 8.0,
+          "cach": "A1 bậc 3–4 (6–10 năm): 7,59–8,42tr; chưa gồm phụ cấp chức vụ trưởng trạm"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Tuổi Trẻ, Chính thức tăng phụ cấp đặc thù cho nhân viên y tế (NĐ 192/2026/NĐ-CP)",
+          "url": "https://tuoitre.vn/chinh-thuc-tang-phu-cap-dac-thu-cho-nhan-vien-y-te-co-hieu-luc-tu-15-7-20260602142820722.htm",
+          "date": "2026-06-02",
+          "kind": "official_scale",
+          "quality": "vua",
+          "trich": "0,7 lần cho thôn từ 350 hộ; 0,5 lần còn lại"
+        },
+        {
+          "source": "Văn bản hợp nhất 08/VBHN-BYT (TT 03/2022/TT-BYT), chức danh y tế công cộng, LuatVietnam",
+          "url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-08-vbhn-byt-231833-d5.html",
+          "date": "2022",
+          "kind": "official_scale",
+          "quality": "vua",
+          "trich": "hạng III áp dụng viên chức loại A1, hệ số 2,34 đến 4,98"
+        },
+        {
+          "source": "LuatVietnam, Bảng lương cán bộ, công chức, viên chức năm 2026",
+          "url": "https://luatvietnam.vn/can-bo-cong-chuc/bang-luong-can-bo-cong-chuc-vien-chuc-nam-2026-566-107608-article.html",
+          "date": "2026-05-17",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "hệ số từng bậc A1, lương cơ sở 2.530.000"
+        }
+      ],
+      "ghi_chu": "Số đang dùng (WageIndicator 5,5–8,7tr) khớp viên chức ở cấp 3–5 (lệch dưới 20%) nhưng quá cao ở cấp 1–2: nhân viên y tế thôn bản chỉ có khoản hỗ trợ 1,3–1,8tr/tháng (chính REF cũng ghi họ không có lương). Cần nhóm quyết định: dùng đúng số hỗ trợ (cấp 1–2 sẽ chạm sàn 30 xu) hay đổi tên cấp 1–2 sang việc có lương. Nếu là viên chức hạng IV (loại B) thì bậc 1 là 4,7tr. CareerLink chỉ có khoảng chung 5–20tr cho bệnh viện công; NĐ 168/2026 về cộng tác viên dân số chỉ thấy trong đoạn trích nên không dùng."
+    },
+    {
+      "role_code": "ONET-25-4012.00",
+      "ten_nghe": "Chuyên viên bảo tàng",
+      "co": ["nguon_yeu"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 5900000,
+        "median": 10500000,
+        "high": 15500000
+      },
+      "by_level": [
+        {
+          "cap": 2,
+          "trieu": 5.9,
+          "cach": "Di sản viên hạng III (A1), 0–3 năm là bậc 1: 2,34 × 2,53 = 5,92tr"
+        },
+        {
+          "cap": 3,
+          "trieu": 7.2,
+          "cach": "A1 bậc 2–3 (3–6 năm, giữ bậc 36 tháng): 6,76–7,59tr, lấy 7,2"
+        },
+        {
+          "cap": 4,
+          "trieu": 10.5,
+          "cach": "Di sản viên hạng II (A2.2, 4,00–6,38) bậc 1–2: 10,12–10,98tr"
+        },
+        {
+          "cap": 5,
+          "trieu": 11.0,
+          "cach": "Trưởng phòng nghiệp vụ, giả định hạng II bậc 2: 4,34 × 2,53 = 10,98tr; chưa gồm phụ cấp chức vụ"
+        },
+        {
+          "cap": 6,
+          "trieu": 14.5,
+          "cach": "Di sản viên hạng I (A3.2, 5,75–7,55) bậc 1: 5,75 × 2,53 = 14,55tr"
+        },
+        {
+          "cap": 7,
+          "trieu": 15.5,
+          "cach": "Giám đốc bảo tàng, giả định hạng I bậc 2; hệ số bậc 2 nội suy tuyến tính 6,11 (không đọc được bảng bậc A3.2); chưa gồm phụ cấp chức vụ"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Thông tư 16/2021/TT-BVHTTDL (di sản văn hoá), Điều 9, caselaw.vn",
+          "url": "https://caselaw.vn/van-ban-phap-luat/401709-thong-tu-so-16-2021-tt-bvhttdl-ngay-22-12-2021-cua-bo-truong-bo-van-hoa-the-thao-va-du-lich-quy-dinh-ve-ma-so-tieu-chuan-chuc-danh-nghe-nghiep-va-xep-luong-vien-chuc-chuyen-nganh-di-san-van-hoa",
+          "date": "2021-12-22 (văn bản còn hiệu lực)",
+          "kind": "official_scale",
+          "quality": "vua",
+          "trich": "hạng I A3.2; hạng II A2.2; hạng III A1; hạng IV B"
+        },
+        {
+          "source": "LuatVietnam, Bảng lương viên chức 2026",
+          "url": "https://luatvietnam.vn/can-bo-cong-chuc/bang-luong-can-bo-cong-chuc-vien-chuc-nam-2026-566-107608-article.html",
+          "date": "2026-05-17",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "lương = hệ số × lương cơ sở; chưa gồm phụ cấp"
+        },
+        {
+          "source": "Thông tư 08/2013/TT-BNV (thời gian giữ bậc), caselaw.vn",
+          "url": "https://caselaw.vn/van-ban-phap-luat/265725-thong-tu-08-2013-tt-bnv-huong-dan-thuc-hien-che-do-nang-bac-luong-thuong-xuyen-va-truoc-thoi-han-doi-voi-can-bo-cong-vien-chuc-va-nguoi-lao-dong-do-bo-truong-bo-noi-vu-ban-hanh",
+          "date": "2013-07-31 (sửa 2021)",
+          "kind": "official_scale",
+          "quality": "vua",
+          "trich": "ngạch từ cao đẳng trở lên giữ bậc 36 tháng"
+        }
+      ],
+      "ghi_chu": "Số đang dùng (WageIndicator 7,5–26tr) cao hơn thang nhà nước khoảng 40–45% ở mọi cấp. Tên cấp trong game đã gắn hạng di sản viên nên áp thang viên chức; chưa gồm phụ cấp ưu đãi nghề, trách nhiệm. Bảo tàng tư nhân không có nguồn. TT 15/2025/TT-BVHTTDL (hiệu lực 15/1/2026) sửa các thông tư ngành văn hoá; hệ số theo hạng của di sản chưa kiểm trên bản hợp nhất."
+    },
+    {
+      "role_code": "ONET-25-9031.00",
+      "ten_nghe": "Chuyên viên phát triển chương trình đào tạo",
+      "co": ["nguon_yeu"],
+      "ket_luan": "chua_ro",
+      "nguon": [
+        {
+          "source": "Tin Curriculum Developer, Schola (cổng việc làm ITC)",
+          "url": "https://vieclam.itc.edu.vn/curriculum-developer-jxi5889411",
+          "date": "không ghi (tin đã hết hạn)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "lương 10 - 12 triệu"
+        },
+        {
+          "source": "Joboko, Learning Experience Designer, Vinacademy",
+          "url": "https://vn.joboko.com/viec-lam-learning-experience-designer-xvi6607324",
+          "date": "2026-09-01 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "thu nhập thương lượng, tối thiểu 3 năm"
+        }
+      ],
+      "ghi_chu": "Chỉ đọc được 1 tin có lương (Schola 10–12tr, trung tâm tiếng Anh, không nêu số năm) và 1 tin thương lượng; cấp 2 đang dùng (11,3tr) khớp tin này và tin IIG trong REF, nhưng không có nguồn cho cấp từ 2 năm trở lên. Glints (14–18tr, 1–3 năm) và Prep (15–25tr) chỉ thấy trong đoạn trích, trang 403, nên không dùng. Không có thang nhà nước riêng. Giữ số hiện tại."
+    },
+    {
+      "role_code": "ONET-27-1021.00",
+      "ten_nghe": "Nhà thiết kế sản phẩm công nghiệp",
+      "co": ["tb_nhom_nganh"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 9000000,
+        "median": 15000000,
+        "high": 30000000
+      },
+      "by_level": [
+        {
+          "cap": 2,
+          "trieu": 11.0,
+          "cach": "Tin Fresher Industrial Designer (Autonomous): 9–13tr, 0–1 năm; trung điểm 11, khớp số cũ 10,7"
+        },
+        {
+          "cap": 3,
+          "trieu": 15.0,
+          "cach": "Tin Industrial Designer cùng công ty: 15–25tr, cần từ 1 năm; lấy cận dưới cho 1–2 năm"
+        },
+        {
+          "cap": 4,
+          "trieu": 18.0,
+          "cach": "Ước lượng: giữa cận dưới 15 và trung điểm 20 của khoảng 15–25tr cho 2–4 năm"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "123job, Fresher Industrial Designer, Autonomous Inc.",
+          "url": "https://123job.vn/viec-lam/fresher-industrial-designer-smart-office-productsp-yreJ4knGqz",
+          "date": "2026-04-21 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "9 - 13 triệu; 0-1 năm hoặc mới tốt nghiệp"
+        },
+        {
+          "source": "123job, Industrial Designer, Autonomous Inc.",
+          "url": "https://123job.vn/viec-lam/industrial-designer-ai-smart-office-products-G9xY6z66rN",
+          "date": "2026-04-06 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "15-25 triệu; cần ít nhất 1 năm"
+        },
+        {
+          "source": "123job, Senior Product Designer, TaeYang Việt Nam (Đồng Nai)",
+          "url": "https://123job.vn/viec-lam/senior-product-designer-3q27lV84DM",
+          "date": "2026-04-29 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "30 triệu; trên 5 năm kinh nghiệm"
+        }
+      ],
+      "ghi_chu": "Số đang dùng (trung bình nhóm nghề LFS 2024, 9,7–15,7tr) thấp hơn tin tuyển từ 1–2 năm trở lên (15–25tr; trên 5 năm 30tr). Chỉ 3 tin, 2 tin cùng một công ty, nên độ tin thấp. Cấp 5–7 chưa đề xuất số: chỉ có 1 tin Senior 30tr (trên 5 năm); khi áp, cấp 5–7 phải nâng theo (ít nhất trên 18tr) để giữ thứ tự cấp. JobsGO (403) và CareerViet (lương 'cạnh tranh') không dùng được."
+    },
+    {
+      "role_code": "ONET-27-2011.00",
+      "ten_nghe": "Diễn viên",
+      "co": ["nguon_yeu"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 5000000,
+        "median": 7200000,
+        "high": 15700000
+      },
+      "by_level": [
+        {
+          "cap": 1,
+          "trieu": 5.0,
+          "cach": "Diễn viên hạng IV (B, 1,86–4,06) bậc 1–2: 4,71–5,21tr; chưa gồm phụ cấp ưu đãi nghề"
+        },
+        {
+          "cap": 2,
+          "trieu": 6.3,
+          "cach": "Hạng III (A1) bậc 1–2 (1–4 năm): 5,92–6,76tr"
+        },
+        {
+          "cap": 3,
+          "trieu": 7.2,
+          "cach": "Diễn viên vai chính vẫn hạng III, bậc 2–3: 6,76–7,59tr"
+        },
+        {
+          "cap": 4,
+          "trieu": 10.5,
+          "cach": "Hạng II (A2.2, 4,00–6,38) bậc 1–2: 10,12–10,98tr"
+        },
+        {
+          "cap": 5,
+          "trieu": 15.7,
+          "cach": "Hạng I (A3.1, 6,20–8,00) bậc 1: 6,2 × 2,53 = 15,69tr"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Văn bản hợp nhất 7173/VBHN-BVHTTDL (TT 10/2022, sửa bởi TT 15/2025), Điều 13",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/12/7173-vbhn-bvhttdl.pdf",
+          "date": "2025-12-29",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "diễn viên hạng I A3.1; II A2.2; III A1; IV B"
+        },
+        {
+          "source": "LuatVietnam, Bảng lương viên chức 2026",
+          "url": "https://luatvietnam.vn/can-bo-cong-chuc/bang-luong-can-bo-cong-chuc-vien-chuc-nam-2026-566-107608-article.html",
+          "date": "2026-05-17",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "lương cơ sở 2,53tr từ 1/7/2026; hệ số từng bậc"
+        },
+        {
+          "source": "Đại biểu Nhân dân, thu nhập nghệ sĩ nhà hát công lập",
+          "url": "https://daibieunhandan.vn/bai-cuoi-danh-gia-dung-vai-tro-co-dai-ngo-thoa-dang-10338712.html",
+          "date": "2024-06-06",
+          "kind": "news",
+          "quality": "vua",
+          "trich": "hơn 10 triệu đồng/tháng sau 24 năm"
+        },
+        {
+          "source": "NĐ 261/2026/NĐ-CP phụ cấp ưu đãi nghề nghệ thuật biểu diễn (hethongphapluat.com)",
+          "url": "https://hethongphapluat.com/nghi-dinh-261-2026-nd-cp-9181b570e243ff0fc789014c7e8f23bb.html",
+          "date": "hiệu lực 2026-07-01",
+          "kind": "official_scale",
+          "quality": "vua",
+          "trich": "kịch nói: 30% đến 30/6/2027, 40% sau đó"
+        }
+      ],
+      "ghi_chu": "Số đang dùng (WageIndicator 7,5–26tr) cao hơn thang viên chức 30–65% và lệch cả với báo: nghệ sĩ 24 năm ở nhà hát công khoảng 10tr tính cả phụ cấp (2024), diễn viên mới ra trường 3–4tr. Tên cấp trong game là hạng viên chức nên áp thang. Số đề xuất chưa gồm phụ cấp ưu đãi nghề (kịch nói 30%) và bồi dưỡng buổi diễn; nếu cộng 30% thì cấp 1 ≈6,5tr, cấp 5 ≈20,4tr. Diễn viên điện ảnh, truyền hình tư nhân nhận cát-xê theo vai, không có số tháng có nguồn."
+    },
+    {
+      "role_code": "ONET-27-2012.00",
+      "ten_nghe": "Đạo diễn, nhà sản xuất",
+      "co": ["nguon_yeu"],
+      "ket_luan": "chua_ro",
+      "nguon": [
+        {
+          "source": "Văn bản hợp nhất 7173/VBHN-BVHTTDL, Điều 13 (đạo diễn nghệ thuật)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/12/7173-vbhn-bvhttdl.pdf",
+          "date": "2025-12-29",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "đạo diễn nghệ thuật hạng I A3.1; II A2.1; III A1"
+        },
+        {
+          "source": "CareerLink, Ngành sân khấu điện ảnh",
+          "url": "https://www.careerlink.vn/cam-nang-viec-lam/tu-van-nghe-nghiep/nganh-san-khau-dien-anh",
+          "date": "2025-08-25 (cập nhật 2026-04-13)",
+          "kind": "career_guide",
+          "quality": "yeu",
+          "trich": "đạo diễn có kinh nghiệm 20-30 triệu"
+        }
+      ],
+      "ghi_chu": "Hai nguồn lệch vì khác khu vực. Thang nhà nước (chưa gồm phụ cấp): hạng III bậc 1–2 5,9–6,8tr; hạng II bậc 1–3 11,1–12,9tr; hạng I bậc 1 15,7tr, thấp hơn số đang dùng khoảng 40–45%. CareerLink (không nguồn) cho đạo diễn có kinh nghiệm 20–30tr, khớp cấp cao đang dùng (19,8–26tr) nhưng không có số cho cấp 2–4. Không tìm được tin tuyển hay khảo sát cho đạo diễn, nhà sản xuất tư nhân. Cần nhóm quyết định cấp trong game đại diện khu vực nào (tên cấp 3, 5, 6 là hạng viên chức, cấp 7 là hãng phim)."
+    },
+    {
+      "role_code": "ONET-27-2042.00",
+      "ten_nghe": "Ca sĩ, nhạc công",
+      "co": ["nguon_yeu"],
+      "ket_luan": "giu",
+      "nguon": [
+        {
+          "source": "CareerLink, Ngành thanh nhạc (thu nhập theo kinh nghiệm)",
+          "url": "https://www.careerlink.vn/cam-nang-viec-lam/tu-van-nghe-nghiep/nganh-thanh-nhac-la-gi",
+          "date": "2026-03-06 (cập nhật 2026-05-28)",
+          "kind": "career_guide",
+          "quality": "yeu",
+          "trich": "ca sĩ phòng trà, sự kiện 1-3 năm: 10-18 triệu"
+        },
+        {
+          "source": "Văn bản hợp nhất 7173/VBHN-BVHTTDL, Điều 13",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/12/7173-vbhn-bvhttdl.pdf",
+          "date": "2025-12-29",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "diễn viên hạng II A2.2; chỉ huy âm nhạc thuộc nhóm đạo diễn"
+        }
+      ],
+      "ghi_chu": "Giữ, chất lượng vẫn yếu: CareerLink (không nguồn) cho ca sĩ phòng trà, sự kiện 1–3 năm 10–18tr, ca sĩ có tên tuổi 5+ năm 25tr trở lên; cấp 2–3 đang dùng (11,2 và 14,9tr) và cấp 5–6 nằm trong hoặc sát các khoảng này. Nhưng theo thang viên chức (ca sĩ, nhạc công xếp như diễn viên hạng IV/III/II, chưa gồm phụ cấp) chỉ khoảng 5,0 / 6,3 / 7,2 / 10,5tr, chỉ huy âm nhạc hạng II bậc 2 ≈12,0tr. Tên cấp trong game là hạng viên chức, nên cùng câu hỏi khu vực như diễn viên, đạo diễn."
+    },
+    {
+      "role_code": "ONET-27-2031.00",
+      "ten_nghe": "Diễn viên múa",
+      "co": ["tb_nhom_nganh"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 5000000,
+        "median": 7200000,
+        "high": 12000000
+      },
+      "by_level": [
+        {
+          "cap": 1,
+          "trieu": 5.0,
+          "cach": "Diễn viên hạng IV (B) bậc 1–2 (0–2 năm): 4,71–5,21tr; báo 2024: diễn viên múa mới ra trường trung cấp chỉ hơn 3tr (hợp đồng)"
+        },
+        {
+          "cap": 2,
+          "trieu": 6.3,
+          "cach": "Hạng III (A1) bậc 1–2 (2–5 năm): 5,92–6,76tr"
+        },
+        {
+          "cap": 3,
+          "trieu": 7.2,
+          "cach": "Diễn viên múa chính, hạng III bậc 2–3 (4–8 năm): 6,76–7,59tr"
+        },
+        {
+          "cap": 4,
+          "trieu": 10.5,
+          "cach": "Hạng II (A2.2) bậc 1–2 (7–12 năm): 10,12–10,98tr"
+        },
+        {
+          "cap": 5,
+          "trieu": 12.0,
+          "cach": "Biên đạo, huấn luyện múa thuộc nhóm đạo diễn nghệ thuật; giả định hạng II (A2.1) bậc 2: 4,74 × 2,53 = 11,99tr"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Văn bản hợp nhất 7173/VBHN-BVHTTDL, Điều 1 và 13",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/12/7173-vbhn-bvhttdl.pdf",
+          "date": "2025-12-29",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "biên đạo múa, huấn luyện múa thuộc nhóm đạo diễn nghệ thuật"
+        },
+        {
+          "source": "LuatVietnam, Bảng lương viên chức 2026",
+          "url": "https://luatvietnam.vn/can-bo-cong-chuc/bang-luong-can-bo-cong-chuc-vien-chuc-nam-2026-566-107608-article.html",
+          "date": "2026-05-17",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "hệ số từng bậc A1, A2.1, A2.2, B"
+        },
+        {
+          "source": "Đại biểu Nhân dân, thu nhập nghệ sĩ nhà hát công lập",
+          "url": "https://daibieunhandan.vn/bai-cuoi-danh-gia-dung-vai-tro-co-dai-ngo-thoa-dang-10338712.html",
+          "date": "2024-06-06",
+          "kind": "news",
+          "quality": "vua",
+          "trich": "diễn viên múa mới ra trường chỉ hơn 3 triệu"
+        },
+        {
+          "source": "NĐ 261/2026/NĐ-CP phụ cấp ưu đãi nghề (hethongphapluat.com)",
+          "url": "https://hethongphapluat.com/nghi-dinh-261-2026-nd-cp-9181b570e243ff0fc789014c7e8f23bb.html",
+          "date": "hiệu lực 2026-07-01",
+          "kind": "official_scale",
+          "quality": "vua",
+          "trich": "ballet 50%, múa dân gian, đương đại 30%"
+        }
+      ],
+      "ghi_chu": "Số đang dùng (trung bình nhóm nghề LFS 2024, 9,7–15,7tr) cao hơn thang 50–90% ở cấp đầu. Số đề xuất chưa gồm phụ cấp ưu đãi nghề (múa dân gian, đương đại 30%, ballet 50%; tăng từ 1/7/2027). Múa tư nhân, thương mại không có nguồn đọc được."
+    },
+    {
+      "role_code": "ONET-27-2021.00",
+      "ten_nghe": "Vận động viên, huấn luyện viên thể thao",
+      "co": ["tb_nhom_nganh"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 8100000,
+        "median": 9800000,
+        "high": 15700000
+      },
+      "by_level": [
+        {
+          "cap": 5,
+          "trieu": 8.0,
+          "cach": "HLV hạng III (A1) bậc 3–4 (6–10 năm): 7,59–8,42tr; chưa gồm phụ cấp và tiền công tập trung"
+        },
+        {
+          "cap": 6,
+          "trieu": 11.5,
+          "cach": "HLV chính hạng II (A2.1) bậc 1–2: 11,13–11,99tr"
+        },
+        {
+          "cap": 7,
+          "trieu": 15.7,
+          "cach": "HLV cao cấp hạng I (A3.1) bậc 1: 15,69tr"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Thông tư 07/2022/TT-BVHTTDL (thể dục thể thao), Điều 9",
+          "url": "https://sonoivu.ninhbinh.gov.vn/img/file/2022/Quy%204/tt07-166668762597116338552.pdf",
+          "date": "2022-10-25",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "HLV cao cấp A3.1; HLV chính A2.1; HLV A1"
+        },
+        {
+          "source": "Báo Văn hoá, NĐ 349/2025 chế độ lương, thưởng VĐV, HLV",
+          "url": "https://baovanhoa.vn/the-thao/chinh-phu-nang-che-do-luong-thuong-toan-dien-cho-vdv-hlv-tu-nam-2026-195346.html",
+          "date": "2026-01-06",
+          "kind": "news",
+          "quality": "vua",
+          "trich": "tiền công tập luyện 430.000-1.100.000 đồng/ngày"
+        },
+        {
+          "source": "Tiền Phong, NĐ 349/2025 chế độ VĐV, HLV",
+          "url": "https://tienphong.vn/post-1810563.html",
+          "date": "2026 (hiệu lực 2026-02-15)",
+          "kind": "news",
+          "quality": "vua",
+          "trich": "VĐV đội tuyển quốc gia 550.000 đồng/ngày"
+        },
+        {
+          "source": "LuatVietnam, Bảng lương viên chức 2026",
+          "url": "https://luatvietnam.vn/can-bo-cong-chuc/bang-luong-can-bo-cong-chuc-vien-chuc-nam-2026-566-107608-article.html",
+          "date": "2026-05-17",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "hệ số từng bậc × lương cơ sở 2,53tr"
+        }
+      ],
+      "ghi_chu": "Số đang dùng là trung bình nhóm nghề LFS 2024. Cấp HLV: thang nhà nước khớp cấp 6–7 (11,5 so với 12,3; 15,7 so với 13,2, lệch dưới 20%) nhưng cấp 5 cũ (11,5tr) cao hơn thang 8,0tr khoảng 40%; đề xuất áp cả 3 cấp HLV theo thang cho nhất quán. Cấp 5 mới (8,0) sẽ thấp hơn VĐV kiện tướng cấp 4 (10,6): cần nhóm quyết định. Cấp VĐV 1–4 giữ số cũ: NĐ 349/2025 trả tiền công theo ngày tập trung (430 nghìn đội trẻ, 550 nghìn đội tuyển quốc gia); nếu 22–26 ngày/tháng (giả định, bài không ghi) thì 9,5–14,3tr, số cũ 8,1–10,6tr nằm trong hoặc sát dưới. Không có số cho đội tuyển tỉnh, năng khiếu."
+    },
+    {
+      "role_code": "ONET-27-3023.00",
+      "ten_nghe": "Phóng viên, nhà báo",
+      "co": ["nguon_yeu"],
+      "ket_luan": "giu",
+      "nguon": [
+        {
+          "source": "CareerLink, Mức lương ngành Báo chí",
+          "url": "https://www.careerlink.vn/cam-nang-luong/muc-luong-nganh-bao-chi/",
+          "date": "2026-03-20",
+          "kind": "career_guide",
+          "quality": "yeu",
+          "trich": "phóng viên 1-3 năm 10-18tr; 3-5 năm 18-30tr"
+        },
+        {
+          "source": "Thông tư 13/2022/TT-BTTTT, Điều 17, caselaw.vn",
+          "url": "https://caselaw.vn/van-ban-phap-luat/412963-thong-tu-so-13-2022-tt-btttt-ngay-26-08-2022-cua-bo-truong-bo-thong-tin-va-truyen-thong-quy-dinh-ma-so-tieu-chuan-chuc-danh-nghe-nghiep-va-xep-luong-doi-voi-vien-chuc-bien-tap-vien-phong-vien-bien-dich-vien-va-dao-dien-truyen-hinh-thuoc-chuyen-nganh-thong-tin-va-truyen-thong",
+          "date": "2022-08-26",
+          "kind": "official_scale",
+          "quality": "vua",
+          "trich": "hạng I A3.1; II A2.1; III A1"
+        }
+      ],
+      "ghi_chu": "Giữ, chất lượng vẫn yếu: CareerLink (không nguồn) đặt phóng viên 1–3 năm 10–18tr, 3–5 năm 18–30tr, khớp cấp 3–4 đang dùng (14,6; 17,8tr) trong ±20%; cấp 5–7 (21–27tr) thấp hơn khung quản lý 5–8 năm 30–50tr. Thang nhà nước (chưa gồm nhuận bút, thu nhập tăng thêm, phụ cấp) là sàn thấp hơn nhiều: hạng III bậc 1–2 5,9–6,8tr; hạng II bậc 1–3 11,1–12,9tr; hạng I bậc 1 15,7tr. CareerLink ghi nhuận bút, phụ cấp cộng thêm 30–50%. Tên cấp có hạng viên chức nên cùng câu hỏi khu vực."
+    },
+    {
+      "role_code": "ONET-27-4014.00",
+      "ten_nghe": "Kỹ thuật viên âm thanh, ánh sáng, phát sóng",
+      "co": ["nguon_yeu"],
+      "ket_luan": "giu",
+      "nguon": [
+        {
+          "source": "123job, AV Technician, Furama Resort Đà Nẵng",
+          "url": "https://123job.vn/viec-lam/av-technician-nhan-vien-ky-thuat-am-thanh-BqP42j8Xqz",
+          "date": "2026-05-10 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "8 - 12 triệu; không yêu cầu kinh nghiệm"
+        },
+        {
+          "source": "123job, nhân viên kỹ thuật sự kiện, VNC Hà Nội",
+          "url": "https://123job.vn/viec-lam/nhan-vien-ky-thuat-su-kien-nam-W9pXM6xM9p",
+          "date": "2026-03-16 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "8-10 triệu; 1-3 năm kinh nghiệm"
+        },
+        {
+          "source": "CareerViet, việc làm ngành sự kiện",
+          "url": "https://careerviet.vn/viec-lam/event-k-vi.html",
+          "date": "2026-11",
+          "kind": "career_guide",
+          "quality": "yeu",
+          "trich": "khoảng 8 đến 20 triệu VNĐ"
+        }
+      ],
+      "ghi_chu": "Giữ, nâng lên vừa (thêm 2 tin và 1 khung độc lập với tin 123job trong REF): cấp 2 (9,0tr, 1–3 năm) khớp 8–10tr và 8–12tr. Thang âm thanh viên viên chức (TT 30/2020/TT-BTTTT, đọc qua bài báo 2020; chưa gồm phụ cấp): hạng III bậc 1–2 ≈5,9–6,8tr, hạng II bậc 1–2 ≈10,1–11,0tr (khớp cấp 4), hạng I bậc 1 ≈14,5tr (cấp 5 là 12,0: −17%). Cấp 3 (10,0tr) cao hơn thang khoảng 40% nhưng nằm trong khung tin, CareerViet. NĐ 261/2026 cho kỹ thuật âm thanh, ánh sáng sân khấu công lập phụ cấp ưu đãi 20%."
+    },
+    {
+      "role_code": "ONET-29-2043.00",
+      "ten_nghe": "Nhân viên cấp cứu ngoại viện",
+      "co": ["nguon_yeu"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 9500000,
+        "median": 11500000,
+        "high": 14100000
+      },
+      "by_level": [
+        {
+          "cap": 1,
+          "trieu": 9.5,
+          "cach": "Điều dưỡng hạng III (A1) bậc 1: 2,34 × 2,53 = 5,92tr, cộng phụ cấp ưu đãi nghề 60% của nhóm cấp cứu 115 (×1,6) = 9,47tr"
+        },
+        {
+          "cap": 2,
+          "trieu": 10.1,
+          "cach": "A1 trung bình bậc 1–2 (5,92 và 6,76tr) × 1,6; giả định nâng 1 bậc mỗi 3 năm"
+        },
+        {
+          "cap": 3,
+          "trieu": 11.5,
+          "cach": "A1 trung bình bậc 2–3 (6,76 và 7,59tr) × 1,6"
+        },
+        {
+          "cap": 4,
+          "trieu": 12.8,
+          "cach": "A1 trung bình bậc 3–4 (7,59 và 8,42tr) × 1,6"
+        },
+        {
+          "cap": 5,
+          "trieu": 14.1,
+          "cach": "A1 trung bình bậc 4–5 (8,42 và 9,26tr) × 1,6; chưa gồm phụ cấp chức vụ trưởng trạm (nếu xếp hạng II A2.1 bậc 1 thì ≈17,8tr)"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Văn bản hợp nhất 10/VBHN-BYT (TTLT 26/2015, sửa bởi TT 03/2022), LuatVietnam",
+          "url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-10-vbhn-byt-233099-d5.html",
+          "date": "2022-10-14",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "hạng III loại A1 hệ số 2,34–4,98"
+        },
+        {
+          "source": "Nghị định 56/2011/NĐ-CP phụ cấp ưu đãi nghề y tế (caselaw.vn)",
+          "url": "https://caselaw.vn/van-ban-phap-luat/117803-nghi-dinh-56-2011-nd-cp-quy-dinh-che-do-phu-cap-uu-dai-theo-nghe-doi-voi-cong-vien-chuc-cong-tac-tai-co-so-y-te-cong-lap",
+          "date": "2011-07-04 (còn hiệu lực, sửa bởi NĐ 05/2023)",
+          "kind": "official_scale",
+          "quality": "vua",
+          "trich": "nhóm cấp cứu và cấp cứu 115 hưởng mức 60%"
+        },
+        {
+          "source": "VOV, dự thảo nghị định phụ cấp ưu đãi mới",
+          "url": "https://vov.vn/xa-hoi/muc-phu-cap-uu-dai-moi-co-du-thu-hut-y-bac-si-ve-tuyen-co-so-post1161797.vov",
+          "date": "2025-03-17",
+          "kind": "news",
+          "quality": "yeu",
+          "trich": "dự thảo giữ nhóm cấp cứu 115 ở mức 60%"
+        }
+      ],
+      "ghi_chu": "REF (CareerLink, số điều dưỡng) 6–15tr. Lương công lập có phụ cấp ưu đãi 60%: cấp 1 cao hơn số đang dùng (6,0tr) khoảng 58%, cấp 3–5 khớp trong ±10%. Đề xuất chủ yếu nâng cấp 1–2. Khác các nghề viên chức khác trong file, số này đã gồm phụ cấp ưu đãi nghề (vì nghề 115 gắn với phụ cấp 60% theo luật); chưa gồm phụ cấp trực, độc hại. Chưa xác nhận TTLT 26/2015 còn hiệu lực sau 3/2025. Chỉ áp cho 115 công lập; xe cấp cứu tư nhân không có nguồn. Đã tìm: CareerLink bài KTV 115 (không có số), tin tuyển 115 (không có tin ghi lương)."
+    },
+    {
+      "role_code": "ONET-31-1121.00",
+      "ten_nghe": "Nhân viên chăm sóc tại nhà",
+      "co": ["nguon_yeu"],
+      "ket_luan": "giu",
+      "nguon": [
+        {
+          "source": "Muaban.net, tin chăm người già (Gia Nghĩa, Đắk Nông)",
+          "url": "https://muaban.net/viec-lam/nguoi-giup-viec-tap-vu-thi-xa-gia-nghia-dak-nong/minh-muon-tim-mot-nguoi-cham-cu-gia-co-tinh-than-trach-nhiem-va-it-vuo-id71013748",
+          "date": "2026-11-09",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "10–12tr/tháng, không yêu cầu kinh nghiệm"
+        },
+        {
+          "source": "Muaban.net, giúp việc kiêm chăm bà cụ (Ba Đình, Hà Nội)",
+          "url": "https://muaban.net/viec-lam/nguoi-giup-viec-tap-vu-quan-ba-dinh-ha-noi/tuyen-nguoi-giup-viec-cham-be-cham-nguoi-gia-id71119634",
+          "date": "2026-11-04",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "10–12tr/tháng, ghép giúp việc, chăm bé, chăm bà"
+        },
+        {
+          "source": "Muaban.net, tin 3 vị trí gồm chăm bà (Mỹ Tho)",
+          "url": "https://muaban.net/viec-lam/nguoi-giup-viec-tap-vu-tp-my-tho-tien-giang/minh-muon-tim-mot-nguoi-cham-cu-gia-co-tinh-than-trach-nhiem-va-it-vuo-id71016970",
+          "date": "2026-11-11",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "10–12tr ghi cho giúp việc nhà"
+        }
+      ],
+      "ghi_chu": "REF 6–15tr (cấp 2 = 9tr, cấp 3 = 12tr, cấp 4 = 15tr). 3 tin hộ gia đình tháng 11/2026 cho 10–12tr ở cấp đầu vào, cao hơn cấp 2 từ 11% (cận dưới) đến 22% (trung điểm): khớp biên, giữ; có thể nâng cấp 2 lên 10tr. Tin là hộ gia đình, chưa rõ ở lại hay không, không phải công ty dịch vụ. Tin điều dưỡng chăm sóc tại nhà 15–20tr của JobsGO chỉ thấy trong đoạn trích (trang 403) nên không dùng."
+    },
+    {
+      "role_code": "ONET-31-9092.00",
+      "ten_nghe": "Trợ lý y khoa",
+      "co": ["nguon_yeu"],
+      "ket_luan": "giu",
+      "nguon": [
+        {
+          "source": "123job, danh sách tin Trợ lý bác sĩ (19 tin đúng nghề, 10 có lương)",
+          "url": "https://123job.vn/t/tro-ly-bac-si",
+          "date": "2026-11-19 (ngày đọc)",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "9–12, 13–15, 15–20, 10–30, 15 triệu"
+        },
+        {
+          "source": "123job, Trợ lý bác sĩ Bến Tre/Mỹ Tho (Bright Day)",
+          "url": "https://123job.vn/viec-lam/tro-ly-bac-si-ben-tre-my-tho-cu-thu-nhap-upto-15-trieu-thang-Oq5MpJzKqp",
+          "date": "2026-01-08 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "15tr, gồm lương cứng, phụ cấp, KPI"
+        },
+        {
+          "source": "Văn bản hợp nhất 10/VBHN-BYT (sàn công lập)",
+          "url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-10-vbhn-byt-233099-d5.html",
+          "date": "2022-10-14",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "hạng IV loại B 1,86–4,06"
+        }
+      ],
+      "ghi_chu": "REF WageIndicator (số mô hình). Tin tư nhân cho: đầu vào 9–12tr (trung điểm 10,5 so với cấp 2 là 8,9tr: +18%), 13–15tr (cấp 3 là 12,3: +10%), 15–20tr (cấp 4 là 15,6: +3%); cấp 5 (19tr) nằm trong cận trên các tin. Đều trong ±20% nên giữ, nâng chất lượng lên vừa. Nếu muốn bám tin hơn: cấp 2 → 10,5tr, cấp 3 → 13,5tr. Tin thiên lên (nhiều phòng khám nha, thẩm mỹ, có KPI tư vấn). Sàn công lập hạng IV 4,7–5,9tr (bậc 1) khớp cấp 1."
+    },
+    {
+      "role_code": "ONET-33-2022.00",
+      "ten_nghe": "Kiểm lâm",
+      "co": ["nguon_yeu"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 4700000,
+        "median": 8000000,
+        "high": 14100000
+      },
+      "by_level": [
+        {
+          "cap": 1,
+          "trieu": 4.7,
+          "cach": "Kiểm lâm viên trung cấp, loại B bậc 1: 1,86 × 2,53 = 4,71tr"
+        },
+        {
+          "cap": 2,
+          "trieu": 6.3,
+          "cach": "Kiểm lâm viên, loại A1, trung bình bậc 1–2 (5,92 và 6,76tr); giả định nâng 1 bậc mỗi 3 năm"
+        },
+        {
+          "cap": 3,
+          "trieu": 8.0,
+          "cach": "Đội trưởng đội cơ động (5–10 năm): A1 trung bình bậc 3–4 (7,59 và 8,42tr); chưa gồm phụ cấp chức vụ"
+        },
+        {
+          "cap": 4,
+          "trieu": 11.6,
+          "cach": "Kiểm lâm viên chính, loại A2.1, trung bình bậc 1–2 (11,13 và 11,99tr)"
+        },
+        {
+          "cap": 5,
+          "trieu": 12.4,
+          "cach": "Hạt trưởng: A2.1 trung bình bậc 2–3 (11,99 và 12,85tr); chưa gồm phụ cấp chức vụ"
+        },
+        {
+          "cap": 6,
+          "trieu": 14.1,
+          "cach": "Chi cục trưởng (15+ năm): A2.1 trung bình bậc 4–5 (13,71 và 14,57tr); chưa gồm phụ cấp chức vụ"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Thông tư 08/2022/TT-BNNPTNT, LuatVietnam",
+          "url": "https://luatvietnam.vn/can-bo/thong-tu-08-2022-tt-bnnptnt-227888-d1.html",
+          "date": "2022-08-11",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "kiểm lâm viên chính A2.1; kiểm lâm viên A1; trung cấp B"
+        },
+        {
+          "source": "LuatVietnam, Bảng lương cán bộ, công chức, viên chức năm 2026",
+          "url": "https://luatvietnam.vn/can-bo-cong-chuc/bang-luong-can-bo-cong-chuc-vien-chuc-nam-2026-566-107608-article.html",
+          "date": "2026-05-17",
+          "kind": "official_scale",
+          "quality": "tot",
+          "trich": "hệ số từng bậc A2.1, A1, B; lương từ 01/7/2026"
+        },
+        {
+          "source": "Tạp chí Công Thương, lương cơ sở 2,53 triệu từ 01/7/2026",
+          "url": "https://tapchicongthuong.vn/chinh-thuc-tang-luong-co-so-len-2-530-000-dong-thang-tu-01-7-2026-518417.htm",
+          "date": "2026-05-17",
+          "kind": "official_scale",
+          "quality": "vua",
+          "trich": "lương cơ sở 2.530.000 đồng/tháng từ 01/7/2026"
+        }
+      ],
+      "ghi_chu": "REF xếp cả thang vào A1 (suy luận). Văn bản: kiểm lâm viên trung cấp là loại B, kiểm lâm viên chính là A2.1. Nên cấp 1 thấp hơn số đang dùng 20%, cấp 4–6 cao hơn 12–17%; cấp 2–3 lệch dưới 15%. Chỉ gồm hệ số × lương cơ sở, chưa gồm phụ cấp ưu đãi, thâm niên, chức vụ, khu vực. Số bậc theo năm là giả định 3 năm/bậc. Chưa xác nhận TT 08/2022 còn nguyên hiệu lực."
+    },
+    {
+      "role_code": "ONET-39-5012.00",
+      "ten_nghe": "Thợ làm tóc",
+      "co": ["tb_nhom_nganh"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 6000000,
+        "median": 11000000,
+        "high": 18000000
+      },
+      "by_level": [
+        {
+          "cap": 2,
+          "trieu": 8.0,
+          "cach": "Trung vị cận dưới 9 tin thợ phụ, gội ở TP.HCM và Hà Nội (6–10tr)"
+        },
+        {
+          "cap": 3,
+          "trieu": 11.0,
+          "cach": "Cận dưới các tin thợ chính: 12, 12–15 + hoa hồng, 11–20, 14, 10–15, 9–15; trung vị ≈11tr"
+        },
+        {
+          "cap": 4,
+          "trieu": 14.0,
+          "cach": "Ước lượng: trung điểm tin thợ chính 10–20 và 12–15; không có tin riêng cho 3–6 năm"
+        },
+        {
+          "cap": 5,
+          "trieu": 17.0,
+          "cach": "Ước lượng: chỉ có tin stylist cao cấp 18–40tr (Hà Nội), lấy dưới cận dưới; không có tin quản lý salon"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Muaban.net, việc làm cắt tóc, gội đầu, làm móng TP.HCM (14 tin có lương)",
+          "url": "https://muaban.net/viec-lam/cat-toc-goi-dau-lam-mong-ho-chi-minh",
+          "date": "2026-11-19 (ngày đọc)",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "thợ phụ 6–7, 7,5–12; thợ chính 12–15, 11–20"
+        },
+        {
+          "source": "Muaban.net, việc làm cắt tóc, gội đầu, làm móng Hà Nội (9 tin có lương)",
+          "url": "https://muaban.net/viec-lam/cat-toc-goi-dau-lam-mong-ha-noi",
+          "date": "2026-11-19 (ngày đọc)",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "stylist cao cấp 18–40tr; 11–20tr; từ 14tr"
+        },
+        {
+          "source": "Muaban.net, tin thợ tóc TP Thủ Đức",
+          "url": "https://muaban.net/viec-lam/cat-toc-goi-dau-lam-mong-quan-thu-duc-ho-chi-minh/tuyen-tho-nail-quan-2-thu-nhap-9-15trieu-id71055680",
+          "date": "2026-11-12",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "thợ cắt tóc nam 9–18tr"
+        }
+      ],
+      "ghi_chu": "Số đang dùng là trung bình nhóm nghề LFS 2024. Cấp 2 chênh +18% (6,8 → 8,0), cấp 3–5 chênh +43% đến +80%, nên sửa. Thiên lệch lên: chỉ TP.HCM, Hà Nội; thu nhập gồm hoa hồng 10–15% và tip; tin hay ghi 'tới X'. TopCV, JobsGO, CareerViet không đọc được. Cấp 4–5 là ước lượng, độ tin yếu; nếu dùng cho cả nước nên hạ 10–20%."
+    },
+    {
+      "role_code": "ONET-39-5092.00",
+      "ten_nghe": "Thợ làm móng",
+      "co": ["tb_nhom_nganh"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 6000000,
+        "median": 9000000,
+        "high": 15000000
+      },
+      "by_level": [
+        {
+          "cap": 2,
+          "trieu": 7.5,
+          "cach": "Tin nail 11/2026: Bình Tân 7–9 và 6–10, Quận 1 8–10, Quận 7 thợ phụ 6–7 (+10% bill, tip); trung điểm ≈8, lấy 7,5"
+        },
+        {
+          "cap": 3,
+          "trieu": 10.0,
+          "cach": "Quận 7 thợ chính 8–10 + 10% bill + tip; bảng tham khảo Muaban 'kinh nghiệm 1–3 năm 10–15tr'; lấy 10"
+        },
+        {
+          "cap": 5,
+          "trieu": 12.0,
+          "cach": "Ước lượng, yếu: không có tin chủ/quản lý tiệm; theo tin Thủ Đức 12–15tr"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Muaban.net, tin nail Bình Tân (3 tin)",
+          "url": "https://muaban.net/viec-lam/cat-toc-goi-dau-lam-mong-quan-binh-tan-ho-chi-minh/tuyen-tho-nail-luong-7-10-trieu-hoac-an-chia-5-5-id71053944",
+          "date": "2026-11-17",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "KTV nail 7–9tr; thợ nail box 6–10tr"
+        },
+        {
+          "source": "Muaban.net, thợ làm nails và bảng tham khảo",
+          "url": "https://muaban.net/viec-lam/tho-lam-nails",
+          "date": "2026-11-19 (ngày đọc)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "mới 7–10, kinh nghiệm 1–3 năm 10–15"
+        },
+        {
+          "source": "Muaban.net, thợ nail Quận 7",
+          "url": "https://muaban.net/viec-lam/tho-lam-nails-quan-7-ho-chi-minh",
+          "date": "2026-11",
+          "kind": "career_guide",
+          "quality": "yeu",
+          "trich": "có bằng/kinh nghiệm 9–12tr; học việc 5–9tr"
+        },
+        {
+          "source": "123job, tuyển thợ nail (Quận 7)",
+          "url": "https://123job.vn/viec-lam/tuyen-tho-nail-4q3LNEw8D2",
+          "date": "2026-02-16 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "thợ chính 8–10tr, thợ phụ 6–7tr, +10% bill"
+        },
+        {
+          "source": "Muaban.net, tin nail TP Thủ Đức",
+          "url": "https://muaban.net/viec-lam/cat-toc-goi-dau-lam-mong-quan-thu-duc-ho-chi-minh/tuyen-tho-nail-quan-2-thu-nhap-9-15trieu-id71055680",
+          "date": "2026-11-01",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "thợ nail/gội 12–15tr"
+        }
+      ],
+      "ghi_chu": "Số đang dùng là trung bình nhóm nghề LFS 2024 (6,8 / 7,7 / 9,5). Cấp 2 chênh +10% (vẫn khớp), cấp 3 +30%, cấp 5 +26%. Lương nail gồm lương cứng + hoa hồng + tip; tip không tính vào số này. Bảng tham khảo của Muaban không nêu nguồn nên coi yếu. Chỉ TP.HCM. Cấp 4 là cấp đào tạo, bỏ qua."
+    },
+    {
+      "role_code": "ONET-39-4031.00",
+      "ten_nghe": "Nhân viên dịch vụ tang lễ",
+      "co": ["tb_nhom_nganh"],
+      "ket_luan": "chua_ro",
+      "nguon": [
+        {
+          "source": "123job, nhân viên hỗ trợ vận hành tang lễ (TP.HCM)",
+          "url": "https://123job.vn/viec-lam/nhan-vien-ho-tro-van-hanh-tang-le-LDlWRZ1Vq6",
+          "date": "2026-02-28 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "13–17tr/tháng, làm ca"
+        }
+      ],
+      "ghi_chu": "Chỉ có 1 tin có lương đúng việc: 13–17tr, nhà tang lễ tư nhân lớn ở TP.HCM, ưu tiên kinh nghiệm dịch vụ hoặc y tế. Cao hơn nhiều số nhóm nghề đang dùng (5,8–9,5tr) nhưng 1 tin không đủ để sửa. Đã tìm: Muaban (tin ráp rạp, tài xế tang lễ ghi thoả thuận), TopCV (chỉ tin kinh doanh nghĩa trang, thoả thuận), VietnamNet 2025 (không có số). Hướng: nếu cần đổi, nâng cấp điều phối, quản lý trước."
+    },
+    {
+      "role_code": "ONET-41-9012.00",
+      "ten_nghe": "Người mẫu",
+      "co": ["tb_nhom_nganh"],
+      "ket_luan": "chua_ro",
+      "nguon": [
+        {
+          "source": "123job, nhân viên mẫu ảnh và mẫu video TikTok",
+          "url": "https://123job.vn/viec-lam/nhan-vien-mau-anh-va-mau-video-tiktok-KqLaBY87D1",
+          "date": "2026-10-12 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "lương cơ bản khoảng 5,3tr cộng hoa hồng 1–6tr"
+        },
+        {
+          "source": "Joboko, cộng tác viên model quay video (TP.HCM)",
+          "url": "https://vn.joboko.com/viec-lam-cong-tac-vien-model-quay-video-xvi6600943",
+          "date": "2026-08-27 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "cát-xê 1–2tr/buổi"
+        },
+        {
+          "source": "123job, người mẫu ảnh và livestream thời trang (Hà Nội)",
+          "url": "https://123job.vn/viec-lam/nguoi-mau-anh-va-livestream-thoi-trang-JD60YVp7rn",
+          "date": "2026-05-26 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "thu nhập 10–40tr/tháng gồm lương cứng, livestream, thưởng"
+        },
+        {
+          "source": "VnExpress, Nghề làm mẫu trên livestream",
+          "url": "https://vnexpress.net/nghe-lam-mau-tren-livestream-4674219.html",
+          "date": "2023-11-08",
+          "kind": "news",
+          "quality": "yeu",
+          "trich": "mẫu livestream 500.000–700.000 đồng/giờ"
+        }
+      ],
+      "ghi_chu": "Thu nhập người mẫu theo show hoặc giờ, không có lương tháng ổn định. Tin mẫu ảnh, livestream thương mại cho 6–11tr (lương cứng + hoa hồng) đến 10–40tr: khung quá rộng, khớp thô với số nhóm nghề ở cấp 2–3 nhưng không kiểm được theo năm kinh nghiệm. Số cát-xê catwalk tìm được đều trước 2022 nên bỏ. Nên giữ số cũ, ghi rõ là ước lượng."
+    },
+    {
+      "role_code": "ONET-45-2093.00",
+      "ten_nghe": "Lao động chăn nuôi và nuôi trồng thuỷ sản",
+      "co": ["nguon_yeu"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 6000000,
+        "median": 8500000,
+        "high": 14000000
+      },
+      "by_level": [
+        {
+          "cap": 1,
+          "trieu": 7.0,
+          "cach": "CJ Vina Agri tuyển công nhân nuôi heo không cần kinh nghiệm 6–8,5tr (trung điểm 7,25), bao ăn ở; làm tròn xuống 7,0"
+        },
+        {
+          "cap": 2,
+          "trieu": 9.0,
+          "cach": "Japfa Hải Dương 0–1 năm kinh nghiệm 8–10tr, bao ăn ở (trung điểm 9,0); CP kỹ thuật viên trại tôm lương cơ bản 8–10tr"
+        },
+        {
+          "cap": 3,
+          "trieu": 13.0,
+          "cach": "Ecolar Đồng Nai, nhân viên chăn nuôi heo 3–5 năm, 12–14tr (trung điểm 13)"
+        },
+        {
+          "cap": 4,
+          "trieu": 16.0,
+          "cach": "Ước lượng: không có tin trưởng trại; đặt giữa Ecolar (trần 14tr) và tin kỹ thuật trang trại heo 20tr ưu tiên kinh nghiệm quản lý"
+        },
+        {
+          "cap": 5,
+          "trieu": 20.0,
+          "cach": "Ước lượng: tin kỹ thuật trang trại heo 20tr, ưu tiên kinh nghiệm quản lý trại; chủ trang trại tự kinh doanh không có nguồn lương"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "123job, CJ Vina Agri tuyển 20 công nhân nuôi heo",
+          "url": "https://123job.vn/viec-lam/tuyen-20-cong-nhan-nuoi-heo-co-ho-tro-xe-yDNQZOk0qz",
+          "date": "2025-11-25 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "6–8,5 triệu, không yêu cầu kinh nghiệm, bao ăn ở"
+        },
+        {
+          "source": "Joboko, Japfa Comfeed công nhân chăn nuôi trại heo Hải Dương",
+          "url": "https://vn.joboko.com/viec-lam-hai-duong-cong-nhan-chan-nuoi-trai-heo-xvi6223124?amp=1",
+          "date": "2026-09-18 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "8–10 triệu, 0–1 năm kinh nghiệm"
+        },
+        {
+          "source": "123job, Ecolar nhân viên chăn nuôi heo Đồng Nai",
+          "url": "https://123job.vn/viec-lam/tuyen-nhan-vien-chan-nuoi-heo-tai-dong-nai-5qmEdWP4q8",
+          "date": "2026-10-11 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "12–14 triệu, kinh nghiệm 3–5 năm"
+        },
+        {
+          "source": "123job, Việt Thắng kỹ thuật trang trại heo",
+          "url": "https://123job.vn/viec-lam/ky-thuat-trang-trai-heo-LqkERK0k93",
+          "date": "2026-02-05 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "20 triệu, ưu tiên kinh nghiệm quản lý trại"
+        },
+        {
+          "source": "123job, CP kỹ thuật viên nuôi tôm Kiên Giang",
+          "url": "https://123job.vn/viec-lam/ky-thuat-vien-nuoi-tom-duong-hoa-kien-giang-G9xYyd77rN",
+          "date": "2026-02-07 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "lương cơ bản 8–10 triệu, bao ăn ở tại trại"
+        }
+      ],
+      "ghi_chu": "Số đang dùng (REF 5,4tr, cấp 2 là 5,0tr) là trung bình cả ngành nông, lâm, thuỷ sản, gồm hộ tự làm, nên thấp hơn nhiều so với lương công nhân trang trại của doanh nghiệp (6–10tr, chưa tính bao ăn ở). Lệch trên 40% nên sửa. Nguồn là tin tuyển của 4–5 doanh nghiệp, ngày là hạn nộp; thuỷ sản chỉ có 1 tin (tôm), tin này ghi đầu trang 10–12tr, thân tin 8–10tr. Cục Thống kê chỉ có số theo ngành, không có số riêng chăn nuôi. Cấp 4–5 là ước lượng."
+    },
+    {
+      "role_code": "ONET-45-3031.00",
+      "ten_nghe": "Ngư dân, người đánh bắt thuỷ sản",
+      "co": ["nguon_yeu"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 7000000,
+        "median": 9200000,
+        "high": 12000000
+      },
+      "by_level": [
+        {
+          "cap": 2,
+          "trieu": 7.0,
+          "cach": "Bạn thuyền khoảng 7tr/tháng (Nhà Đầu Tư, 3/2026); khớp mức bình quân lao động đi biển 9,2tr ở TP.HCM (gồm cả tài công)"
+        },
+        {
+          "cap": 3,
+          "trieu": 8.5,
+          "cach": "Ước lượng: máy trưởng không có số riêng; nội suy giữa bạn thuyền 7tr và tài công 10tr"
+        },
+        {
+          "cap": 4,
+          "trieu": 10.0,
+          "cach": "Tài công (thuyền trưởng) khoảng 10tr/tháng, cùng bài Nhà Đầu Tư"
+        },
+        {
+          "cap": 5,
+          "trieu": 11.0,
+          "cach": "Ước lượng: không có nguồn cho thuyền trưởng tàu lớn xa bờ; cộng 1tr trên mức tài công"
+        },
+        {
+          "cap": 6,
+          "trieu": 12.0,
+          "cach": "Ước lượng, yếu: bài chỉ ghi doanh thu và lãi cả tàu, không có thu nhập cá nhân chủ tàu"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Nhà Đầu Tư, Ngành thuỷ sản gồng mình trước bão nhiên liệu",
+          "url": "https://nhadautu.vn/nganh-thuy-san-gong-minh-truoc-bao-nhien-lieu-d103831.html",
+          "date": "2026-03-30",
+          "kind": "news",
+          "quality": "vua",
+          "trich": "tài công khoảng 10 triệu, bạn thuyền khoảng 7 triệu"
+        },
+        {
+          "source": "SGGP, Chủ tàu cá đỏ mắt tìm bạn đi biển",
+          "url": "https://www.sggp.org.vn/chu-tau-ca-do-mat-tim-ban-di-bien-post833344.html",
+          "date": "2026-01-25",
+          "kind": "news",
+          "quality": "yeu",
+          "trich": "bình quân lao động đi biển khoảng 9,2 triệu đồng"
+        },
+        {
+          "source": "Cổng thông tin Hà Tĩnh, 6 tháng ngư dân Hà Tĩnh thu hơn 1.200 tỷ",
+          "url": "https://hatinh.gov.vn/vi/page/du-lich/bai-viet/6-thang-ngu-dan-ha-tinh-thu-hon-1200-ty-dong-tu-bien",
+          "date": "2026-07-22",
+          "kind": "news",
+          "quality": "yeu",
+          "trich": "thuyền viên khoảng 400–500 nghìn đồng/ngày"
+        },
+        {
+          "source": "Tuổi Trẻ, Thanh niên vào khu công nghiệp, tàu xa bờ phải nằm bờ",
+          "url": "https://tuoitre.vn/thanh-nien-vao-khu-cong-nghiep-tau-xa-bo-phai-nam-bo-20250313013531336.htm",
+          "date": "2025-03-13",
+          "kind": "news",
+          "quality": "yeu",
+          "trich": "mỗi thuyền viên nhận 8 triệu cho một chuyến"
+        }
+      ],
+      "ghi_chu": "REF 5,4tr là trung bình cả ngành nông, lâm, thuỷ sản. Báo 2026 cho 7–10tr/tháng theo chức danh, lệch hơn 40% so với cấp 2 (4,9) và cấp 4 (5,9), nên sửa. Số theo chuyến (8tr/chuyến ở Phú Yên, 400–500 nghìn/ngày ở Hà Tĩnh) không quy ra tháng được vì bài không ghi số chuyến. Bỏ VnBusiness 2/2023 (quá cũ) và số Quảng Trị chỉ thấy trong đoạn trích tìm kiếm. Thu nhập ngư dân theo chia sản lượng và giá dầu, biến động mạnh. Cấp 3, 5, 6 là ước lượng."
+    },
+    {
+      "role_code": "ONET-45-4011.00",
+      "ten_nghe": "Công nhân lâm nghiệp",
+      "co": ["nguon_yeu"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 10000000,
+        "median": 13000000,
+        "high": 20000000
+      },
+      "by_level": [
+        {
+          "cap": 1,
+          "trieu": 8.0,
+          "cach": "Ước lượng, yếu: không có nguồn cho lao động thời vụ; đặt dưới cấp 2"
+        },
+        {
+          "cap": 2,
+          "trieu": 10.0,
+          "cach": "Ước lượng, yếu: bình quân hai công ty lâm nghiệp nhà nước 12,5–14tr gồm cả quản lý, nên đặt công nhân thấp hơn khoảng 75–80% (tỷ lệ này không có nguồn)"
+        },
+        {
+          "cap": 3,
+          "trieu": 12.0,
+          "cach": "Gần mức bình quân Công ty Lâm nghiệp Đô Lương 12,5tr"
+        },
+        {
+          "cap": 4,
+          "trieu": 14.0,
+          "cach": "Mức bình quân Công ty TNHH MTV Lâm nghiệp Bình Thuận năm 2025 (14tr)"
+        },
+        {
+          "cap": 5,
+          "trieu": 16.0,
+          "cach": "Ước lượng: quản đốc/trưởng trạm không có nguồn riêng, đặt trên mức bình quân công ty"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Báo Lâm Đồng, Công ty TNHH MTV Lâm nghiệp Bình Thuận tự giữ rừng",
+          "url": "https://baolamdong.vn/cong-ty-tnhh-mtv-lam-nghiep-binh-thuan-tu-giu-rung-den-nang-tam-gia-tri-go-423155.html",
+          "date": "2026-02-10",
+          "kind": "news",
+          "quality": "vua",
+          "trich": "thu nhập bình quân đạt khoảng 14 triệu đồng/người/tháng"
+        },
+        {
+          "source": "Nông nghiệp và Môi trường, Nghệ An phát triển giá trị rừng trồng",
+          "url": "https://nongnghiepmoitruong.vn/nghe-an-tap-trung-phat-trien-gia-tri-rung-trong-d790840.html",
+          "date": "2025-12-23",
+          "kind": "news",
+          "quality": "yeu",
+          "trich": "lương bình quân hơn 12,5 triệu đồng/người/tháng"
+        },
+        {
+          "source": "123job, HTX Định Quán tuyển công nhân khai thác lâm nghiệp",
+          "url": "https://123job.vn/viec-lam/cong-nhan-khai-thac-g9d1Qx64rk",
+          "date": "2026-05-25 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "15–20 triệu, không yêu cầu kinh nghiệm"
+        }
+      ],
+      "ghi_chu": "REF 5,4tr là số cả ngành nông, lâm, thuỷ sản. Hai công ty lâm nghiệp nhà nước tự công bố bình quân 12,5–14tr (cả công ty, không tách công nhân); 1 tin tuyển 15–20tr cho việc nặng ở lán trại. Cùng chiều cao hơn REF hơn 2 lần nên sửa, nhưng dữ liệu yếu: không có số riêng công nhân trồng rừng. Bước sau nên tìm quyết định đơn giá ngày công lâm sinh của một tỉnh (đã thử Đắk Lắk, trang lỗi 404). Cấp 1, 2, 5 là ước lượng."
+    },
+    {
+      "role_code": "ONET-47-2073.00",
+      "ten_nghe": "Người vận hành máy thi công",
+      "co": ["nguon_yeu"],
+      "ket_luan": "giu",
+      "nguon": [
+        {
+          "source": "Sở Xây dựng Thái Nguyên, QĐ 527/QĐ-SXD công bố đơn giá nhân công xây dựng 2025",
+          "url": "https://storage-vnportal.vnpt.vn/gov-tnn/10286/FileVanBanChiDao/QĐ Công bố đơn giá NCXD năm 2025.signed.signed.signed.signed.signed.pdf",
+          "date": "2025-12-31",
+          "kind": "official_scale",
+          "quality": "vua",
+          "trich": "bậc 4,0/7 nhóm vận hành máy: 319.145 đồng/ngày vùng II"
+        },
+        {
+          "source": "123job, trang liệt kê công nhân lái máy xúc (29 tin, 21 có lương)",
+          "url": "https://123job.vn/t/cong-nhan-lai-may-xuc",
+          "date": "2026-11-19 (ngày đọc)",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "Thạch Cao Đình Vũ 20tr; Comacpro 15–30tr"
+        },
+        {
+          "source": "24hMoney, Công nhân xây dựng đắt việc lương triệu đồng mỗi ngày",
+          "url": "https://24hmoney.vn/news/cong-nhan-xay-dung-dat-viec-luong-trieu-dong-moi-ngay-c2a2835163.html",
+          "date": "2026-09-22",
+          "kind": "news",
+          "quality": "yeu",
+          "trich": "vận hành cọc khoan nhồi 35–40 triệu"
+        }
+      ],
+      "ghi_chu": "REF JobsGO trung bình 13,3tr (khoảng 11–16tr). Đơn giá nhân công Sở Xây dựng Thái Nguyên (nhóm vận hành máy, vùng II, nhân 26 công/tháng, chưa gồm bảo hiểm): bậc 3/7 ≈7,0tr, 4/7 ≈8,3tr, 5/7 ≈9,8tr, 6/7 ≈11,6tr, 7/7 ≈13,6tr; đây là đơn giá dự toán, thường thấp hơn thị trường. Tin 123job: khoảng 11 tin lái máy có lương, cận dưới thường 10–15tr, trung điểm phổ biến 17–20tr. REF nằm giữa thang dự toán và tin tuyển, cận dưới tin tuyển khớp cấp 1–2. Giữ, nâng chất lượng từ yếu lên vừa. Lưu ý cấp 3–5 (13,5–16tr) có thể thấp so với tin tuyển miền Bắc (15–30tr, có thể gồm ăn ở, tăng ca)."
+    },
+    {
+      "role_code": "ONET-49-3042.00",
+      "ten_nghe": "Thợ sửa máy công trình, máy nông nghiệp",
+      "co": ["tb_nhom_nganh"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 7000000,
+        "median": 15000000,
+        "high": 25000000
+      },
+      "by_level": [
+        {
+          "cap": 2,
+          "trieu": 10.0,
+          "cach": "Tin D.T.H Hà Nội không cần kinh nghiệm 7–10tr; TCE nhận trung cấp hoặc mới ra trường 12–25tr; lấy 10"
+        },
+        {
+          "cap": 3,
+          "trieu": 12.5,
+          "cach": "Ước lượng: quanh cận dưới 12tr của TCE"
+        },
+        {
+          "cap": 4,
+          "trieu": 15.0,
+          "cach": "LICOGI 18.3 sửa ô tô – máy công trình, trên 2 năm, 15–35tr (cận dưới 15)"
+        },
+        {
+          "cap": 5,
+          "trieu": 17.5,
+          "cach": "Ước lượng thận trọng giữa cận dưới và trung điểm tin LICOGI/TCE, vì tin có thể gồm tăng ca"
+        },
+        {
+          "cap": 6,
+          "trieu": 20.0,
+          "cach": "Ước lượng: tổ trưởng/giám sát không có tin riêng; bám nửa dưới khoảng 15–35tr của LICOGI"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "123job, LICOGI 18.3 thợ sửa chữa ô tô – máy công trình",
+          "url": "https://123job.vn/viec-lam/tho-sua-chua-o-to-may-cong-trinh-4q3LPXEYD2",
+          "date": "2026-03-03 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "15–35 triệu, kinh nghiệm trên 2 năm"
+        },
+        {
+          "source": "Joboko, Công ty TCE thợ sửa chữa máy công trình",
+          "url": "https://vn.joboko.com/viec-lam-tho-sua-chua-may-cong-trinh-xvi6602325?amp=1",
+          "date": "2026-09-30 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "12–25 triệu, nhận trung cấp hoặc có kinh nghiệm"
+        },
+        {
+          "source": "123job, D.T.H thợ sửa chữa máy công trình Bắc Từ Liêm",
+          "url": "https://123job.vn/viec-lam/tho-sua-chua-may-cong-trinh-LqkERgzG93",
+          "date": "2025-12-11 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "yeu",
+          "trich": "7–10 triệu theo năng lực"
+        }
+      ],
+      "ghi_chu": "Số đang dùng (cấp 2 là 7,4 đến cấp 6 là 10,7tr, trung bình nhóm thợ LFS 2024) thấp hơn cả 3 tin đọc được: mới vào 7–10tr, có nghề 12–25tr, trên 2 năm 15–35tr. Không có khảo sát hay thống kê riêng; thang Sở Xây dựng chỉ có thợ xây và vận hành máy. Chỉ 3 tin, không tin nào là máy nông nghiệp; sửa nhưng chất lượng yếu. Cấp 3, 5, 6 là ước lượng."
+    },
+    {
+      "role_code": "ONET-49-9051.00",
+      "ten_nghe": "Công nhân đường dây và trạm điện",
+      "co": ["nguon_yeu"],
+      "ket_luan": "chua_ro",
+      "nguon": [
+        {
+          "source": "Tiền Phong, Lương bình quân nhân viên EVN gần 40 triệu đồng/tháng",
+          "url": "https://tienphong.vn/luong-binh-quan-nhan-vien-evn-gan-40-trieu-dongthang-post1855472.tpo",
+          "date": "2026-06-29",
+          "kind": "news",
+          "quality": "yeu",
+          "trich": "3.593 lao động bình quân công ty mẹ"
+        }
+      ],
+      "ghi_chu": "Không tìm được nguồn riêng cho công nhân quản lý vận hành đường dây, trạm. Đã tìm: tin EVN SPC Lâm Đồng và Điện lực Thái Nguyên 2026 (không ghi lương), báo EVNNPC (không có số), tin xây lắp điện (chỉ tuyển kỹ sư). Bình quân công ty mẹ EVN 2025 ≈39,9tr/tháng là khối văn phòng, không dùng được. Không nguồn nào mâu thuẫn rõ với 9,8–16tr đang dùng; tin vận hành nhà máy điện (9–16tr, xem ONET-51-8013.00) là tham chiếu gần nhất. Gợi ý: tìm tin có lương của công ty xây lắp điện, điện lực tỉnh."
+    },
+    {
+      "role_code": "ONET-49-9052.00",
+      "ten_nghe": "Kỹ thuật viên lắp đặt viễn thông",
+      "co": ["tb_nhom_nganh"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 10000000,
+        "median": 12500000,
+        "high": 18000000
+      },
+      "by_level": [
+        {
+          "cap": 2,
+          "trieu": 11.5,
+          "cach": "FPT Telecom kỹ thuật viên lắp đặt, bảo trì không yêu cầu kinh nghiệm: 10–15tr là khoảng phổ biến nhất (khoảng 14 tin); lấy nửa dưới vì chưa tính thưởng"
+        },
+        {
+          "cap": 3,
+          "trieu": 13.5,
+          "cach": "Giữa trung điểm 10–15 (12,5) và 12–20 'sau đào tạo' (16) của FPT; ước lượng theo năm kinh nghiệm"
+        },
+        {
+          "cap": 4,
+          "trieu": 15.5,
+          "cach": "Ước lượng: tổ trưởng kỹ thuật không có tin riêng; đặt ở phần trên khoảng 10–18 và 12–20"
+        },
+        {
+          "cap": 5,
+          "trieu": 18.0,
+          "cach": "Ước lượng, yếu: trưởng đội không có tin riêng; bám cận trên 18tr của khoảng phổ biến"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "123job, trang liệt kê kỹ thuật viên viễn thông (30 tin, 25 có lương)",
+          "url": "https://123job.vn/t/ky-thuat-vien-vien-thong",
+          "date": "2026-11-19 (ngày đọc)",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "FPT Telecom nhiều tỉnh: 10–15tr; Fixnet 9tr"
+        },
+        {
+          "source": "123job, FPT Telecom kỹ thuật viên Hà Nội",
+          "url": "https://123job.vn/viec-lam/ky-thuat-vien-5qmEnL33q8",
+          "date": "2026-05-07 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "12–20 triệu sau đào tạo"
+        },
+        {
+          "source": "123job, FPT Telecom Quảng Ngãi kỹ thuật triển khai và bảo trì",
+          "url": "https://123job.vn/viec-lam/nhan-vien-ky-thuat-trien-khai-va-bao-tri-BDnBPvMbDR",
+          "date": "2025-10-31 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "10–15 triệu, kèm thưởng quý/năm"
+        }
+      ],
+      "ghi_chu": "Số đang dùng (trung bình nhóm thợ LFS 2024; cấp 2 là 7,6tr, cấp 3 là 8,6tr) thấp rõ so với mức tuyển cho cả người chưa có kinh nghiệm (10–15tr). Nguồn gần như chỉ là FPT Telecom nên thiên về một doanh nghiệp; VNPT/Viettel không có tin đọc được (JobsGO trả 403, VNPT Tây Ninh không ghi lương). Lương gồm cơ bản cộng khoán/thưởng. Cấp 4–5 là ước lượng."
+    },
+    {
+      "role_code": "ONET-51-8013.00",
+      "ten_nghe": "Vận hành nhà máy điện",
+      "co": ["nguon_yeu"],
+      "ket_luan": "giu",
+      "nguon": [
+        {
+          "source": "123job, trang liệt kê vận hành nhà máy điện",
+          "url": "https://123job.vn/t/van-hanh-nha-may-dien",
+          "date": "2026-11-19 (ngày đọc)",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "Vĩnh Tân 4 công nhân vận hành 10tr; trưởng ca 18–22tr"
+        },
+        {
+          "source": "24hMoney, Doanh nghiệp ngành điện lãi khủng, thu nhập nhân viên tăng mạnh",
+          "url": "https://24hmoney.vn/news/doanh-nghiep-nganh-dien-lai-khung-thu-nhap-nhan-vien-tang-manh-c1a2725065.html",
+          "date": "2026-01-20",
+          "kind": "news",
+          "quality": "yeu",
+          "trich": "NT2 khoảng 20 triệu/người/tháng năm 2025"
+        }
+      ],
+      "ghi_chu": "REF 12,3tr (trung bình ngành điện; cấp 2 là 11,4, cấp 3 là 12,9, cấp 5 là 16,0). Tin 123job (18 tin vận hành nhà máy điện, 11 có lương): vận hành viên 7–10, 8–13, 8–13, 9–12, 12–16, 12–20, 20tr; Vĩnh Tân 4 (EVN) 10tr; trưởng ca 14–18, 17–22, 18–22tr. Trung vị trung điểm vận hành viên ≈10,5tr (lệch dưới 20% so với cấp 2–3), trưởng ca ≈16–20tr (cấp 5). Khớp ±20%; mẫu chủ yếu thuỷ điện, điện gió, mặt trời tư nhân. Bình quân Nhiệt điện Nhơn Trạch 2 ≈20tr (gồm quản lý) cho thấy trần cao hơn. Giữ, nâng chất lượng lên vừa."
+    },
+    {
+      "role_code": "ONET-51-8091.00",
+      "ten_nghe": "Vận hành nhà máy hoá chất, lọc dầu, khí",
+      "co": ["tb_nhom_nganh"],
+      "ket_luan": "chua_ro",
+      "nguon": [
+        {
+          "source": "Tạp chí Công Thương, Đại hội Đảng bộ PVFCCo-Phú Mỹ lần thứ V",
+          "url": "https://tapchicongthuong.vn/dai-hoi-dang-bo-pvfcco-phu-my-lan-thu-v--chuong-phat-trien-moi--vuon-tam-quoc-te-141450.htm",
+          "date": "2025-06-07",
+          "kind": "news",
+          "quality": "yeu",
+          "trich": "thu nhập bình quân đạt 32,5 triệu đồng/người/tháng"
+        }
+      ],
+      "ghi_chu": "Không tìm được tin tuyển hay thống kê riêng cho vận hành viên. Đã tìm: VietnamWorks/Joboko tin Field Operator NSRP (thương lượng, trang không đọc được), Manpower (thoả thuận), BSR và Hoá chất Đức Giang (không có số). Số duy nhất: Đạm Phú Mỹ bình quân 32,5tr/người/tháng cả nhiệm kỳ 2020–2025, là số toàn công ty, gấp 3 số đang dùng; chỉ cho thấy dầu khí nhà nước trả cao. Số đang dùng 7,0–11,3tr có vẻ thấp, nên kiểm lại, nhưng chưa đủ nguồn để sửa."
+    },
+    {
+      "role_code": "ONET-51-9071.00",
+      "ten_nghe": "Thợ kim hoàn",
+      "co": ["tb_nhom_nganh"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 8000000,
+        "median": 12000000,
+        "high": 20000000
+      },
+      "by_level": [
+        {
+          "cap": 2,
+          "trieu": 9.0,
+          "cach": "DOJI Thái Nguyên 8–10tr (ưu tiên có kinh nghiệm), PNJ Đồng Nai 9–12tr; trung điểm khoảng 9"
+        },
+        {
+          "cap": 3,
+          "trieu": 11.0,
+          "cach": "Trung vị trung điểm 11 tin có lương ≈12tr; lấy 11 cho 2–5 năm (thận trọng)"
+        },
+        {
+          "cap": 4,
+          "trieu": 13.0,
+          "cach": "Ước lượng giữa trung vị 12tr và các tin 15tr (Phú Quý 10–15, Sun Rock 10–15, EJ Lux 15)"
+        },
+        {
+          "cap": 5,
+          "trieu": 15.0,
+          "cach": "EJ Lux 15tr (2 năm), Damoness thợ có tay nghề 15–20tr; lấy cận dưới 15"
+        },
+        {
+          "cap": 6,
+          "trieu": 17.0,
+          "cach": "Trung điểm 15–20tr của Damoness cho thợ có tay nghề, làm tròn 17; thợ cả không có tin riêng"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "123job, trang liệt kê thợ kim hoàn (30 tin, 12 có lương)",
+          "url": "https://123job.vn/t/tho-kim-hoan",
+          "date": "2026-11-19 (ngày đọc)",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "Jemmia 10–14; Phú Quý 10–15; Trung Hiền 5–8"
+        },
+        {
+          "source": "123job, Damoness thợ kim hoàn có đào tạo",
+          "url": "https://123job.vn/viec-lam/tho-kim-hoan-co-dao-tao-luong-15-20tr-1-thang-w9vaGg8MD5",
+          "date": "2026-03-23 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "học việc 6–8 triệu, chính thức 15–20 triệu"
+        },
+        {
+          "source": "Joboko, DOJI thợ kim hoàn Thái Nguyên",
+          "url": "https://vn.joboko.com/viec-lam-tho-kim-hoan-thai-nguyen-xvi5855518?amp=1",
+          "date": "2026-11-30 (hạn nộp)",
+          "kind": "job_ads",
+          "quality": "vua",
+          "trich": "8–10 triệu, ưu tiên có kinh nghiệm"
+        }
+      ],
+      "ghi_chu": "Số đang dùng (trung bình nhóm thợ LFS 2024, 7,4–10,7tr) thấp hơn mặt bằng tin tuyển: 11 tin có lương từ 5–8tr (Tiền Giang) đến 15–20tr (Hà Nội), trung vị trung điểm ≈12tr. Không có thống kê hay khảo sát riêng. Cấp 4, 6 là ước lượng theo khung tin."
+    },
+    {
+      "role_code": "ONET-53-2021.00",
+      "ten_nghe": "Kiểm soát viên không lưu",
+      "co": ["nguon_yeu"],
+      "ket_luan": "sua",
+      "monthly_vnd": {
+        "low": 17700000,
+        "median": 28000000,
+        "high": 38300000
+      },
+      "by_level": [
+        {
+          "cap": 2,
+          "trieu": 17.7,
+          "cach": "Mô hình: giữ tỷ lệ giữa các cấp của số đang dùng, nhân 1,5 để trung bình các cấp ≈28tr (neo vào bình quân 27–30tr của báo); 11,8 × 1,5"
+        },
+        {
+          "cap": 3,
+          "trieu": 22.8,
+          "cach": "Mô hình: 15,2 × 1,5"
+        },
+        {
+          "cap": 4,
+          "trieu": 28.0,
+          "cach": "Mô hình: 18,6 × 1,5; trùng mức bình quân nguồn"
+        },
+        {
+          "cap": 5,
+          "trieu": 33.2,
+          "cach": "Mô hình: 22,1 × 1,5"
+        },
+        {
+          "cap": 6,
+          "trieu": 38.3,
+          "cach": "Mô hình: 25,5 × 1,5"
+        }
+      ],
+      "nguon": [
+        {
+          "source": "Dân trí, Mức lương ngành cực hiếm (dẫn lời Học viện Hàng không Việt Nam)",
+          "url": "https://dantri.com.vn/giao-duc/muc-luong-nganh-cuc-hiem-ca-nuoc-chi-mot-truong-dao-tao-20240404063823340.htm",
+          "date": "2024-04-04",
+          "kind": "news",
+          "quality": "vua",
+          "trich": "thu nhập bình quân khoảng 30 triệu đồng/tháng"
+        },
+        {
+          "source": "Báo Hải quân Việt Nam, lời một kiểm soát viên",
+          "url": "https://baohaiquanvietnam.vn/tin-tuc/co-hoi-tro-thanh-kiem-soat-vien-khong-luu-tai-dien-bien-con-dao",
+          "date": "2023-08-04",
+          "kind": "news",
+          "quality": "yeu",
+          "trich": "thu nhập bình quân trên 27 triệu đồng/tháng"
+        },
+        {
+          "source": "Báo Đầu tư, điểm chuẩn ngành học cực hiếm",
+          "url": "https://baodautu.vn/cong-bo-diem-chuan-nganh-hoc-cuc-hiem-viet-nam-chi-co-mot-noi-dao-tao-d219782.html",
+          "date": "2024-07-11",
+          "kind": "news",
+          "quality": "yeu",
+          "trich": "bình quân hiện tại khoảng 30 triệu đồng/tháng"
+        }
+      ],
+      "ghi_chu": "REF WageIndicator 8,4–25,5tr, chính REF ghi 'có thể thấp hơn thực tế'. Hai bài báo (một dẫn lời Học viện Hàng không, một dẫn lời kiểm soát viên) cho bình quân 27–30tr, cao hơn trung vị đang dùng khoảng 60%. Hai nguồn không hoàn toàn độc lập (Báo Đầu tư có thể chép Dân trí) và không nêu phương pháp; không tìm được báo cáo VATM, tin tuyển có lương hay khung theo năm. Số theo cấp là mô hình (nhân hệ số), độ tin vừa-yếu. Nếu không muốn dựa vào báo thì coi là chua_ro và giữ số cũ."
+    },
+    {
+      "role_code": "ONET-53-7081.00",
+      "ten_nghe": "Công nhân thu gom, xử lý rác và chất thải",
+      "co": ["nguon_yeu"],
+      "ket_luan": "giu",
+      "nguon": [
+        {
+          "source": "Báo Văn hoá, URENCO 66 năm",
+          "url": "https://baovanhoa.vn/kinh-te/urenco-dau-an-66-nam-tren-hanh-trinh-vi-moi-truong-do-thi-253624.html",
+          "date": "2026-08-05",
+          "kind": "news",
+          "quality": "vua",
+          "trich": "thu nhập bình quân khoảng 9,5 triệu đồng/người/tháng"
+        }
+      ],
+      "ghi_chu": "REF 9,9tr (trung bình ngành cấp nước, xử lý rác, Cục Thống kê quý I/2025); cấp 2 = 9,6tr. URENCO Hà Nội (doanh nghiệp công ích lớn nhất ngành) báo bình quân toàn công ty năm 2025 là 9,5tr: khớp, giữ, nâng lên vừa. Đây là bình quân cả công ty gồm lái xe và quản lý, nên công nhân thu gom thủ công có thể thấp hơn cấp 2. Không có khung theo năm cho cấp 3–4. Không tìm được tin tuyển công nhân thu gom có lương."
+    }
+  ],
+  "chung": [
+    "Kết quả: 22 nghề đề xuất sửa số, 10 nghề giữ số và nâng chất lượng nhờ nguồn thứ hai, 10 nghề chưa rõ. Nghề duy nhất có cờ nam_cu (môi giới chứng khoán) và nghề chăm sóc thú cưng nằm ngoài phạm vi vì có cờ noi_suy_lech.",
+    "Hai chiều sửa ngược nhau. Lao động chân tay, kỹ thuật, dịch vụ đang dùng trung bình ngành hoặc nhóm nghề (LFS) đều tăng khi so với tin tuyển và báo 2025–2026: chăn nuôi +63% đến +186%, công nhân lâm nghiệp +86% đến +129%, ngư dân +43% đến +71%, viễn thông +51% đến +68%, thợ sửa máy +35% đến +87%, thợ tóc, kim hoàn, kiểm soát viên không lưu +20% đến +80%. Nghề có tên cấp theo hạng viên chức (nghiên cứu viên, di sản viên, diễn viên, diễn viên múa, lâm nghiệp) đang dùng số mô hình WageIndicator hoặc thị trường, áp thang nhà nước thì giảm 22–62%.",
+    "Cần nhóm quyết định trước khi gộp: (1) nghề có tên cấp theo hạng viên chức dùng thang nhà nước hay số thị trường (ảnh hưởng 5 nghề nghiên cứu, bảo tàng, diễn viên, múa, và 3 nghề chưa chọn: đạo diễn, ca sĩ, phóng viên); (2) số viên chức chỉ lấy lương ngạch bậc, hay cộng phụ cấp ưu đãi nghề có văn bản (cấp cứu 115 đã cộng 60%, các nghề khác chưa cộng); (3) nhân viên y tế thôn bản chỉ có hỗ trợ 1,3–1,8tr/tháng, cấp 1–2 sẽ chạm sàn 30 xu.",
+    "Cấp có chữ 'Ước lượng' hoặc 'Mô hình' trong cột cách là nội suy, ngoại suy hoặc nhân hệ số, không phải số nguồn ghi.",
+    "Ngày ở nguồn tin tuyển là hạn nộp hồ sơ, không phải ngày đăng; trang liệt kê 123job/Joboko ghi ngày đọc 2026-11-19.",
+    "Số REF của 3 nghề nông, lâm, ngư (5,4tr) là trung bình cả ngành gồm hộ tự làm, nên thấp hơn hẳn lương làm công thực tế; cả 3 nghề lệch lên trên 40%.",
+    "Cục Thống kê quý III/2026 (trang tóm tắt) không có thu nhập theo nghề hay phân ngành nhỏ; JobsGO và vài trang việc làm trả 403 với bot.",
+    "Đơn giá nhân công theo bậc chỉ đọc được của Sở Xây dựng Thái Nguyên (QĐ 527/QĐ-SXD, vùng II–IV), không có bảng toàn quốc.",
+    "Lương cơ sở hiện hành 2.530.000 đồng/tháng từ 01/7/2026 (Nghị định 161/2026/NĐ-CP; Tạp chí Công Thương và LuatVietnam cùng ngày 17/5/2026); trước đó 2.340.000 (NĐ 73/2024). Số 2,53tr dùng trong REF là đúng.",
+    "Quy đổi năm kinh nghiệm sang bậc lương viên chức: giữ bậc 36 tháng với ngạch từ cao đẳng trở lên, 24 tháng với trung cấp trở xuống (Thông tư 08/2013/TT-BNV). Việc lên hạng II, I theo số năm trong point_budgets là suy ra, chưa kiểm điều kiện thời gian giữ hạng.",
+    "Với tóc, nail, trợ lý y khoa, chăm sóc tại nhà, nguồn là tin tuyển trên Muaban.net và 123job; TopCV, JobsGO, Glints trả 403 với bot. Tin hay ghi 'từ… đến…' và gồm hoa hồng, tip, nên thiên lên so với lương thực nhận; đã dùng cận dưới hoặc trung điểm.",
+    "Nhiều nghề văn hoá, báo chí có tên cấp theo hạng viên chức (hạng IV/III/II/I) nhưng số đang dùng là số thị trường (WageIndicator, CareerLink). Áp thang viên chức thì số giảm 30–65%. Diễn viên, diễn viên múa, chuyên viên bảo tàng đã đề xuất theo thang (tên cấp và nguồn cùng chỉ về đơn vị công lập); đạo diễn, ca sĩ, phóng viên để nhóm chọn khu vực.",
+    "Số thang viên chức trong file là hệ số × 2,53tr, chưa gồm phụ cấp ưu đãi nghề (nghệ thuật biểu diễn 20–50% theo NĐ 261/2026, tăng từ 1/7/2027; y tế 115 là 60%), thâm niên, chức vụ, nhuận bút. Riêng cấp cứu ngoại viện đã cộng 60%. Khi gộp, nên chọn một quy ước chung: chỉ lương ngạch bậc, hay cộng phụ cấp ưu đãi nghề có văn bản.",
+    "Hệ số từng bậc lấy từ bảng LuatVietnam 17/5/2026 (A1 2,34–4,98; A2.1 4,40–6,78; A2.2 4,00–6,38; A3.1 6,20–8,00; B 1,86–4,06). A3.2 chỉ có hai đầu 5,75 và 7,55. TT 15/2025/TT-BVHTTDL (hiệu lực 15/1/2026) đổi xếp bậc đầu vào nghệ thuật biểu diễn (đại học vào hạng III bậc 1), không đổi hệ số theo hạng.",
+    "Trợ lý nghiên cứu hạng IV xếp loại A0 theo Thông tư 11/2024/TT-BKHCN (không còn loại B như TTLT 01/2016). NĐ 232/2026/NĐ-CP (hiệu lực 1/7/2026, theo VOV 30/6/2026) chuyển viên chức sang 5 bậc nghề nghiệp ánh xạ B, A0, A1, A2.1, A3.1; hệ số không đổi.",
+    "Nâng bậc 3 năm/lần với nhóm A (TT 08/2013/TT-BNV; VTC 12/2025 cũng ghi khoảng 3 năm/lần). Số năm để lên hạng II, I trong các đề xuất là suy luận, không phải số quan sát.",
+    "URL caselaw.vn: dạng ID + vài từ đầu slug mở được; dạng chỉ có ID trả 404."
+  ]
+}

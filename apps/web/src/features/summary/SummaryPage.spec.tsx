@@ -274,6 +274,24 @@ describe('Báo cáo cuối ca khi có điểm', () => {
   });
 });
 
+it('hiện kết quả checklist khi ca thật chưa quy ra điểm màn', () => {
+  const s = summary('READY');
+  s.grade.checklist = {
+    subs: [{ sub: '4.2', name: 'Tìm nguyên nhân gốc', group: 4, level: 2 }],
+    flags: [],
+  };
+  summaryState.data = s;
+  renderWithProviders(
+    <Routes>
+      <Route path="/play/:runId/summary" element={<SummaryPage />} />
+    </Routes>,
+    '/play/sample/summary',
+  );
+  expect(screen.getByText('Tìm nguyên nhân gốc')).toBeTruthy();
+  expect(screen.getByText('Thể hiện rõ (2.0/2)')).toBeTruthy();
+  expect(screen.queryByRole('img', { name: /^Điểm màn:/ })).toBeNull();
+});
+
 it('allows retrying a failed summary without sending the player away', () => {
   summaryState.data = null;
   summaryState.refetch.mockClear();

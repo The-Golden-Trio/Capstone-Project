@@ -12,6 +12,7 @@ import { staffApi } from '../../api/endpoints';
 import type { AssetKind } from '../../api/types';
 import {
   Card,
+  LinkButton,
   Notice,
   ProblemAlert,
   SelectField,
@@ -69,6 +70,9 @@ export function AssetLibraryPage() {
       <PageHeader
         title="Thư viện asset"
         description="Ảnh dùng cho nền, cảnh và avatar NPC khi thiết kế trình bày."
+        actions={
+          <LinkButton to="/ca/assets/npc-showcase">Xem showcase NPC</LinkButton>
+        }
       />
       <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
         <div>

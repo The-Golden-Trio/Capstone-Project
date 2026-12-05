@@ -155,9 +155,13 @@ export class ShiftCheckerService implements ShiftChecker {
     @Optional() @Inject(AI_CLOCK) private readonly clock: Clock = systemClock,
   ) {}
 
-  /** Chuỗi model của bộ phán: các ghế judge nối nhau, ghế đầu trước. */
+  /**
+   * Chuỗi model của bộ phán: các ghế judge nối nhau, ghế đầu trước. Trong một
+   * ghế, bậc dự phòng của panel (bậc nhỏ) đi trước: câu có/không gọi nhiều lần
+   * mỗi ca, không dùng bậc mid của panel (D-153).
+   */
   chain(): ModelSpec[] {
-    return this.slots.flatMap((s) => s.chain);
+    return this.slots.flatMap((s) => [...s.chain].reverse());
   }
 
   async check(

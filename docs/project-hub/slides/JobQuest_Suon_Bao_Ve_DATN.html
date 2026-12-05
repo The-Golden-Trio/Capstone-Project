@@ -1,0 +1,1299 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sườn bảo vệ JobQuest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap"
+    />
+    <style>
+      /* Layout: one reading column; each slide is a row with a 16:9 mini-slide (title + subtitle) beside a one-paragraph overview. */
+      :root {
+        --bg: #f4f6fb;
+        --surface: #ffffff;
+        --fg: #0e1a33;
+        --muted: #56637d;
+        --line: #d8e0ec;
+        --accent: #003ba3;
+        --accent-text: #003ba3;
+        --blue: #4a8cff;
+        --p1: #4a8cff;
+        --p2: #003ba3;
+        --p3: #e3a325;
+        --p0: #c3ccdb;
+        --chip-bg: #e8eefa;
+        --chip-fg: #123a85;
+        --slide-bg: #ffffff;
+        --slide-title: #003ba3;
+        --slide-ink: #1b1b1b;
+        --slide-line: #d7deea;
+        --f-display:
+          'Montserrat', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+          sans-serif;
+        --f-body:
+          'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+          sans-serif;
+        --f-mono:
+          'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas,
+          monospace;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          --bg: #0a1022;
+          --surface: #111a31;
+          --fg: #e5ebf7;
+          --muted: #97a3bd;
+          --line: #253353;
+          --accent: #4a8cff;
+          --accent-text: #93b8ff;
+          --blue: #6aa1ff;
+          --p1: #5b97ff;
+          --p2: #2f63c9;
+          --p3: #e8b13f;
+          --p0: #45526e;
+          --chip-bg: #1b2747;
+          --chip-fg: #b9cfff;
+          --slide-line: #3a4868;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme='dark'] {
+        --bg: #0a1022;
+        --surface: #111a31;
+        --fg: #e5ebf7;
+        --muted: #97a3bd;
+        --line: #253353;
+        --accent: #4a8cff;
+        --accent-text: #93b8ff;
+        --blue: #6aa1ff;
+        --p1: #5b97ff;
+        --p2: #2f63c9;
+        --p3: #e8b13f;
+        --p0: #45526e;
+        --chip-bg: #1b2747;
+        --chip-fg: #b9cfff;
+        --slide-line: #3a4868;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: var(--f-body);
+        font-size: 15.5px;
+        line-height: 1.6;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+        padding-block: 0 64px;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--f-display);
+        text-wrap: balance;
+        margin: 0;
+      }
+      a {
+        color: var(--accent-text);
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 2px;
+        border-radius: 6px;
+      }
+      .eyebrow {
+        font-family: var(--f-display);
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      header.top {
+        padding-block: 48px 24px;
+        display: grid;
+        gap: 14px;
+      }
+      header.top h1 {
+        font-size: clamp(30px, 5vw, 46px);
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        line-height: 1.1;
+      }
+      header.top h1 .hl {
+        color: var(--blue);
+      }
+      .lede {
+        max-width: 66ch;
+        font-size: 17px;
+        margin: 0;
+      }
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .fact {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .fact b {
+        color: var(--fg);
+        font-weight: 600;
+      }
+
+      section.block {
+        margin-top: 32px;
+      }
+      section.block > h2 {
+        font-size: 21px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      section.block > p.note {
+        color: var(--muted);
+        margin: 0 0 14px;
+        max-width: 70ch;
+      }
+
+      .timeline {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px 20px 16px;
+      }
+      .bar {
+        display: flex;
+        height: 44px;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .seg {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-family: var(--f-display);
+        font-weight: 700;
+        font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+        min-width: 0;
+      }
+      .seg.p0 {
+        background: var(--p0);
+        color: var(--fg);
+      }
+      .seg.p1 {
+        background: var(--p1);
+      }
+      .seg.p2 {
+        background: var(--p2);
+      }
+      .seg.demo {
+        background: repeating-linear-gradient(
+          135deg,
+          var(--p2) 0 8px,
+          color-mix(in srgb, var(--p2) 72%, #fff) 8px 16px
+        );
+      }
+      .seg.p3 {
+        background: var(--p3);
+        color: #1c1300;
+      }
+      .ticks {
+        position: relative;
+        height: 22px;
+        margin-top: 6px;
+      }
+      .tick {
+        position: absolute;
+        top: 0;
+        transform: translateX(-50%);
+        font-family: var(--f-mono);
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .tick::before {
+        content: '';
+        display: block;
+        width: 1px;
+        height: 6px;
+        background: var(--line);
+        margin: 0 auto 2px;
+      }
+      .legend {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 10px 18px;
+        margin-top: 12px;
+      }
+      .legend > div {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 14px;
+      }
+      .sw {
+        flex: none;
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        margin-top: 5px;
+      }
+      .legend b {
+        font-family: var(--f-display);
+        font-weight: 700;
+      }
+      .legend span.t {
+        color: var(--muted);
+        font-family: var(--f-mono);
+        font-size: 12px;
+        margin-left: 4px;
+      }
+      .small {
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      .tablewrap {
+        overflow-x: auto;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14.5px;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      th {
+        font-family: var(--f-display);
+        font-weight: 700;
+        font-size: 12.5px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+        background: color-mix(in srgb, var(--surface) 92%, var(--blue));
+      }
+      td.num {
+        font-family: var(--f-display);
+        font-weight: 800;
+        color: var(--accent-text);
+        width: 44px;
+      }
+      .slinks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .slinks a {
+        font-family: var(--f-mono);
+        font-size: 12px;
+        text-decoration: none;
+        background: var(--chip-bg);
+        color: var(--chip-fg);
+        padding: 2px 8px;
+        border-radius: 6px;
+      }
+      .slinks a:hover {
+        text-decoration: underline;
+      }
+
+      .part {
+        margin-top: 44px;
+      }
+      .parthead {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px 18px;
+        align-items: end;
+        padding-bottom: 14px;
+        border-bottom: 2px solid var(--line);
+        margin-bottom: 18px;
+      }
+      .partno {
+        font-family: var(--f-display);
+        font-weight: 800;
+        font-size: 56px;
+        line-height: 0.9;
+        grid-row: span 2;
+      }
+      .part.p1 .partno {
+        color: var(--p1);
+      }
+      .part.p2 .partno {
+        color: var(--p2);
+      }
+      .part.p3 .partno {
+        color: var(--p3);
+      }
+      .part.p0 .partno {
+        color: var(--muted);
+      }
+      :root[data-theme='dark'] .part.p2 .partno {
+        color: var(--accent-text);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) .part.p2 .partno {
+          color: var(--accent-text);
+        }
+      }
+      .parthead h2 {
+        font-size: 26px;
+        font-weight: 800;
+      }
+      .parthead .q {
+        color: var(--muted);
+        margin: 0;
+        font-size: 15px;
+      }
+      .parthead .q b {
+        color: var(--fg);
+        font-weight: 600;
+      }
+
+      .slide {
+        display: grid;
+        grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 12px;
+      }
+      .thumb {
+        position: relative;
+        aspect-ratio: 16/9;
+        max-width: 100%;
+        background: var(--slide-bg);
+        border: 1px solid var(--slide-line);
+        border-radius: 6px;
+        padding: 15px 17px 17px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        overflow: hidden;
+        color: var(--slide-ink);
+      }
+      .thumb::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #003ba3 50%, #4a8cff 50%);
+      }
+      .thumb .no {
+        position: absolute;
+        top: 9px;
+        right: 11px;
+        font-family: var(--f-mono);
+        font-size: 10.5px;
+        color: #7a869c;
+      }
+      .thumb .t {
+        font-family: var(--f-display);
+        font-weight: 700;
+        color: var(--slide-title);
+        font-size: 15px;
+        line-height: 1.22;
+        padding-right: 26px;
+      }
+      .thumb .s {
+        font-size: 11.8px;
+        line-height: 1.42;
+        color: var(--slide-ink);
+      }
+      .thumb.cover {
+        justify-content: center;
+      }
+      .thumb.cover .t {
+        font-size: 28px;
+        font-weight: 800;
+      }
+      .thumb.cover .t span {
+        color: #4a8cff;
+      }
+      .notes {
+        min-width: 0;
+        display: grid;
+        gap: 8px;
+        align-content: start;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        align-items: center;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .meta .time {
+        font-family: var(--f-mono);
+        font-weight: 500;
+        color: var(--fg);
+        background: var(--chip-bg);
+        padding: 1px 8px;
+        border-radius: 6px;
+      }
+      .meta .item {
+        font-family: var(--f-display);
+        font-weight: 700;
+        font-size: 11.5px;
+        letter-spacing: 0.03em;
+        color: #fff;
+        background: var(--accent);
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+      .meta .opt {
+        border: 1.5px dashed var(--line);
+        padding: 0 8px;
+        border-radius: 999px;
+      }
+      .lbl {
+        font-family: var(--f-display);
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent-text);
+      }
+      .notes p {
+        margin: 0;
+        max-width: 66ch;
+      }
+
+      @media (max-width: 720px) {
+        .slide {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .thumb {
+          max-width: 400px;
+        }
+        .partno {
+          font-size: 44px;
+        }
+      }
+      @media print {
+        body {
+          background: #fff;
+        }
+        .slide {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="eyebrow">Golden Trio · ĐATN · HCMUT</div>
+        <h1>Sườn bảo vệ <span class="hl">JobQuest</span></h1>
+        <p class="lede">
+          Cấu trúc bài trình bày bảo vệ đồ án tốt nghiệp theo khung
+          <b>Vấn đề → Giải pháp → Đánh giá và kết luận</b>. Mỗi slide gồm tiêu
+          đề, phụ đề và phần tổng quan nội dung trình bày.
+        </p>
+        <div class="facts">
+          <span class="fact"><b>15 phút</b></span>
+          <span class="fact"><b>30</b> slide</span>
+          <span class="fact">Tiếng Việt</span>
+          <span class="fact">GVHD: <b>PGS. TS. Võ Thị Ngọc Châu</b></span>
+        </div>
+      </header>
+
+      <section class="block" aria-labelledby="h-time">
+        <h2 id="h-time">Chia 15 phút</h2>
+        <div class="timeline">
+          <div
+            class="bar"
+            role="img"
+            aria-label="Thanh thời gian 15 phút: mở đầu 0:30, vấn đề và mục tiêu 4:00, giải pháp 6:00 gồm demo 2:00, đánh giá và kết luận 4:00, kết 0:30"
+          >
+            <div class="seg p0" style="flex: 30">&nbsp;</div>
+            <div class="seg p1" style="flex: 240">Vấn đề và mục tiêu</div>
+            <div class="seg p2" style="flex: 240">Giải pháp</div>
+            <div class="seg demo" style="flex: 120">Demo</div>
+            <div class="seg p3" style="flex: 240">Đánh giá và kết luận</div>
+            <div class="seg p0" style="flex: 30">&nbsp;</div>
+          </div>
+          <div class="ticks" aria-hidden="true">
+            <span class="tick" style="left: 0%">0</span>
+            <span class="tick" style="left: 20%">3</span>
+            <span class="tick" style="left: 40%">6</span>
+            <span class="tick" style="left: 60%">9</span>
+            <span class="tick" style="left: 80%">12</span>
+            <span class="tick" style="left: 100%; transform: translateX(-100%)"
+              >15′</span
+            >
+          </div>
+          <div class="legend">
+            <div>
+              <span class="sw" style="background: var(--p0)"></span>
+              <div>
+                <b>Mở đầu</b><span class="t">0:30</span><br /><span
+                  class="small"
+                  >Slide 1–2</span
+                >
+              </div>
+            </div>
+            <div>
+              <span class="sw" style="background: var(--p1)"></span>
+              <div>
+                <b>01 Vấn đề và mục tiêu</b><span class="t">4:00</span
+                ><br /><span class="small">Slide 3–10</span>
+              </div>
+            </div>
+            <div>
+              <span class="sw" style="background: var(--p2)"></span>
+              <div>
+                <b>02 Giải pháp</b><span class="t">6:00</span><br /><span
+                  class="small"
+                  >Slide 11–21</span
+                >
+              </div>
+            </div>
+            <div>
+              <span class="sw" style="background: var(--p3)"></span>
+              <div>
+                <b>03 Đánh giá và kết luận</b><span class="t">4:00</span
+                ><br /><span class="small">Slide 22–28</span>
+              </div>
+            </div>
+            <div>
+              <span class="sw" style="background: var(--p0)"></span>
+              <div>
+                <b>Kết</b><span class="t">0:30</span><br /><span class="small"
+                  >Slide 29–30</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="h-cover">
+        <h2 id="h-cover">Bảy hạng mục bắt buộc</h2>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Hạng mục</th>
+                <th>Slide</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">1</td>
+                <td>
+                  Bài toán mục tiêu và cơ sở lý thuyết<br /><span class="small"
+                    >Không có slide lý thuyết riêng; căn cứ được trích trên S5
+                    và S10, chi tiết ở chương 2 báo cáo</span
+                  >
+                </td>
+                <td>
+                  <div class="slinks">
+                    <a href="#s4">S4</a><a href="#s5">S5</a><a href="#s9">S9</a
+                    ><a href="#s10">S10</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="num">2</td>
+                <td>Yêu cầu nghiệp vụ và công trình liên quan</td>
+                <td>
+                  <div class="slinks">
+                    <a href="#s6">S6</a><a href="#s7">S7</a
+                    ><a href="#s14">S14</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="num">3</td>
+                <td>Khoảng trống nghiên cứu và phát triển</td>
+                <td>
+                  <div class="slinks">
+                    <a href="#s8">S8</a><a href="#s9">S9</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="num">4</td>
+                <td>Công nghệ phù hợp</td>
+                <td>
+                  <div class="slinks">
+                    <a href="#s16">S16</a><a href="#s18">S18</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="num">5</td>
+                <td>Phân tích, thiết kế, đề xuất giải pháp</td>
+                <td>
+                  <div class="slinks">
+                    <a href="#s12">S12</a><a href="#s13">S13</a
+                    ><a href="#s14">S14</a><a href="#s15">S15</a
+                    ><a href="#s17">S17</a><a href="#s18">S18</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="num">6</td>
+                <td>
+                  Hiện thực và kiểm thử: ít nhất 2n chức năng, ít nhất 2 giải
+                  pháp
+                </td>
+                <td>
+                  <div class="slinks">
+                    <a href="#s19">S19</a><a href="#s20">S20</a
+                    ><a href="#s21">S21</a><a href="#s23">S23</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="num">7</td>
+                <td>Đánh giá các đề xuất</td>
+                <td>
+                  <div class="slinks">
+                    <a href="#s24">S24</a><a href="#s25">S25</a
+                    ><a href="#s26">S26</a>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ MỞ ĐẦU ============ -->
+      <div class="part p0">
+        <div class="parthead">
+          <div class="partno">00</div>
+          <h2>Mở đầu</h2>
+          <p class="q">Slide 1–2 · 0:30</p>
+        </div>
+
+        <article class="slide" id="s1">
+          <div class="thumb cover">
+            <span class="no">01</span>
+            <div class="t">Job<span>Quest</span></div>
+            <div class="s">Thử làm một nghề trước khi chọn nghề</div>
+          </div>
+          <div class="notes">
+            <div class="meta"><span class="time">0:15</span></div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Giới thiệu tên đề tài, nhóm thực hiện và giảng viên hướng dẫn.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s2">
+          <div class="thumb">
+            <span class="no">02</span>
+            <div class="t">Nội dung trình bày</div>
+            <div class="s">
+              Vấn đề và mục tiêu · Giải pháp · Đánh giá và kết luận
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta"><span class="time">0:15</span></div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>Trình bày khung ba phần của bài và câu hỏi mỗi phần trả lời.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- ============ VẤN ĐỀ VÀ MỤC TIÊU ============ -->
+      <div class="part p1">
+        <div class="parthead">
+          <div class="partno">01</div>
+          <h2>Vấn đề và mục tiêu</h2>
+          <p class="q">
+            Slide 3–10 · 4:00 ·
+            <b>Vì sao cần đề tài này, đã có gì, và đề tài muốn đạt gì?</b> Slide
+            3 là slide mở phần.
+          </p>
+        </div>
+
+        <article class="slide" id="s4">
+          <div class="thumb">
+            <span class="no">04</span>
+            <div class="t">Chọn ngành khi chưa thấy nghề</div>
+            <div class="s">
+              Nhiều người chọn ngành khi chưa hiểu công việc thật và không chắc
+              với lựa chọn của mình
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:30</span><span class="item">Hạng mục 1</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Bối cảnh chọn ngành, chọn nghề ở Việt Nam và hệ quả của việc chọn
+              sai.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s5">
+          <div class="thumb">
+            <span class="no">05</span>
+            <div class="t">Problem statement</div>
+            <div class="s">
+              Người chọn nghề thiếu thông tin trải nghiệm về công việc thật, và
+              cách cung cấp thông tin đó hiện nay khó mở rộng
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:30</span><span class="item">Hạng mục 1</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Phát biểu vấn đề của đề tài: ai gặp vấn đề, vấn đề là gì, vì sao
+              quan trọng, vì sao chưa được giải quyết. Trích một dòng căn cứ
+              (thiếu thông tin nghề là nguyên nhân chính gây khó khăn khi chọn
+              nghề; xem trước công việc giúp chọn phù hợp hơn) thay cho slide cơ
+              sở lý thuyết.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s6">
+          <div class="thumb">
+            <span class="no">06</span>
+            <div class="t">Tổng quan: nghiên cứu học thuật</div>
+            <div class="s">
+              Các nghiên cứu dùng game và mô hình ngôn ngữ giúp người dùng suy
+              ngẫm về nghề, nhưng chưa cho làm việc thật và chưa đo năng lực
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:35</span><span class="item">Hạng mục 2</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Tóm tắt ba nhóm nghiên cứu (báo cáo §3.1): dừng ở suy ngẫm
+              (CareerSim), mô phỏng lộ trình nghề mà không có công việc
+              (CareerPooler), cải thiện tư vấn mà không đo lường (agent theo
+              thuyết tự quyết). Đánh giá chủ yếu định tính, mẫu 12–36 người.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s7">
+          <div class="thumb">
+            <span class="no">07</span>
+            <div class="t">Tổng quan: hệ thống thực tế</div>
+            <div class="s">
+              Thế giới đã có mô phỏng công việc và game sinh nội dung; ở Việt
+              Nam chủ yếu là trắc nghiệm và chatbot
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:35</span><span class="item">Hạng mục 2</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Tóm tắt các hệ thống thương mại (báo cáo §3.2): Forage (mô phỏng
+              do doanh nghiệp soạn), EntryLevel và Anthropos (AI sinh mô phỏng
+              công việc), Hidden Door và AI Dungeon (truyện tương tác do AI
+              sinh), O*NET (trắc nghiệm, gợi ý nghề); ở Việt Nam có JobWay, AI
+              Hay. Mỗi nhóm làm được gì và thiếu gì.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s8">
+          <div class="thumb">
+            <span class="no">08</span>
+            <div class="t">So sánh và khoảng trống</div>
+            <div class="s">
+              Mỗi thành phần đã có ở một hệ thống; chưa hệ thống nào kết hợp
+              chúng và kiểm định chất lượng chấm
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:35</span><span class="item">Hạng mục 3</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Bảng so sánh các nhóm hệ thống theo 8 tiêu chí rút từ bằng chứng
+              nghiên cứu (báo cáo §3.3.1–3.3.2), dẫn tới khoảng trống phát triển
+              và khoảng trống nghiên cứu (§3.3.3).
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s9">
+          <div class="thumb">
+            <span class="no">09</span>
+            <div class="t">Đề tài làm gì, mong đạt gì</div>
+            <div class="s">
+              Cho người dùng làm thử một nghề, được chấm và được gợi ý nghề tiếp
+              theo, trước khi chọn nghề
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:40</span><span class="item">Hạng mục 1</span
+              ><span class="item">Hạng mục 3</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Mục tiêu tổng quát và bốn mục tiêu cụ thể (báo cáo §1.2); hai câu
+              hỏi nghiên cứu: kịch bản AI sinh có trung thực với nghề không
+              (RP-1), điểm AI chấm có khớp với chuyên gia không (RP-2) (§4.2.2);
+              phạm vi là ngành IT (§1.3).
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s10">
+          <div class="thumb">
+            <span class="no">10</span>
+            <div class="t">Ý nghĩa thực tiễn và khoa học</div>
+            <div class="s">
+              Một cách miễn phí để trải nghiệm nghề trước khi chọn; hai bài toán
+              còn mở trong AI cho giáo dục
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta"><span class="time">0:35</span></div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Thực tiễn: lợi ích cho người học, người chuyển nghề, nhà trường và
+              chuyên gia nghề (báo cáo §1.4.1). Khoa học: sinh nội dung có
+              chuyên gia trong vòng lặp, và kiểm định việc chấm bằng mô hình
+              ngôn ngữ (§1.4.2).
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- ============ GIẢI PHÁP ============ -->
+      <div class="part p2">
+        <div class="parthead">
+          <div class="partno">02</div>
+          <h2>Giải pháp</h2>
+          <p class="q">
+            Slide 11–21 · 6:00 ·
+            <b>Khó khăn là gì, và nhóm giải bài toán thế nào?</b> Slide 11 là
+            slide mở phần.
+          </p>
+        </div>
+
+        <article class="slide" id="s12">
+          <div class="thumb">
+            <span class="no">12</span>
+            <div class="t">Khó khăn và thách thức</div>
+            <div class="s">
+              Mỗi khó khăn chính dẫn tới một thành phần của giải pháp
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:40</span><span class="item">Hạng mục 5</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Các khó khăn ở báo cáo §4.2.3 và hướng giải tương ứng: nội dung AI
+              sinh phải trung thực với nghề → chuyên gia trong vòng lặp và vòng
+              đời kịch bản; điểm AI chấm phải tin được → panel ba judge khác họ
+              model và bộ dữ liệu chuẩn; chuyên gia ít thời gian → AI soạn nháp,
+              chuyên gia sửa và duyệt; miễn phí cho người dùng nên chi phí là
+              ràng buộc → model gateway, sổ chi phí, trần chi phí mỗi phiên;
+              chưa đủ dữ liệu người chơi → giao diện nói rõ khi chưa có số liệu;
+              tương tác trên màn hình có giới hạn → làm ngành IT trước.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s13">
+          <div class="thumb">
+            <span class="no">13</span>
+            <div class="t">JobQuest</div>
+            <div class="s">
+              Nhận vai, làm một ca công việc, nhận phản hồi và mở đường sang
+              nghề tiếp theo
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:20</span><span class="item">Hạng mục 5</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>Tổng quan sản phẩm qua vòng lặp trải nghiệm của người chơi.</p>
+          </div>
+        </article>
+
+        <article class="slide" id="s14">
+          <div class="thumb">
+            <span class="no">14</span>
+            <div class="t">Yêu cầu hệ thống</div>
+            <div class="s">
+              Bốn nhóm người dùng, các quy trình nghiệp vụ và yêu cầu rút ra từ
+              đó
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:25</span><span class="item">Hạng mục 2</span
+              ><span class="item">Hạng mục 5</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Người dùng, quy trình nghiệp vụ, luật nghiệp vụ và các nhóm yêu
+              cầu chức năng, phi chức năng.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s15">
+          <div class="thumb">
+            <span class="no">15</span>
+            <div class="t">Phân tích hệ thống</div>
+            <div class="s">
+              Use case và vòng đời của một kịch bản từ lúc soạn tới lúc xuất bản
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:20</span><span class="item">Hạng mục 5</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Kết quả phân tích: sơ đồ use case, activity và state machine của
+              kịch bản.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s16">
+          <div class="thumb">
+            <span class="no">16</span>
+            <div class="t">Công nghệ</div>
+            <div class="s">
+              Công nghệ được chọn bằng cách so sánh với phương án thay thế theo
+              tiêu chí rút từ yêu cầu
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:20</span><span class="item">Hạng mục 4</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Cách chọn công nghệ và bộ công nghệ được chọn cho frontend,
+              backend, dữ liệu, AI và triển khai.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s17">
+          <div class="thumb">
+            <span class="no">17</span>
+            <div class="t">Kiến trúc</div>
+            <div class="s">
+              Modular monolith kèm worker bất đồng bộ cho các tác vụ gọi AI
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:30</span><span class="item">Hạng mục 5</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Kiến trúc hệ thống, các nguyên tắc thiết kế chính và lý do chọn
+              kiến trúc này.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s18">
+          <div class="thumb">
+            <span class="no">18</span>
+            <div class="t">Thiết kế AI</div>
+            <div class="s">
+              Tách vai sinh nội dung và vai chấm điểm, mỗi vai có chuyên gia và
+              luật kiểm đi kèm
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:30</span><span class="item">Hạng mục 4</span
+              ><span class="item">Hạng mục 5</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Cách ghép các mô hình ngôn ngữ có sẵn để dẫn truyện và chấm điểm,
+              và cách hệ thống xử lý khi AI lỗi.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s19">
+          <div class="thumb">
+            <span class="no">19</span>
+            <div class="t">Các giải pháp đề xuất</div>
+            <div class="s">
+              Mỗi bài toán mục tiêu có ít nhất hai giải pháp để so sánh
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:20</span><span class="item">Hạng mục 6</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Các giải pháp cho bài toán sinh kịch bản và bài toán chấm câu trả
+              lời, làm cơ sở cho phần đánh giá.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s20">
+          <div class="thumb">
+            <span class="no">20</span>
+            <div class="t">Chức năng đã hiện thực</div>
+            <div class="s">
+              Các chức năng chính đã chạy cho người chơi và cho chuyên gia, quản
+              trị nội dung
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:35</span><span class="item">Hạng mục 6</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>Danh sách chức năng đã hiện thực theo từng nhóm người dùng.</p>
+          </div>
+        </article>
+
+        <article class="slide" id="s21">
+          <div class="thumb">
+            <span class="no">21</span>
+            <div class="t">Demo</div>
+            <div class="s">
+              Một ca làm việc trọn vẹn và quy trình soạn, duyệt kịch bản
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">2:00</span><span class="item">Hạng mục 6</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>Demo hệ thống từ phía người chơi và từ phía chuyên gia nghề.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- ============ ĐÁNH GIÁ VÀ KẾT LUẬN ============ -->
+      <div class="part p3">
+        <div class="parthead">
+          <div class="partno">03</div>
+          <h2>Đánh giá và kết luận</h2>
+          <p class="q">
+            Slide 22–30 · 4:30 ·
+            <b>Giải pháp tốt đến đâu, đã đạt được gì, và làm gì tiếp?</b> Slide
+            22 là slide mở phần.
+          </p>
+        </div>
+
+        <article class="slide" id="s23">
+          <div class="thumb">
+            <span class="no">23</span>
+            <div class="t">Kiểm thử</div>
+            <div class="s">Kiểm thử bám theo thiết kế, ở nhiều mức</div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:25</span><span class="item">Hạng mục 6</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>Chiến lược kiểm thử và kết quả kiểm thử.</p>
+          </div>
+        </article>
+
+        <article class="slide" id="s24">
+          <div class="thumb">
+            <span class="no">24</span>
+            <div class="t">Đánh giá tổng thể: frontend, backend, AI</div>
+            <div class="s">
+              Mỗi tầng được đánh giá theo yêu cầu: đã đo gì, kết quả ra sao, còn
+              thiếu gì
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:40</span><span class="item">Hạng mục 7</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Bảng tổng hợp theo ba tầng (báo cáo §7.4): yêu cầu, cách đo, kết
+              quả, trạng thái. Nói rõ phần nào đã đo và phần nào mới chốt phương
+              pháp.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s25">
+          <div class="thumb">
+            <span class="no">25</span>
+            <div class="t">Đánh giá frontend và backend</div>
+            <div class="s">
+              Frontend đo hiệu năng trên mobile và khả năng truy cập; backend đo
+              tải theo quy mô dự kiến
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:35</span><span class="item">Hạng mục 7</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Frontend: hiệu năng trên mobile mạng chậm (NFR-13), WCAG 2.1 AA
+              (NFR-19), đo bằng Lighthouse và audit. Backend: sức chịu tải của
+              một process theo quy mô giai đoạn 1, 2, đo bằng k6. Nguyên nhân
+              chỗ chưa đạt và cách sửa (báo cáo §7.1, §7.2).
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s26">
+          <div class="thumb">
+            <span class="no">26</span>
+            <div class="t">Đánh giá AI</div>
+            <div class="s">
+              Điểm AI chấm so với người chấm, chất lượng kịch bản sinh ra, độ
+              trễ và chi phí
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta">
+              <span class="time">0:40</span><span class="item">Hạng mục 7</span>
+            </div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Dữ liệu đánh giá và ngưỡng đặt trước khi đo (báo cáo §7.3); so
+              sánh các giải pháp chấm, trong đó chấm theo từ khoá là baseline;
+              chất lượng sinh kịch bản; độ trễ, chi phí, chuyển model khi lỗi.
+              Số nào đã đo thì trình, số nào chưa đo thì ghi rõ là chưa đo.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s27">
+          <div class="thumb">
+            <span class="no">27</span>
+            <div class="t">Kết luận và đóng góp</div>
+            <div class="s">
+              Kết quả theo từng mục tiêu, và đóng góp khoa học rút từ những gì
+              đã làm được
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta"><span class="time">0:50</span></div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Bảng mục tiêu → đã làm → trạng thái (báo cáo §8.1). Đóng góp khoa
+              học và thực tiễn nêu theo việc đã làm và có bằng chứng, không nêu
+              kết quả chưa đo.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s28">
+          <div class="thumb">
+            <span class="no">28</span>
+            <div class="t">Hạn chế và kế hoạch giai đoạn tiếp theo</div>
+            <div class="s">
+              Những gì còn thiếu và kế hoạch theo từng giai đoạn để hoàn thành
+            </div>
+          </div>
+          <div class="notes">
+            <div class="meta"><span class="time">0:50</span></div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Các hạn chế hiện tại (báo cáo §8.2) và kế hoạch 15 tuần gồm năm
+              giai đoạn: nền tảng, hoàn thiện app người chơi, hoàn thiện app nội
+              bộ, đo đánh giá, thử nghiệm và bàn giao (Plan for Capstone
+              Project); rủi ro chính và cách xử lý.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s29">
+          <div class="thumb">
+            <span class="no">29</span>
+            <div class="t">Tài liệu tham khảo</div>
+            <div class="s">Các nguồn chính được trích trong bài</div>
+          </div>
+          <div class="notes">
+            <div class="meta"><span class="time">0:15</span></div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>
+              Danh sách các nguồn đã trích trên slide, đánh số theo báo cáo.
+            </p>
+          </div>
+        </article>
+
+        <article class="slide" id="s30">
+          <div class="thumb">
+            <span class="no">30</span>
+            <div class="t">Cảm ơn</div>
+            <div class="s">Hỏi đáp</div>
+          </div>
+          <div class="notes">
+            <div class="meta"><span class="time">0:15</span></div>
+            <span class="lbl">Nội dung trình bày</span>
+            <p>Cảm ơn hội đồng và chuyển sang phần hỏi đáp.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </body>
+</html>

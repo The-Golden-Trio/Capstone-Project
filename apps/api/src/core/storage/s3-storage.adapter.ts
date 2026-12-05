@@ -62,6 +62,21 @@ export class S3StorageAdapter implements StorageService {
     );
   }
 
+  async readText(key: string, maxBytes: number): Promise<string> {
+    const response = await this.require(this.client).send(
+      new GetObjectCommand({
+        Bucket: this.bucket,
+        Key: key,
+        Range: `bytes=0-${maxBytes}`,
+      }),
+    );
+    const text = await response.Body?.transformToString('utf8');
+    if (!text || Buffer.byteLength(text, 'utf8') > maxBytes) {
+      throw new Error('Không đọc được tệp danh mục');
+    }
+    return text;
+  }
+
   signedUrl(key: string, expiresInSeconds = 3600): Promise<string> {
     return getSignedUrl(
       this.require(this.publicClient),

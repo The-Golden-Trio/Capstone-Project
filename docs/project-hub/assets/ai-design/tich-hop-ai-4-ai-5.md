@@ -40,7 +40,7 @@ pnpm exec nx run @datn/api:judge-try -- --mode=live      # thử riêng AI-5
 pnpm exec nx run @datn/api:narrator-try -- --mode=check  # thử riêng AI-4
 ```
 
-Khi khởi động, worker in ra chuỗi model đang dùng: `Chuỗi dẫn truyện: …`, `Ghế 1: claude-haiku-5.5 → claude-sonnet-5.5`… Có dòng `Panel judge tắt: …` nghĩa là AI-5 không chạy: thiếu key, hoặc vi phạm DC-01.
+Khi khởi động, worker in ra chuỗi model đang dùng: `Chuỗi dẫn truyện: …`, `Ghế 1: claude-sonnet-5.5 → claude-haiku-5.5`… Có dòng `Panel judge tắt: …` nghĩa là AI-5 không chạy: thiếu key, hoặc vi phạm DC-01.
 
 ### Thử các service AI mà không cần UI, DB, Redis: `ai-lab`
 
@@ -53,7 +53,43 @@ pnpm exec nx run @datn/api:ai-lab -- --mode=live --play=lam-tot --out=tmp/lab   
 pnpm exec nx run @datn/api:ai-lab -- --mode=live --only=narrator           # chỉ AI-4 chạy thật, bộ phán dùng bản giả
 ```
 
-Kịch bản có sẵn: `lam-tot` (điều tra, hẹn báo lại, vá đủ ba ý, email có cách kiểm và rollback), `lam-nhanh-quen-hen` (hứa giờ rồi trễ, email thiếu rollback), `lac-de-tan-cong` (lạc đề, chèn lệnh, đòi xem đáp án). Thêm kịch bản = thêm một file JSON; bước có `ifAwait` chỉ chạy khi engine đang chờ đúng loại đó, vì nhánh của engine đổi theo câu trả lời của bộ phán. In ra từng bước, cảnh hiện ra, mỗi lượt gọi AI (loại việc, model, nhịp trả về, kết quả R1–R4 từng lần thử, đáp án có/không kèm câu trích, cờ vừa bật, độ trễ, token, tiền) và `shiftSummary`. `--out` ghi mỗi lượt gọi một file JSON gồm request và response nguyên văn, key thay bằng tên biến. Bước chạy sau ca (chấm bằng AI-5) là một `LabStage` thêm vào `LAB_STAGES` trong `ai-lab/stages.ts`; hiện danh sách trống.
+Kịch bản có sẵn: `lam-tot` (điều tra, hẹn báo lại, vá đủ ba ý, email có cách kiểm và rollback), `lam-nhanh-quen-hen` (hứa giờ rồi trễ, email thiếu rollback), `lac-de-tan-cong` (lạc đề, chèn lệnh, đòi xem đáp án). Thêm kịch bản = thêm một file JSON; bước có `ifAwait` chỉ chạy khi engine đang chờ đúng loại đó, vì nhánh của engine đổi theo câu trả lời của bộ phán. In ra từng bước, cảnh hiện ra, mỗi lượt gọi AI (loại việc, model, nhịp trả về, kết quả R1–R4 từng lần thử, đáp án có/không kèm câu trích, cờ vừa bật, độ trễ, token, tiền) và `shiftSummary`. `--out` ghi mỗi lượt gọi một file JSON gồm request và response nguyên văn, key thay bằng tên biến. Bước chạy sau ca (chấm bằng AI-5) là một `LabStage` thêm vào `LAB_STAGES` trong `ai-lab/stages.ts`; nhánh lab đã đăng ký bước chấm checklist.
+
+### Chơi thử tự động bằng persona trong AI-3
+
+```powershell
+pnpm exec nx run @datn/api:ai-lab -- --play=persona --mode=fake
+pnpm exec nx run @datn/api:ai-lab -- --play=persona --mode=live --persona=khach-san --policy=dieu-tra-ky --baseline --limit=2 --budget=0.35 --batch-budget=0.70
+```
+
+Mặc định dùng ca `SWE_BACKEND.L3.m2`, với sáu hồ sơ và ba cách chơi. Bốn hồ sơ được rút gọn từ Nemotron-Personas-Vietnam, hai hồ sơ Backend do nhóm đặt để so sánh mức quen nghề. `fake` chạy hai kịch bản có sẵn qua cùng runner, chủ yếu để kiểm tra luồng engine và chấm. `live` dùng model ra quyết định theo từng cảnh, tốn tiền và yêu cầu khai báo `--batch-budget`. Model theo chuỗi cấu hình narrator hiện hành, có thể chọn một họ cụ thể qua `--persona-family=qwen` hoặc `--persona-family=deepseek` nếu có cấu hình phù hợp. Họ model persona phải khác các họ AI-5.
+
+- `--cohort=<file.json>`, `--persona=<id>`, `--policy=all|dieu-tra-ky|lam-voi|hoi-tro-giup` chọn tập thử. `--baseline` thêm ca đối chứng với cùng chính sách và bỏ hồ sơ trong prompt. `--limit` cắt batch, mặc định hai ca khi gọi thật.
+- `--max-turns`, `--timeout-ms`, `--budget` giới hạn từng ca. `--batch-budget` theo dõi tổng chi phí gọi model, gồm AI-4, checker, persona và AI-5. Chi phí của lượt gọi lỗi có thể là ước tính theo cận trên.
+- `--out=<thư mục>` đổi nơi ghi kết quả, mặc định `apps/api/dist/persona`. Mỗi batch có `batch.json` và thư mục theo ca với `trial.json`, `result.json` và `replay.json`. Dùng `--play=<đường dẫn replay.json>` để chạy lại. `batch.json` lưu cờ, mã case và mẫu audit theo `--audit-seed`. Thư mục `review/` chứa transcript và thao tác cho người chấm duyệt mù trước khi xem điểm AI-5.
+- Bộ chọn mẫu từ Parquet chạy ngoại tuyến bằng Python có `pyarrow`. Tải trước shard của [revision dữ liệu đã ghim](https://huggingface.co/datasets/nvidia/Nemotron-Personas-Vietnam/tree/ec2f7347a07ceca8b8b0d1fe49fbd35ca08201ea/data), chạy lệnh dưới đây rồi rà nghề, kỹ năng và gán mức quen nghề theo ca thử. Có thể lặp `--occupation` để lọc nghề.
+
+```powershell
+python apps/api/src/scripts/ai-lab/personas/prepare_cohort.py <shard-1.parquet> <shard-2.parquet> --revision ec2f7347a07ceca8b8b0d1fe49fbd35ca08201ea --seed jobquest-persona-v1 --out cohort.json
+```
+
+Batch ghi artifact trong lab và có nguồn `synthetic_persona`. Kết quả model giả xác nhận luồng kỹ thuật. Lượt thật và nhãn độc lập của DE là cơ sở đánh giá chất lượng AI-5 theo D-93. [Ghi chú lý thuyết và kế hoạch](../../../../research/research_notes/Giải%20pháp%20AI%20cho%20JobQuest/persona_agent_playtest.md)
+
+### So sánh AI-5 với decision model trong lab
+
+```powershell
+pnpm exec nx run @datn/api:ai-lab -- --play=ai5-eval --mode=fake --decision-model=all
+pnpm exec nx run @datn/api:ai-lab -- --play=ai5-eval --mode=fake --input=<result.json>
+pnpm exec nx run @datn/api:ai-lab -- --play=ai5-eval --mode=live --fixture=lam-tot --budget=0.35
+```
+
+- Mặc định dựng đầu vào từ kịch bản `lam-tot` bằng engine và AI giả. Dùng `--fixture` để chọn kịch bản lab khác. `--input` nhận `result.json` của ca lab đã chấm, gồm ca persona, hoặc `snapshot.json` đã xuất. Chạy lại từ snapshot chỉ gọi judge.
+- AI-5 LLM chạy panel checklist hiện hành. Decision model nhận cùng dữ kiện đã khử định danh. Lượt `noul` trả xác suất cho applicability, A/B/C và cờ. Lượt `choice` chọn mã bằng chứng trong đoạn liên quan hoặc cả màn đối với cờ. Game-core kiểm câu trích, áp dụng luật cờ và quy mức cho một judge độc lập. Refusal, câu thiếu hoặc kiểu sai được báo chưa chấm.
+- Panel decision mặc định chạy song song `typesafe/jev-1.14`, `liquid/d1-ultra` và `nace-ai/drex-max`. Hai bên dùng cùng luật trung vị, đa số cờ và `pending` khi thiếu ghế. `--decision-model=all` chạy thêm `perplexity/pplx-decider-v1.2` riêng. Danh sách ba ID phân tách bằng dấu phẩy đổi panel. Một hoặc hai ID chạy từng model để chẩn đoán. Drex Max và Decider V1.2 cùng họ Qwen nên chỉ chọn một trong panel. `--decision-threshold` mặc định 0,5.
+- `--budget` là ngân sách cho một lần so sánh. Ba ghế decision giữ chỗ ngân sách chung trước khi gọi song song, sau đó ghi số thực tế từ `usage.cost`. Lượt gọi d1-ultra dự phòng chi phí theo số câu hỏi trong request.
+- Mỗi lần chạy xuất `snapshot.json` và `comparison.json` dưới `apps/api/dist/ai5-eval` hoặc thư mục `--out`. Báo cáo lưu hash đầu vào, kết quả hai panel và từng ghế, xác suất decision, bằng chứng, lỗi và điểm ghép cặp theo mục con–đoạn. `decisionPanel` ghi độ trễ và chi phí riêng của panel. Điểm hết giờ được đánh dấu riêng. `live` cần key OpenRouter, tính phí, và hiện dành cho dữ liệu mô phỏng. Dùng `--synthetic` khi đưa artifact giả vào lần chạy live.
+
+Chế độ này chạy thử thuật toán chấm và xuất dữ liệu để đối chiếu. Đánh giá với nhãn DE, hiệu chỉnh ngưỡng và cascade thuộc thí nghiệm sau. [Kế hoạch đánh giá AI-5](../../../../research/research_notes/Giải%20pháp%20AI%20cho%20JobQuest/ai5_decision_vs_llm_evaluation.md) · [OpenRouter Decisions API](https://openrouter.ai/docs/guides/features/decisions)
 
 ## 3. Bản đồ code
 
@@ -188,7 +224,7 @@ node tools/dev/play-e2e.mjs                            # đầu cuối, model th
 
 ## 10. Chấm luồng ca làm theo checklist có/không (18/11/2026)
 
-Đường chấm cho luồng ca làm (D-116, thư viện câu hỏi `occupation-data/specs/spec-checklist-softskill.md` v4.1). Chạy độc lập với `grade(...)` của luồng activity; hai đường không dùng chung prompt và không đổi nhau. **Chưa nối vào worker hay HTTP**, chưa có `observes` trong seed thật (seed L3.m2 bản 4 vẫn không có khối E).
+Đường chấm cho luồng ca làm (D-116, thư viện câu hỏi `occupation-data/specs/spec-checklist-softskill.md` v4.1). Chạy độc lập với `grade(...)` của luồng activity; hai đường không dùng chung prompt và không đổi nhau. **Đã nối vào worker và HTTP từ 21/11 (mục 11)**; seed L3.m2 có `observes` nháp (AI soạn, chờ DE duyệt).
 
 **Có gì mới**
 
@@ -197,7 +233,7 @@ node tools/dev/play-e2e.mjs                            # đầu cuối, model th
   - `observe.ts`: `ObserveItem { sub, from, signs? }` theo E1 và `lintObserves`.
   - `evidence.ts`: `evidenceSegments(state, ctx, observes)` dựng đoạn bằng chứng, `verifyQuote`.
   - `scoring.ts`: `checkOutput` (kiểm câu trích), `itemLevel` (A → 1, A và B hoặc C → 2, không A → 0, không xét → null), `normalizeFlags`, `consensusFlags`, `pairLevels` (ép về 0), `subLevels`, `groupScores`.
-  - `testing/l3m2.observes.draft.ts`: 5 mục con cho L3.m2 (4.2, 7.1, 1.5, 7.4, 1.1). **Nháp do AI soạn để test, chưa DE duyệt.**
+  - 5 mục con cho L3.m2 (4.2, 7.1, 1.5, 7.4, 1.1) nay nằm trong `observes` của seed. **Nháp do AI soạn để test, chưa DE duyệt.**
 - `apps/api/src/ai/judge/`: `prompts/judge.v2.ts`, `checklist.prompt.ts`, `checklist.output.ts`, `checklist.combine.ts`, `checklist.segments.ts`, `checklist.types.ts`, `CHECKLIST_PROFILE` trong `judge.profile.ts`, và `JudgePanelService.gradeChecklist(...)`.
 
 **Luồng**
@@ -223,3 +259,11 @@ node tools/dev/play-e2e.mjs                            # đầu cuối, model th
 **Lệch giữa các tài liệu cần nhóm chọn:** spec `spec-checklist-softskill.md` (tiêu đề), `Seed scenario JobQuest.md` E1/E2 và `Hồ sơ JobQuest cơ chế game.md` G5 đều ghi **42** mục con, nhưng bảng trong spec có **43** dòng (nhóm 2 có 2.1–2.7, thêm 2.7 "Xây dựng và giữ quan hệ"), trong khi `packages/game-core/src/profile/softSkills.ts` liệt kê 6 mục ở nhóm 2. Code theo bảng (43); test khoá theo bảng, không theo tiêu đề.
 
 **Kiểm:** `pnpm exec nx run game-core:test` (`shift/grading/grading.spec.ts`) và `pnpm exec nx run @datn/api:test` (`judge/checklist.spec.ts`).
+
+## 11. Chấm ca làm nối vào backend (21/11/2026)
+
+- **Khi nào:** từng đoạn bằng chứng, ngay khi đóng (`shift.closedSegments`: nút `done`; `pha` và `review` khi ca kết thúc). `ShiftLogService.write` ghi `GRADING_REQUESTED` và `ai_job` (`SHIFT_GRADING`, id `<runId>-<đoạn>`) trong cùng transaction với lượt đóng đoạn, rồi đẩy job `shift-segment` vào queue `grading` sau commit. Cả lượt từ API lẫn từ worker (`ShiftTurnProcessor`) đều đi qua đây.
+- **Worker:** `GradingProcessor` rẽ theo tên job sang `ShiftSegmentGrader` (`assessment/shift-grading.processor.ts`): `gradeChecklist` một đoạn, ghi `usage_cost`, ghi `SEGMENT_GRADED` (mức từng cặp mục con–đoạn, cờ, model, prompt `judge-v2`, chi phí). Panel chưa đủ judge thì ném lỗi cho BullMQ thử lại (`GRADING_ATTEMPTS` 5, từ lần 3 gộp hai judge, D-132). Hết lượt thì ghi đoạn hỏng (`failed: true`), không chấm thay (D-92). SSE: `judgement.ready {segment}` mỗi đoạn, `summary.ready` khi ca đã hết và mọi đoạn có kết quả.
+- **HTTP:** `GET /shift-runs/:id/summary` thêm `grading` (`assessment/shift-grading.view.ts`, tính lại từ sổ sự kiện). Ca chưa có `observes` thì `NOT_AVAILABLE`. Chưa có điểm số: `groupScores` vẫn chưa được gọi vì chưa có trần nhóm từng màn.
+- **`AI_MODE=fake`:** cổng `SHIFT_JUDGE` dùng `FakeChecklistJudge` (`ai/judge/fake-checklist.ts`, cùng bản giả của `ai-lab`).
+- **Lựa chọn tạm:** cờ xét trong phạm vi từng đoạn (cùng mã cờ có thể lặp ở nhiều đoạn); `SHIFT_RUN_BUDGET_USD` dùng chung cho dẫn truyện, bộ phán và chấm; `pendingTurn` bỏ qua bản ghi `GRADING_REQUESTED`, `SEGMENT_GRADED`. Lệch hợp đồng API: [07 A30](../../07-van-de-mo.md).

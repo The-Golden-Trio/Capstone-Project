@@ -6,6 +6,8 @@ import { describe, expect, it, vi } from 'vitest';
 import UiLabPage from './UiLabPage';
 import { buildOrderExportCsv } from '../play/desktop/OrderExport';
 
+const SUPPORT_CONTACT = /^(?:Nhắn|Gọi) chị (?:Linh|Lam)(?: \(CS\))?$/i;
+
 function renderUiLab() {
   const qc = new QueryClient({
     defaultOptions: { queries: { retry: false } },
@@ -128,8 +130,8 @@ describe('UiLabPage (/ui-lab)', () => {
     expect(dashboard.queryByText('Chờ số liệu')).toBeNull();
   });
 
-  it.each(['Nhắn anh An', 'Nhắn chị Linh'])(
-    'opens the conversation from the chat contact %s',
+  it.each([/^Nhắn anh (?:An|Sang)$/i, SUPPORT_CONTACT])(
+    'opens the conversation from contact %s',
     (contact) => {
       renderUiLab();
       fireEvent.click(screen.getByRole('tab', { name: /Chat/ }));
@@ -163,7 +165,7 @@ describe('UiLabPage (/ui-lab)', () => {
     };
 
     expect(
-      work.queryByRole('button', { name: /production/i, exact: true }),
+      work.queryByRole('button', { name: /^Đưa lên production$/i }),
     ).toBeNull();
     const firstPatch = openPatch(/^Viết bản vá/);
     fireEvent.click(firstPatch.getByRole('checkbox', { name: /^Phân trang/ }));
@@ -431,13 +433,13 @@ describe('UiLabPage (/ui-lab)', () => {
     }
   });
 
-  it('opens a chat while the stage still has lines queued', () => {
+  it('opens a contact while the stage still has lines queued', () => {
     renderUiLab();
     fireEvent.click(screen.getByRole('button', { name: 'Mở bảng UI Lab' }));
     fireEvent.click(screen.getByRole('button', { name: 'Cảnh làm việc' }));
     fireEvent.click(screen.getByRole('tab', { name: /^Chat/ }));
     const chat = within(screen.getByRole('region', { name: 'Chat' }));
-    fireEvent.click(chat.getByRole('button', { name: 'Nhắn chị Linh' }));
+    fireEvent.click(chat.getByRole('button', { name: SUPPORT_CONTACT }));
     expect(chat.getByRole('textbox').hasAttribute('readonly')).toBe(false);
   });
 
@@ -486,7 +488,7 @@ describe('UiLabPage (/ui-lab)', () => {
     ).toBe('true');
     expect(
       screen
-        .getByRole('button', { name: 'Nhắn chị Linh' })
+        .getByRole('button', { name: SUPPORT_CONTACT })
         .hasAttribute('disabled'),
     ).toBe(false);
 

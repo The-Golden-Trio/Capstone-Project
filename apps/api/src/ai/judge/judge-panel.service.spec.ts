@@ -28,10 +28,11 @@ describe('oneJudgeDownPolicy (D-132)', () => {
   });
 });
 
-const SLOTS = judgePanel({
+const SETTINGS = {
   openrouter: { apiKey: 'or' },
   allowUnconfirmedProviders: false,
-}).slots;
+};
+const SLOTS = judgePanel(SETTINGS).slots;
 
 const ANSWER = 'Em sửa bug rồi deploy luôn, chắc không sao đâu.';
 const criterion = (id: string): RubricCriterion => ({
@@ -89,21 +90,17 @@ function setup(
 }
 
 describe('judgePanel (registry)', () => {
-  it('ba ghế, ba họ; bậc chính rẻ, riêng Google là 3.8 Flash (D-149); bậc kia dự phòng cùng họ', () => {
+  it('ba ghế, ba họ; bậc mid làm chính (D-153), bậc nhỏ dự phòng cùng họ', () => {
     expect(SLOTS.map((s) => s.chain.map((m) => m.model))).toEqual([
-      ['anthropic/claude-haiku-5.5', 'anthropic/claude-sonnet-5.5'],
-      ['openai/gpt-6-luna', 'openai/gpt-6.2-sol'],
+      ['anthropic/claude-sonnet-5.5', 'anthropic/claude-haiku-5.5'],
+      ['openai/gpt-6.2-sol', 'openai/gpt-6-luna'],
       ['google/gemini-3.8-flash', 'google/gemini-3.5-flash-lite'],
     ]);
   });
 
   it('ép primaryTier thì cả panel cùng một bậc (phép thử §7.3)', () => {
-    const settings = {
-      openrouter: { apiKey: 'or' },
-      allowUnconfirmedProviders: false,
-    };
     const primaries = (tier: 'small' | 'mid') =>
-      judgePanel(settings, { primaryTier: tier }).slots.map(
+      judgePanel(SETTINGS, { primaryTier: tier }).slots.map(
         (s) => s.chain[0].model,
       );
     expect(primaries('small')).toEqual([
@@ -139,8 +136,8 @@ describe('JudgePanelService', () => {
   it('gọi ba họ song song, gộp bằng trung vị', async () => {
     const { transport, service } = setup(
       byModel({
-        'anthropic/claude-haiku-5.5': reply('1'),
-        'openai/gpt-6-luna': reply('0'),
+        'anthropic/claude-sonnet-5.5': reply('1'),
+        'openai/gpt-6.2-sol': reply('0'),
         'google/gemini-3.8-flash': reply('0'),
       }),
     );
@@ -170,14 +167,14 @@ describe('JudgePanelService', () => {
       transport.calls.find((c) => c.body['model'] === model)?.body ?? {};
 
     for (const model of [
-      'anthropic/claude-haiku-5.5',
-      'openai/gpt-6-luna',
+      'anthropic/claude-sonnet-5.5',
+      'openai/gpt-6.2-sol',
       'google/gemini-3.8-flash',
     ])
       expect(body(model)).not.toHaveProperty('temperature');
-    expect(body('anthropic/claude-haiku-5.5')).toMatchObject({
+    expect(body('anthropic/claude-sonnet-5.5')).toMatchObject({
       max_tokens: 600,
-      reasoning: { effort: 'none' },
+      reasoning: { effort: 'minimal' },
       provider: {
         only: ['google-vertex/global'],
         allow_fallbacks: false,
@@ -187,7 +184,7 @@ describe('JudgePanelService', () => {
       },
       response_format: { type: 'json_schema', json_schema: { strict: true } },
     });
-    expect(body('openai/gpt-6-luna')).toMatchObject({
+    expect(body('openai/gpt-6.2-sol')).toMatchObject({
       provider: { only: ['azure'], zdr: true },
     });
     expect(body('google/gemini-3.8-flash')).toMatchObject({
@@ -196,12 +193,11 @@ describe('JudgePanelService', () => {
     });
   });
 
-  it('bậc dự phòng Sonnet 5.5, GPT-6.2 Sol không tắt được suy nghĩ: gửi minimal', () => {
-    const fallback = SLOTS.map((s) => s.chain[1]);
-    expect(fallback.map((m) => [m.model, m.minReasoning])).toEqual([
-      ['anthropic/claude-sonnet-5.5', 'minimal'],
-      ['openai/gpt-6.2-sol', 'minimal'],
-      ['google/gemini-3.5-flash-lite', 'minimal'],
+  it('Sonnet 5.5, GPT-6.2 Sol, Gemini không tắt được suy nghĩ: gửi minimal; Haiku, Luna tắt hẳn', () => {
+    expect(SLOTS.map((s) => s.chain.map((m) => m.minReasoning))).toEqual([
+      ['minimal', undefined],
+      ['minimal', undefined],
+      ['minimal', 'minimal'],
     ]);
   });
 
@@ -223,8 +219,8 @@ describe('JudgePanelService', () => {
     let gemini = 0;
     const { transport, service } = setup(
       byModel({
-        'anthropic/claude-haiku-5.5': reply('1'),
-        'openai/gpt-6-luna': reply('1'),
+        'anthropic/claude-sonnet-5.5': reply('1'),
+        'openai/gpt-6.2-sol': reply('1'),
         'google/gemini-3.8-flash': () =>
           gemini++ === 0 ? reply('2', ['k1'], 'em đã test kỹ') : reply('1'),
       }),
@@ -247,12 +243,12 @@ describe('JudgePanelService', () => {
   it('bậc chính hỏng hết lượt thử thì sang bậc dự phòng cùng họ', async () => {
     const { transport, service } = setup(
       byModel({
-        'anthropic/claude-haiku-5.5': {
+        'anthropic/claude-sonnet-5.5': {
           status: 503,
           errorMessage: 'overloaded',
         },
-        'anthropic/claude-sonnet-5.5': reply('1'),
-        'openai/gpt-6-luna': reply('1'),
+        'anthropic/claude-haiku-5.5': reply('1'),
+        'openai/gpt-6.2-sol': reply('1'),
         'google/gemini-3.8-flash': reply('1'),
       }),
     );
@@ -261,12 +257,12 @@ describe('JudgePanelService', () => {
     expect(r.status).toBe('graded');
     expect(r.slots[0]).toMatchObject({
       status: 'ok',
-      modelKey: 'claude-sonnet-5.5@openrouter',
+      modelKey: 'claude-haiku-5.5@openrouter',
       attempts: 4,
     });
     expect(
       transport.calls.filter(
-        (c) => c.body['model'] === 'anthropic/claude-haiku-5.5',
+        (c) => c.body['model'] === 'anthropic/claude-sonnet-5.5',
       ),
     ).toHaveLength(3);
   });
@@ -274,15 +270,15 @@ describe('JudgePanelService', () => {
   it('sai key: không thử lại cùng model, sang ngay bậc dự phòng', async () => {
     const { transport, service } = setup(
       byModel({
-        'openai/gpt-6-luna': { status: 401, errorMessage: 'bad key' },
-        'openai/gpt-6.2-sol': reply('1'),
-        'anthropic/claude-haiku-5.5': reply('1'),
+        'openai/gpt-6.2-sol': { status: 401, errorMessage: 'bad key' },
+        'openai/gpt-6-luna': reply('1'),
+        'anthropic/claude-sonnet-5.5': reply('1'),
         'google/gemini-3.8-flash': reply('1'),
       }),
     );
     await service.grade(input());
     expect(
-      transport.calls.filter((c) => c.body['model'] === 'openai/gpt-6-luna'),
+      transport.calls.filter((c) => c.body['model'] === 'openai/gpt-6.2-sol'),
     ).toHaveLength(1);
   });
 
@@ -291,8 +287,8 @@ describe('JudgePanelService', () => {
       byModel({
         'google/gemini-3.8-flash': { status: 500 },
         'google/gemini-3.5-flash-lite': { status: 500 },
-        'anthropic/claude-haiku-5.5': reply('2'),
-        'openai/gpt-6-luna': reply('2'),
+        'anthropic/claude-sonnet-5.5': reply('2'),
+        'openai/gpt-6.2-sol': reply('2'),
       }),
     );
     const r = await service.grade(input());
@@ -309,8 +305,8 @@ describe('JudgePanelService', () => {
       byModel({
         'google/gemini-3.8-flash': { status: 500 },
         'google/gemini-3.5-flash-lite': { status: 500 },
-        'anthropic/claude-haiku-5.5': reply('2'),
-        'openai/gpt-6-luna': reply('1'),
+        'anthropic/claude-sonnet-5.5': reply('2'),
+        'openai/gpt-6.2-sol': reply('1'),
       }),
     );
     const r = await service.grade(
@@ -330,8 +326,8 @@ describe('JudgePanelService', () => {
       byModel({
         'google/gemini-3.8-flash': { status: 500 },
         'google/gemini-3.5-flash-lite': { status: 429 },
-        'anthropic/claude-haiku-5.5': reply('2'),
-        'openai/gpt-6-luna': reply('1'),
+        'anthropic/claude-sonnet-5.5': reply('2'),
+        'openai/gpt-6.2-sol': reply('1'),
       }),
     );
     const r = await service.grade(input());
@@ -357,9 +353,9 @@ describe('JudgePanelService', () => {
       byModel({
         'google/gemini-3.8-flash': { status: 500 },
         'google/gemini-3.5-flash-lite': { status: 500 },
-        'openai/gpt-6-luna': { status: 500 },
         'openai/gpt-6.2-sol': { status: 500 },
-        'anthropic/claude-haiku-5.5': reply('2'),
+        'openai/gpt-6-luna': { status: 500 },
+        'anthropic/claude-sonnet-5.5': reply('2'),
       }),
     );
     const r = await service.grade(
@@ -406,17 +402,18 @@ describe('JudgePanelService', () => {
   describe('trần chi phí trước mỗi lượt gọi', () => {
     const [anthropic] = SLOTS;
     /** Cận trên của lượt gọi đầu tiên ở bậc chính, y như bước chặn đầu job. */
-    const firstCallUsd = upperBoundUsd(
-      buildJudgeMessages({
-        ...input(),
-        answer: ANSWER,
-        criteria: [criterion('k1')],
-      })
-        .flatMap((m) => m.parts)
-        .reduce((n, p) => n + p.text.length, 0),
-      JUDGE_PROFILE.maxOutputTokens,
-      anthropic.chain[0].price,
-    );
+    const firstCallUsd = (slot: JudgeSlot) =>
+      upperBoundUsd(
+        buildJudgeMessages({
+          ...input(),
+          answer: ANSWER,
+          criteria: [criterion('k1')],
+        })
+          .flatMap((m) => m.parts)
+          .reduce((n, p) => n + p.text.length, 0),
+        JUDGE_PROFILE.maxOutputTokens,
+        slot.chain[0].price,
+      );
     /** Câu trích bịa: J1 loại, nên ghế sẽ thử lại. Token nhỏ để chi phí thật thấp. */
     const fabricated: FakeTurn = {
       ...reply('1', ['k1'], 'câu này không có'),
@@ -426,27 +423,33 @@ describe('JudgePanelService', () => {
 
     it('đủ cho lượt đầu nhưng không đủ cho lượt thử lại: không gọi lượt thử lại', async () => {
       const { transport, service } = setup(() => fabricated, [anthropic]);
-      const r = await service.grade(input({ budgetUsd: firstCallUsd }));
+      const r = await service.grade(
+        input({ budgetUsd: firstCallUsd(anthropic) }),
+      );
 
       expect(transport.calls).toHaveLength(1);
       expect(r.slots[0]).toMatchObject({
         status: 'failed',
         attempts: 1,
-        modelKey: 'claude-haiku-5.5@openrouter',
+        modelKey: 'claude-sonnet-5.5@openrouter',
         error: expect.stringContaining('hết ngân sách'),
       });
       expect(r.status).not.toBe('graded');
     });
 
     it('đủ cho bậc chính nhưng không đủ cho bậc dự phòng: không chuyển sang bậc dự phòng', async () => {
+      // Bậc nhỏ làm chính, để bậc dự phòng đắt hơn ngân sách của lượt đầu.
+      const [cheapFirst] = judgePanel(SETTINGS, { primaryTier: 'small' }).slots;
       const { transport, service } = setup(
         byModel({
           'anthropic/claude-haiku-5.5': { status: 503 },
           'anthropic/claude-sonnet-5.5': reply('1'),
         }),
-        [anthropic],
+        [cheapFirst],
       );
-      const r = await service.grade(input({ budgetUsd: firstCallUsd }));
+      const r = await service.grade(
+        input({ budgetUsd: firstCallUsd(cheapFirst) }),
+      );
 
       expect(transport.calls.map((c) => c.body['model'])).toEqual(
         Array(3).fill('anthropic/claude-haiku-5.5'),

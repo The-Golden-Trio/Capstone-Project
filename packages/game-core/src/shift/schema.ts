@@ -490,7 +490,15 @@ export const ShiftSeedSchema = z.object({
   goal: z.string(),
   stakes: z.string(),
   intro_slides: z
-    .array(z.object({ title: z.string(), body: z.string() }))
+    .array(
+      z.object({
+        title: z.string(),
+        body: z.string(),
+        people: z
+          .array(z.object({ slot: z.string(), description: z.string() }))
+          .optional(),
+      }),
+    )
     .optional(),
   clock: z.object({
     start: ClockTimeSchema,
