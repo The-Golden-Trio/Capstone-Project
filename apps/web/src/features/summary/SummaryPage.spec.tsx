@@ -1,9 +1,10 @@
 import { renderWithProviders } from '../../test/renderWithProviders';
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import { Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import type { RunSummary } from '../../api/types';
 import SummaryPage from './SummaryPage';
+import { ScoreMedal } from './ScoreMedal';
 
 const { summaryState } = vi.hoisted(() => ({
   summaryState: { data: null as RunSummary | null, refetch: vi.fn() },
@@ -102,7 +103,7 @@ function summary(status: RunSummary['grade']['status']): RunSummary {
 }
 describe('Tổng kết khi worker chưa trả điểm', () => {
   it.each(['PENDING', 'NOT_AVAILABLE'] as const)(
-    '%s vẫn hiện diễn biến và không giả điểm 0',
+    '%s vẫn hiện dấu mốc và không giả điểm 0',
     (status) => {
       summaryState.data = summary(status);
       renderWithProviders(
@@ -118,12 +119,9 @@ describe('Tổng kết khi worker chưa trả điểm', () => {
             : 'Ca này chưa có điểm',
         ),
       ).toBeTruthy();
-      expect(
-        screen.getByRole('heading', { name: 'Nhìn lại ca làm' }),
-      ).toBeTruthy();
-      expect(screen.getByText('Đọc log sự cố')).toBeTruthy();
-      expect(screen.getByText('Có 901 query')).toBeTruthy();
-      expect(screen.queryByText('Kỹ năng', { selector: 'summary' })).toBeNull();
+      expect(screen.getByText('Lượt đã dùng')).toBeTruthy();
+      expect(screen.queryByRole('region', { name: 'Nhật ký ca' })).toBeNull();
+      expect(screen.queryByRole('heading', { name: 'Kỹ năng' })).toBeNull();
       expect(screen.queryByRole('img', { name: /^Điểm màn:/ })).toBeNull();
       expect(screen.queryByRole('heading', { name: 'Nhận xét' })).toBeNull();
       expect(
@@ -137,13 +135,13 @@ describe('Tổng kết khi worker chưa trả điểm', () => {
 });
 
 describe('Báo cáo cuối ca khi có điểm', () => {
-  it('giữ điểm mẫu, nhãn AI, điểm kỹ năng, keyword và đường về nghề', () => {
+  it('hiện kết quả gọn, tách ba phần điểm kỹ năng và giữ đường về nghề', () => {
     const s = summary('READY');
     s.grade.score = 80;
     s.grade.ending = {
       type: 'GOOD',
       title: 'Đã có hướng xử lý',
-      text: 'Kết cục mẫu để xem trước giao diện.',
+      text: 'Nhóm đã tìm được hướng xử lý sự cố.',
     };
     s.grade.feedback = {
       result: 'Đã tìm đủ dữ kiện.',
@@ -171,40 +169,41 @@ describe('Báo cáo cuối ca khi có điểm', () => {
     expect(
       screen.getByRole('img', { name: 'Điểm màn: 80 trên 100' }),
     ).toBeTruthy();
-    expect(screen.getByText('Báo cáo cuối ca')).toBeTruthy();
+    expect(screen.getByText('Khép ca ·', { exact: false })).toBeTruthy();
     expect(document.activeElement).toBe(
       screen.getByRole('heading', { name: 'Ca API chậm' }),
     );
     expect(
-      screen.getByText(
-        'Ca xem thử: điểm chỉ để bạn thấy cách tính, không cộng vào hồ sơ.',
-        { exact: false },
+      screen.getByText('Nhóm đã tìm được hướng xử lý sự cố.'),
+    ).toBeTruthy();
+    expect(
+      screen.queryByText(
+        /điểm mẫu|bản xem thử|ca xem thử|dữ liệu mẫu|chỉ để bạn tham khảo/i,
       ),
-    ).toBeTruthy();
-    expect(
-      screen.getByText('Kết cục mẫu để xem trước giao diện.'),
-    ).toBeTruthy();
-    // Bản demo chấm bằng heuristic mẫu: phải ghi rõ là điểm mẫu, không nói AI chấm (D-92).
-    expect(screen.getByText('Điểm mẫu · bản xem thử')).toBeTruthy();
-    expect(
-      screen.getByText(/Bản xem thử: điểm và nhận xét ở đây là mẫu/),
-    ).toBeTruthy();
+    ).toBeNull();
     expect(
       screen.queryByText('Nội dung hoặc đánh giá này do AI tạo.'),
     ).toBeNull();
-    expect(screen.getByText('Dữ liệu mẫu')).toBeTruthy();
     expect(
-      screen.getByText(
-        'Kết quả chỉ để bạn tham khảo, không gửi cho trường hay nhà tuyển dụng.',
-      ),
-    ).toBeTruthy();
+      screen.queryByRole('link', { name: /Xem đánh giá|Nhật ký ca/ }),
+    ).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Nhật ký ca' })).toBeNull();
+    expect(screen.getByText('Good job!')).toBeTruthy();
     for (const name of ['Kết quả', 'Nhận xét', 'Hướng cải thiện'])
       expect(screen.getByRole('heading', { name })).toBeTruthy();
     expect(screen.getByText('+270')).toBeTruthy();
-    expect(screen.getByText('gồm +30 từ Song Tử')).toBeTruthy();
+    const skills = within(screen.getByRole('region', { name: 'Kỹ năng' }));
+    expect(skills.queryByText('Kỹ năng', { selector: 'summary' })).toBeNull();
+    const progress = skills.getByRole('progressbar', { name: /Tiến độ bậc 1/ });
+    expect(progress.getAttribute('aria-valuenow')).toBe('770');
+    expect(progress.getAttribute('aria-valuetext')).toContain(
+      'Điểm đầu ca 500, Điểm năng lực +240, Thưởng chòm sao +30',
+    );
     expect(
-      screen.getByRole('progressbar', { name: /Tiến độ bậc 1/ }),
-    ).toBeTruthy();
+      [...progress.querySelectorAll('span')].map((segment) =>
+        Number.parseFloat(segment.style.width),
+      ),
+    ).toEqual([5, 2.4, 0.3]);
     expect(screen.getByText('Dùng API')).toBeTruthy();
     const mentor = screen.getByRole('complementary', {
       name: 'Đồng nghiệp cuối ca',
@@ -223,27 +222,39 @@ describe('Báo cáo cuối ca khi có điểm', () => {
     ).toBe('/occupations/SWE_BACKEND/levels');
   });
 
-  it('giữ lời hứa, băn khoăn, tài liệu và lời nhìn lại nguyên văn', () => {
+  it('hiện lời kết và các cập nhật trước đó ngay trong đoạn kết', () => {
+    const result = summary('READY');
+    result.story.epilogue = [
+      { speaker: 'Bot deploy', text: 'Bản vá đã được triển khai.' },
+      { speaker: 'Chị Lam', text: 'Khách mở được lịch sử đơn rồi.' },
+    ];
+    result.grade.ending = {
+      type: 'BAD',
+      title: 'Nhãn điểm mẫu',
+      text: 'Mô tả điểm mẫu',
+    };
+    summaryState.data = result;
+    renderWithProviders(
+      <Routes>
+        <Route path="/play/:runId/summary" element={<SummaryPage />} />
+      </Routes>,
+      '/play/sample/summary',
+    );
+
+    expect(screen.getByText('Khách mở được lịch sử đơn rồi.')).toBeTruthy();
+    const updates = within(
+      screen.getByRole('region', { name: 'Cập nhật trước đó' }),
+    );
+    expect(
+      updates.getByText('Bản vá đã được triển khai.').closest('details'),
+    ).toBeNull();
+    expect(screen.queryByText('Xem các cập nhật trước đó')).toBeNull();
+    expect(screen.queryByText('Nhãn điểm mẫu')).toBeNull();
+  });
+  it('giữ dấu mốc lời hẹn và đường về đảo khi bỏ nhật ký', () => {
     const s = summary('READY');
     s.enrolmentId = 'enrolled';
     s.story.promises = [{ label: 'Báo lại lúc 11:30', status: 'kept' }];
-    s.story.concerns = [
-      { person: 'anh An', text: 'Cần có rollback.', resolved: true },
-    ];
-    s.story.artefacts = [
-      {
-        title: 'Ghi chú sự cố',
-        status: 'saved',
-        fields: [{ label: 'Nguyên nhân', text: 'Truy vấn N+1.' }],
-      },
-    ];
-    s.story.review = [
-      {
-        person: 'chị Linh',
-        question: 'Khi nào báo lại?',
-        answer: 'Em báo lúc 11:30.',
-      },
-    ];
     summaryState.data = s;
     renderWithProviders(
       <Routes>
@@ -251,16 +262,9 @@ describe('Báo cáo cuối ca khi có điểm', () => {
       </Routes>,
       '/play/sample/summary',
     );
-    for (const text of [
-      'Báo lại lúc 11:30',
-      'Đã giữ lời',
-      'Cần có rollback.',
-      'Đã gỡ',
-      'Ghi chú sự cố',
-      'Truy vấn N+1.',
-      'Em báo lúc 11:30.',
-    ])
-      expect(screen.getByText(text)).toBeTruthy();
+    expect(screen.getByText('Lời hẹn đã giữ')).toBeTruthy();
+    expect(screen.getByText('1/1')).toBeTruthy();
+    expect(screen.queryByText('Báo lại lúc 11:30')).toBeNull();
     expect(
       screen
         .getAllByRole('link', { name: /^Về đảo của cấp này$/ })
@@ -290,7 +294,7 @@ it('allows retrying a failed summary without sending the player away', () => {
   );
 });
 
-describe('Phần kể lại ca', () => {
+describe('Bố cục tổng kết', () => {
   function open(s: RunSummary, query = '') {
     summaryState.data = s;
     renderWithProviders(
@@ -301,55 +305,9 @@ describe('Phần kể lại ca', () => {
     );
   }
 
-  it('liệt kê việc theo giờ với điểm và số điểm còn lại, dữ kiện đã mở và chưa mở, cờ', () => {
-    open(summary('READY'));
-    const table = screen.getByRole('table', {
-      name: 'Điểm thời gian theo giờ trong truyện',
-    });
-    expect(
-      within(table)
-        .getAllByRole('columnheader')
-        .map((cell) => cell.textContent),
-    ).toEqual(['Giờ', 'Việc', 'Điểm', 'Còn']);
-    expect(
-      within(table)
-        .getAllByRole('cell')
-        .map((cell) => cell.textContent),
-    ).toEqual([
-      '10:00–10:05',
-      'Đọc log sự cố',
-      '1',
-      '27',
-      '10:50–10:55',
-      'n1Chị Linh đòi một giờ chắc chắn.',
-      '1',
-      '26',
-      '11:05–11:30',
-      'Sửa lại bản vá3 lượt việc, bị chen bởi e1 (1) và n2 (1)',
-      '5',
-      '21',
-    ]);
-    expect(screen.getByText('Dùng 7/28 lượt, còn 21.')).toBeTruthy();
-    expect(screen.getByText('Đã mở (1)')).toBeTruthy();
-    expect(screen.getByText('Chưa mở (1)')).toBeTruthy();
-    expect(screen.getByText('Máy tính bảng dùng app 2.x')).toBeTruthy();
-    expect(screen.getByText('Không có cờ nào được bật.')).toBeTruthy();
-  });
-
-  it('không có câu hỏi nhìn lại thì bỏ phần "Hỏi lại sau ca"', () => {
-    open(summary('READY'));
-    expect(screen.queryByText('Hỏi lại sau ca')).toBeNull();
-  });
-
-  it('chỉ hiện bảng chấm dự kiến khi bản tổng kết mang theo, kèm nhãn không phải AI chấm', () => {
-    const plain = summary('READY');
-    open(plain);
-    expect(
-      screen.queryByText('Kết quả mẫu cho demo, không phải AI chấm'),
-    ).toBeNull();
-    cleanup();
+  it('không đưa bảng chấm dự kiến và bằng chứng của bản mẫu vào kết quả', () => {
     open({
-      ...plain,
+      ...summary('READY'),
       sampleChecklist: {
         seed: 'SWE_BACKEND.L3.m2',
         items: [
@@ -362,46 +320,25 @@ describe('Phần kể lại ca', () => {
         ],
       },
     });
-    expect(
-      screen.getByText('Kết quả mẫu cho demo, không phải AI chấm'),
-    ).toBeTruthy();
-    expect(screen.getByText('A: “901 lần”')).toBeTruthy();
+    expect(screen.queryByText('Chấm dự kiến theo kịch bản')).toBeNull();
+    expect(screen.queryByText('A: “901 lần”')).toBeNull();
   });
 
-  it('người chơi thường thấy phần nhìn lại ca đóng sẵn', () => {
-    open(summary('READY'));
-    expect(document.getElementById('nhin-lai-ca')?.hasAttribute('open')).toBe(
-      false,
-    );
+  it('mở kết quả lượt mẫu theo cùng bố cục với ca thường', () => {
+    open(summary('READY'), '?autoplay=lan');
+    expect(screen.getByRole('region', { name: 'Đánh giá' })).toBeTruthy();
+    expect(screen.queryByRole('region', { name: 'Nhật ký ca' })).toBeNull();
   });
+});
 
-  it('lượt chơi mẫu (?autoplay) mở sẵn phần nhìn lại ca và cuộn tới bảng chấm dự kiến', () => {
-    const scrolled: string[] = [];
-    vi.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(
-      function (this: HTMLElement) {
-        scrolled.push(this.id);
-      },
-    );
-    open(
-      {
-        ...summary('READY'),
-        sampleChecklist: {
-          seed: 'SWE_BACKEND.L3.m2',
-          items: [
-            {
-              code: '4.2',
-              name: 'Tìm nguyên nhân gốc',
-              level: 2,
-              evidence: [],
-            },
-          ],
-        },
-      },
-      '?autoplay=lan',
-    );
-    expect(document.getElementById('nhin-lai-ca')?.hasAttribute('open')).toBe(
-      true,
-    );
-    expect(scrolled).toContain('cham-du-kien');
-  });
+it.each([
+  [100, 'Brilliant!'],
+  [85, 'Excellent!'],
+  [0, 'Keep practicing!'],
+] as const)('hiện lời đánh giá tương ứng với %s điểm', (score, label) => {
+  renderWithProviders(<ScoreMedal score={score} />);
+  expect(
+    screen.getByRole('img', { name: `Điểm màn: ${score} trên 100` }),
+  ).toBeTruthy();
+  expect(screen.getByText(label)).toBeTruthy();
 });

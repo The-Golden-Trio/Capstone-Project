@@ -1,14 +1,13 @@
 /**
  * Tổng kết một ca: điểm màn 0–100 và kết cục, ba phần nhận xét riêng
  * (FR-07), điểm cộng trừ từng nhóm soft skill gồm phần chòm sao, khoảnh
- * khắc lên bậc (khối D), keyword nhận được, rồi kể lại ca theo truyện.
+ * khắc lên bậc (khối D) và keyword nhận được.
  */
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   Lightbulb,
   MessageSquareQuote,
-  RotateCcw,
   Sparkles,
   Target,
 } from 'lucide-react';
@@ -20,40 +19,31 @@ import {
   ToonBadge,
   ToonButton,
   ToonPanel,
-  ToonProgress,
   cn,
   toonButtonClasses,
   ENDING_TONES,
 } from '@datn/ui';
 import { errorText, useMe, useRun, useRunSummary } from '../../api/hooks';
 import { sourceOf } from '../../api';
-import { castCharacters, TOON_BACKDROPS } from '../../lib/toon';
+import { shiftDisplayTitle } from '../../lib/presentation';
+import { castCharacters, characterFace, TOON_BACKDROPS } from '../../lib/toon';
 import type { RunSummary, SoftSkillDelta } from '../../api/types';
+import { ScoreMedal } from './ScoreMedal';
 
 export default function SummaryPage() {
   const { runId = '' } = useParams();
   const summary = useRunSummary(runId);
   const me = useMe();
   const run = useRun(runId);
-  // Lượt chơi mẫu (demo): mở sẵn phần nhìn lại ca và cuộn tới bảng chấm dự kiến để người xem khỏi bấm.
-  const [params] = useSearchParams();
-  const sampleRun = sourceOf('play') === 'demo' && params.has('autoplay');
-
   const titleRef = useRef<HTMLHeadingElement>(null);
   const focusedRun = useRef<string | null>(null);
   const ready = Boolean(summary.data);
   useEffect(() => {
     if (!ready || focusedRun.current === runId || !titleRef.current) return;
     titleRef.current.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
     focusedRun.current = runId;
   }, [ready, runId]);
-  useEffect(() => {
-    if (!ready || !sampleRun) return;
-    (
-      document.getElementById('cham-du-kien') ??
-      document.getElementById('nhin-lai-ca')
-    )?.scrollIntoView?.({ block: 'start' });
-  }, [ready, sampleRun]);
 
   if (summary.isLoading)
     return <SummaryNotice loading title="Đang tổng kết ca làm…" />;
@@ -67,6 +57,8 @@ export default function SummaryPage() {
       />
     );
   const s = summary.data;
+  const closing = s.story.epilogue ?? [];
+  const finalBeat = closing[closing.length - 1];
   const sign = profile.zodiacOf(me.data?.dateOfBirth);
   const back = s.enrolmentId
     ? `/islands/${s.enrolmentId}`
@@ -78,9 +70,11 @@ export default function SummaryPage() {
     : s.occupationCode
       ? 'Về hồ sơ nghề'
       : 'Về bản đồ ngân hà';
-  const host = run.data?.cast[0];
+  const host = finalBeat
+    ? run.data?.cast.find((member) => member.name === finalBeat.speaker)
+    : run.data?.cast[0];
   const hostLook = host
-    ? castCharacters(run.data?.cast ?? []).get(host.slot)
+    ? castCharacters(run.data?.cast ?? [], run.data?.taskId).get(host.slot)
     : undefined;
   // Ca xem thử không cộng vào hồ sơ nên không báo "lên bậc".
   const tierUps = s.enrolmentId
@@ -88,218 +82,289 @@ export default function SummaryPage() {
     : [];
 
   return (
-    <div className="theme-toon relative isolate min-h-dvh">
-      {/* Giữ bối cảnh theo viewport, không phóng to ảnh theo chiều dài báo cáo. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10"
+    <div className="theme-toon min-h-dvh bg-toon-cream text-toon-ink">
+      <section
+        className="relative isolate overflow-hidden border-b-[3px] border-toon-ink bg-toon-night-deep text-white"
+        aria-labelledby="ket-man-title"
       >
-        <SceneBackdrop
-          src={TOON_BACKDROPS.office}
-          dim={0.95}
-          className="size-full"
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-cover bg-[center_55%]"
+          style={{
+            backgroundImage: `linear-gradient(90deg, rgba(15, 20, 32, .96) 0%, rgba(15, 20, 32, .86) 42%, rgba(15, 20, 32, .36) 100%), url(${TOON_BACKDROPS.office})`,
+          }}
         />
-      </div>
-      <header className="border-b-[3px] border-toon-ink bg-toon-paper">
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6">
+        <div className="relative mx-auto max-w-6xl px-4 pt-4 pb-7 sm:px-7 sm:pt-6 sm:pb-10">
           <Link
             to={back}
-            aria-label={backLabel}
-            className="grid size-11 shrink-0 place-items-center rounded-full border-[3px] border-toon-ink bg-toon-cream shadow-toon-sm focus-visible:outline-none focus-visible:shadow-toon-focus"
+            className={toonButtonClasses({ variant: 'secondary', size: 'sm' })}
           >
-            <ArrowLeft size={20} strokeWidth={2.8} aria-hidden />
+            <ArrowLeft size={16} aria-hidden /> {backLabel}
           </Link>
-          <div className="min-w-0 flex-1">
-            <p className="font-toon text-xl font-extrabold text-toon-ink">
-              Tổng kết ca làm
-            </p>
-            <p className="truncate text-sm font-bold text-toon-ink-soft">
-              {s.occupationName}
-              {s.levelNo ? ` · cấp ${s.levelNo}` : ''}
-            </p>
-          </div>
-          {sourceOf('play') === 'demo' && (
-            <span className="shrink-0 rounded-full border-2 border-toon-ink bg-[#ffe4a3] px-3 py-1 text-xs font-extrabold text-toon-ink">
-              Dữ liệu mẫu
-            </span>
-          )}
-        </div>
-      </header>
-      <main className="mx-auto grid max-w-7xl items-start gap-5 px-4 py-4 sm:px-6 lg:grid-cols-[160px_minmax(0,1fr)] lg:py-6">
-        {host && hostLook ? (
-          <aside
-            aria-label="Đồng nghiệp cuối ca"
-            className="sticky top-8 hidden min-w-0 self-start lg:block"
+
+          <div
+            className={cn('relative mt-7', host && hostLook && 'md:pr-[32%]')}
           >
-            <div className="mt-7 flex justify-center">
+            <p className="mb-2 w-fit rounded-md bg-toon-mustard px-2.5 py-1 font-toon text-xs font-extrabold text-toon-ink">
+              Khép ca · <time>{s.story.endedAt}</time>
+            </p>
+            <h1
+              id="ket-man-title"
+              ref={titleRef}
+              tabIndex={-1}
+              className="max-w-3xl font-toon text-3xl leading-tight font-extrabold focus:outline-none sm:text-5xl"
+            >
+              {run.data ? shiftDisplayTitle(run.data.taskId, s.title) : s.title}
+            </h1>
+
+            {finalBeat && (
+              <section
+                aria-label="Đoạn kết"
+                className="mt-5 max-w-[42rem] rounded-2xl rounded-tl-sm border-[3px] border-toon-ink bg-toon-paper px-4 py-4 text-toon-ink shadow-toon sm:mt-6 sm:px-6"
+              >
+                {finalBeat.speaker && (
+                  <p className="mb-1 font-toon text-sm font-extrabold first-letter:uppercase">
+                    {finalBeat.speaker}
+                  </p>
+                )}
+                <p className="whitespace-pre-wrap text-lg leading-relaxed font-semibold [overflow-wrap:anywhere] sm:text-xl">
+                  {finalBeat.text}
+                </p>
+                {closing.length > 1 && (
+                  <section
+                    aria-labelledby="ca-updates"
+                    className="mt-3 border-t border-toon-ink/20 pt-2"
+                  >
+                    <h2
+                      id="ca-updates"
+                      className="font-toon text-sm font-extrabold"
+                    >
+                      Cập nhật trước đó
+                    </h2>
+                    <ol className="mt-2 space-y-2 text-sm">
+                      {closing.slice(0, -1).map((line, index) => (
+                        <li
+                          key={index}
+                          className="border-l-2 border-toon-sand pl-3"
+                        >
+                          {line.speaker && (
+                            <p className="font-bold first-letter:uppercase">
+                              {line.speaker}
+                            </p>
+                          )}
+                          <p className="whitespace-pre-wrap text-toon-ink-soft">
+                            {line.text}
+                          </p>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                )}
+              </section>
+            )}
+          </div>
+          {host && hostLook && (
+            <aside
+              aria-label="Đồng nghiệp cuối ca"
+              className="pointer-events-none absolute right-6 bottom-0 hidden h-[85%] w-[27%] items-end justify-center md:flex"
+            >
               <Character
                 src={hostLook.src}
+                face={characterFace(hostLook)}
                 name={host.name}
-                height={240}
+                height="100%"
                 flip={hostLook.facing === 'left'}
                 motion="none"
               />
-            </div>
-          </aside>
-        ) : (
-          <div className="hidden lg:block" />
-        )}
-        <article className="toon-card min-w-0 p-4 shadow-toon-lg sm:p-7">
-          <header className="text-center">
-            <p className="font-toon text-sm font-extrabold uppercase tracking-widest text-toon-ink-soft">
-              Báo cáo cuối ca
-            </p>
-            <h1
-              ref={titleRef}
-              tabIndex={-1}
-              className="mt-1 font-toon text-2xl font-extrabold leading-tight text-toon-ink focus:outline-none focus-visible:outline-none sm:text-3xl"
-            >
-              {s.title}
-            </h1>
-          </header>
-
-          <GradeBlock s={s} />
-          {sourceOf('play') === 'demo' && s.sampleChecklist && (
-            <SampleChecklistPanel checklist={s.sampleChecklist} />
+            </aside>
           )}
+        </div>
+      </section>
 
-          {(tierUps.length > 0 ||
-            (s.grade.status === 'READY' && s.grade.softSkills.length > 0) ||
-            s.grade.keywordsGained.length > 0) && (
-            <details
-              open
-              className="mt-5 rounded-2xl border-[3px] border-toon-ink bg-toon-paper p-4"
-            >
-              <summary className="cursor-pointer rounded font-toon text-lg font-bold focus-visible:shadow-toon-focus">
-                Kỹ năng
-              </summary>
-              {tierUps.length > 0 && (
-                <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                  {tierUps.map((d) => (
-                    <div
-                      key={d.id}
-                      className="flex animate-toon-pop items-center gap-4 rounded-2xl border-[3px] border-toon-ink bg-toon-mint p-4 shadow-toon-sm"
-                    >
-                      <span className="grid size-14 shrink-0 place-items-center rounded-full border-[3px] border-toon-ink bg-toon-mustard font-toon text-2xl font-extrabold text-toon-ink">
-                        {d.tierAfter}
-                      </span>
-                      <p className="text-sm">
-                        <span className="block font-toon text-lg font-extrabold text-toon-ink">
-                          Lên bậc!
-                        </span>
-                        <b className="text-toon-ink">
-                          {profile.softSkillGroup(d.id).name}
-                        </b>{' '}
-                        lên bậc {d.tierAfter}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {s.grade.status === 'READY' && s.grade.softSkills.length > 0 && (
-                <Panel className="mt-6">
-                  <PanelHeader
-                    eyebrow="Kỹ năng mềm"
-                    title="Điểm cộng trừ trong ca này"
-                    description={
-                      [
-                        s.enrolmentId
-                          ? null
-                          : 'Ca xem thử: điểm chỉ để bạn thấy cách tính, không cộng vào hồ sơ.',
-                        sign
-                          ? `Nhóm có ★ được chòm sao ${sign.name} cộng thêm điểm.`
-                          : null,
-                      ]
-                        .filter(Boolean)
-                        .join(' ') || undefined
-                    }
-                  />
-                  <ul className="divide-y-2 divide-dashed divide-toon-ink/20">
-                    {s.grade.softSkills.map((d) => (
-                      <DeltaRow
-                        key={d.id}
-                        d={d}
-                        starred={Boolean(sign?.buffs.includes(d.id))}
-                        signName={sign?.name}
-                      />
-                    ))}
-                  </ul>
-                </Panel>
-              )}
-
-              {s.grade.keywordsGained.length > 0 && (
-                <Panel className="mt-6">
-                  <PanelHeader
-                    eyebrow="Xong cấp"
-                    title="Kỹ năng nghề bạn nhận được"
-                  />
-                  <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                    {s.grade.keywordsGained.map((k) => (
-                      <li
-                        key={k.id}
-                        className="flex min-w-0 items-start gap-3 rounded-2xl border-[3px] border-toon-ink bg-toon-sky p-3 shadow-toon-sm"
-                      >
-                        <span
-                          aria-hidden
-                          className="grid size-10 shrink-0 place-items-center rounded-full border-[3px] border-toon-ink bg-toon-mustard font-toon text-xl font-extrabold"
-                        >
-                          {k.level}
-                        </span>
-                        <span className="min-w-0 text-sm">
-                          <span className="block font-toon text-base font-extrabold leading-tight">
-                            {k.name}
-                          </span>
-                          <span className="mt-1 block text-xs font-bold text-toon-ink-soft">
-                            {
-                              ['', 'Làm quen', 'Thành thạo', 'Chuyên sâu'][
-                                k.level
-                              ]
-                            }
-                          </span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </Panel>
-              )}
-            </details>
-          )}
-          <div
-            aria-hidden
-            className="my-8 border-t-[3px] border-dashed border-toon-ink/30"
+      <main className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-7">
+        <dl
+          aria-label="Dấu mốc của bạn"
+          className="grid grid-cols-2 gap-3 rounded-2xl border-2 border-toon-ink bg-toon-sky px-4 py-3 shadow-toon-sm sm:grid-cols-4 sm:px-6"
+        >
+          <SummaryMetric
+            label="Lượt đã dùng"
+            value={s.story.pointsUsed + '/' + s.story.budget}
           />
-          <Story s={s} defaultOpen={sampleRun} />
+          <SummaryMetric
+            label="Dữ kiện đã tìm"
+            value={s.story.facts.found.length}
+          />
+          {s.story.promises.length > 0 && (
+            <SummaryMetric
+              label="Lời hẹn đã giữ"
+              value={
+                s.story.promises.filter((promise) => promise.status === 'kept')
+                  .length +
+                '/' +
+                s.story.promises.length
+              }
+            />
+          )}
+          <SummaryMetric label="Gợi ý đã dùng" value={s.story.hintsUsed} />
+        </dl>
 
-          <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link to={back} className={toonButtonClasses({ size: 'lg' })}>
-              {backLabel}
-            </Link>
-            {s.occupationCode && (
-              <Link
-                to={`/occupations/${s.occupationCode}/levels`}
-                className={toonButtonClasses({
-                  variant: 'secondary',
-                  size: 'lg',
-                })}
-              >
-                Xem lộ trình nghề
-              </Link>
+        <section
+          id="danh-gia"
+          aria-label="Đánh giá"
+          className="mt-6 scroll-mt-4"
+        >
+          <h2 className="mb-3 font-toon text-2xl font-extrabold">
+            Đánh giá lượt chơi
+          </h2>
+          <GradeBlock s={s} />
+        </section>
+
+        {(tierUps.length > 0 ||
+          (s.grade.status === 'READY' && s.grade.softSkills.length > 0) ||
+          s.grade.keywordsGained.length > 0) && (
+          <Panel aria-labelledby="ca-skills" className="mt-5">
+            <h2 id="ca-skills" className="font-toon text-xl font-extrabold">
+              Kỹ năng
+            </h2>
+            {tierUps.length > 0 && (
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                {tierUps.map((d) => (
+                  <div
+                    key={d.id}
+                    className="flex animate-toon-pop items-center gap-4 rounded-2xl border-[3px] border-toon-ink bg-toon-mint p-4 shadow-toon-sm"
+                  >
+                    <span className="grid size-14 shrink-0 place-items-center rounded-full border-[3px] border-toon-ink bg-toon-mustard font-toon text-2xl font-extrabold text-toon-ink">
+                      {d.tierAfter}
+                    </span>
+                    <p className="text-sm">
+                      <span className="block font-toon text-lg font-extrabold text-toon-ink">
+                        Lên bậc!
+                      </span>
+                      <b className="text-toon-ink">
+                        {profile.softSkillGroup(d.id).name}
+                      </b>{' '}
+                      lên bậc {d.tierAfter}
+                    </p>
+                  </div>
+                ))}
+              </div>
             )}
-          </div>
-        </article>
+
+            {s.grade.status === 'READY' && s.grade.softSkills.length > 0 && (
+              <section className="mt-4">
+                <PanelHeader
+                  title="Điểm cộng trừ trong ca này"
+                  level={3}
+                  description={
+                    sign
+                      ? `Nhóm có ★ được chòm sao ${sign.name} cộng thêm điểm.`
+                      : undefined
+                  }
+                />
+                <ul
+                  aria-label="Chú giải thanh điểm"
+                  className="flex flex-wrap gap-x-4 gap-y-2 rounded-xl bg-toon-cream px-3 py-2.5 text-xs font-bold"
+                >
+                  {SKILL_POINT_SEGMENTS.map(({ label, style }) => (
+                    <li key={label} className="flex items-center gap-1.5">
+                      <span
+                        aria-hidden
+                        className={cn(
+                          'h-3 w-5 rounded-sm border border-toon-ink/25',
+                          style,
+                        )}
+                      />
+                      {label}
+                    </li>
+                  ))}
+                </ul>
+                <ul className="divide-y-2 divide-dashed divide-toon-ink/20">
+                  {s.grade.softSkills.map((d) => (
+                    <DeltaRow
+                      key={d.id}
+                      d={d}
+                      starred={Boolean(sign?.buffs.includes(d.id))}
+                    />
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {s.grade.keywordsGained.length > 0 && (
+              <section className="mt-5 border-t border-toon-ink/20 pt-4">
+                <PanelHeader title="Kỹ năng nghề bạn nhận được" level={3} />
+                <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  {s.grade.keywordsGained.map((k) => (
+                    <li
+                      key={k.id}
+                      className="flex min-w-0 items-start gap-3 rounded-2xl border-[3px] border-toon-ink bg-toon-sky p-3 shadow-toon-sm"
+                    >
+                      <span
+                        aria-hidden
+                        className="grid size-10 shrink-0 place-items-center rounded-full border-[3px] border-toon-ink bg-toon-mustard font-toon text-xl font-extrabold"
+                      >
+                        {k.level}
+                      </span>
+                      <span className="min-w-0 text-sm">
+                        <span className="block font-toon text-base font-extrabold leading-tight">
+                          {k.name}
+                        </span>
+                        <span className="mt-1 block text-xs font-bold text-toon-ink-soft">
+                          {
+                            ['', 'Làm quen', 'Thành thạo', 'Chuyên sâu'][
+                              k.level
+                            ]
+                          }
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </Panel>
+        )}
+        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <Link to={back} className={toonButtonClasses({ size: 'lg' })}>
+            {backLabel}
+          </Link>
+          {s.occupationCode && (
+            <Link
+              to={`/occupations/${s.occupationCode}/levels`}
+              className={toonButtonClasses({
+                variant: 'secondary',
+                size: 'lg',
+              })}
+            >
+              Xem lộ trình nghề
+            </Link>
+          )}
+        </div>
       </main>
+    </div>
+  );
+}
+
+function SummaryMetric({
+  label,
+  value,
+}: {
+  label: string;
+  value: string | number;
+}) {
+  return (
+    <div>
+      <dt className="text-xs font-bold">{label}</dt>
+      <dd className="font-toon text-xl font-extrabold tabular-nums">{value}</dd>
     </div>
   );
 }
 
 function GradeBlock({ s }: { s: RunSummary }) {
   const g = s.grade;
-  // Bản demo chấm bằng heuristic mẫu (D-92: không phải đường chấm thay AI).
-  const sample = sourceOf('play') === 'demo';
   if (g.status === 'PENDING')
     return (
-      <Panel className="mt-8" aria-busy="true">
+      <Panel aria-busy="true">
         <div
           role="status"
           className="flex flex-col items-center gap-4 py-4 text-center sm:flex-row sm:text-left"
@@ -315,8 +380,7 @@ function GradeBlock({ s }: { s: RunSummary }) {
               Ba giám khảo AI đang đọc câu trả lời của bạn
             </p>
             <p className="mt-2 text-sm font-semibold text-toon-ink-soft">
-              Thường mất vài giây. Bạn có thể xem lại diễn biến ca bên dưới
-              trong lúc chờ.
+              Điểm và phản hồi sẽ hiện ở đây khi chấm xong.
             </p>
           </div>
         </div>
@@ -324,177 +388,97 @@ function GradeBlock({ s }: { s: RunSummary }) {
     );
   if (g.status === 'NOT_AVAILABLE')
     return (
-      <Panel className="mt-8">
+      <Panel>
         <PanelHeader title="Ca này chưa có điểm" />
-        <p className="text-sm font-semibold text-toon-ink-soft">
-          Bộ chấm cho dạng ca làm này chưa bật. Dưới đây là diễn biến ca của
-          bạn; điểm sẽ được tính lại từ chính những gì bạn đã làm khi bộ chấm
-          sẵn sàng.
-        </p>
       </Panel>
     );
-  const ending = g.ending ? ENDING_TONES[g.ending.type] : null;
+  const legacyEnding = s.story.epilogue?.length ? null : g.ending;
+  const ending = legacyEnding ? ENDING_TONES[legacyEnding.type] : null;
+  const hasDetails = Boolean(legacyEnding || g.feedback);
+  const aiEvaluated = sourceOf('play') !== 'demo';
   const stamp =
-    g.ending?.type === 'BAD'
+    legacyEnding?.type === 'BAD'
       ? 'bg-toon-coral-light'
-      : g.ending?.type === 'SECRET'
+      : legacyEnding?.type === 'SECRET'
         ? 'bg-toon-lilac'
-        : g.ending?.type === 'PARTIAL'
+        : legacyEnding?.type === 'PARTIAL'
           ? 'bg-toon-mustard'
           : 'bg-toon-mint';
   return (
-    <section className="mt-3" aria-label="Kết quả">
-      <div className="grid grid-cols-[100px_minmax(0,1fr)] items-center gap-4 sm:grid-cols-[120px_minmax(0,1fr)]">
-        <div className="flex flex-col items-center gap-2 py-1">
-          <div
-            role="img"
-            aria-label={`Điểm màn: ${g.score ?? 'chưa có'} trên 100`}
-            className="grid size-24 sm:size-28 place-items-center rounded-full border-[5px] border-toon-ink bg-toon-mustard shadow-toon"
-          >
-            <span className="text-center">
-              <span className="block font-toon text-4xl sm:text-5xl font-extrabold leading-none text-toon-ink">
-                {g.score ?? '–'}
-              </span>
-              <span className="text-sm font-extrabold text-toon-ink-soft">
-                / 100
-              </span>
-            </span>
-          </div>
-          {ending && (
-            <span
-              className={cn(
-                '-rotate-3 rounded-xl border-[3px] border-toon-ink px-2 py-0.5 font-toon text-sm font-extrabold shadow-toon-sm',
-                stamp,
+    <Panel
+      aria-label="Kết quả ca làm"
+      className={cn(
+        hasDetails &&
+          'md:grid md:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] md:gap-x-6',
+      )}
+    >
+      <ScoreMedal score={g.score} />
+      {hasDetails && (
+        <div className="mt-5 min-w-0 border-t-2 border-toon-ink/20 pt-4 md:mt-0 md:border-t-0 md:border-l-2 md:pt-0 md:pl-6">
+          {legacyEnding && (
+            <div>
+              {ending && (
+                <span
+                  className={cn(
+                    'mb-2 inline-block rounded-xl border-[3px] border-toon-ink px-2 py-0.5 font-toon text-sm font-extrabold shadow-toon-sm',
+                    stamp,
+                  )}
+                >
+                  {ending.name}
+                </span>
               )}
+              <h2 className="font-toon text-2xl font-extrabold leading-tight sm:text-3xl">
+                {legacyEnding.title}
+              </h2>
+              {legacyEnding.text.trim() && (
+                <p className="mt-2 max-w-prose whitespace-pre-wrap text-sm leading-relaxed font-semibold text-toon-ink-soft [overflow-wrap:anywhere]">
+                  {legacyEnding.text}
+                </p>
+              )}
+            </div>
+          )}
+          {g.feedback && (
+            <section
+              aria-labelledby="ca-feedback"
+              className={
+                legacyEnding
+                  ? 'mt-4 border-t border-toon-ink/15 pt-4'
+                  : undefined
+              }
             >
-              {ending.name}
-            </span>
+              <h2 id="ca-feedback" className="font-toon text-xl font-extrabold">
+                Phản hồi cuối ca
+              </h2>
+              <div className="mt-2 divide-y divide-toon-ink/15">
+                <FeedbackCard
+                  icon={<Target size={20} />}
+                  title="Kết quả"
+                  text={g.feedback.result}
+                  tone="bg-toon-sky"
+                />
+                <FeedbackCard
+                  icon={<MessageSquareQuote size={20} />}
+                  title="Nhận xét"
+                  text={g.feedback.comment}
+                  tone="bg-toon-mint"
+                />
+                <FeedbackCard
+                  icon={<Lightbulb size={20} />}
+                  title="Hướng cải thiện"
+                  text={g.feedback.improve}
+                  tone="bg-toon-mustard"
+                />
+              </div>
+            </section>
           )}
         </div>
-        {g.ending && (
-          <div className="min-w-0">
-            <h2 className="font-toon text-2xl font-extrabold leading-tight sm:text-3xl">
-              {g.ending.title}
-            </h2>
-            {g.ending.text.trim() && (
-              <details className="mt-2 text-sm font-semibold leading-relaxed">
-                <summary className="w-fit cursor-pointer rounded font-bold underline decoration-dotted underline-offset-4 focus-visible:shadow-toon-focus">
-                  Chi tiết kết cục
-                </summary>
-                <p className="mt-2 whitespace-pre-wrap">{g.ending.text}</p>
-              </details>
-            )}
-          </div>
-        )}
-      </div>
-      {sample && (
-        <p className="mt-3 text-xs font-extrabold text-toon-ink">
-          Điểm mẫu · bản xem thử
+      )}
+      {aiEvaluated && (
+        <p className="mt-4 flex items-center gap-2 text-xs font-bold text-toon-ink-soft md:col-span-full">
+          <Sparkles size={18} className="shrink-0" aria-hidden />
+          Nội dung hoặc đánh giá này do AI tạo.
         </p>
       )}
-      {g.feedback && (
-        <div className="mt-3 grid gap-2 sm:grid-cols-3">
-          <FeedbackCard
-            icon={<Target size={20} />}
-            title="Kết quả"
-            text={g.feedback.result}
-            tone="bg-toon-sky"
-          />
-          <FeedbackCard
-            icon={<MessageSquareQuote size={20} />}
-            title="Nhận xét"
-            text={g.feedback.comment}
-            tone="bg-toon-mint"
-          />
-          <FeedbackCard
-            icon={<Lightbulb size={20} />}
-            title="Hướng cải thiện"
-            text={g.feedback.improve}
-            tone="bg-toon-mustard"
-          />
-        </div>
-      )}
-      <div className="mt-3 flex items-start gap-2 text-xs font-semibold text-toon-ink-soft">
-        <Sparkles size={20} className="shrink-0" aria-hidden />
-        <div>
-          <p className="font-bold text-toon-ink">
-            {sample
-              ? 'Bản xem thử: điểm và nhận xét ở đây là mẫu. Bản chính thức do hội đồng AI chấm.'
-              : 'Nội dung hoặc đánh giá này do AI tạo.'}
-          </p>
-          <p className="mt-1">
-            Kết quả chỉ để bạn tham khảo, không gửi cho trường hay nhà tuyển
-            dụng.
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** Bảng "chấm dự kiến" của kịch bản mẫu: chỉ để đối chiếu kịch bản, không phải AI chấm. */
-function SampleChecklistPanel({
-  checklist,
-}: {
-  checklist: NonNullable<RunSummary['sampleChecklist']>;
-}) {
-  return (
-    <Panel
-      id="cham-du-kien"
-      className="mt-5"
-      aria-label="Chấm dự kiến theo kịch bản mẫu"
-    >
-      <PanelHeader
-        eyebrow="Kết quả mẫu cho demo, không phải AI chấm"
-        title="Chấm dự kiến theo kịch bản"
-        description="Bảng này chép từ kịch bản lượt chơi mẫu để đối chiếu. Bản chính thức do hội đồng AI chấm từ chính lời bạn viết."
-      />
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left text-sm max-sm:block">
-          <caption className="sr-only">
-            Mức dự kiến cho sáu mục của checklist
-          </caption>
-          <thead className="max-sm:sr-only">
-            <tr className="border-b-[2.5px] border-toon-ink text-xs uppercase tracking-wide text-toon-ink-soft">
-              <th scope="col" className="py-1.5 pr-2 font-extrabold">
-                Mục
-              </th>
-              <th scope="col" className="py-1.5 pr-2 font-extrabold">
-                Mức
-              </th>
-              <th scope="col" className="py-1.5 font-extrabold">
-                Bằng chứng (trích lời người chơi)
-              </th>
-            </tr>
-          </thead>
-          <tbody className="max-sm:block">
-            {checklist.items.map((item) => (
-              <tr
-                key={item.code}
-                className="border-b border-dashed border-toon-ink/25 align-top max-sm:block max-sm:py-3"
-              >
-                <th
-                  scope="row"
-                  className="py-2 pr-2 font-bold max-sm:inline-block max-sm:py-0"
-                >
-                  <span className="font-toon font-extrabold">{item.code}</span>{' '}
-                  {item.name}
-                </th>
-                <td className="py-2 pr-2 max-sm:inline-block max-sm:py-0">
-                  <ToonBadge tone="mint">{item.level}</ToonBadge>
-                </td>
-                <td className="py-2 max-sm:mt-2 max-sm:block max-sm:py-0">
-                  <ul className="space-y-1 text-toon-ink-soft">
-                    {item.evidence.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
     </Panel>
   );
 }
@@ -512,56 +496,67 @@ function FeedbackCard({
 }) {
   return (
     <article
-      className={cn(
-        'min-w-0 rounded-2xl border-[3px] border-toon-ink p-3 shadow-toon-sm',
-        tone,
-      )}
+      className={cn('grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-3 py-3')}
     >
-      <h3 className="flex items-start gap-2 font-toon text-lg font-extrabold leading-tight">
-        <span aria-hidden className="shrink-0">
-          {icon}
-        </span>
-        {title}
-      </h3>
-      <CompactText text={text} />
+      <span
+        aria-hidden
+        className={cn(
+          'grid size-9 place-items-center rounded-xl border-2 border-toon-ink',
+          tone,
+        )}
+      >
+        {icon}
+      </span>
+      <div className="min-w-0">
+        <h3 className="font-toon text-base font-extrabold leading-tight">
+          {title}
+        </h3>
+        <p className="mt-1 whitespace-pre-wrap text-sm font-semibold leading-relaxed text-toon-ink-soft [overflow-wrap:anywhere]">
+          {text}
+        </p>
+      </div>
     </article>
   );
 }
 
-/**
- * Đoạn dài chỉ mở câu đầu (nguyên câu, không cắt giữa chừng); phần mở thêm
- * giữ toàn bộ nội dung nhận được.
- */
-function CompactText({ text }: { text: string }) {
-  const full = text.trim();
-  const first = full.match(/^.+?[.!?…](?=\s|$)/s)?.[0] ?? full;
-  if (first.length >= full.length || full.split(/\s+/).length <= 30)
-    return <p className="mt-2 text-sm font-semibold leading-relaxed">{full}</p>;
-  return (
-    <div className="mt-2 text-sm font-semibold leading-relaxed">
-      <p>{first}</p>
-      <details className="mt-1">
-        <summary className="cursor-pointer rounded font-bold focus-visible:shadow-toon-focus">
-          Xem đầy đủ
-        </summary>
-        <p className="mt-2 whitespace-pre-wrap">{full}</p>
-      </details>
-    </div>
-  );
-}
+const SKILL_POINT_SEGMENTS = [
+  { label: 'Điểm đầu ca', style: 'bg-toon-sky-deep' },
+  {
+    label: 'Điểm năng lực',
+    style:
+      'bg-toon-mint [background-image:repeating-linear-gradient(135deg,transparent_0_4px,var(--color-toon-mint-deep)_4px_5px,transparent_5px_8px)]',
+  },
+  {
+    label: 'Thưởng chòm sao',
+    style:
+      'bg-toon-mustard [background-image:radial-gradient(circle,var(--color-toon-ink)_1px,transparent_1.25px)] [background-size:5px_5px]',
+  },
+] as const;
 
-function DeltaRow({
-  d,
-  starred,
-  signName,
-}: {
-  d: SoftSkillDelta;
-  starred: boolean;
-  signName?: string;
-}) {
+const skillPoints = new Intl.NumberFormat('vi-VN');
+const signedPoints = new Intl.NumberFormat('vi-VN', {
+  signDisplay: 'exceptZero',
+});
+
+function DeltaRow({ d, starred }: { d: SoftSkillDelta; starred: boolean }) {
   const group = profile.softSkillGroup(d.id);
   const prog = profile.tierProgress(d.pointsAfter, d.tierAfter);
   const up = d.delta >= 0;
+  const before = d.pointsAfter - d.delta;
+  const ability = d.delta - d.zodiacBonus;
+  const pointValues = [before, ability, d.zodiacBonus];
+  const widths = [
+    Math.max(0, Math.min(before, before + ability)),
+    Math.max(0, ability),
+    d.zodiacBonus,
+  ];
+  const lost = Math.max(0, before - d.pointsAfter);
+  const max = profile.SOFT_SKILL_MAX;
+  const total = `${skillPoints.format(d.pointsAfter)} / ${skillPoints.format(max)} · Bậc ${prog.tier}`;
+  const breakdown = SKILL_POINT_SEGMENTS.map(
+    ({ label }, index) =>
+      `${label} ${index === 0 ? skillPoints.format(pointValues[index]) : signedPoints.format(pointValues[index])}`,
+  );
   return (
     <li className="py-4">
       <div className="mb-2 flex flex-wrap items-start gap-2">
@@ -570,308 +565,47 @@ function DeltaRow({
           {starred && <span title="Được chòm sao cộng thêm">★</span>}
         </span>
         <ToonBadge tone={up ? 'mint' : 'coral'}>
-          {up ? '+' : '−'}
-          {Math.abs(d.delta).toLocaleString('vi-VN')}
+          {signedPoints.format(d.delta)}
         </ToonBadge>
       </div>
-      {d.zodiacBonus > 0 && (
-        <p className="mb-2 text-xs font-bold text-toon-ink-soft">
-          gồm +{d.zodiacBonus} từ {signName}
+      <div
+        role="progressbar"
+        aria-label={`Tiến độ bậc ${prog.tier} · ${group.name}`}
+        aria-valuemin={0}
+        aria-valuenow={d.pointsAfter}
+        aria-valuemax={max}
+        aria-valuetext={`${total}. ${breakdown.join(', ')}.`}
+        className="flex h-5 overflow-hidden rounded-full border-[3px] border-toon-ink bg-toon-sand"
+      >
+        {SKILL_POINT_SEGMENTS.map(({ label, style }, index) => (
+          <span
+            key={label}
+            aria-hidden
+            className={cn('h-full shrink-0', style)}
+            style={{ width: `${(widths[index] / max) * 100}%` }}
+          />
+        ))}
+        {lost > 0 && (
+          <span
+            aria-hidden
+            className="h-full shrink-0 bg-toon-coral-light"
+            style={{ width: `${(lost / max) * 100}%` }}
+          />
+        )}
+      </div>
+      <div className="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs font-bold tabular-nums text-toon-ink-soft">
+        <p>
+          {total}
+          {prog.nextAt
+            ? ` · Bậc ${prog.tier + 1} ở ${skillPoints.format(prog.nextAt)}`
+            : ''}
         </p>
-      )}
-      <ToonProgress
-        value={prog.ratio}
-        max={1}
-        tone={up ? 'mint' : 'coral'}
-        label={`Tiến độ bậc ${prog.tier} · ${group.name}`}
-        labelHidden
-      />
-      <p className="mt-2 text-xs font-bold tabular-nums text-toon-ink-soft">
-        {d.pointsAfter.toLocaleString('vi-VN')} / 10.000 · Bậc {prog.tier}
-        {prog.nextAt
-          ? ` · bậc ${prog.tier + 1} ở ${prog.nextAt.toLocaleString('vi-VN')}`
-          : ''}
-      </p>
+        <p>{breakdown.join(' · ')}</p>
+      </div>
     </li>
   );
 }
 
-const PROMISE: Record<string, string> = {
-  open: 'Chưa tới hạn',
-  kept: 'Đã giữ lời',
-  late: 'Trễ hẹn',
-  carried: 'Để lại cuối ca',
-};
-
-/** Kể lại ca theo truyện: các nút đã qua, dữ kiện tìm ra, lời hứa, tài liệu, phần "Nhìn lại ca". */
-function Story({ s, defaultOpen }: { s: RunSummary; defaultOpen: boolean }) {
-  const st = s.story;
-  return (
-    <div className="space-y-4">
-      <details
-        id="nhin-lai-ca"
-        open={defaultOpen}
-        className="rounded-2xl border-[3px] border-toon-ink bg-toon-paper p-4"
-      >
-        <summary className="cursor-pointer rounded focus-visible:shadow-toon-focus">
-          <h2 className="inline font-toon text-xl font-extrabold">
-            Nhìn lại ca làm
-          </h2>
-        </summary>
-        <p className="my-3 text-sm text-toon-ink-soft">
-          Kết thúc lúc {st.endedAt}.{' '}
-          {st.hintsUsed > 0
-            ? `Bạn đã dùng ${st.hintsUsed} gợi ý.`
-            : 'Bạn không dùng gợi ý nào.'}
-        </p>
-        <div className="grid gap-4 lg:grid-cols-2">
-          <Panel>
-            <PanelHeader
-              level={3}
-              title="Điểm thời gian"
-              description={`Dùng ${st.pointsUsed}/${st.budget} lượt, còn ${st.budget - st.pointsUsed}.`}
-            />
-            {st.timeline.length ? (
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left text-sm">
-                  <caption className="sr-only">
-                    Điểm thời gian theo giờ trong truyện
-                  </caption>
-                  <thead>
-                    <tr className="border-b-[2.5px] border-toon-ink text-xs uppercase tracking-wide text-toon-ink-soft">
-                      <th scope="col" className="py-1.5 pr-2 font-extrabold">
-                        Giờ
-                      </th>
-                      <th scope="col" className="py-1.5 pr-2 font-extrabold">
-                        Việc
-                      </th>
-                      <th
-                        scope="col"
-                        className="py-1.5 pr-2 text-right font-extrabold"
-                      >
-                        Điểm
-                      </th>
-                      <th
-                        scope="col"
-                        className="py-1.5 text-right font-extrabold"
-                      >
-                        Còn
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="tabular-nums">
-                    {st.timeline.map((a, i) => (
-                      <tr
-                        key={i}
-                        className="border-b border-dashed border-toon-ink/25 align-top"
-                      >
-                        <td className="whitespace-nowrap py-2 pr-2 font-toon text-xs font-extrabold sm:text-sm">
-                          <time>{a.time}</time>
-                        </td>
-                        <td className="py-2 pr-2 font-bold">
-                          {a.ref && (
-                            <span className="mr-1 font-toon text-xs font-extrabold text-toon-ink-soft">
-                              {a.ref}
-                            </span>
-                          )}
-                          {a.label}
-                          {a.interrupts.length > 0 && (
-                            <span className="block text-xs font-semibold text-toon-ink-soft">
-                              {a.points -
-                                a.interrupts.reduce(
-                                  (n, i) => n + i.points,
-                                  0,
-                                )}{' '}
-                              lượt việc, bị chen bởi{' '}
-                              {a.interrupts
-                                .map((i) => `${i.ref} (${i.points})`)
-                                .join(' và ')}
-                            </span>
-                          )}
-                        </td>
-                        <td className="py-2 pr-2 text-right">{a.points}</td>
-                        <td className="py-2 text-right">{a.remaining}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <p className="text-sm text-toon-ink-soft">
-                Bạn đi thẳng tới các mốc chính của ca.
-              </p>
-            )}
-          </Panel>
-
-          <div className="flex flex-col gap-6">
-            <Panel>
-              <PanelHeader
-                level={3}
-                title="Dữ kiện bạn tìm ra"
-                description={
-                  st.facts.requiredMissed
-                    ? `Còn ${st.facts.requiredMissed} dữ kiện quan trọng bạn chưa mở tới.`
-                    : 'Bạn đã mở tới mọi dữ kiện quan trọng.'
-                }
-              />
-              <h4 className="mb-1 text-xs font-extrabold uppercase tracking-wide text-toon-ink-soft">
-                Đã mở ({st.facts.found.length})
-              </h4>
-              <ul className="space-y-2 text-sm">
-                {st.facts.found.map((f, i) => (
-                  <li key={i} className="flex gap-3">
-                    <time className="tabular w-11 shrink-0 text-xs text-toon-ink">
-                      {f.time}
-                    </time>
-                    <span className="text-toon-ink-soft">{f.text}</span>
-                  </li>
-                ))}
-              </ul>
-              <h4 className="mb-1 mt-4 text-xs font-extrabold uppercase tracking-wide text-toon-ink-soft">
-                Chưa mở ({st.facts.notOpened.length})
-              </h4>
-              {st.facts.notOpened.length ? (
-                <ul className="space-y-2 text-sm">
-                  {st.facts.notOpened.map((f, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <span className="text-toon-ink-soft">{f.text}</span>
-                      {f.required && (
-                        <ToonBadge tone="coral" className="shrink-0">
-                          Quan trọng
-                        </ToonBadge>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-sm text-toon-ink-soft">
-                  Không còn dữ kiện nào.
-                </p>
-              )}
-            </Panel>
-            <Panel>
-              <PanelHeader level={3} title="Cờ" />
-              <p className="text-sm font-semibold text-toon-ink-soft">
-                {st.flags.length
-                  ? st.flags.join(', ')
-                  : 'Không có cờ nào được bật.'}
-              </p>
-            </Panel>
-            {st.promises.length > 0 && (
-              <Panel>
-                <PanelHeader level={3} title="Lời hẹn trong ca" />
-                <ul className="space-y-2 text-sm">
-                  {st.promises.map((p, i) => (
-                    <li
-                      key={i}
-                      className="flex items-center justify-between gap-3"
-                    >
-                      <span>{p.label}</span>
-                      <ToonBadge
-                        className="shrink-0 whitespace-nowrap"
-                        tone={
-                          p.status === 'kept'
-                            ? 'mint'
-                            : p.status === 'late'
-                              ? 'coral'
-                              : 'paper'
-                        }
-                      >
-                        {PROMISE[p.status] ?? p.status}
-                      </ToonBadge>
-                    </li>
-                  ))}
-                </ul>
-              </Panel>
-            )}
-            {st.concerns.length > 0 && (
-              <Panel>
-                <PanelHeader level={3} title="Điều đồng nghiệp còn băn khoăn" />
-                <ul className="space-y-2 text-sm">
-                  {st.concerns.map((c, i) => (
-                    <li
-                      key={i}
-                      className="flex items-start justify-between gap-3"
-                    >
-                      <span>
-                        <b className="capitalize">{c.person}</b>:{' '}
-                        <span className="text-toon-ink-soft">{c.text}</span>
-                      </span>
-                      <ToonBadge
-                        className="shrink-0 whitespace-nowrap"
-                        tone={c.resolved ? 'mint' : 'paper'}
-                      >
-                        {c.resolved ? 'Đã gỡ' : 'Còn đó'}
-                      </ToonBadge>
-                    </li>
-                  ))}
-                </ul>
-              </Panel>
-            )}
-          </div>
-        </div>
-      </details>
-      {st.artefacts.length > 0 && (
-        <details className="rounded-2xl border-[3px] border-toon-ink bg-toon-paper p-4">
-          <summary className="cursor-pointer rounded font-toon text-xl font-extrabold focus-visible:shadow-toon-focus">
-            Những gì bạn đã viết
-          </summary>
-          <div className="grid gap-4 md:grid-cols-2">
-            {st.artefacts.map((a, i) => (
-              <article
-                key={i}
-                className="min-w-0 rounded-2xl border-[3px] border-toon-ink bg-toon-cream p-5 shadow-toon-sm"
-              >
-                <h4 className="font-toon text-lg font-extrabold text-toon-ink first-letter:uppercase">
-                  {a.title}
-                </h4>
-                {a.fields.map((f, j) => (
-                  <div key={j} className="mt-3">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-toon-ink-soft">
-                      {f.label}
-                    </p>
-                    <p className="mt-0.5 whitespace-pre-wrap text-sm text-toon-ink">
-                      {f.text || '—'}
-                    </p>
-                  </div>
-                ))}
-              </article>
-            ))}
-          </div>
-        </details>
-      )}
-
-      {st.review.length > 0 && (
-        <details className="rounded-2xl border-[3px] border-toon-ink bg-toon-paper p-4">
-          <summary className="cursor-pointer rounded font-toon text-xl font-extrabold focus-visible:shadow-toon-focus">
-            Hỏi lại sau ca
-          </summary>
-          <ul className="space-y-4 text-sm">
-            {st.review.map((r, i) => (
-              <li key={i}>
-                <p className="text-toon-ink-soft">
-                  <b className="capitalize text-toon-ink">{r.person}</b>:{' '}
-                  {r.question}
-                </p>
-                <p className="mt-2 rounded-xl border-[2.5px] border-toon-ink bg-toon-sky px-3 py-2 font-semibold text-toon-ink">
-                  {r.answer}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
-
-      <p className="flex items-center justify-center gap-2 text-xs text-toon-ink-soft lg:col-span-2">
-        <Sparkles size={12} aria-hidden /> Chơi lại cấp này với công ty khác,
-        điểm giữ kết quả cao nhất.
-        <RotateCcw size={12} aria-hidden />
-      </p>
-    </div>
-  );
-}
-
-/** Thẻ và tiêu đề dùng thống nhất cho các phần báo cáo. */
 function Panel({ children, className, ...rest }: HTMLAttributes<HTMLElement>) {
   return (
     <section

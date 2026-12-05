@@ -8,7 +8,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Coffee } from 'lucide-react';
 import {
-  Character,
   SceneBackdrop,
   ToonButton,
   ToonLikeScale,
@@ -17,7 +16,7 @@ import {
   type LikeValue,
 } from '@datn/ui';
 import { errorText, useReflect, useRunSummary } from '../../api/hooks';
-import { TOON_BACKDROPS, TOON_CHARACTERS } from '../../lib/toon';
+import { TOON_BACKDROPS } from '../../lib/toon';
 
 const REALISM = [
   { key: '1', label: 'Chưa giống lắm' },
@@ -104,52 +103,35 @@ export default function ReflectPage() {
       dim={0.7}
       className="theme-toon min-h-dvh"
     >
-      <div className="mx-auto flex min-h-dvh max-w-5xl items-end gap-6 px-4 py-8 sm:px-6">
-        <div className="pointer-events-none sticky bottom-0 hidden h-[min(72vh,600px)] shrink-0 lg:block">
-          <Character
-            src={TOON_CHARACTERS.lead.src}
-            name="Người hỏi chuyện sau ca"
-            height="100%"
-            flip
-          />
-        </div>
-        <div className="w-full max-w-xl self-center">
-          <div className="toon-card relative animate-toon-pop p-6 pt-9 shadow-toon-lg sm:p-8 sm:pt-10">
-            <span className="absolute -top-5 left-6 inline-flex -rotate-3 items-center gap-2 rounded-xl border-[3px] border-toon-ink bg-toon-mustard px-3.5 py-1 font-toon text-base font-extrabold text-toon-ink shadow-toon-sm">
-              <Coffee size={17} strokeWidth={2.6} aria-hidden /> Nghỉ một chút
-            </span>
+      <main className="mx-auto grid min-h-dvh max-w-4xl items-center px-3 py-5 sm:px-6 sm:py-8">
+        <article className="overflow-hidden rounded-3xl border-[3px] border-toon-ink bg-toon-paper text-toon-ink shadow-toon-lg">
+          <header className="border-b-[3px] border-toon-ink bg-toon-mint px-5 py-4 sm:px-8 sm:py-6">
+            <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest">
+              <Coffee size={16} strokeWidth={2.6} aria-hidden /> Cảm nhận sau ca
+            </p>
             <h1
               ref={titleRef}
               tabIndex={-1}
-              className="font-toon text-3xl font-extrabold leading-tight text-toon-ink focus:outline-none focus-visible:outline-none"
+              className="mt-1 font-toon text-2xl font-extrabold leading-tight focus:outline-none sm:text-3xl"
             >
               Trước khi xem kết quả
             </h1>
             <p className="mt-2 font-semibold text-toon-ink-soft">
-              Bạn muốn làm việc này hằng ngày? Không đúng sai.
+              Nếu ngày nào đi làm cũng gặp những việc này, bạn thích làm đến mức
+              nào?
             </p>
-
+          </header>
+          <div className="px-5 pt-4 pb-5 sm:px-8">
             <fieldset
               disabled={reflect.isPending}
-              className="mt-6 min-w-0 border-0 p-0"
+              className="min-w-0 border-0 p-0"
               aria-busy={reflect.isPending}
             >
               <legend className="sr-only">Cảm nhận sau ca</legend>
-              <ol className="flex flex-col gap-5">
-                {prompts.map((p, i) => (
-                  <li
-                    key={p.key}
-                    className="rounded-2xl border-[2.5px] border-toon-ink bg-toon-cream p-4"
-                  >
-                    <p className="mb-3 flex gap-2.5 font-semibold text-toon-ink">
-                      <span
-                        aria-hidden
-                        className="grid size-7 shrink-0 place-items-center rounded-lg border-[2.5px] border-toon-ink bg-toon-sky font-toon text-sm font-extrabold"
-                      >
-                        {i + 1}
-                      </span>
-                      {p.recap}
-                    </p>
+              <ul className="divide-y divide-toon-ink/20">
+                {prompts.map((p) => (
+                  <li key={p.key} className="py-3">
+                    <p className="mb-2 leading-snug font-bold">{p.recap}</p>
                     <ToonLikeScale
                       label={p.recap}
                       value={answers[p.key] ?? null}
@@ -159,14 +141,17 @@ export default function ReflectPage() {
                     />
                   </li>
                 ))}
-              </ol>
+              </ul>
 
-              <section className="mt-6" aria-labelledby="realism">
+              <section
+                className="mt-4 border-t-2 border-toon-ink/20 pt-4"
+                aria-labelledby="realism"
+              >
                 <h2
                   id="realism"
                   className="font-toon text-lg font-extrabold text-toon-ink"
                 >
-                  Riêng màn chơi này: có giống công việc thật không?
+                  Màn chơi giống công việc thật đến mức nào?
                 </h2>
                 <div
                   role="radiogroup"
@@ -233,8 +218,8 @@ export default function ReflectPage() {
               </ToonButton>
             </div>
           </div>
-        </div>
-      </div>
+        </article>
+      </main>
     </SceneBackdrop>
   );
 }
