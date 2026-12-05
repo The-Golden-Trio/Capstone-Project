@@ -43,16 +43,23 @@ export async function islandOf(p: Player, e: Enrolment): Promise<IslandMap> {
       ),
     };
   });
+  const mentor = ctx?.seed.cast.find((member) => member.slot === 'mentor');
+  const rules = ctx?.pack.rules.map(({ text }) =>
+    // This level pack still names the mentor from the original walkthrough.
+    ctx.pack.id === 'SWE_BACKEND.L3' && mentor
+      ? text.replace('anh An', mentor.name)
+      : text,
+  );
+  const teamDescription =
+    ctx?.pack.company.name === e.company.name ? ctx?.pack.team : undefined;
+  const people = ctx?.seed.intro_slides?.find(
+    (slide) => slide.people?.length,
+  )?.people;
   const slides: OnboardSlide[] = [
     {
       title: 'Chào mừng',
       frame: 'Culture',
-      lines: [
-        `Chào mừng bạn đến ${e.company.name}.`,
-        e.company.blurb,
-        ctx?.pack.team ??
-          'Mọi người chia sẻ tiến độ và hỗ trợ nhau khi gặp việc mới.',
-      ],
+      lines: [e.company.blurb, ...(teamDescription ? [teamDescription] : [])],
     },
     {
       title: 'Một ngày ở đây',
@@ -84,7 +91,7 @@ export async function islandOf(p: Player, e: Enrolment): Promise<IslandMap> {
     {
       title: 'Quy định cần giữ',
       frame: 'Compliance',
-      lines: ctx?.pack.rules.map((r) => r.text) ?? [
+      lines: rules ?? [
         'Giữ kín thông tin cá nhân và dữ liệu của tổ chức.',
         'Hỏi người phụ trách trước khi làm việc vượt quyền.',
         'Báo sớm khi gặp sai sót hoặc không kịp tiến độ.',
@@ -105,6 +112,18 @@ export async function islandOf(p: Player, e: Enrolment): Promise<IslandMap> {
     company: e.company,
     onboard: {
       slides,
+      team: ctx
+        ? {
+            taskId: ctx.seed.id,
+            cast: ctx.seed.cast.map(({ slot, name, relation }) => ({
+              slot,
+              name,
+              relation,
+              description: people?.find((person) => person.slot === slot)
+                ?.description,
+            })),
+          }
+        : undefined,
       hrOpen: `Chào bạn, mình sẽ dẫn bạn làm quen với ${e.company.name}.`,
       hrClose: 'Bạn có thể xem lại phần giới thiệu bất cứ lúc nào.',
       seen: e.seen,

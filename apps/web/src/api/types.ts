@@ -244,6 +244,15 @@ export interface IslandMap {
   company: Company;
   onboard: {
     slides: OnboardSlide[];
+    team?: {
+      taskId: string;
+      cast: Array<{
+        slot: string;
+        name: string;
+        relation: string;
+        description?: string;
+      }>;
+    };
     hrOpen: string;
     hrClose: string;
     seen: boolean;

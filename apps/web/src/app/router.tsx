@@ -86,6 +86,10 @@ export const router = createBrowserRouter([
             element: page(() => import('../features/play/PlayPage')),
           },
           {
+            path: '/islands/:enrolmentId',
+            element: page(() => import('../features/island/IslandPage')),
+          },
+          {
             // Màn toàn cảnh theme cartoon, không có thanh điều hướng của app.
             path: '/islands/:enrolmentId/onboard',
             element: page(() => import('../features/island/OnboardPage')),
@@ -128,10 +132,6 @@ export const router = createBrowserRouter([
               {
                 path: '/occupations/:code/rate',
                 element: page(() => import('../features/rating/RatePage')),
-              },
-              {
-                path: '/islands/:enrolmentId',
-                element: page(() => import('../features/island/IslandPage')),
               },
               {
                 path: '/profile',
