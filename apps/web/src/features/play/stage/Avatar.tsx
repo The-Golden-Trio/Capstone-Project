@@ -1,4 +1,5 @@
 import { cn } from '@datn/ui';
+import { characterArt, type ToonCharacter } from '../../../lib/toon';
 
 /** Ảnh tròn của bot có ảnh riêng. */
 export function BotAvatar({
@@ -31,11 +32,13 @@ export function Avatar({
   color,
   size = 40,
   className,
+  fullPortrait = false,
 }: {
   src: string;
   color: string;
   size?: number;
   className?: string;
+  fullPortrait?: boolean;
 }) {
   return (
     <span
@@ -50,8 +53,35 @@ export function Avatar({
         src={src}
         alt=""
         draggable={false}
-        className="absolute left-1/2 top-[2%] h-[260%] w-auto max-w-none -translate-x-1/2 select-none"
+        className={cn(
+          'absolute select-none',
+          fullPortrait
+            ? 'inset-0 size-full object-cover'
+            : 'left-1/2 top-[2%] h-[260%] w-auto max-w-none -translate-x-1/2',
+        )}
       />
     </span>
+  );
+}
+
+export function NpcAvatar({
+  look,
+  expression,
+  size,
+  className,
+}: {
+  look: ToonCharacter;
+  expression?: string | null;
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <Avatar
+      src={look.portrait ?? characterArt(look, expression)}
+      color={look.color}
+      size={size}
+      className={className}
+      fullPortrait={Boolean(look.portrait)}
+    />
   );
 }

@@ -92,6 +92,7 @@ export type CharacterMotion = 'none' | 'hop' | 'shake' | 'bob';
  */
 export function Character({
   src,
+  face,
   name,
   height = 420,
   dimmed = false,
@@ -103,6 +104,7 @@ export function Character({
   style,
 }: {
   src: string;
+  face?: string;
   name: string;
   height?: number | string;
   /** Nhân vật không nói: lùi lại, xám nhẹ. */
@@ -136,18 +138,30 @@ export function Character({
           !dimmed && motion === 'shake' && 'animate-toon-shake',
         )}
       >
-        <img
-          src={src}
-          alt=""
-          draggable={false}
-          className="h-full w-auto max-w-none object-contain"
+        <div
+          className="relative h-full w-fit"
           style={{
             transform: flip ? 'scaleX(-1)' : undefined,
-            // Viền giấy trắng mảnh quanh tranh: tách nhân vật khỏi bối cảnh.
-            filter:
-              'drop-shadow(0 0 0 #fffaf0) drop-shadow(2px 0 0 #fffaf0) drop-shadow(-2px 0 0 #fffaf0) drop-shadow(0 -2px 0 #fffaf0) drop-shadow(5px 6px 0 rgb(30 27 24 / 0.35))',
+            filter: face
+              ? 'drop-shadow(5px 6px 0 rgb(30 27 24 / 0.35))'
+              : 'drop-shadow(2px 0 0 #fffaf0) drop-shadow(-2px 0 0 #fffaf0) drop-shadow(0 -2px 0 #fffaf0) drop-shadow(5px 6px 0 rgb(30 27 24 / 0.35))',
           }}
-        />
+        >
+          <img
+            src={src}
+            alt=""
+            draggable={false}
+            className="h-full w-auto max-w-none object-contain"
+          />
+          {face && (
+            <img
+              src={face}
+              alt=""
+              draggable={false}
+              className="absolute inset-0 size-full object-contain"
+            />
+          )}
+        </div>
         {emote && (
           <div
             key={`emote-${beat}`}

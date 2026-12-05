@@ -16,12 +16,19 @@ import bgHome from '../assets/toon/bg-home.webp';
 import bgMeeting from '../assets/toon/bg-meeting.webp';
 import bgOffice from '../assets/toon/bg-office.webp';
 import bgStreet from '../assets/toon/bg-street.webp';
+import sangBody from '../assets/toon/npc/XVIII/body_company.png';
+import sangAvatar from '../assets/toon/npc/XVIII/avatar.png';
+import lamBody from '../assets/toon/npc/XIV/body_company.png';
+import lamAvatar from '../assets/toon/npc/XIV/avatar.png';
+import thaoBody from '../assets/toon/npc/XX/body_company.png';
+import thaoAvatar from '../assets/toon/npc/XX/avatar.png';
 
 export type ToonCharacterId =
   'lead' | 'designer' | 'engineer' | 'relations' | 'architect' | 'analyst';
 
 export interface ToonCharacter {
-  id: ToonCharacterId;
+  id: ToonCharacterId | 'XIV' | 'XVIII' | 'XX';
+  portrait?: string;
   src: string;
   /** Màu bảng tên, lấy từ trang phục trong tranh. */
   color: string;
@@ -31,7 +38,10 @@ export interface ToonCharacter {
   facing: 'left' | 'right';
 }
 
-export const TOON_CHARACTERS: Record<ToonCharacterId, ToonCharacter> = {
+export const TOON_CHARACTERS: Record<
+  ToonCharacterId,
+  ToonCharacter & { id: ToonCharacterId }
+> = {
   lead: {
     id: 'lead',
     src: lead,
@@ -134,13 +144,67 @@ export const characterArt = (
   expression?: string | null,
 ) => pickCharacterArt(EXPRESSION_ART, character, expression);
 
-/** Gán tranh cho cả dàn nhân vật một ca, không trùng nếu còn tranh. */
+const NPC_FACES = import.meta.glob<string>('../assets/toon/npc/*/face/*.png', {
+  eager: true,
+  import: 'default',
+});
+
+export function characterFace(
+  character: ToonCharacter,
+  expression?: string | null,
+) {
+  const path = `../assets/toon/npc/${character.id}/face/`;
+  return (
+    NPC_FACES[`${path}${expression}.png`] ?? NPC_FACES[`${path}binh_thuong.png`]
+  );
+}
+
+const SHIFT_CHARACTERS: Record<
+  string,
+  Partial<Record<string, ToonCharacter>>
+> = {
+  'SWE_BACKEND.L3.m2': {
+    mentor: {
+      id: 'XVIII',
+      src: sangBody,
+      portrait: sangAvatar,
+      color: '#bdb2da',
+      bubble: 'sky',
+      facing: 'right',
+    },
+    support: {
+      id: 'XIV',
+      src: lamBody,
+      portrait: lamAvatar,
+      color: '#a8dbb9',
+      bubble: 'mint',
+      facing: 'right',
+    },
+    ops: {
+      id: 'XX',
+      src: thaoBody,
+      portrait: thaoAvatar,
+      color: '#B5577A',
+      bubble: 'rose',
+      facing: 'right',
+    },
+    peer: TOON_CHARACTERS.engineer,
+  },
+};
+
 export function castCharacters(
   cast: Array<{ slot: string; name: string; relation: string }>,
+  taskId?: string,
 ): Map<string, ToonCharacter> {
+  const overrides = taskId ? SHIFT_CHARACTERS[taskId] : undefined;
   const used = new Set<ToonCharacterId>();
   const out = new Map<string, ToonCharacter>();
   for (const c of cast) {
+    const override = overrides?.[c.slot];
+    if (override) {
+      out.set(c.slot, override);
+      continue;
+    }
     const pref = preferences(c.name.trim(), c.relation);
     const pick =
       pref.find((id) => !used.has(id)) ??

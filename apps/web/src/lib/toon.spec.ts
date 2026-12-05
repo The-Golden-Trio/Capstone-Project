@@ -1,8 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vitest';
 import {
   TOON_CHARACTERS,
   castCharacters,
   characterArt,
+  characterFace,
   pickCharacterArt,
 } from './toon';
 
@@ -63,4 +64,31 @@ describe('castCharacters', () => {
     expect(looks.get('mentor')?.id).toBe('lead');
     expect(looks.get('support')?.id).toBe('relations');
   });
+});
+
+it('uses the official cast artwork for the Backend L3 shift', () => {
+  const looks = castCharacters(
+    [
+      { slot: 'mentor', name: 'anh Sang', relation: 'Trưởng nhóm Back-end' },
+      { slot: 'support', name: 'chị Lam', relation: 'Chăm sóc khách hàng' },
+      { slot: 'ops', name: 'chị Thảo', relation: 'Vận hành khách sỉ' },
+      { slot: 'peer', name: 'Duy', relation: 'Kỹ sư Back-end cùng team' },
+    ],
+    'SWE_BACKEND.L3.m2',
+  );
+  const sang = looks.get('mentor');
+  const lam = looks.get('support');
+  const thao = looks.get('ops');
+  const duy = looks.get('peer');
+  assert(sang);
+  assert(lam);
+  assert(thao);
+  assert(duy);
+  expect(sang.portrait).toContain('/XVIII/avatar.png');
+  expect(lam.portrait).toContain('/XIV/avatar.png');
+  expect(thao.portrait).toContain('/XX/avatar.png');
+  expect(duy.id).toBe('engineer');
+  expect(characterFace(sang, 'suy_nghi')).toContain('/XVIII/face/suy_nghi.png');
+  expect(characterFace(lam, 'unknown')).toContain('/XIV/face/binh_thuong.png');
+  expect(characterFace(thao, 'vui')).toContain('/XX/face/binh_thuong.png');
 });
