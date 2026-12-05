@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  Header,
   Param,
   ParseUUIDPipe,
   Post,
@@ -88,6 +89,12 @@ export class BuildController {
 @Roles('CONTENT_ADMIN')
 export class AssetController {
   constructor(private readonly assets: AssetService) {}
+
+  @Get('npc-showcase')
+  @Header('Cache-Control', 'private, no-store')
+  listNpcShowcase() {
+    return this.assets.listNpcShowcase();
+  }
 
   @Get()
   listAssets(

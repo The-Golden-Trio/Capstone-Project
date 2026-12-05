@@ -163,6 +163,8 @@ export const staffApi = {
 
   listAssets: (kind?: AssetKind) =>
     api<Asset[]>(`/staff/assets${qs({ kind })}`),
+  listNpcShowcase: () =>
+    api<{ assets: Record<string, string> }>('/staff/assets/npc-showcase'),
   uploadAsset: (input: {
     kind: AssetKind;
     sourceNote: string;

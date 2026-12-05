@@ -6,6 +6,7 @@ export function breadcrumbLabel(path: string, hash = ''): string {
   if (path.includes('/catalogue/imports/')) return 'Chi tiết nhập dữ liệu';
   const labels: Record<string, string> = {
     assets: 'Thư viện asset',
+    'npc-showcase': 'Showcase NPC',
     catalogue: 'Danh mục nghề',
     imports: 'Nhập dữ liệu',
     publish: 'Xuất bản scenario',
