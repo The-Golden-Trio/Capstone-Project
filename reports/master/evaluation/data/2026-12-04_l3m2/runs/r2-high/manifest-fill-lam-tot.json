@@ -1,0 +1,16 @@
+{
+  "mode": "live",
+  "repeat": 3,
+  "limits": {
+    "maxOutputTokens": 8000,
+    "attemptTimeoutMs": 90000
+  },
+  "costUsd": 0.9701912,
+  "cases": [
+    {
+      "caseId": "lam-tot",
+      "file": "/private/tmp/claude-501/-Users-tgknam--claude-spares-spare-5HE9WC/abd0a4c4-1d36-4e29-91db-b67cffe288ee/scratchpad/p0/fill-lt/snapshot.json",
+      "sha256": "86dfcbdbda29125dc7b374f379f892ad78f6e73fd64250039b3f0ca6b90a5543"
+    }
+  ]
+}

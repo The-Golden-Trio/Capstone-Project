@@ -1,7 +1,7 @@
 \newpage
 \section{Implementation and Testing}
 
-This chapter reports what has been built from the design of Chapter 5 and how it has been tested. Its reference date is 21 November 2026, on the working tree of the branch \texttt{feat/\allowbreak{}cham-\allowbreak{}ca-\allowbreak{}lam-\allowbreak{}checklist}. The prototype implements part of the requirements, so each statement says whether a part is \textit{implemented} (code runs and is tested), \textit{partly implemented}, or \textit{designed only}. Numbers of lines and tests were counted on that date by the commands listed in Appendix 6; they describe the size of the work and are not a measure of quality.
+This chapter reports what has been built from the design of Chapter 5 and how it has been tested. Its reference date is 8 December 2026, on the working tree of the branch \texttt{feat/\allowbreak{}cham-\allowbreak{}ca-\allowbreak{}lam-\allowbreak{}checklist}. The prototype implements part of the requirements, so each statement says whether a part is \textit{implemented} (code runs and is tested), \textit{partly implemented}, or \textit{designed only}. Numbers of lines and tests were counted on that date by the commands listed in Appendix 6; they describe the size of the work and are not a measure of quality.
 
 \subsection{Implementation}
 
@@ -22,15 +22,15 @@ The code is one monorepo managed with pnpm and Nx; continuous integration uses N
 \hline
 \textbf{Project} & \textbf{Role} & \textbf{Source lines (about)} & \textbf{Test files} \\ \hline
 \endhead
-\texttt{apps/\allowbreak{}api} (\texttt{@\allowbreak{}datn/\allowbreak{}api}) & NestJS 11 and Prisma 7 on PostgreSQL; the API role and, from the same build, the worker role & 24,400 & 39 \\ \hline
-\texttt{packages/\allowbreak{}game-\allowbreak{}core} & Rules shared by browser and server: run and shift engines, grading, bands, fit; no framework, network, or storage & 9,900 & 14 \\ \hline
-\texttt{apps/\allowbreak{}web} (\texttt{@\allowbreak{}datn/\allowbreak{}web}) & Explorer application: React 19, Vite, Tailwind CSS 4, React Query, zustand & 20,300 & 38 \\ \hline
+\texttt{apps/\allowbreak{}api} (\texttt{@\allowbreak{}datn/\allowbreak{}api}) & NestJS 11 and Prisma 7 on PostgreSQL; the API role and, from the same build, the worker role & 27,200 & 42 \\ \hline
+\texttt{packages/\allowbreak{}game-\allowbreak{}core} & Rules shared by browser and server: run and shift engines, grading, bands, fit; no framework, network, or storage & 11,000 & 17 \\ \hline
+\texttt{apps/\allowbreak{}web} (\texttt{@\allowbreak{}datn/\allowbreak{}web}) & Explorer application: React 19, Vite, Tailwind CSS 4, React Query, zustand & 22,700 & 40 \\ \hline
 \texttt{apps/\allowbreak{}staff} (\texttt{@\allowbreak{}datn/\allowbreak{}staff}) & Staff application for content administrators and domain experts & 12,000 & 15 \\ \hline
 \texttt{packages/\allowbreak{}ui} (\texttt{@\allowbreak{}datn/\allowbreak{}ui}) & Design system and game kit & 7,600 & 14 \\ \hline
 \end{longtable}
 }
 
-The database schema has 72 models and 11 migrations. Occupation data is kept as sources under \texttt{occupation-\allowbreak{}data/\allowbreak{}} and built into the JSON that \texttt{game-\allowbreak{}core} reads (\texttt{pnpm data:build}); generated files are never edited by hand. The local environment is one Docker Compose file with PostgreSQL, Redis, a mail catcher, and an S3-\allowbreak{}compatible store. Commits follow Conventional Commits and are checked by a hook and by the pull-\allowbreak{}request check.
+The database schema has 72 models and 10 migrations. Occupation data is kept as sources under \texttt{occupation-\allowbreak{}data/\allowbreak{}} and built into the JSON that \texttt{game-\allowbreak{}core} reads (\texttt{pnpm data:build}); generated files are never edited by hand. The local environment is one Docker Compose file with PostgreSQL, Redis, a mail catcher, and an S3-\allowbreak{}compatible store. Commits follow Conventional Commits and are checked by a hook and by the pull-\allowbreak{}request check.
 
 \subsubsection{Modules against the module map}
 
@@ -96,7 +96,7 @@ Errors & 5.3.7 & Problem Details with stable codes \\ \hline
 \end{longtable}
 }
 
-A run of the activity flow against real models, done by hand on 11 November with the script \texttt{tools/\allowbreak{}dev/\allowbreak{}play-\allowbreak{}e2e.\allowbreak{}mjs}, gave the following observations: a follow-up question appeared after 1.8 to 5 seconds; the panel finished grading after 2.5 to 3.5 seconds; a level-one scenario cost about 0.0026 USD; reloading the page during a follow-up reopened the same place; and stopping the worker and starting it again let the pending job finish. These are single runs, not a benchmark; the measures and thresholds for NFR-01, NFR-02, and NFR-11 are fixed in Section 7.3.2 and have not yet been measured.
+A run of the activity flow against real models, done by hand on 11 November with the script \texttt{tools/\allowbreak{}dev/\allowbreak{}play-\allowbreak{}e2e.\allowbreak{}mjs}, gave the following observations: a follow-up question appeared after 1.8 to 5 seconds; the panel finished grading after 2.5 to 3.5 seconds; a level-one scenario cost about 0.0026 USD; reloading the page during a follow-up reopened the same place; and stopping the worker and starting it again let the pending job finish. These are single runs, not a benchmark; the measures and thresholds for NFR-01, NFR-02, and NFR-11 are fixed in Section 7.3.2, the pilot of Section 7.3.4 gives first figures for the judge panel and the narrator, and the measurement on the evaluation set has not yet been made.
 
 \subsubsection{Where the prototype differs from the design}
 
@@ -124,23 +124,23 @@ Deployment & Local Docker Compose only & Cloud region, two zones, egress proxy (
 
 \subsubsection{What is tested}
 
-The tests in the repository are unit and component tests: Jest for the API and Vitest for the other four projects. On 21 November 2026 they gave the results below.
+The tests in the repository are unit and component tests: Jest for the API and Vitest for the other four projects. On 8 December 2026 they gave the results below.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.308\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.179\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.151\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.179\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.179\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
-\caption{Results of the automated tests, 21 November 2026.} \\
+\caption{Results of the automated tests, 8 December 2026.} \\
 \hline
 \textbf{Project} & \textbf{Files or suites} & \textbf{Tests} & \textbf{Passed} & \textbf{Failed} \\ \hline
 \endfirsthead
 \hline
 \textbf{Project} & \textbf{Files or suites} & \textbf{Tests} & \textbf{Passed} & \textbf{Failed} \\ \hline
 \endhead
-\texttt{apps/\allowbreak{}api} & 39 & 510 & 510 & 0 \\ \hline
-\texttt{packages/\allowbreak{}game-\allowbreak{}core} & 14 & 225 & 225 & 0 \\ \hline
+\texttt{apps/\allowbreak{}api} & 42 & 528 & 528 & 0 \\ \hline
+\texttt{packages/\allowbreak{}game-\allowbreak{}core} & 17 & 250 & 250 & 0 \\ \hline
 \texttt{packages/\allowbreak{}ui} & 14 & 108 & 108 & 0 \\ \hline
-\texttt{apps/\allowbreak{}web} & 38 & 118 & 118 & 0 \\ \hline
+\texttt{apps/\allowbreak{}web} & 40 & 139 & 139 & 0 \\ \hline
 \texttt{apps/\allowbreak{}staff} & 15 & 71 & 70 & 1 \\ \hline
-Total & 120 & 1,032 & 1,031 & 1 \\ \hline
+Total & 128 & 1,096 & 1,095 & 1 \\ \hline
 \end{longtable}
 }
 
@@ -150,7 +150,7 @@ The tests concentrate where the design puts the risk. The shared rules have test
 
 \subsubsection{How AI is tested without hiding failures}
 
-There is no test path without AI (D-92). The fake model (\texttt{AI\_\allowbreak{}MODE=fake}) is used to check the flow only: queue, events, failover, and provenance; the log of the test run shows the expected ``no model'', ``too few judges'', and ``attempts exhausted'' paths being taken. It never stands in for a measurement of quality, which is made by the method of Section 7.3. Beyond unit tests there is an AI laboratory (\texttt{ai-\allowbreak{}lab}) that plays scripted playthroughs through the shift engine, the narrator, and the checker: one in which the player works well, one in which the player promises a time and forgets it, and one in which the player goes off topic, injects commands, and asks for the answer. It runs with fake models for free or with real models at a cost.
+There is no test path without AI (D-92). The fake model (\texttt{AI\_\allowbreak{}MODE=fake}) is used to check the flow only: queue, events, failover, and provenance; the log of the test run shows the expected ``no model'', ``too few judges'', and ``attempts exhausted'' paths being taken. It never stands in for a measurement of quality, which is made by the method of Section 7.3. Beyond unit tests there is an AI laboratory (\texttt{ai-\allowbreak{}lab}) that plays scripted playthroughs through the shift engine, the narrator, and the checker: one in which the player works well, one in which the player promises a time and forgets it, and one in which the player goes off topic, injects commands, and asks for the answer. It runs with fake models for free or with real models at a cost. Its playthroughs are also the input of the AI evaluation: the laboratory freezes each into a snapshot with a hash of the input and of the rubric, a batch command (\texttt{eval-\allowbreak{}batch}) has the panel grade the snapshots repeatedly at a chosen tier and keeps every call, and an analysis script computes the measures of Section 7.3.2. These three playthroughs were written by manner of play; the evaluation data of Section 7.3.1 are written from the objective of each situation.
 
 \subsubsection{Continuous integration and the plan of Section 5.3.9}
 

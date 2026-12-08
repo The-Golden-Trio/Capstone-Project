@@ -1,5 +1,7 @@
 # Hướng dẫn gán nhãn cho đánh giá AI-5
 
+> **Nguồn gốc và trạng thái (4/12/2026):** bản nháp soạn với hỗ trợ AI (Claude) từ `scoring.ts` và spec checklist v4.1. Chưa có thành viên nhóm hay DE rà soát và duyệt; DE hoặc nhóm cần đọc, sửa và xác nhận trước khi dùng gán nhãn thật.
+
 Một file dùng cho mọi người gán nhãn (thành viên nhóm, frontier AI, DE về sau) để nhãn các giai đoạn so được với nhau. Luật quy mức nằm ở `packages/game-core/src/shift/grading/scoring.ts`; nếu hai nơi lệch nhau thì code đúng.
 
 ## Việc phải làm

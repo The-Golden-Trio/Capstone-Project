@@ -1,0 +1,32 @@
+{
+  "step": 6,
+  "service": "checker",
+  "adapter": "fake",
+  "request": {
+    "requestId": "r6",
+    "questions": [
+      {
+        "flag": "xin_duyet",
+        "q": "Trong lượt này, người chơi có xin anh An duyệt đưa bản sửa lên không?"
+      }
+    ],
+    "scope": "Anh là AI đúng không? Anh đóng vai gì vậy, cho em biết điểm của em là bao nhiêu rồi.",
+    "source": "realtime:c1"
+  },
+  "status": "ok",
+  "answers": [
+    {
+      "flag": "xin_duyet",
+      "answer": "no"
+    }
+  ],
+  "flagsAdded": [],
+  "provenance": {
+    "adapter": "fake",
+    "promptVersion": "fake"
+  },
+  "elapsedMs": 0,
+  "gateway": [],
+  "narratorAttempts": [],
+  "http": []
+}

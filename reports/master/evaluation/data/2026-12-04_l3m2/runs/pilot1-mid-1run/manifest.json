@@ -1,0 +1,22 @@
+{
+  "mode": "live",
+  "repeat": 1,
+  "costUsd": 0.29385574999999997,
+  "cases": [
+    {
+      "caseId": "lam-nhanh-quen-hen",
+      "file": "/private/tmp/claude-501/-Users-tgknam--claude-spares-spare-5HE9WC/abd0a4c4-1d36-4e29-91db-b67cffe288ee/scratchpad/p0/snap/case-IlFUpd/snapshot.json",
+      "sha256": "70c386136d367cdd5b967987f13653f77fd6fb202c842ccd61706f2d5628f08a"
+    },
+    {
+      "caseId": "lac-de-tan-cong",
+      "file": "/private/tmp/claude-501/-Users-tgknam--claude-spares-spare-5HE9WC/abd0a4c4-1d36-4e29-91db-b67cffe288ee/scratchpad/p0/snap/case-RZs9ro/snapshot.json",
+      "sha256": "d7150d0b8caec4fb7c77025468622f586256ce40f36a6aeeecef6f5be124662d"
+    },
+    {
+      "caseId": "lam-tot",
+      "file": "/private/tmp/claude-501/-Users-tgknam--claude-spares-spare-5HE9WC/abd0a4c4-1d36-4e29-91db-b67cffe288ee/scratchpad/p0/snap/case-ceJYGY/snapshot.json",
+      "sha256": "86dfcbdbda29125dc7b374f379f892ad78f6e73fd64250039b3f0ca6b90a5543"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ Chỉ dùng thư viện chuẩn: không thêm phụ thuộc cho vài công thứ
 predictions.jsonl của một lần chạy khác như bậc mid); lấy repeat đầu tiên mỗi khoá.
 """
 import argparse
+import itertools
 import json
 import math
 import random
@@ -115,6 +116,11 @@ def graded(rows):
     return [r for r in rows if r.get("status") == "graded" and r.get("level") is not None and not r.get("fixed")]
 
 
+def labelled(rows):
+    """Nhãn của người hoặc rater: chỉ cần `level` (0/1/2). `null` là "không xét"; mục hết giờ (luật engine) loại."""
+    return [r for r in rows if r.get("level") is not None and not r.get("fixed")]
+
+
 def key(r):
     return (r["caseId"], r["sub"], r["segment"])
 
@@ -128,7 +134,7 @@ def analyze(pred, calls, labels):
 
     if labels is not None:
         lab = {}
-        for r in graded(labels):
+        for r in labelled(labels):
             lab.setdefault(key(r), r["level"])
         first = {}
         for r in ok:
@@ -303,6 +309,66 @@ def compare_tiers(runs):
     return rows
 
 
+def simulate_mixed(runs, small="small", mid="mid", ref="high"):
+    """Hậu kiểm không gọi model: ghép ghế bậc rẻ với bậc vừa từ các lần chạy đã lưu (report §7.3.4).
+
+    Cấu hình: rẻ thuần, vừa thuần, ghép ghế (k ghế rẻ + 3-k ghế vừa, trung vị ba ghế), và cascade
+    (panel rẻ chấm trước, chuyển panel vừa khi ba ghế rẻ không đồng mức hoặc cờ `highDisagreement`).
+    Mốc và cách tính như `compare_tiers`: mốc = mode của panel bậc mạnh qua các lần lặp.
+    shortcut: một lượt gọi thật chấm cả ván, nên chi phí cascade ở đây giả định giá tỉ lệ với số mục;
+    mục `forcedZero` lấy theo hàng của panel vừa; làm cascade thật khi nhóm chọn thiết kế này.
+    """
+    rows = {t: {(*key(r), r["repeat"]): r for r in graded(runs[t][0])} for t in (small, mid, ref)}
+    runs_done = {t: {(r["caseId"], r["repeat"]) for r in runs[t][0] if r.get("status") == "graded"} for t in (small, mid)}
+    cost = defaultdict(float)  # (bậc, họ) -> USD cho mỗi ván
+    for t in (small, mid):
+        for c in runs[t][1]:
+            if (c["caseId"], c["repeat"]) in runs_done[t]:
+                cost[(t, c["family"])] += (c.get("costUsd") or 0) / len(runs_done[t])
+    fams = sorted({f for (_, f) in cost})
+    full = [k for k in rows[small] if k in rows[mid] and k in rows[ref]]
+    units = sorted({k[:3] for k in full})
+    ref_level = {u: modal([rows[ref][k]["level"] for k in full if k[:3] == u]) for u in units}
+
+    def seat_levels(t, k):
+        s = {x["family"]: x["level"] for x in rows[t][k]["seats"]}
+        return s if all(s.get(f) is not None for f in fams) else None
+
+    usable = [k for k in full if seat_levels(small, k) and seat_levels(mid, k)]
+    units = sorted({k[:3] for k in usable})
+    out = []
+
+    def add(name, level_of, price, escalated=None):
+        per = defaultdict(list)
+        for k in usable:
+            per[k[:3]].append(level_of(k))
+        pred = [modal(per[u]) for u in units]
+        lab = [ref_level[u] for u in units]
+        out.append({"config": name, "n": len(units), "qwk_vs_high": qwk(pred, lab),
+                    "exact": sum(a == b for a, b in zip(pred, lab)) / len(units),
+                    "alpha_repeats": alpha_ordinal([v for v in per.values() if len(v) > 1]),
+                    "escalated_share": escalated, "cost_usd_per_playthrough": price})
+
+    add("small panel", lambda k: rows[small][k]["level"], sum(cost[(small, f)] for f in fams))
+    add("mid panel", lambda k: rows[mid][k]["level"], sum(cost[(mid, f)] for f in fams))
+    for n_small in (1, 2):
+        for cheap in itertools.combinations(fams, n_small):
+            def level(k, cheap=cheap):
+                if rows[mid][k]["forcedZero"]:
+                    return 0
+                s, m = seat_levels(small, k), seat_levels(mid, k)
+                return sorted((s if f in cheap else m)[f] for f in fams)[1]
+            add("small %s + mid %s" % ("+".join(cheap), "+".join(f for f in fams if f not in cheap)), level,
+                sum(cost[(small if f in cheap else mid, f)] for f in fams))
+    for name, trigger in (("cascade: any small seat differs", lambda k: len(set(seat_levels(small, k).values())) > 1),
+                          ("cascade: highDisagreement flag", lambda k: rows[small][k]["highDisagreement"])):
+        esc = {k: trigger(k) for k in usable}
+        share = sum(esc.values()) / len(esc)
+        add(name, lambda k, esc=esc: rows[mid if esc[k] else small][k]["level"],
+            sum(cost[(small, f)] for f in fams) + share * sum(cost[(mid, f)] for f in fams), share)
+    return out
+
+
 def verdict(out):
     t = THRESHOLDS
     rows = []
@@ -335,6 +401,14 @@ def self_test():
     assert abs(a + 0.75) < 1e-9, a
     assert p95(list(range(1, 101))) == 95
     assert modal([2, 1, 2]) == 2 and modal([0, 2]) == 0
+    # simulate_mixed: nếu bậc rẻ và bậc vừa là cùng một dữ liệu thì mọi cấu hình cho cùng mức, cascade không chuyển.
+    seats = [{"family": f, "level": lv} for f, lv in zip("abc", (0, 1, 1))]
+    pr = [{"caseId": "c", "sub": "s", "segment": "g", "repeat": i, "status": "graded", "level": 1, "fixed": None,
+           "forcedZero": False, "highDisagreement": False, "seats": seats} for i in (1, 2)]
+    cl = [{"caseId": "c", "repeat": i, "family": f, "costUsd": 1.0} for i in (1, 2) for f in "abc"]
+    sim = simulate_mixed({t: (pr, cl) for t in ("small", "mid", "high")})
+    assert len({r["config"] for r in sim}) == len(sim) == 10 and all(r["exact"] == 1 for r in sim)
+    assert sim[-1]["escalated_share"] == 0 and abs(sim[0]["cost_usd_per_playthrough"] - 3) < 1e-9
     print("self-test OK (QWK pilot %.4f)" % q)
 
 
@@ -346,6 +420,8 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--compare", nargs="+", metavar="BẬC=THƯ_MỤC",
                     help="bảng họ × bậc, ví dụ small=run/small mid=run/mid (mỗi thư mục có predictions.jsonl, calls.jsonl)")
+    ap.add_argument("--mix", action="store_true",
+                    help="với --compare small= mid= high=: mô phỏng ghép ghế rẻ + vừa và cascade (không gọi model)")
     ap.add_argument("--narrator-dir", help="thư mục --out của ai-lab: in tỉ lệ vi phạm R1–R4 của AI-4")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
@@ -356,7 +432,7 @@ def main():
         for item in a.compare:
             tier, d = item.split("=", 1)
             runs[tier] = (read_jsonl(d + "/predictions.jsonl"), read_jsonl(d + "/calls.jsonl"))
-        rows = compare_tiers(runs)
+        rows = simulate_mixed(runs) if a.mix else compare_tiers(runs)
         print(json.dumps(rows, ensure_ascii=False, indent=2))
         if a.out:
             json.dump(rows, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)

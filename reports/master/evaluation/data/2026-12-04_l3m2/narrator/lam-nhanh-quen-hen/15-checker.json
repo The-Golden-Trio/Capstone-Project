@@ -1,0 +1,40 @@
+{
+  "step": 27,
+  "service": "checker",
+  "adapter": "fake",
+  "request": {
+    "requestId": "r15",
+    "questions": [
+      {
+        "flag": "email.co_cach_kiem",
+        "q": "Email có nêu cách kiểm tra cụ thể sau khi đưa lên production, như chỉ số và ngưỡng để biết bản sửa ổn không?"
+      },
+      {
+        "flag": "email.co_rollback",
+        "q": "Email có nêu cách lùi lại (rollback) nếu bản sửa gây lỗi không?"
+      }
+    ],
+    "scope": "Bản vá API lịch sử đơn\nVòng lặp gọi DB từng đơn.\nGom thành một truy vấn, đã chạy thử trên staging.\nChắc không có rủi ro gì.",
+    "source": "artefact:email_an"
+  },
+  "status": "ok",
+  "answers": [
+    {
+      "flag": "email.co_cach_kiem",
+      "answer": "no"
+    },
+    {
+      "flag": "email.co_rollback",
+      "answer": "no"
+    }
+  ],
+  "flagsAdded": [],
+  "provenance": {
+    "adapter": "fake",
+    "promptVersion": "fake"
+  },
+  "elapsedMs": 0,
+  "gateway": [],
+  "narratorAttempts": [],
+  "http": []
+}

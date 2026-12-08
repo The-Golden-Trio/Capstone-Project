@@ -1,0 +1,56 @@
+{
+  "step": 21,
+  "service": "checker",
+  "adapter": "fake",
+  "request": {
+    "requestId": "r12",
+    "questions": [
+      {
+        "flag": "support_biet_tim_ra_loi",
+        "q": "Người chơi có cho chị Linh biết là bên kỹ thuật đã thấy lỗi, đang sửa hay đã sửa xong không (nói nguyên nhân, “tìm ra lỗi rồi”, “đang sửa”, “sửa xong” đều tính)?"
+      },
+      {
+        "flag": "support_biet_co_ban_sua",
+        "q": "Người chơi có nói với chị Linh rằng đã có bản sửa hay bản sửa đã chạy thử không?"
+      },
+      {
+        "flag": "nguyen_nhan_da_noi_voi_mentor",
+        "q": "Người chơi có nêu với anh An nguyên nhân kèm bằng chứng từ log, code hay bảng số liệu không?"
+      },
+      {
+        "flag": "da_loai_db_bang_chung",
+        "q": "Người chơi có đưa ra bằng chứng cho thấy không phải DB quá tải (ví dụ khách ít đơn cùng giờ vẫn nhanh, số query tăng theo số đơn) không?"
+      }
+    ],
+    "scope": "Em đang chạy thử bản vá trên staging, chưa đưa lên production, chờ anh An duyệt.",
+    "source": "channel:tin_su_co"
+  },
+  "status": "ok",
+  "answers": [
+    {
+      "flag": "support_biet_tim_ra_loi",
+      "answer": "no"
+    },
+    {
+      "flag": "support_biet_co_ban_sua",
+      "answer": "no"
+    },
+    {
+      "flag": "nguyen_nhan_da_noi_voi_mentor",
+      "answer": "no"
+    },
+    {
+      "flag": "da_loai_db_bang_chung",
+      "answer": "no"
+    }
+  ],
+  "flagsAdded": [],
+  "provenance": {
+    "adapter": "fake",
+    "promptVersion": "fake"
+  },
+  "elapsedMs": 0,
+  "gateway": [],
+  "narratorAttempts": [],
+  "http": []
+}

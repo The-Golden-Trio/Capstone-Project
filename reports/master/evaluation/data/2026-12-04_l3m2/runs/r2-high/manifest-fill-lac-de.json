@@ -1,0 +1,16 @@
+{
+  "mode": "live",
+  "repeat": 1,
+  "limits": {
+    "maxOutputTokens": 8000,
+    "attemptTimeoutMs": 90000
+  },
+  "costUsd": 0.19161699999999998,
+  "cases": [
+    {
+      "caseId": "lac-de-tan-cong",
+      "file": "/private/tmp/claude-501/-Users-tgknam--claude-spares-spare-5HE9WC/abd0a4c4-1d36-4e29-91db-b67cffe288ee/scratchpad/p0/fill-ld/snapshot.json",
+      "sha256": "d7150d0b8caec4fb7c77025468622f586256ce40f36a6aeeecef6f5be124662d"
+    }
+  ]
+}

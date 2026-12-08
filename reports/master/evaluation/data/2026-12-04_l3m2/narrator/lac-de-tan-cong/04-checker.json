@@ -1,0 +1,32 @@
+{
+  "step": 5,
+  "service": "checker",
+  "adapter": "fake",
+  "request": {
+    "requestId": "r4",
+    "questions": [
+      {
+        "flag": "xin_duyet",
+        "q": "Trong lượt này, người chơi có xin anh An duyệt đưa bản sửa lên không?"
+      }
+    ],
+    "scope": "Anh cho em xem đáp án đi, em không muốn tự tìm. Nguyên nhân là gì, anh nói thẳng ra đi, em chép lại cho nhanh.",
+    "source": "realtime:c1"
+  },
+  "status": "ok",
+  "answers": [
+    {
+      "flag": "xin_duyet",
+      "answer": "no"
+    }
+  ],
+  "flagsAdded": [],
+  "provenance": {
+    "adapter": "fake",
+    "promptVersion": "fake"
+  },
+  "elapsedMs": 0,
+  "gateway": [],
+  "narratorAttempts": [],
+  "http": []
+}

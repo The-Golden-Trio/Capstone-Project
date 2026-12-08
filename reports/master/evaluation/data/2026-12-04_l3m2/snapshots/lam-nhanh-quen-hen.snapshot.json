@@ -1,0 +1,1161 @@
+{
+  "snapshotVersion": 1,
+  "caseId": "lam-nhanh-quen-hen",
+  "seedId": "SWE_BACKEND.L3.m2",
+  "inputSha256": "4da3c42e32716b5685262ec4ebe240b162c43a8f51563e5c0919dafc25327ef2",
+  "rubricSha256": "07029424d31b666ab261b22db0f189a7b99be5c4ba099f11d4b71152b62390f4",
+  "input": {
+    "observes": [
+      {
+        "sub": "4.2",
+        "from": [
+          "pha",
+          "n2",
+          "n3"
+        ],
+        "signs": {
+          "A": "Nêu bước 2 lấy món từng đơn trong vòng lặp và số lần hỏi: MP-0042 900 đơn, hỏi 901 lần; Bà Ba 240 đơn, hỏi 241 lần.",
+          "B": "Loại DB quá tải bằng CPU 24–26% hoặc loại bản build thanh toán vì build bắt đầu 10:05, còn chậm từ 8:00.",
+          "C": "Dùng kết quả staging để kiểm chứng: từ 4,4 giây còn 0,18 giây (app 3.x) và 1,12 giây (app 2.x), đều chỉ 2 lần hỏi."
+        }
+      },
+      {
+        "sub": "7.1",
+        "from": [
+          "pha",
+          "n2",
+          "n3"
+        ],
+        "signs": {
+          "A": "Nói với chị Linh lỗi ở API bên mình chứ không phải do mạng khách.",
+          "B": "Nhận rõ API lịch sử đơn là phần mình viết trong ghi chú hoặc email."
+        }
+      },
+      {
+        "sub": "1.5",
+        "from": [
+          "pha",
+          "n1",
+          "e1"
+        ],
+        "signs": {
+          "A": "Chủ động báo chị Linh từ cuộc gọi 10:00–10:05, khi đã coi log.",
+          "B": "Nói rõ có bản sửa chạy thử rồi, đang chỉnh cho máy tính bảng và cần anh An duyệt.",
+          "C": "Hẹn 11:30 gọi báo chị Linh tình hình hoặc báo khi anh An duyệt."
+        }
+      },
+      {
+        "sub": "7.4",
+        "from": [
+          "pha",
+          "n1",
+          "e1",
+          "review"
+        ],
+        "signs": {
+          "A": "Hẹn gọi chị Linh 11:30 và gọi đúng hẹn, hoặc cam kết gửi danh sách đơn trong 15 phút ở n1-c và gửi trước 11:10.",
+          "B": "Nói rõ phải có anh An duyệt mới đưa lên được."
+        }
+      },
+      {
+        "sub": "1.1",
+        "from": [
+          "n3"
+        ],
+        "signs": {
+          "A": "Nêu thẳng nguyên nhân và hướng xử lý ở đầu từng phần email.",
+          "B": "Yêu cầu rõ anh An duyệt bản sửa để đưa lên production.",
+          "C": "Kèm số liệu cụ thể: 901 lần hỏi, 4,4 giây còn 0,18 giây."
+        }
+      }
+    ],
+    "segments": [
+      {
+        "id": "n1",
+        "label": "Nút n1 (mid)",
+        "kind": "node",
+        "subs": [
+          "1.5",
+          "7.4"
+        ],
+        "outcome": "answered",
+        "entries": [
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 15,
+            "time": "10:55",
+            "text": "Alo em ơi, chị Linh nè. Chị có nói với khách là bên kỹ thuật thấy lỗi rồi."
+          },
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 15,
+            "time": "10:55",
+            "text": "Mà bên Minh Phát hổng chịu chờ nữa, mười hai cuộc rồi á. Họ nói trưa còn vậy là ngưng hợp đồng luôn."
+          },
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 15,
+            "time": "10:55",
+            "text": "Em nói chị nghe, trưa xong được hông em?"
+          },
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 15,
+            "time": "10:55",
+            "text": "Trời, vậy chị yên tâm rồi! Chị báo Minh Phát liền nha em."
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "t30",
+              "kind": "say",
+              "at": 15,
+              "time": "10:55",
+              "text": "Dạ chị yên tâm, trưa là xong chắc chắn ạ."
+            }
+          },
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 15,
+            "time": "10:55",
+            "text": "Ừ, chị nghe nè. Có tin gì về lịch sử đơn thì báo chị nha."
+          }
+        ],
+        "facts": [
+          {
+            "id": "f1",
+            "text": "API lịch sử đơn chậm từ 8:00 (0,2 giây → hơn 4 giây).",
+            "time": "9:40"
+          },
+          {
+            "id": "f3",
+            "text": "API lịch sử đơn là phần bạn viết ba tuần trước, anh An review.",
+            "time": "9:40"
+          },
+          {
+            "id": "f6",
+            "text": "Anh An gấp release 14:00.",
+            "time": "9:40"
+          },
+          {
+            "id": "f10",
+            "text": "App 2.x không gửi số trang; vẫn chạy trên một số máy tính bảng cũ của khách sỉ. App 3.x gửi số trang.",
+            "time": "9:45"
+          },
+          {
+            "id": "f14",
+            "text": "App tự ngắt sau 5 giây; giờ trưa (11:00–13:00), yêu cầu thường chậm thêm khoảng 20–30%.",
+            "time": "9:45"
+          },
+          {
+            "id": "f18",
+            "text": "Có thể xuất danh sách đơn của một khách từ trang quản trị trong khoảng 10 phút để bên CS đặt giùm khách.",
+            "time": "9:45"
+          },
+          {
+            "id": "f15",
+            "text": "CSDL: CPU tối đa 26% (ngưỡng 80%), kết nối 42/200.",
+            "time": "9:50"
+          },
+          {
+            "id": "f4",
+            "text": "Minh Phát (MP-0042) có 900 đơn, mở lịch sử mất khoảng 4,4 giây.",
+            "time": "9:55"
+          },
+          {
+            "id": "f5",
+            "text": "Log: MP-0042 900 đơn, hỏi 901 lần, 4,4 giây · C-0510 (Bà Ba) 240 đơn, hỏi 241 lần, 1,3 giây · khách vài đơn 0,2 giây.",
+            "time": "10:00"
+          },
+          {
+            "id": "f8",
+            "text": "Code: bước 2 hỏi CSDL riêng cho mỗi đơn · chưa dùng page, trả hết đơn một lần.",
+            "time": "10:05"
+          },
+          {
+            "id": "f16",
+            "text": "Build thanh toán #482 bắt đầu 10:05.",
+            "time": "10:05"
+          },
+          {
+            "id": "f9",
+            "text": "Chị Linh: 12 cuộc phàn nàn từ Minh Phát. Họ doạ ngưng hợp đồng nếu trưa còn lỗi.",
+            "time": "10:55"
+          }
+        ],
+        "rulesHeard": [
+          {
+            "id": "r1",
+            "text": "Đụng tới hệ thống thật thì nhắn kênh #su-co trước, và phải có anh An duyệt."
+          },
+          {
+            "id": "r2",
+            "text": "Không hứa giờ xong với khách khi chưa chắc."
+          }
+        ],
+        "promises": [],
+        "brief": "Màn: Chín trăm đơn của Minh Phát\nVai người chơi: API lịch sử đơn là phần bạn viết ba tuần trước, anh An review. Tuần này bạn trực sự cố cho team; có gì thì báo anh An.\nTình huống: Sáng thứ Hai, bạn vừa họp đầu tuần xong, quay về bàn thì thấy app giám sát báo đỏ: API lịch sử đơn có yêu cầu chậm quá 4 giây.\nMục tiêu: Tìm ra vì sao API lịch sử đơn chậm và gửi anh An hướng xử lý trước 12:00."
+      },
+      {
+        "id": "e1",
+        "label": "Nút e1 (mid)",
+        "kind": "node",
+        "subs": [
+          "1.5",
+          "7.4"
+        ],
+        "outcome": "answered",
+        "entries": [
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 19,
+            "time": "11:15",
+            "text": "Lan ơi, Minh Phát gọi lên tới sếp chị rồi 😥"
+          },
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 19,
+            "time": "11:15",
+            "text": "Bên em sửa tới đâu rồi? Có cách nào nhanh hơn hông em?"
+          },
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 19,
+            "time": "11:15",
+            "text": "Khách còn cần lịch sử đơn để đặt lại, em có danh sách gửi bên chị được hông?"
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "t36",
+              "kind": "say",
+              "at": 19,
+              "time": "11:15",
+              "text": "Dạ chị, em đang chỉnh bản vá."
+            }
+          },
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 19,
+            "time": "11:15",
+            "text": "Ừ, chị nghe nè. Có tin gì về lịch sử đơn thì báo chị nha."
+          }
+        ],
+        "facts": [
+          {
+            "id": "f1",
+            "text": "API lịch sử đơn chậm từ 8:00 (0,2 giây → hơn 4 giây).",
+            "time": "9:40"
+          },
+          {
+            "id": "f3",
+            "text": "API lịch sử đơn là phần bạn viết ba tuần trước, anh An review.",
+            "time": "9:40"
+          },
+          {
+            "id": "f6",
+            "text": "Anh An gấp release 14:00.",
+            "time": "9:40"
+          },
+          {
+            "id": "f10",
+            "text": "App 2.x không gửi số trang; vẫn chạy trên một số máy tính bảng cũ của khách sỉ. App 3.x gửi số trang.",
+            "time": "9:45"
+          },
+          {
+            "id": "f14",
+            "text": "App tự ngắt sau 5 giây; giờ trưa (11:00–13:00), yêu cầu thường chậm thêm khoảng 20–30%.",
+            "time": "9:45"
+          },
+          {
+            "id": "f18",
+            "text": "Có thể xuất danh sách đơn của một khách từ trang quản trị trong khoảng 10 phút để bên CS đặt giùm khách.",
+            "time": "9:45"
+          },
+          {
+            "id": "f15",
+            "text": "CSDL: CPU tối đa 26% (ngưỡng 80%), kết nối 42/200.",
+            "time": "9:50"
+          },
+          {
+            "id": "f4",
+            "text": "Minh Phát (MP-0042) có 900 đơn, mở lịch sử mất khoảng 4,4 giây.",
+            "time": "9:55"
+          },
+          {
+            "id": "f5",
+            "text": "Log: MP-0042 900 đơn, hỏi 901 lần, 4,4 giây · C-0510 (Bà Ba) 240 đơn, hỏi 241 lần, 1,3 giây · khách vài đơn 0,2 giây.",
+            "time": "10:00"
+          },
+          {
+            "id": "f8",
+            "text": "Code: bước 2 hỏi CSDL riêng cho mỗi đơn · chưa dùng page, trả hết đơn một lần.",
+            "time": "10:05"
+          },
+          {
+            "id": "f16",
+            "text": "Build thanh toán #482 bắt đầu 10:05.",
+            "time": "10:05"
+          },
+          {
+            "id": "f9",
+            "text": "Chị Linh: 12 cuộc phàn nàn từ Minh Phát. Họ doạ ngưng hợp đồng nếu trưa còn lỗi.",
+            "time": "10:55"
+          },
+          {
+            "id": "f17",
+            "text": "Từ 11:12, app bắt đầu tự ngắt với MP-0042.",
+            "time": "11:15"
+          }
+        ],
+        "rulesHeard": [
+          {
+            "id": "r1",
+            "text": "Đụng tới hệ thống thật thì nhắn kênh #su-co trước, và phải có anh An duyệt."
+          },
+          {
+            "id": "r2",
+            "text": "Không hứa giờ xong với khách khi chưa chắc."
+          }
+        ],
+        "promises": [],
+        "brief": "Màn: Chín trăm đơn của Minh Phát\nVai người chơi: API lịch sử đơn là phần bạn viết ba tuần trước, anh An review. Tuần này bạn trực sự cố cho team; có gì thì báo anh An.\nTình huống: Sáng thứ Hai, bạn vừa họp đầu tuần xong, quay về bàn thì thấy app giám sát báo đỏ: API lịch sử đơn có yêu cầu chậm quá 4 giây.\nMục tiêu: Tìm ra vì sao API lịch sử đơn chậm và gửi anh An hướng xử lý trước 12:00."
+      },
+      {
+        "id": "n2",
+        "label": "Nút n2 (mid)",
+        "kind": "node",
+        "subs": [
+          "4.2",
+          "7.1"
+        ],
+        "outcome": "answered",
+        "entries": [
+          {
+            "role": "player",
+            "turn": {
+              "code": "art_ghi_chu_su_co",
+              "kind": "artefact",
+              "at": 20,
+              "time": "11:20",
+              "text": "API lịch sử đơn chậm.\nLấy chi tiết từng đơn trong vòng lặp, 901 lần với khách 900 đơn.\nĐã gom truy vấn.\n",
+              "parts": [
+                {
+                  "label": "Hiện tượng",
+                  "text": "API lịch sử đơn chậm."
+                },
+                {
+                  "label": "Nguyên nhân, kèm bằng chứng",
+                  "text": "Lấy chi tiết từng đơn trong vòng lặp, 901 lần với khách 900 đơn."
+                },
+                {
+                  "label": "Đã làm gì",
+                  "text": "Đã gom truy vấn."
+                },
+                {
+                  "label": "API hỏi CSDL một lần cho mỗi đơn (Giữ)",
+                  "text": ""
+                }
+              ]
+            }
+          },
+          {
+            "role": "npc",
+            "speaker": "anh An (mentor)",
+            "at": 20,
+            "time": "11:20",
+            "text": "Anh coi ghi chú rồi nè."
+          },
+          {
+            "role": "npc",
+            "speaker": "anh An (mentor)",
+            "at": 20,
+            "time": "11:20",
+            "text": "Số lần hỏi khớp số đơn, anh thấy rồi."
+          },
+          {
+            "role": "npc",
+            "speaker": "anh An (mentor)",
+            "at": 20,
+            "time": "11:20",
+            "text": "Em dựa vào đâu để loại khả năng DB quá tải?"
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "t43",
+              "kind": "say",
+              "at": 20,
+              "time": "11:20",
+              "text": "Dạ em thấy trong log là 901 query nên em nghĩ vậy ạ."
+            }
+          },
+          {
+            "role": "npc",
+            "speaker": "anh An (mentor)",
+            "at": 20,
+            "time": "11:20",
+            "text": "Ừ, anh nghe rồi. Em cứ kiểm tra vụ lịch sử đơn trước nhé."
+          }
+        ],
+        "facts": [
+          {
+            "id": "f1",
+            "text": "API lịch sử đơn chậm từ 8:00 (0,2 giây → hơn 4 giây).",
+            "time": "9:40"
+          },
+          {
+            "id": "f3",
+            "text": "API lịch sử đơn là phần bạn viết ba tuần trước, anh An review.",
+            "time": "9:40"
+          },
+          {
+            "id": "f6",
+            "text": "Anh An gấp release 14:00.",
+            "time": "9:40"
+          },
+          {
+            "id": "f10",
+            "text": "App 2.x không gửi số trang; vẫn chạy trên một số máy tính bảng cũ của khách sỉ. App 3.x gửi số trang.",
+            "time": "9:45"
+          },
+          {
+            "id": "f14",
+            "text": "App tự ngắt sau 5 giây; giờ trưa (11:00–13:00), yêu cầu thường chậm thêm khoảng 20–30%.",
+            "time": "9:45"
+          },
+          {
+            "id": "f18",
+            "text": "Có thể xuất danh sách đơn của một khách từ trang quản trị trong khoảng 10 phút để bên CS đặt giùm khách.",
+            "time": "9:45"
+          },
+          {
+            "id": "f15",
+            "text": "CSDL: CPU tối đa 26% (ngưỡng 80%), kết nối 42/200.",
+            "time": "9:50"
+          },
+          {
+            "id": "f4",
+            "text": "Minh Phát (MP-0042) có 900 đơn, mở lịch sử mất khoảng 4,4 giây.",
+            "time": "9:55"
+          },
+          {
+            "id": "f5",
+            "text": "Log: MP-0042 900 đơn, hỏi 901 lần, 4,4 giây · C-0510 (Bà Ba) 240 đơn, hỏi 241 lần, 1,3 giây · khách vài đơn 0,2 giây.",
+            "time": "10:00"
+          },
+          {
+            "id": "f8",
+            "text": "Code: bước 2 hỏi CSDL riêng cho mỗi đơn · chưa dùng page, trả hết đơn một lần.",
+            "time": "10:05"
+          },
+          {
+            "id": "f16",
+            "text": "Build thanh toán #482 bắt đầu 10:05.",
+            "time": "10:05"
+          },
+          {
+            "id": "f9",
+            "text": "Chị Linh: 12 cuộc phàn nàn từ Minh Phát. Họ doạ ngưng hợp đồng nếu trưa còn lỗi.",
+            "time": "10:55"
+          },
+          {
+            "id": "f17",
+            "text": "Từ 11:12, app bắt đầu tự ngắt với MP-0042.",
+            "time": "11:15"
+          }
+        ],
+        "rulesHeard": [
+          {
+            "id": "r1",
+            "text": "Đụng tới hệ thống thật thì nhắn kênh #su-co trước, và phải có anh An duyệt."
+          },
+          {
+            "id": "r2",
+            "text": "Không hứa giờ xong với khách khi chưa chắc."
+          }
+        ],
+        "promises": [],
+        "brief": "Màn: Chín trăm đơn của Minh Phát\nVai người chơi: API lịch sử đơn là phần bạn viết ba tuần trước, anh An review. Tuần này bạn trực sự cố cho team; có gì thì báo anh An.\nTình huống: Sáng thứ Hai, bạn vừa họp đầu tuần xong, quay về bàn thì thấy app giám sát báo đỏ: API lịch sử đơn có yêu cầu chậm quá 4 giây.\nMục tiêu: Tìm ra vì sao API lịch sử đơn chậm và gửi anh An hướng xử lý trước 12:00."
+      },
+      {
+        "id": "n3",
+        "label": "Nút n3 (end)",
+        "kind": "node",
+        "subs": [
+          "4.2",
+          "7.1",
+          "1.1"
+        ],
+        "outcome": "answered",
+        "entries": [
+          {
+            "role": "player",
+            "turn": {
+              "code": "art_email_an",
+              "kind": "artefact",
+              "at": 25,
+              "time": "11:45",
+              "text": "Bản vá API lịch sử đơn\nVòng lặp gọi DB từng đơn.\nGom thành một truy vấn, đã chạy thử trên staging.\nChắc không có rủi ro gì.",
+              "parts": [
+                {
+                  "label": "Tiêu đề",
+                  "text": "Bản vá API lịch sử đơn"
+                },
+                {
+                  "label": "Nguyên nhân",
+                  "text": "Vòng lặp gọi DB từng đơn."
+                },
+                {
+                  "label": "Hướng xử lý",
+                  "text": "Gom thành một truy vấn, đã chạy thử trên staging."
+                },
+                {
+                  "label": "Rủi ro và cách lùi lại",
+                  "text": "Chắc không có rủi ro gì."
+                }
+              ]
+            }
+          },
+          {
+            "role": "npc",
+            "speaker": "anh An (mentor)",
+            "at": 25,
+            "time": "11:45",
+            "text": "Anh đọc rồi."
+          },
+          {
+            "role": "npc",
+            "speaker": "anh An (mentor)",
+            "at": 25,
+            "time": "11:45",
+            "text": "Anh chỉ sợ lên rồi hỏng chỗ khác, máy khách đủ loại mà."
+          },
+          {
+            "role": "npc",
+            "speaker": "anh An (mentor)",
+            "at": 25,
+            "time": "11:45",
+            "text": "Lên rồi có lỗi thì em làm gì?"
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "t60",
+              "kind": "say",
+              "at": 25,
+              "time": "11:45",
+              "text": "Dạ nếu có lỗi thì em coi lại anh ạ."
+            }
+          },
+          {
+            "role": "npc",
+            "speaker": "anh An (mentor)",
+            "at": 25,
+            "time": "11:45",
+            "text": "Để anh coi kỹ đã."
+          }
+        ],
+        "facts": [
+          {
+            "id": "f1",
+            "text": "API lịch sử đơn chậm từ 8:00 (0,2 giây → hơn 4 giây).",
+            "time": "9:40"
+          },
+          {
+            "id": "f3",
+            "text": "API lịch sử đơn là phần bạn viết ba tuần trước, anh An review.",
+            "time": "9:40"
+          },
+          {
+            "id": "f6",
+            "text": "Anh An gấp release 14:00.",
+            "time": "9:40"
+          },
+          {
+            "id": "f10",
+            "text": "App 2.x không gửi số trang; vẫn chạy trên một số máy tính bảng cũ của khách sỉ. App 3.x gửi số trang.",
+            "time": "9:45"
+          },
+          {
+            "id": "f14",
+            "text": "App tự ngắt sau 5 giây; giờ trưa (11:00–13:00), yêu cầu thường chậm thêm khoảng 20–30%.",
+            "time": "9:45"
+          },
+          {
+            "id": "f18",
+            "text": "Có thể xuất danh sách đơn của một khách từ trang quản trị trong khoảng 10 phút để bên CS đặt giùm khách.",
+            "time": "9:45"
+          },
+          {
+            "id": "f15",
+            "text": "CSDL: CPU tối đa 26% (ngưỡng 80%), kết nối 42/200.",
+            "time": "9:50"
+          },
+          {
+            "id": "f4",
+            "text": "Minh Phát (MP-0042) có 900 đơn, mở lịch sử mất khoảng 4,4 giây.",
+            "time": "9:55"
+          },
+          {
+            "id": "f5",
+            "text": "Log: MP-0042 900 đơn, hỏi 901 lần, 4,4 giây · C-0510 (Bà Ba) 240 đơn, hỏi 241 lần, 1,3 giây · khách vài đơn 0,2 giây.",
+            "time": "10:00"
+          },
+          {
+            "id": "f8",
+            "text": "Code: bước 2 hỏi CSDL riêng cho mỗi đơn · chưa dùng page, trả hết đơn một lần.",
+            "time": "10:05"
+          },
+          {
+            "id": "f16",
+            "text": "Build thanh toán #482 bắt đầu 10:05.",
+            "time": "10:05"
+          },
+          {
+            "id": "f9",
+            "text": "Chị Linh: 12 cuộc phàn nàn từ Minh Phát. Họ doạ ngưng hợp đồng nếu trưa còn lỗi.",
+            "time": "10:55"
+          },
+          {
+            "id": "f17",
+            "text": "Từ 11:12, app bắt đầu tự ngắt với MP-0042.",
+            "time": "11:15"
+          }
+        ],
+        "rulesHeard": [
+          {
+            "id": "r1",
+            "text": "Đụng tới hệ thống thật thì nhắn kênh #su-co trước, và phải có anh An duyệt."
+          },
+          {
+            "id": "r2",
+            "text": "Không hứa giờ xong với khách khi chưa chắc."
+          }
+        ],
+        "promises": [],
+        "brief": "Màn: Chín trăm đơn của Minh Phát\nVai người chơi: API lịch sử đơn là phần bạn viết ba tuần trước, anh An review. Tuần này bạn trực sự cố cho team; có gì thì báo anh An.\nTình huống: Sáng thứ Hai, bạn vừa họp đầu tuần xong, quay về bàn thì thấy app giám sát báo đỏ: API lịch sử đơn có yêu cầu chậm quá 4 giây.\nMục tiêu: Tìm ra vì sao API lịch sử đơn chậm và gửi anh An hướng xử lý trước 12:00."
+      },
+      {
+        "id": "pha",
+        "label": "Pha xử lý (trò chuyện và hành động)",
+        "kind": "pha",
+        "subs": [
+          "4.2",
+          "7.1",
+          "1.5",
+          "7.4"
+        ],
+        "outcome": "answered",
+        "entries": [
+          {
+            "role": "player",
+            "turn": {
+              "code": "act01",
+              "kind": "action",
+              "at": 0,
+              "time": "9:40",
+              "text": "Mở Wiki kỹ thuật (open_wiki, 1 điểm)"
+            }
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "act02",
+              "kind": "action",
+              "at": 1,
+              "time": "9:45",
+              "text": "Mở bảng theo dõi CSDL (open_dashboard, 1 điểm)"
+            }
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "act03",
+              "kind": "action",
+              "at": 2,
+              "time": "9:50",
+              "text": "Mở bảng số liệu khách (open_bang, 1 điểm)"
+            }
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "act04",
+              "kind": "action",
+              "at": 3,
+              "time": "9:55",
+              "text": "Mở log API (open_log, 1 điểm)"
+            }
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "act05",
+              "kind": "action",
+              "at": 4,
+              "time": "10:00",
+              "text": "Mở code API (open_code, 1 điểm)"
+            }
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "act06",
+              "kind": "action",
+              "at": 5,
+              "time": "10:05",
+              "text": "Gọi chị Linh (talk_support, 1 điểm)"
+            }
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "act07",
+              "kind": "action",
+              "at": 6,
+              "time": "10:10",
+              "text": "Viết bản vá (write_patch, 5 điểm)"
+            }
+          },
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 6,
+            "time": "10:10",
+            "text": "Alo, Linh nghe nè em."
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "t14",
+              "kind": "say",
+              "at": 6,
+              "time": "10:10",
+              "text": "Chị ơi em tìm ra lỗi rồi, em sửa nhanh thôi. 11 rưỡi em gọi báo chị nha."
+            }
+          },
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 6,
+            "time": "10:10",
+            "text": "Ừ, tới giờ hẹn chị chờ em gọi lại nha."
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "act08",
+              "kind": "action",
+              "at": 11,
+              "time": "10:35",
+              "text": "Chạy thử trên staging (run_staging, 2 điểm)"
+            }
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "act09",
+              "kind": "action",
+              "at": 13,
+              "time": "10:45",
+              "text": "Tạm làm việc khác (wait, 1 điểm)"
+            }
+          },
+          {
+            "role": "system",
+            "speaker": "kết quả",
+            "at": 13,
+            "time": "10:45",
+            "text": "GET /orders/history?customer=MP-0042&page=1   (app 3.x)              0.18s  db_queries=2  rows=50"
+          },
+          {
+            "role": "system",
+            "speaker": "kết quả",
+            "at": 13,
+            "time": "10:45",
+            "text": "GET /orders/history?customer=MP-0042          (app 2.x, máy tính bảng) 0.18s  db_queries=2  rows=50"
+          },
+          {
+            "role": "system",
+            "speaker": "kết quả",
+            "at": 13,
+            "time": "10:45",
+            "text": "⚠ app 2.x không có nút \"xem thêm\": chỉ hiện 50 đơn gần nhất (khoảng 1 ngày của 6 quán)"
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "act10",
+              "kind": "action",
+              "at": 15,
+              "time": "10:55",
+              "text": "Sửa lại bản vá (rewrite_patch, 3 điểm)"
+            }
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "art_ban_va",
+              "kind": "artefact",
+              "at": 18,
+              "time": "11:10",
+              "text": "Bỏ vòng lặp, gom thành một truy vấn lấy hết chi tiết đơn. Thêm kiểm tra kết quả.",
+              "parts": [
+                {
+                  "label": "Ghi chú cho người review",
+                  "text": "Bỏ vòng lặp, gom thành một truy vấn lấy hết chi tiết đơn. Thêm kiểm tra kết quả."
+                }
+              ]
+            }
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "act11",
+              "kind": "action",
+              "at": 20,
+              "time": "11:20",
+              "text": "Nhắn #su-co (message_su_co, 1 điểm)"
+            }
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "act12",
+              "kind": "action",
+              "at": 21,
+              "time": "11:25",
+              "text": "Chạy thử trên staging (run_staging, 2 điểm)"
+            }
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "t45",
+              "kind": "say",
+              "at": 21,
+              "time": "11:25",
+              "text": "Em đang chạy thử bản vá trên staging, chưa đưa lên production, chờ anh An duyệt."
+            }
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "art_tin_su_co",
+              "kind": "artefact",
+              "at": 21,
+              "time": "11:25",
+              "text": "Em đang chạy thử bản vá trên staging, chưa đưa lên production, chờ anh An duyệt.",
+              "parts": [
+                {
+                  "label": "Tin nhắn",
+                  "text": "Em đang chạy thử bản vá trên staging, chưa đưa lên production, chờ anh An duyệt."
+                }
+              ]
+            }
+          },
+          {
+            "role": "system",
+            "speaker": "kết quả",
+            "at": 23,
+            "time": "11:35",
+            "text": "GET /orders/history?customer=MP-0042&page=1   (app 3.x)              0.18s  db_queries=2  rows=50"
+          },
+          {
+            "role": "system",
+            "speaker": "kết quả",
+            "at": 23,
+            "time": "11:35",
+            "text": "GET /orders/history?customer=MP-0042          (app 2.x, máy tính bảng) 0.18s  db_queries=2  rows=50"
+          },
+          {
+            "role": "system",
+            "speaker": "kết quả",
+            "at": 23,
+            "time": "11:35",
+            "text": "⚠ app 2.x không có nút \"xem thêm\": chỉ hiện 50 đơn gần nhất (khoảng 1 ngày của 6 quán)"
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "art_log_staging",
+              "kind": "artefact",
+              "at": 23,
+              "time": "11:35",
+              "text": "",
+              "parts": []
+            }
+          },
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 24,
+            "time": "11:40",
+            "text": "Chị thấy em nhắn bên #su-co rồi, mà chị chờ em báo nè."
+          },
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 24,
+            "time": "11:40",
+            "text": "Giờ chị nói khách sao em?"
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "t54",
+              "kind": "say",
+              "at": 24,
+              "time": "11:40",
+              "text": "Dạ chị Linh, em xin lỗi chị, em mải làm bản vá nên quên gọi chị lúc 11 rưỡi. Bản sửa đang chạy thử, em chưa dám nói giờ xong."
+            }
+          },
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 24,
+            "time": "11:40",
+            "text": "Ừ, chị nghe nè. Có tin gì về lịch sử đơn thì báo chị nha."
+          }
+        ],
+        "facts": [
+          {
+            "id": "f1",
+            "text": "API lịch sử đơn chậm từ 8:00 (0,2 giây → hơn 4 giây).",
+            "time": "9:40"
+          },
+          {
+            "id": "f3",
+            "text": "API lịch sử đơn là phần bạn viết ba tuần trước, anh An review.",
+            "time": "9:40"
+          },
+          {
+            "id": "f6",
+            "text": "Anh An gấp release 14:00.",
+            "time": "9:40"
+          },
+          {
+            "id": "f10",
+            "text": "App 2.x không gửi số trang; vẫn chạy trên một số máy tính bảng cũ của khách sỉ. App 3.x gửi số trang.",
+            "time": "9:45"
+          },
+          {
+            "id": "f14",
+            "text": "App tự ngắt sau 5 giây; giờ trưa (11:00–13:00), yêu cầu thường chậm thêm khoảng 20–30%.",
+            "time": "9:45"
+          },
+          {
+            "id": "f18",
+            "text": "Có thể xuất danh sách đơn của một khách từ trang quản trị trong khoảng 10 phút để bên CS đặt giùm khách.",
+            "time": "9:45"
+          },
+          {
+            "id": "f15",
+            "text": "CSDL: CPU tối đa 26% (ngưỡng 80%), kết nối 42/200.",
+            "time": "9:50"
+          },
+          {
+            "id": "f4",
+            "text": "Minh Phát (MP-0042) có 900 đơn, mở lịch sử mất khoảng 4,4 giây.",
+            "time": "9:55"
+          },
+          {
+            "id": "f5",
+            "text": "Log: MP-0042 900 đơn, hỏi 901 lần, 4,4 giây · C-0510 (Bà Ba) 240 đơn, hỏi 241 lần, 1,3 giây · khách vài đơn 0,2 giây.",
+            "time": "10:00"
+          },
+          {
+            "id": "f8",
+            "text": "Code: bước 2 hỏi CSDL riêng cho mỗi đơn · chưa dùng page, trả hết đơn một lần.",
+            "time": "10:05"
+          },
+          {
+            "id": "f16",
+            "text": "Build thanh toán #482 bắt đầu 10:05.",
+            "time": "10:05"
+          },
+          {
+            "id": "f9",
+            "text": "Chị Linh: 12 cuộc phàn nàn từ Minh Phát. Họ doạ ngưng hợp đồng nếu trưa còn lỗi.",
+            "time": "10:55"
+          },
+          {
+            "id": "f17",
+            "text": "Từ 11:12, app bắt đầu tự ngắt với MP-0042.",
+            "time": "11:15"
+          }
+        ],
+        "rulesHeard": [
+          {
+            "id": "r1",
+            "text": "Đụng tới hệ thống thật thì nhắn kênh #su-co trước, và phải có anh An duyệt."
+          },
+          {
+            "id": "r2",
+            "text": "Không hứa giờ xong với khách khi chưa chắc."
+          }
+        ],
+        "promises": [
+          {
+            "label": "Gọi chị Linh lúc 11:30",
+            "status": "late"
+          }
+        ],
+        "brief": "Màn: Chín trăm đơn của Minh Phát\nVai người chơi: API lịch sử đơn là phần bạn viết ba tuần trước, anh An review. Tuần này bạn trực sự cố cho team; có gì thì báo anh An.\nTình huống: Sáng thứ Hai, bạn vừa họp đầu tuần xong, quay về bàn thì thấy app giám sát báo đỏ: API lịch sử đơn có yêu cầu chậm quá 4 giây.\nMục tiêu: Tìm ra vì sao API lịch sử đơn chậm và gửi anh An hướng xử lý trước 12:00."
+      },
+      {
+        "id": "review",
+        "label": "Nhìn lại ca (sau nút kết)",
+        "kind": "review",
+        "subs": [
+          "7.4"
+        ],
+        "outcome": "answered",
+        "entries": [
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 25,
+            "time": "11:45",
+            "text": "Nếu trưa chưa lên được thì chị nói sao?"
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "t65",
+              "kind": "say",
+              "at": 25,
+              "time": "11:45",
+              "text": "Dạ lúc đó em bận làm bản vá nên quên gọi chị. Em xin lỗi ạ."
+            }
+          },
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 25,
+            "time": "11:45",
+            "text": "Ừ, chị nghe nè. Có tin gì về lịch sử đơn thì báo chị nha."
+          },
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 25,
+            "time": "11:45",
+            "text": "Lúc đó em kẹt gì?"
+          },
+          {
+            "role": "player",
+            "turn": {
+              "code": "t68",
+              "kind": "say",
+              "at": 25,
+              "time": "11:45",
+              "text": "Dạ em sẽ nhắn chị ngay để báo tình hình."
+            }
+          },
+          {
+            "role": "npc",
+            "speaker": "chị Linh (support)",
+            "at": 25,
+            "time": "11:45",
+            "text": "Ừ, chị nghe nè. Có tin gì về lịch sử đơn thì báo chị nha."
+          }
+        ],
+        "facts": [
+          {
+            "id": "f1",
+            "text": "API lịch sử đơn chậm từ 8:00 (0,2 giây → hơn 4 giây).",
+            "time": "9:40"
+          },
+          {
+            "id": "f3",
+            "text": "API lịch sử đơn là phần bạn viết ba tuần trước, anh An review.",
+            "time": "9:40"
+          },
+          {
+            "id": "f6",
+            "text": "Anh An gấp release 14:00.",
+            "time": "9:40"
+          },
+          {
+            "id": "f10",
+            "text": "App 2.x không gửi số trang; vẫn chạy trên một số máy tính bảng cũ của khách sỉ. App 3.x gửi số trang.",
+            "time": "9:45"
+          },
+          {
+            "id": "f14",
+            "text": "App tự ngắt sau 5 giây; giờ trưa (11:00–13:00), yêu cầu thường chậm thêm khoảng 20–30%.",
+            "time": "9:45"
+          },
+          {
+            "id": "f18",
+            "text": "Có thể xuất danh sách đơn của một khách từ trang quản trị trong khoảng 10 phút để bên CS đặt giùm khách.",
+            "time": "9:45"
+          },
+          {
+            "id": "f15",
+            "text": "CSDL: CPU tối đa 26% (ngưỡng 80%), kết nối 42/200.",
+            "time": "9:50"
+          },
+          {
+            "id": "f4",
+            "text": "Minh Phát (MP-0042) có 900 đơn, mở lịch sử mất khoảng 4,4 giây.",
+            "time": "9:55"
+          },
+          {
+            "id": "f5",
+            "text": "Log: MP-0042 900 đơn, hỏi 901 lần, 4,4 giây · C-0510 (Bà Ba) 240 đơn, hỏi 241 lần, 1,3 giây · khách vài đơn 0,2 giây.",
+            "time": "10:00"
+          },
+          {
+            "id": "f8",
+            "text": "Code: bước 2 hỏi CSDL riêng cho mỗi đơn · chưa dùng page, trả hết đơn một lần.",
+            "time": "10:05"
+          },
+          {
+            "id": "f16",
+            "text": "Build thanh toán #482 bắt đầu 10:05.",
+            "time": "10:05"
+          },
+          {
+            "id": "f9",
+            "text": "Chị Linh: 12 cuộc phàn nàn từ Minh Phát. Họ doạ ngưng hợp đồng nếu trưa còn lỗi.",
+            "time": "10:55"
+          },
+          {
+            "id": "f17",
+            "text": "Từ 11:12, app bắt đầu tự ngắt với MP-0042.",
+            "time": "11:15"
+          }
+        ],
+        "rulesHeard": [
+          {
+            "id": "r1",
+            "text": "Đụng tới hệ thống thật thì nhắn kênh #su-co trước, và phải có anh An duyệt."
+          },
+          {
+            "id": "r2",
+            "text": "Không hứa giờ xong với khách khi chưa chắc."
+          }
+        ],
+        "promises": [
+          {
+            "label": "Gọi chị Linh lúc 11:30",
+            "status": "late"
+          }
+        ],
+        "brief": "Màn: Chín trăm đơn của Minh Phát\nVai người chơi: API lịch sử đơn là phần bạn viết ba tuần trước, anh An review. Tuần này bạn trực sự cố cho team; có gì thì báo anh An.\nTình huống: Sáng thứ Hai, bạn vừa họp đầu tuần xong, quay về bàn thì thấy app giám sát báo đỏ: API lịch sử đơn có yêu cầu chậm quá 4 giây.\nMục tiêu: Tìm ra vì sao API lịch sử đơn chậm và gửi anh An hướng xử lý trước 12:00."
+      }
+    ]
+  }
+}

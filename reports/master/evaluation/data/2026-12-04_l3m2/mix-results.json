@@ -1,0 +1,92 @@
+[
+  {
+    "config": "small panel",
+    "n": 31,
+    "qwk_vs_high": 0.6274509803921569,
+    "exact": 0.6774193548387096,
+    "alpha_repeats": 0.6284526913216615,
+    "escalated_share": null,
+    "cost_usd_per_playthrough": 0.009845155555555556
+  },
+  {
+    "config": "mid panel",
+    "n": 31,
+    "qwk_vs_high": 0.9818181818181818,
+    "exact": 0.967741935483871,
+    "alpha_repeats": 0.9862804878048781,
+    "escalated_share": null,
+    "cost_usd_per_playthrough": 0.11683665555555556
+  },
+  {
+    "config": "small anthropic + mid google+openai",
+    "n": 31,
+    "qwk_vs_high": 0.9642857142857143,
+    "exact": 0.9354838709677419,
+    "alpha_repeats": 0.9729303156640857,
+    "escalated_share": null,
+    "cost_usd_per_playthrough": 0.0685336888888889
+  },
+  {
+    "config": "small google + mid anthropic+openai",
+    "n": 31,
+    "qwk_vs_high": 0.8363636363636364,
+    "exact": 0.9032258064516129,
+    "alpha_repeats": 0.9894465290806754,
+    "escalated_share": null,
+    "cost_usd_per_playthrough": 0.07417494444444445
+  },
+  {
+    "config": "small openai + mid anthropic+google",
+    "n": 31,
+    "qwk_vs_high": 0.8363636363636364,
+    "exact": 0.9032258064516129,
+    "alpha_repeats": 0.8647307084977585,
+    "escalated_share": null,
+    "cost_usd_per_playthrough": 0.10080983333333333
+  },
+  {
+    "config": "small anthropic+google + mid openai",
+    "n": 31,
+    "qwk_vs_high": 0.7272727272727273,
+    "exact": 0.8064516129032258,
+    "alpha_repeats": 0.8011352446599,
+    "escalated_share": null,
+    "cost_usd_per_playthrough": 0.025871977777777777
+  },
+  {
+    "config": "small anthropic+openai + mid google",
+    "n": 31,
+    "qwk_vs_high": 0.75,
+    "exact": 0.8387096774193549,
+    "alpha_repeats": 0.5617254961369489,
+    "escalated_share": null,
+    "cost_usd_per_playthrough": 0.05250686666666667
+  },
+  {
+    "config": "small google+openai + mid anthropic",
+    "n": 31,
+    "qwk_vs_high": 0.7407407407407407,
+    "exact": 0.8387096774193549,
+    "alpha_repeats": 0.7877177935584765,
+    "escalated_share": null,
+    "cost_usd_per_playthrough": 0.058148122222222216
+  },
+  {
+    "config": "cascade: any small seat differs",
+    "n": 31,
+    "qwk_vs_high": 0.7407407407407407,
+    "exact": 0.8387096774193549,
+    "alpha_repeats": 0.67126522331926,
+    "escalated_share": 0.47058823529411764,
+    "cost_usd_per_playthrough": 0.06482711111111111
+  },
+  {
+    "config": "cascade: highDisagreement flag",
+    "n": 31,
+    "qwk_vs_high": 0.6538461538461537,
+    "exact": 0.7096774193548387,
+    "alpha_repeats": 0.6145710570813692,
+    "escalated_share": 0.27058823529411763,
+    "cost_usd_per_playthrough": 0.041459779999999995
+  }
+]

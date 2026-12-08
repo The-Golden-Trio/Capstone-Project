@@ -25,6 +25,10 @@ Nhãn theo `label-guide.md`. Giai đoạn A (đề xuất D-134): frontier AI, h
 
 Bản tạm hiện có: nhãn lấy từ panel bậc `mid` chạy bằng chính prompt `judge-v2` (`eval-batch --tier=mid`). Cách này **không độc lập** với judge (cùng prompt, cùng họ model); chỉ dùng để thử pipeline, không dùng làm nhãn trong chương 7.
 
+## Dữ liệu đã lưu
+
+Dữ liệu thô của pilot 3–4/12/2026 (snapshot, kết quả từng lần chấm, nhật ký AI-4, mẫu nhãn cho DE) nằm ở `data/2026-12-04_l3m2/`, đọc `README.md` ở đó để đo lại khi có nhãn DE.
+
 ## Cách chạy
 
 ```sh

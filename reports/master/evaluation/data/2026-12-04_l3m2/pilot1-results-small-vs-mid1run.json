@@ -1,0 +1,61 @@
+{
+  "coverage": {
+    "rows": 117,
+    "graded": 110
+  },
+  "agreement": {
+    "n": 35,
+    "qwk": 0.48377581120943935,
+    "qwk_ci95": [
+      0.48377581120943935,
+      0.48377581120943935
+    ],
+    "exact": 0.7428571428571429,
+    "adjacent": 0.8,
+    "smd": -0.25123336083282993,
+    "confusion_label_rows_pred_cols": [
+      [
+        14,
+        2,
+        1
+      ],
+      [
+        0,
+        4,
+        0
+      ],
+      [
+        6,
+        0,
+        8
+      ]
+    ]
+  },
+  "per_seat_qwk": {
+    "anthropic": 0.4897959183673469,
+    "openai": 0.6795180722891566,
+    "google": 0.16739537788881964
+  },
+  "consistency": {
+    "repeats": 3,
+    "units": 36,
+    "alpha": 0.7715666927416679,
+    "identical_share": 0.7777777777777778
+  },
+  "quotes": {
+    "yes": 364,
+    "real_share": 0.8571428571428572
+  },
+  "latency_ms": {
+    "calls": 27,
+    "p95_per_call": 17019
+  },
+  "cost_usd_per_case_run": {
+    "mean": 0.010216122222222221,
+    "runs": 9
+  },
+  "schema": {
+    "valid_first_try": 1.0,
+    "valid_after_retry": 1.0
+  }
+}

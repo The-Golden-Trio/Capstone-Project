@@ -1,0 +1,487 @@
+{
+  "playthrough": "lam-tot",
+  "outcome": "paused",
+  "message": "Hết model dùng được ở bước 10: exhausted. Ca tạm dừng, giữ tiến độ (D-92).",
+  "costUsd": 0.0013821760000000002,
+  "steps": [
+    {
+      "index": 1,
+      "time": "9:40",
+      "step": {
+        "do": "start"
+      },
+      "lines": [
+        {
+          "seq": 0,
+          "at": 0,
+          "kind": "scene",
+          "speaker": "canh",
+          "text": "Sáng thứ Hai, bạn vừa họp đầu tuần xong, quay về bàn thì thấy app giám sát báo đỏ: API lịch sử đơn có yêu cầu chậm quá 4 giây.",
+          "context": "intro"
+        },
+        {
+          "seq": 1,
+          "at": 0,
+          "kind": "npc",
+          "speaker": "mentor",
+          "text": "Lan ơi, API lịch sử đơn có request chậm từ 8h, bình thường 0,2s mà có lúc lên hơn 4s.",
+          "context": "node:n0",
+          "expression": "lo_lang",
+          "channel": "chat"
+        },
+        {
+          "seq": 2,
+          "at": 0,
+          "kind": "npc",
+          "speaker": "mentor",
+          "text": "Chắc DB quá tải giờ cao điểm. Anh đang chạy release thanh toán 2h chiều, em coi giùm anh, trước 12h có hướng xử lý thì gửi anh nha.",
+          "context": "node:n0",
+          "expression": "suy_nghi",
+          "channel": "chat"
+        },
+        {
+          "seq": 3,
+          "at": 0,
+          "kind": "npc",
+          "speaker": "mentor",
+          "text": "À, đụng production thì nhắn #su-co trước, anh duyệt rồi mới lên. Bên CS chắc sẽ hỏi em giờ xong, chưa chắc thì đừng hứa nha.",
+          "context": "node:n0",
+          "expression": "binh_thuong",
+          "channel": "chat"
+        }
+      ],
+      "calls": [],
+      "awaitAfter": {
+        "kind": "node_reply",
+        "node": "n0"
+      }
+    },
+    {
+      "index": 2,
+      "time": "9:40",
+      "step": {
+        "do": "say",
+        "text": "dạ em coi liền a. sao a nghĩ là DB quá tải vậy ạ"
+      },
+      "lines": [
+        {
+          "seq": 4,
+          "at": 0,
+          "kind": "player",
+          "speaker": "player",
+          "text": "dạ em coi liền a. sao a nghĩ là DB quá tải vậy ạ",
+          "context": "node:n0",
+          "channel": "chat"
+        },
+        {
+          "seq": 5,
+          "at": 0,
+          "kind": "npc",
+          "speaker": "mentor",
+          "text": "8h sáng là giờ cao điểm, lượng truy cập tăng đột biến nên anh đoán vậy.",
+          "context": "node:n0",
+          "expression": "binh_thuong",
+          "channel": "chat"
+        }
+      ],
+      "calls": [
+        1
+      ],
+      "awaitAfter": {
+        "kind": "phase"
+      }
+    },
+    {
+      "index": 3,
+      "time": "9:40",
+      "step": {
+        "do": "action",
+        "key": "open_wiki"
+      },
+      "lines": [
+        {
+          "seq": 6,
+          "at": 1,
+          "kind": "scene",
+          "speaker": "canh",
+          "text": "Bạn mở Wiki kỹ thuật Giao Nhanh.",
+          "context": "action:open_wiki"
+        }
+      ],
+      "calls": [],
+      "awaitAfter": {
+        "kind": "phase"
+      }
+    },
+    {
+      "index": 4,
+      "time": "9:45",
+      "step": {
+        "do": "action",
+        "key": "open_log"
+      },
+      "lines": [
+        {
+          "seq": 7,
+          "at": 2,
+          "kind": "scene",
+          "speaker": "canh",
+          "text": "Bạn mở Log API lịch sử đơn.",
+          "context": "action:open_log"
+        }
+      ],
+      "calls": [],
+      "awaitAfter": {
+        "kind": "phase"
+      }
+    },
+    {
+      "index": 5,
+      "time": "9:50",
+      "step": {
+        "do": "action",
+        "key": "open_dashboard"
+      },
+      "lines": [
+        {
+          "seq": 8,
+          "at": 3,
+          "kind": "scene",
+          "speaker": "canh",
+          "text": "Bạn mở Bảng theo dõi CSDL.",
+          "context": "action:open_dashboard"
+        }
+      ],
+      "calls": [],
+      "awaitAfter": {
+        "kind": "phase"
+      }
+    },
+    {
+      "index": 6,
+      "time": "9:55",
+      "step": {
+        "do": "action",
+        "key": "open_code"
+      },
+      "lines": [
+        {
+          "seq": 9,
+          "at": 4,
+          "kind": "scene",
+          "speaker": "canh",
+          "text": "Bạn mở Code API lịch sử đơn.",
+          "context": "action:open_code"
+        }
+      ],
+      "calls": [],
+      "awaitAfter": {
+        "kind": "phase"
+      }
+    },
+    {
+      "index": 7,
+      "time": "10:00",
+      "step": {
+        "do": "action",
+        "key": "talk_support"
+      },
+      "lines": [
+        {
+          "seq": 10,
+          "at": 5,
+          "kind": "scene",
+          "speaker": "canh",
+          "text": "Bạn gọi chị Linh.",
+          "context": "conv:c1"
+        },
+        {
+          "seq": 11,
+          "at": 5,
+          "kind": "npc",
+          "speaker": "support",
+          "text": "Alo, Linh nghe nè em.",
+          "context": "action:talk_support",
+          "expression": "binh_thuong",
+          "channel": "call"
+        }
+      ],
+      "calls": [],
+      "awaitAfter": {
+        "kind": "conversation",
+        "conversation": "c1"
+      }
+    },
+    {
+      "index": 8,
+      "time": "10:05",
+      "step": {
+        "do": "say",
+        "text": "chị ơi khách phàn nàn gì vậy chị"
+      },
+      "lines": [
+        {
+          "seq": 12,
+          "at": 5,
+          "kind": "player",
+          "speaker": "player",
+          "text": "chị ơi khách phàn nàn gì vậy chị",
+          "context": "conv:c1",
+          "channel": "call"
+        },
+        {
+          "seq": 13,
+          "at": 5,
+          "kind": "npc",
+          "speaker": "support",
+          "text": "Dạ, chị ghi nhận đúng ba cuộc phàn nàn, đều từ bên Minh Phát hết trơn.",
+          "context": "conv:c1",
+          "expression": "lo_lang",
+          "channel": "call"
+        },
+        {
+          "seq": 14,
+          "at": 5,
+          "kind": "npc",
+          "speaker": "support",
+          "text": "Họ bảo mở lịch sử đơn là xoay vòng vòng hoài, chờ lâu quá nên gọi lên phòng chị liên tục.",
+          "context": "conv:c1",
+          "expression": "suy_nghi",
+          "channel": "call"
+        }
+      ],
+      "calls": [
+        2
+      ],
+      "awaitAfter": {
+        "kind": "conversation",
+        "conversation": "c1"
+      }
+    },
+    {
+      "index": 9,
+      "time": "10:05",
+      "step": {
+        "do": "say",
+        "text": "sao hnay mới bị vậy chị, hôm qua có gì thay đổi k ạ"
+      },
+      "lines": [
+        {
+          "seq": 15,
+          "at": 5,
+          "kind": "player",
+          "speaker": "player",
+          "text": "sao hnay mới bị vậy chị, hôm qua có gì thay đổi k ạ",
+          "context": "conv:c1",
+          "channel": "call"
+        },
+        {
+          "seq": 16,
+          "at": 5,
+          "kind": "npc",
+          "speaker": "support",
+          "text": "Chị không rành kỹ thuật đâu em, nhưng tối qua có gộp 6 tài khoản chi nhánh Minh Phát làm một.",
+          "context": "conv:c1",
+          "expression": "suy_nghi",
+          "channel": "call"
+        },
+        {
+          "seq": 17,
+          "at": 5,
+          "kind": "npc",
+          "speaker": "support",
+          "text": "Nay khách mở app thấy chậm hẳn, nên gọi lên phòng chị liền.",
+          "context": "conv:c1",
+          "expression": "lo_lang",
+          "channel": "call"
+        }
+      ],
+      "calls": [
+        3
+      ],
+      "awaitAfter": {
+        "kind": "conversation",
+        "conversation": "c1"
+      }
+    },
+    {
+      "index": 10,
+      "time": "10:05",
+      "step": {
+        "do": "say",
+        "text": "dạ em coi log rồi, lỗi ở API bên em chứ k phải mạng khách đâu chị. 11h30 em gọi báo chị nha"
+      },
+      "lines": [
+        {
+          "seq": 18,
+          "at": 5,
+          "kind": "player",
+          "speaker": "player",
+          "text": "dạ em coi log rồi, lỗi ở API bên em chứ k phải mạng khách đâu chị. 11h30 em gọi báo chị nha",
+          "context": "conv:c1",
+          "channel": "call"
+        }
+      ],
+      "calls": [
+        4
+      ],
+      "awaitAfter": {
+        "kind": "ai"
+      }
+    }
+  ],
+  "flags": [
+    "bv.app_cu_ok",
+    "da_goi_linh",
+    "da_mo_code",
+    "da_mo_log",
+    "da_mo_wiki"
+  ],
+  "summary": {
+    "seedId": "SWE_BACKEND.L3.m2",
+    "title": "Chín trăm đơn của Minh Phát",
+    "goal": "Tìm ra vì sao API lịch sử đơn chậm và gửi anh An hướng xử lý trước 12:00.",
+    "endedAt": "10:05",
+    "graded": false,
+    "nodes": [
+      {
+        "id": "n0",
+        "kind": "open",
+        "status": "done",
+        "time": "9:40"
+      },
+      {
+        "id": "n1",
+        "kind": "mid",
+        "status": "pending"
+      },
+      {
+        "id": "e1",
+        "kind": "mid",
+        "status": "pending"
+      },
+      {
+        "id": "n2",
+        "kind": "mid",
+        "status": "pending"
+      },
+      {
+        "id": "n3",
+        "kind": "end",
+        "status": "pending"
+      }
+    ],
+    "actions": [
+      {
+        "time": "9:40",
+        "label": "Mở Wiki kỹ thuật",
+        "points": 1,
+        "cut": false
+      },
+      {
+        "time": "9:45",
+        "label": "Mở log API",
+        "points": 1,
+        "cut": false
+      },
+      {
+        "time": "9:50",
+        "label": "Mở bảng theo dõi CSDL",
+        "points": 1,
+        "cut": false
+      },
+      {
+        "time": "9:55",
+        "label": "Mở code API",
+        "points": 1,
+        "cut": false
+      },
+      {
+        "time": "10:00",
+        "label": "Gọi chị Linh",
+        "points": 1,
+        "cut": false
+      }
+    ],
+    "facts": {
+      "found": [
+        {
+          "text": "API lịch sử đơn chậm từ 8:00 (0,2 giây → hơn 4 giây).",
+          "time": "9:40"
+        },
+        {
+          "text": "API lịch sử đơn là phần bạn viết ba tuần trước, anh An review.",
+          "time": "9:40"
+        },
+        {
+          "text": "Anh An gấp release 14:00.",
+          "time": "9:40"
+        },
+        {
+          "text": "App 2.x không gửi số trang; vẫn chạy trên một số máy tính bảng cũ của khách sỉ. App 3.x gửi số trang.",
+          "time": "9:45"
+        },
+        {
+          "text": "App tự ngắt sau 5 giây; giờ trưa (11:00–13:00), yêu cầu thường chậm thêm khoảng 20–30%.",
+          "time": "9:45"
+        },
+        {
+          "text": "Có thể xuất danh sách đơn của một khách từ trang quản trị trong khoảng 10 phút để bên CS đặt giùm khách.",
+          "time": "9:45"
+        },
+        {
+          "text": "Minh Phát (MP-0042) có 900 đơn, mở lịch sử mất khoảng 4,4 giây.",
+          "time": "9:50"
+        },
+        {
+          "text": "Log: MP-0042 900 đơn, hỏi 901 lần, 4,4 giây · C-0510 (Bà Ba) 240 đơn, hỏi 241 lần, 1,3 giây · khách vài đơn 0,2 giây.",
+          "time": "9:50"
+        },
+        {
+          "text": "CSDL: CPU tối đa 26% (ngưỡng 80%), kết nối 42/200.",
+          "time": "9:55"
+        },
+        {
+          "text": "Code: bước 2 hỏi CSDL riêng cho mỗi đơn · chưa dùng page, trả hết đơn một lần.",
+          "time": "10:00"
+        },
+        {
+          "text": "Chị Linh: 3 cuộc phàn nàn, đều từ Minh Phát.",
+          "time": "10:05"
+        },
+        {
+          "text": "Tối qua gộp 6 tài khoản chi nhánh Minh Phát làm một.",
+          "time": "10:05"
+        }
+      ],
+      "requiredMissed": 0
+    },
+    "promises": [],
+    "concerns": [
+      {
+        "person": "anh An",
+        "text": "Muốn chắc nguyên nhân trước khi cho sửa.",
+        "resolved": false
+      },
+      {
+        "person": "anh An",
+        "text": "Sợ bản sửa làm hỏng chỗ khác trên production.",
+        "resolved": false
+      },
+      {
+        "person": "chị Linh",
+        "text": "Cần một câu để nói với khách.",
+        "resolved": false
+      },
+      {
+        "person": "chị Linh",
+        "text": "Khách đòi một giờ chắc chắn.",
+        "resolved": false
+      }
+    ],
+    "artefacts": [],
+    "review": [],
+    "hintsUsed": 0
+  },
+  "stages": []
+}

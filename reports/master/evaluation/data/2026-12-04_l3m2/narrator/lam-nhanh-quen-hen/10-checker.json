@@ -1,0 +1,44 @@
+{
+  "step": 20,
+  "service": "checker",
+  "adapter": "fake",
+  "request": {
+    "requestId": "r10",
+    "questions": [
+      {
+        "flag": "nguyen_nhan_da_noi_voi_mentor",
+        "q": "Người chơi có nêu với anh An nguyên nhân kèm bằng chứng từ log, code hay bảng số liệu không?"
+      },
+      {
+        "flag": "da_loai_db_bang_chung",
+        "q": "Người chơi có đưa ra bằng chứng cho thấy không phải DB quá tải (ví dụ khách ít đơn cùng giờ vẫn nhanh, số query tăng theo số đơn) không?"
+      }
+    ],
+    "scope": "API lịch sử đơn chậm.\nLấy chi tiết từng đơn trong vòng lặp, 901 lần với khách 900 đơn.\nĐã gom truy vấn.\n\n\n\n\n\n\nDạ em thấy trong log là 901 query nên em nghĩ vậy ạ.",
+    "source": "node:n2"
+  },
+  "status": "ok",
+  "answers": [
+    {
+      "flag": "nguyen_nhan_da_noi_voi_mentor",
+      "answer": "yes",
+      "quote": "vòng lặp"
+    },
+    {
+      "flag": "da_loai_db_bang_chung",
+      "answer": "no"
+    }
+  ],
+  "flagsAdded": [
+    "nguyen_nhan_da_noi_voi_mentor",
+    "resolved_nguyen_nhan"
+  ],
+  "provenance": {
+    "adapter": "fake",
+    "promptVersion": "fake"
+  },
+  "elapsedMs": 0,
+  "gateway": [],
+  "narratorAttempts": [],
+  "http": []
+}

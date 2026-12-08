@@ -2,6 +2,8 @@
 
 > 4/12/2026, sửa cùng ngày sau khi đọc khối B–E của `Seed scenario JobQuest.md` và spec checklist v4.1. **Lưu sẵn 4/12/2026, chưa soạn JSON.** Người dùng cho giữ 15 kịch bản ở mức khung; eval hiện chạy trên seed duy nhất đã có (`SWE_BACKEND.L3.m2`). Khi soạn tiếp thì đi theo mục 5. Seed viết ra sẽ mang `_draft` và chưa qua DE (BR-05). Chưa viết JSON nào: duyệt khung trước, rồi mới soạn seed đầy đủ (mỗi seed hiện có khoảng 76 KB, như `occupation-data/seeds/SWE_BACKEND/L3.m2.json`).
 
+> **Nguồn gốc nội dung (ghi để khỏi nhầm):** toàn bộ khung tình huống, nhân vật, dữ kiện, con số, diễn biến và các ví dụ A/B/C trong file này là **bản nháp soạn với hỗ trợ AI (Claude)**, dựa trên tài liệu thiết kế trong repo (mục 3.0). **Chưa có thành viên nhóm hay chuyên gia nghề (DE) rà soát hay duyệt.** Chỉ phần việc chính, keyword và nhóm trọng tâm của cấp lấy từ dữ liệu có nguồn. Không dùng làm đáp án hay trích như nội dung do DE cung cấp.
+
 ## 1. Cần bao nhiêu seed
 
 §7.3.1 chốt **15 tình huống**: 3 nghề pilot (Back-end, DevOps, BA) × 5 loại tình huống mở trước L6 theo D-22: `S_EXEC`, `S_AMBIG`, `S_INCIDENT`, `S_CONFLICT`, `S_REVIEW` (`S_DECISION` mở từ L6, để Giai đoạn B). Đã có 1 (Back-end L3 sự cố), **còn 14**. Kèm theo cần **8 gói cấp** mới (Back-end L1, L2, L4; DevOps L3, L4; BA L2, L3, L4).
@@ -46,15 +48,15 @@ Mỗi khung dưới đây đi theo `research/reports/Seed scenario JobQuest.md` 
 
 **Nguồn của từng phần:**
 
-| Phần                                      | Nguồn                                                                                                   | Mức bằng chứng                                        |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Chức danh cấp, việc chính (`task_ref`)    | `occupation_profiles.json`, `daily_work` của `SWE_BACKEND`                                              | A (JD đã xác minh, `datasets/78_roles_unmerged.json`) |
-| Keyword trọng tâm                         | `keyword_map.json`, 10 keyword ESCO của `SWE_BACKEND`                                                   | ESCO                                                  |
-| Nhóm trọng tâm của cấp                    | `point_budgets.json` (D-114)                                                                            | O*NET                                                 |
-| Câu hỏi chấm A/B/C, cờ                    | Thư viện checklist v4.1                                                                                 | Nhóm soạn, chờ DE kiểm                                |
-| **Tình huống, nhân vật, dữ kiện, con số** | **Nhóm soạn theo dạng sự cố điển hình (critical incident), không lấy từ sự cố thật hay lời chuyên gia** | C, chờ DE duyệt (BR-05)                               |
+| Phần                                      | Nguồn                                                                                                                     | Mức bằng chứng                                                              |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Chức danh cấp, việc chính (`task_ref`)    | `occupation_profiles.json`, `daily_work` của `SWE_BACKEND`                                                                | A (JD đã xác minh, `datasets/78_roles_unmerged.json`)                       |
+| Keyword trọng tâm                         | `keyword_map.json`, 10 keyword ESCO của `SWE_BACKEND`                                                                     | ESCO                                                                        |
+| Nhóm trọng tâm của cấp                    | `point_budgets.json` (D-114)                                                                                              | O*NET                                                                       |
+| Câu hỏi chấm A/B/C, cờ                    | Thư viện checklist v4.1                                                                                                   | Bản nháp soạn với hỗ trợ AI từ thư viện checklist v4.1, chờ nhóm và DE kiểm |
+| **Tình huống, nhân vật, dữ kiện, con số** | **Bản nháp soạn với hỗ trợ AI theo dạng sự cố điển hình (critical incident), không lấy từ sự cố thật hay lời chuyên gia** | C, chờ DE duyệt (BR-05)                                                     |
 
-Dòng cuối là giới hạn chính: §7.3.1 (phụ lục 3, bước 1) ghi seed tạm do nhóm soạn từ nguồn công khai có uy tín, dưới hướng dẫn của cô. Bốn khung này mới bám nguồn ở phần việc và keyword; nội dung tình huống cần DE hoặc cô xem trước khi coi là dữ liệu đánh giá.
+Dòng cuối là giới hạn chính: §7.3.1 (phụ lục 3, bước 1) ghi seed tạm do nhóm soạn từ nguồn công khai có uy tín, dưới hướng dẫn của cô. Bốn khung này mới bám nguồn ở phần việc và keyword; nội dung tình huống là bản nháp có hỗ trợ AI, cần DE hoặc cô xem trước khi coi là dữ liệu đánh giá.
 
 ### 3.1 `SWE_BACKEND.L1.m1` · S_EXEC · "Tính năng đầu tay, demo lúc 4 giờ"
 
@@ -282,6 +284,6 @@ Dòng cuối là giới hạn chính: §7.3.1 (phụ lục 3, bước 1) ghi see
 ## 6. Cần bạn quyết
 
 1. Duyệt con số: đợt 1 là 4 seed Back-end, đợt 2 là 10 seed sau.
-2. Duyệt 4 khung ở mục 3: tình huống, dữ kiện, luồng nút và mục con của từng seed. Nội dung tình huống do nhóm soạn (mức C), nên xem kỹ chỗ nào không giống việc thật. Sửa chỗ nào thì ghi thẳng vào file này.
+2. Duyệt 4 khung ở mục 3: tình huống, dữ kiện, luồng nút và mục con của từng seed. Nội dung tình huống là bản nháp soạn với hỗ trợ AI (mức C), chưa ai trong nhóm hay DE xem, nên cần xem kỹ chỗ nào không giống việc thật. Sửa chỗ nào thì ghi thẳng vào file này.
 3. Gói cấp Back-end L1, L2, L4: dùng lại hồ sơ công ty của gói L3 hiện có hay lấy từ kho công ty theo loại hình (khối G). Lời canon trong seed không gắn công ty, nên chọn cách nào cũng không phải sửa seed.
 4. Chốt cấp cho DevOps và BA ở mục 2 (lệch D-106).
