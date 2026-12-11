@@ -58,7 +58,7 @@
 \newcommand{\coursename}[1]{\renewcommand{\@coursename}{#1}}
 
 \newcommand{\@reporttype}{Assignment Report}
-\newcommand{\reporttype}[1]{\renewcommand{\@reporttype}{#1}}
+\newcommand{\reporttype}[1]{\renewcommand*{\@reporttype}{#1}} % starred, so that an empty value equals \@empty
 
 \renewcommand{\@title}{Report title}
 
@@ -189,8 +189,10 @@
       {}                                                 \\
       \midrule                                           \\
       {}                                                 \\
+      \ifx\@reporttype\@empty\else
       \Large\@reporttype                                 \\
       {}                                                 \\
+      \fi
       \Huge\parbox[c]{0.8\linewidth}{\centering \@title} \\
       {}                                                 \\
       \bottomrule

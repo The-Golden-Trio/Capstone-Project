@@ -1,9 +1,8 @@
-<!-- reporttype: Report: Chapters 1 to 8 -->
 # Abstract {-}
 
 Occupational choice is commonly made with limited direct knowledge of the work involved. Research on career decision-making identifies insufficient occupational information as a principal source of difficulty, and the realistic job preview literature establishes that balanced, candid previews improve person–job fit and reduce subsequent regret. Delivering such previews has historically required either workplace exposure or content authored occupation by occupation, neither of which scales. This project designs, implements, and evaluates a platform that uses generative language models to deliver experiential occupational exposure at greater breadth, and establishes whether competence demonstrated within such an experience can be measured with sufficient reliability to be useful.
 
-The report establishes the evidence base for this approach, reviews existing research prototypes and deployed systems against criteria derived from properties the literature identifies as consequential for learning systems, and specifies a proposed platform in which occupations are presented as performable tasks, responses are assessed against expert-authored rubrics, and demonstrated competence determines subsequent exploration. The review finds that the constituent techniques have been demonstrated separately but not in combination, and that existing systems in this area report assessment agreement without chance correction or difficulty stratification. The proposed evaluation addresses this through an expert-reviewed reference set constructed within a single occupational field. The report covers Chapters 1 to 5 and Chapter 7: introduction, background, related work, the proposed system, its analysis and design, and an evaluation of the prototype. Measured on a single process, the prototype's API served the explorer traffic expected at the first two stages of the roadmap without error, and a pilot of the evaluation method showed that keyword scoring, the only alternative to a language-model judge, agrees poorly with designed levels (quadratic weighted kappa 0.30).
+The report establishes the evidence base for this approach, reviews existing research prototypes and deployed systems against criteria derived from properties the literature identifies as consequential for learning systems, and specifies a proposed platform in which occupations are presented as performable tasks, responses are assessed against expert-authored rubrics, and demonstrated competence determines subsequent exploration. The review finds that the constituent techniques have been demonstrated separately but not in combination, and that existing systems in this area report assessment agreement without chance correction or difficulty stratification. The proposed evaluation addresses this through an expert-reviewed reference set constructed within a single occupational field. The report covers the introduction, background, related work, the proposed system, its analysis and design, the implementation and testing, an evaluation of the prototype, and conclusions. Measured on a single process, the prototype's API served the explorer traffic expected at the first two stages of the roadmap without error, and a pilot of the evaluation method showed that keyword scoring, the only alternative to a language-model judge, agrees poorly with designed levels (quadratic weighted kappa 0.30).
 
 **Keywords:** career exploration, experiential learning, realistic job preview, large language models, automated assessment, stealth assessment, serious games.
 
@@ -98,7 +97,13 @@ The application setting is itself a contribution to educational technology. Expe
 
 ## 1.5 Report Structure
 
-Chapter 2 establishes the background: the evidence that experiential exposure conveys occupational information more effectively than description, the basis for measuring competence from behaviour, the conditions under which game-based delivery supports rather than displaces learning, relevant career-development theory, the generative and assessment technologies involved, and the data resources and benchmarks available for grounding and evaluation. Chapter 3 reviews related work, examining research prototypes and deployed systems, deriving criteria for comparison, and identifying the gap the project addresses. Chapters 4 to 8 follow the prescribed structure for the specialized project, covering the proposed system, its analysis and design, implementation and testing, evaluation, and conclusions.
+The report has eight chapters, a plan for the capstone phase, the references, and seven appendices.
+
+Chapter 1 introduces the project: the motivations, the objectives, the scope, the practical and scientific significance of the work, and this structure. Chapter 2 establishes the background: the evidence that experiential exposure conveys occupational information more effectively than description, the basis for measuring competence from behaviour, the conditions under which game-based delivery supports rather than displaces learning, relevant career-development theory, the generative and assessment technologies involved, and the data resources and benchmarks available for grounding and evaluation. Chapter 3 reviews related work, examining research prototypes and deployed systems, deriving criteria for comparison, and identifying the gap the project addresses. Chapter 4 describes the proposed system: its business context, its research problems and challenges, and the user, functional, non-functional, and data requirements. Chapter 5 presents the analysis and design: the business processes, use cases, and states; the comparison and choice of technologies; and the architecture, data, AI, API, interface, test, and data-processing designs. Chapter 6 reports what has been implemented and how it is tested. Chapter 7 evaluates the prototype's frontend, backend, and AI components. Chapter 8 summarises the achievements and the future work. The Plan for Capstone Project then sets out the phases of the next semester, the responsibilities of the team members, and the risks.
+
+The References list the sources cited by number throughout the report.
+
+The Appendices hold the material that supports the chapters and is kept out of the main text for length: Appendix 1, the use case descriptions; Appendix 2, the diagrams that Chapter 5 refers to but does not print; Appendix 3, requirement verification and architecture details; Appendix 4, the traceability from requirements to design and implementation; Appendix 5, the details of the test plan and the test cases; Appendix 6, the repository map and the commands behind the counts of Chapter 6; and Appendix 7, the other user interface screens.
 
 ---
 
@@ -376,6 +381,10 @@ Occupational domains are the unit of content governance: each has a domain lead 
 
 JobQuest is a web-based platform that presents occupations as sequences of performable tasks, assesses the competencies a user demonstrates while performing them, and uses those assessments to structure further exploration. Its purpose is to supply occupational information experientially, at a breadth that authored content cannot reach, to people who must choose or change an occupation.
 
+Figure OV-01 gives the platform at a glance: experts supply the content, AI generates and assesses it under their control, and the explorer performs the tasks and uses the assessment to choose what to try next.
+
+![Overview of JobQuest: the core loop and its four user groups (OV-01).](latex/figures/OV-01_JobQuestOverview.png){width=1}
+
 The experience is delivered through three presentation and progression conventions selected against the evidence in Section 2.3 rather than by preference. Progression follows a role-playing convention, in which levels and access to further occupations are earned through demonstrated competence rather than time spent, which the role-play evidence supports as the genre most associated with skill acquisition. Scenarios are presented in a branching narrative form comparable to a visual novel, the narrative moderator being among the strongest identified in the gamification meta-analyses. Career and life events are introduced probabilistically across sessions, a convention drawn from roguelike design, so that the circumstances bearing on occupational fit vary between runs; consistent with the harm evidence in Section 2.3, this randomisation governs narrative variety only and is not coupled to any reward schedule or monetisation. These conventions carry engagement; consistent with Section 2.8 they are not relied upon for competence development, which rests on task authenticity and assessment.
 
 The system serves four user groups: the explorer, the domain expert, the content administrator, and the system administrator.
@@ -638,7 +647,7 @@ Besides the lifecycle of content, three statuses decide how a play session behav
 
 ## 5.2 Technology Solution
 
-Each technology in JobQuest is selected by comparing it with its main alternatives against criteria derived from the requirements; the comparison tables are in Appendix 3, and the text below states the criteria and the decisions. Three properties of the requirements drive most choices: a written answer waits several seconds on external models that can fail (NFR-01, NFR-02, NFR-04); scores unlock levels and occupations, so the server must score authoritatively by the same rules the browser uses for immediate feedback (BR-02, BR-11, FR-15); and personal data must be processed and stored in Vietnam (DC-03). The table below sets out nine criteria. The first eight are derived from non-functional requirements and design constraints; the ninth records the project's own constraints, a three-person team and a working prototype written in TypeScript.
+Each technology in JobQuest is selected by comparing it with its main alternatives against criteria derived from the requirements; the text below states the criteria, compares the alternatives for each component, and records the decisions. Three properties of the requirements drive most choices: a written answer waits several seconds on external models that can fail (NFR-01, NFR-02, NFR-04); scores unlock levels and occupations, so the server must score authoritatively by the same rules the browser uses for immediate feedback (BR-02, BR-11, FR-15); and personal data must be processed and stored in Vietnam (DC-03). The table below sets out nine criteria. The first eight are derived from non-functional requirements and design constraints; the ninth records the project's own constraints, a three-person team and a working prototype written in TypeScript.
 
 | ID | Criterion | Derived from | Applies to |
 |---|---|---|---|
@@ -654,7 +663,7 @@ Each technology in JobQuest is selected by comparing it with its main alternativ
 
 : Criteria for comparing technology solutions.
 
-Ratings use the three symbols of Section 3.3.2, with meanings adapted to technologies: ● the option meets the criterion through built-in, documented features; ◐ it meets the criterion with additional work or within a stated limit; ○ it works against the criterion, or meets it only by replacing part of the option. For each component, Sections 5.2.1 to 5.2.3 state what it must do, compare the selected technology with its alternatives on the criteria and requirements that tell them apart, and record the decision; a criterion on which every option rates alike is left out of that component's table. Ratings are the team's assessment from the cited documentation. Where an alternative rates as well as the selected option on the technical criteria, the text says so and states what decided the choice. The selected stack is summarised at the end of Section 5.2.2. Versions are those resolved in the workspace lockfile at the time of writing.
+Ratings use the three symbols of Section 3.3.2, with meanings adapted to technologies: ● the option meets the criterion through built-in, documented features; ◐ it meets the criterion with additional work or within a stated limit; ○ it works against the criterion, or meets it only by replacing part of the option. For each component, Sections 5.2.1 to 5.2.3 state what it must do, compare the selected technology with its alternatives on the criteria and requirements that tell them apart, and record the decision; a criterion on which every option rates alike is left out of that component's table. Ratings are the team's assessment from the cited documentation. Where an alternative rates as well as the selected option on the technical criteria, the text says so and states what decided the choice. The selected stack is summarised at the end of Section 5.2.3. Versions are those resolved in the workspace lockfile at the time of writing.
 
 ### 5.2.1 Frontend
 
@@ -662,33 +671,103 @@ The frontend serves two populations. Explorers, in twenty of the fifty-three use
 
 Application framework. The frontend must render a game interface with many interacting states — the occupation map, conversations with characters, the four response forms of FR-10, hints, follow-up questions, and results (FR-05, FR-07, FR-10 to FR-14). It must show provisional feedback on closed formats at once, by the same rules the server applies (FR-15, BR-11), stay responsive while a model works (NFR-01, NFR-02), and load quickly on a mid-range phone without installation (NFR-13, DC-05). Every route except the landing page requires sign-in (FR-01), so no screen needs search indexing.
 
+| Criterion | React 19 + Vite, single-page application (selected) | Next.js, server rendering [169] | Vue 3 + Vite, single-page application [170] |
+|---|---|---|---|
+| Benefit the framework adds | ○ no server rendering, which no screen needs (FR-01) | ● server rendering and search indexing, unused behind sign-in | ○ none beyond the selected option |
+| TC3 Personal data | ● static files hold no personal data and can sit on a content delivery network | ◐ a rendering server handles personal data and must also be hosted in Vietnam | ● static files |
+| TC4 Weak devices and networks | ● code split on demand; prototype entry about 195 KB | ◐ less script, but each page waits on a server round trip | ● small runtime |
+| TC9 Feasibility | ● prototype screens and 3D map already in React; largest ecosystem [134] | ◐ same components, but server and client boundaries throughout the code | ○ every screen rewritten; React Three Fiber replaced by TresJS [171] |
+
+: Comparison of frontend application frameworks.
+
 **Decision: React 19 with Vite 8, as a client-rendered single-page application.** React's component model fits an interface of many independent, stateful parts, and it is the most used web framework, by 44.7% of developers [134], so libraries for drag-and-drop ordering, 3D rendering, and accessibility are mature. Running in the browser lets the shared rules package, *game-core*, compute provisional scores without a round trip. React 19's optimistic-update hook shows "saved, assessing" the moment an answer is sent [135]. Vite's production build splits code into chunks loaded on demand [136]: the prototype's entry was about 195 KB compressed in the build of 18 September 2026, and a budget of 200 KB for the first interactive screen, about one second under the Lighthouse mobile profile [137], is checked in continuous integration. Server-side rendering is not used: with every screen behind sign-in it brings no indexing benefit, and it would add a server that renders personal data, whereas static files hold none and can be cached on a content delivery network without affecting DC-03. Vue 3 rates as well on the technical criteria; the choice rests on feasibility, since moving to it would rewrite every screen and the 3D map.
 
 Occupation map. The map must convey the progression metaphor of Section 4.2.1 (FR-05, FR-07), remain operable with a keyboard and a screen reader (NFR-19), and not exclude low-end devices (NFR-13).
+
+| Criterion | 3D view with an SVG view (selected) | 3D view only | 2D view only, in SVG |
+|---|---|---|---|
+| Progression metaphor (FR-05, FR-07) | ● a galaxy of planets to travel between | ● same | ◐ a flat map, with a weaker sense of travel |
+| TC4 Weak devices | ● SVG view used automatically when WebGL is missing or memory is low | ○ excludes devices without WebGL; GPU work every frame [139] | ● lightest |
+| TC5 Accessibility | ● every planet a focusable, named element in the SVG view [140] | ○ a canvas exposes nothing to a screen reader | ● same as the selected option |
+| TC9 Feasibility | ◐ two views drawn from one data model | ● exists in the prototype | ◐ a new view; 3D work discarded |
+
+: Comparison of occupation map renderings.
 
 **Decision: three.js 0.186 through @react-three/fiber 9.7, with an SVG view drawn from the same data.** @react-three/fiber writes the 3D scene as React components that share state with the rest of the interface [138]. Because a canvas exposes nothing to a screen reader and a 3D scene costs GPU work every frame [139], an SVG view, in which each planet is a focusable, named element [140], is the accessible equivalent. It can be chosen at any time and is used automatically when WebGL is missing or lost, when reduced motion or data saving is requested, or on low-memory devices. The 3D libraries, about 310 KB compressed, load only when the 3D view opens.
 
 Styling. Styles must add little to the download (NFR-13) and let each occupation carry its own theme without code changes (NFR-10).
 
+| Criterion | Tailwind CSS 4 (selected) | CSS Modules [172] | CSS-in-JS with a runtime, such as styled-components [173] |
+|---|---|---|---|
+| TC4 Download | ● only the classes used; no runtime [141] | ● static CSS; no runtime | ◐ styles generated in the browser by script |
+| TC9 Feasibility | ● used throughout the prototype | ◐ styles rewritten | ◐ styles rewritten |
+
+: Comparison of styling approaches.
+
 **Decision: Tailwind CSS 4.3.** It generates CSS only for the classes used and has no runtime [141]; occupation themes are design tokens held as CSS variables and supplied by content data. CSS Modules rate as well technically, and occupation themes as CSS variables work in either; Tailwind is kept because the prototype is already written in it.
 
 Client state. Client state must apply *game-core*'s reducer directly (FR-10, FR-15) and keep unsent turns through a lost connection (NFR-03).
+
+| Criterion | zustand (selected) | Redux Toolkit [174] | React context with useReducer |
+|---|---|---|---|
+| TC2 Unsent turns kept | ● persistence middleware [142] | ◐ needs an added persistence library | ○ written by hand |
+| TC1 Re-rendering | ● components subscribe to the part they use | ● selectors | ◐ every consumer re-renders on each change |
+| TC4 Download | ● very small | ◐ larger | ● nothing added |
+| TC9 Feasibility | ● used in the prototype | ◐ migration | ◐ persistence and subscriptions written by hand |
+
+: Comparison of client state libraries.
 
 **Decision: zustand 5.0.** A store wraps the reducer, so one dispatch updates both screen and rules state; its persistence middleware keeps unsent turns in browser storage, resent with an idempotency key on reconnection [142]. It needs no provider tree and adds little to the bundle.
 
 Routing. Routing must keep the 3D map and all staff code out of the explorer's first download (NFR-13), separate explorer and staff areas by role (FR-41), and resume a run on any device (NFR-03).
 
+| Criterion | React Router 7 (selected) | TanStack Router [175] | Screens switched by application state, without a router |
+|---|---|---|---|
+| TC4 Code loaded on demand | ● lazy routes | ● lazy routes | ◐ split by hand |
+| Areas separated by role (FR-41) | ● nested layouts | ● nested layouts | ◐ checks written by hand |
+| TC2 Run resumed on any device | ● route loaders fetch the run's state [143] | ● route loaders | ○ no address for a run |
+| TC9 Feasibility | ● used in the prototype | ◐ migration, in exchange for type-checked routes | ○ |
+
+: Comparison of routing approaches.
+
 **Decision: React Router 7.18.** Routes load on demand, nested layouts separate the areas by role, and route loaders fetch the state of an interrupted run from the server [143].
 
 Result delivery. Assessment results must reach the explorer as soon as they are ready (NFR-02, FR-14) over connections that drop (NFR-13). Only the server needs to push; the client submits answers by ordinary requests.
+
+| Criterion | Server-sent events (selected) | WebSocket [176] | Polling |
+|---|---|---|---|
+| TC1 Result shown when ready | ● pushed | ● pushed | ◐ delayed by the polling interval |
+| TC2, TC4 Dropped connections | ● the browser reconnects and resumes from the last event [144] | ◐ reconnection and replay written by hand | ● each request independent |
+| Proxies and load balancers | ● plain HTTP | ◐ needs support for upgrading the connection | ● plain HTTP |
+| TC8 Load at 5,000 concurrent explorers | ● one open stream each | ● one connection each | ○ a request every few seconds from each explorer |
+| Direction needed: server to client only | ● exactly that | ◐ a two-way channel, half unused | ◐ client asks repeatedly |
+
+: Comparison of result delivery mechanisms.
 
 **Decision: server-sent events.** The browser's built-in *EventSource* receives pushed events over plain HTTP, through any proxy, and reconnects by itself [144]; a bidirectional WebSocket channel is not needed. Polling is kept only as a fallback where a stream cannot be opened (Section 5.3.1).
 
 Staff application. Staff work in review queues, lists, and statistics (FR-21 to FR-43), in dialogs, comboboxes, and grids, where hand-built interfaces most often fail accessibility (NFR-19).
 
+| Criterion | React Aria, unstyled primitives (selected) [146] | MUI component library [177] | Components built by hand |
+|---|---|---|---|
+| TC5 Accessible dialogs, comboboxes, and grids | ● accessible behaviour built in | ● accessible components | ○ where hand-built interfaces most often fail |
+| Fit with the Tailwind styling | ● unstyled, styled with Tailwind | ◐ its own styling system beside Tailwind | ● |
+| TC9 Feasibility | ◐ a new library with a small surface | ◐ a new library with a large surface | ○ the most code to write and test |
+
+: Comparison of staff interface foundations.
+
 **Decision: the same stack, plus TanStack Query and React Aria.** TanStack Query caches and refreshes server data [145]; React Aria supplies accessible interaction primitives [146]. The staff application is a separate bundle on the same origin and sign-in screen. For server data, the alternative to TanStack Query is fetching by hand, which repeats loading, caching, and refresh logic on every staff screen.
 
 Localisation. Only Vietnamese is supported in this phase (NFR-08). Interface strings must be complete in every supported language, and adding English later must not require changes to the screens.
+
+| Criterion | Typed message table with the Intl API (selected) | i18next [178] | Strings written in components |
+|---|---|---|---|
+| TC5 Missing strings caught | ● an unknown key fails compilation; a test checks completeness | ◐ type checking needs extra setup | ○ not detectable |
+| English added later as data | ● | ● | ○ every screen edited |
+| TC4 Download | ● no library | ◐ a library added | ● |
+| TC9 Feasibility | ● used in the prototype | ◐ migration | ○ |
+
+: Comparison of localisation approaches.
 
 **Decision: a typed message table with the standard *Intl* API.** An unknown key fails compilation and a test fails a missing translation; plurals, dates, and numbers are formatted by *Intl* [147]; content fields carry a locale, so a second language is added as data. Generated text is inserted as text, which React escapes, so model output cannot inject markup (NFR-17) [148].
 
@@ -698,25 +777,96 @@ The backend carries five kinds of work: short requests for navigation, records, 
 
 Application framework. Most backend time is spent waiting — on models, on the database, on open result streams — and at Stage 4 about five thousand explorers are connected at once (Section 5.3.1). The framework must also give the modular structure of Section 5.3.1 clear module boundaries, check occupation-scoped roles on every request (FR-40, FR-41), integrate a job queue and server-sent events, and score by the same rules as the browser (FR-15, BR-11).
 
+| Criterion | NestJS 11 on Node.js (selected) | Spring Boot, Java [179] | FastAPI, Python [181] |
+|---|---|---|---|
+| TC1 Waiting on models and open streams | ● event loop; a waiting request costs memory, not a thread | ◐ a thread per request by default; virtual threads [180] or a reactive stack for thousands of streams | ● asynchronous by design |
+| TC6 Same rules as the browser | ● imports game-core | ○ rules rewritten in Java; two copies to keep equal | ○ rules rewritten in Python |
+| Modules, role guards, queue and stream integration | ● first-party [149] | ● mature equivalents | ◐ assembled from separate libraries |
+| Access to AI libraries | ◐ provider SDKs in TypeScript; statistics offline in Python | ◐ fewer AI libraries | ● the Python ecosystem |
+| TC9 Feasibility | ● the prototype API is NestJS; the team writes TypeScript | ◐ a new language and framework | ◐ a new language for the API |
+
+: Comparison of backend frameworks.
+
 **Decision: NestJS 11.1 on Node.js, in TypeScript.** Node.js serves I/O on an event loop, so a waiting request or open stream costs memory rather than a thread. NestJS modules and dependency injection give each bounded context its own module; guards enforce occupation-scoped roles; interceptors write the activity log; and first-party integrations provide BullMQ queues and server-sent events [149]. Dependency injection also binds the model port to the provider adapter named in configuration (DC-02, NFR-12) [150]. The server imports the same *game-core* package as the browser and recomputes every score from stored events. Models are called over HTTP and run nowhere in the process, so the request path needs no Python; the statistics for evaluating RP-1 and RP-2 run offline in Python scripts. Long computation, which would block an event loop, runs in worker processes. FastAPI's advantage, the Python AI ecosystem, is not needed on the request path, because models are called over HTTP; it would cost a second copy of the game rules.
 
 Database. Much of the data is relational, with rules that span records: a reviewer is never the author (FR-25), one active scenario per task (FR-33), exactly one content administrator per occupation (FR-40), and the replay cap (BR-11). Publication and its log must be atomic, and published content immutable (NFR-16); scenario content is nested documents (NFR-10, NFR-15); statistics are shown only above a population threshold (NFR-06, FR-19, FR-39); and the store must be hostable in Vietnam (DC-03).
+
+| Criterion | PostgreSQL with Prisma (selected) | MongoDB [182] | MySQL 8 [183] |
+|---|---|---|---|
+| Rules across records enforced by the database (FR-25, FR-33, FR-40) | ● foreign keys, checks, partial unique indexes [151] | ◐ no foreign keys; rules kept in application code | ◐ foreign keys and checks; no partial indexes, functional indexes as a workaround |
+| Publication and its log in one transaction (NFR-16) | ● transactions | ● multi-document transactions [182] | ● transactions |
+| Nested scenario content (NFR-10, NFR-15) | ● indexable jsonb [152] | ● native documents | ◐ JSON type, indexed through functional indexes |
+| Statistics above a threshold (NFR-06) | ● window functions and materialised views | ◐ aggregation pipeline | ◐ window functions; no materialised views |
+| TC9 Feasibility | ● the prototype schema, 19 tables | ○ data re-modelled | ◐ supported by Prisma; migrations rewritten |
+
+: Comparison of databases.
 
 **Decision: PostgreSQL, accessed through Prisma ORM 7.10.** Foreign keys, check constraints, partial unique indexes, and transactions enforce the cross-record rules in the database itself — "one active scenario per task" is a single partial index [151]. A transition and its log entry share one transaction, and a trigger refuses updates to published releases. Content is stored in *jsonb* columns [152], validated by *game-core*'s schemas on write and read. Thresholded statistics are SQL grouping, window functions, and materialised views. PostgreSQL is open source, offered by every cloud provider, and the most used database, at 55.6% [134]. Prisma generates a typed client from the schema and, from version 7, runs over the standard *pg* driver [153]; partial indexes, checks, and triggers, which Prisma does not express, live in SQL migrations and are tested against the database.
 
 Job queue and messaging. Model work must survive failures, be retried, and be listed for re-run when it fails (NFR-04, FR-43); it must respect each provider's rate limits and serve live play first — narration and follow-ups for an explorer in a scenario before background scoring, and both before authoring work (NFR-01, NFR-11); results must reach the API replica holding the explorer's stream (NFR-02); and each session's model cost must be counted atomically (NFR-11).
 
+| Criterion | Redis with BullMQ (selected) | RabbitMQ [184] | pg-boss on PostgreSQL [185] |
+|---|---|---|---|
+| Retries with backoff, priorities, failed jobs listed (NFR-04, FR-43) | ● built in [154] | ◐ priorities and dead-letter queues built in; delayed retries configured by hand | ● retries with backoff, priority and dead-letter queues |
+| Rate limits per provider (NFR-11) | ● per-queue limiter | ◐ written by hand | ● queue policies |
+| Results to every API replica (NFR-02) | ● publish–subscribe | ● exchanges | ◐ publish–subscribe through the database |
+| Atomic cost counter per session (NFR-11) | ● atomic counters | ○ needs a separate store | ● transactional update |
+| Load on the system of record at Stage 4 | ● none; Redis holds nothing that cannot be rebuilt | ● none | ◐ about one hundred jobs per second written to PostgreSQL |
+| TC8 Services to operate | ◐ one more service | ◐ one more service, plus a store for counters | ● none added |
+| TC9 Feasibility | ● first-party NestJS integration [149]; declared in the prototype | ◐ new | ◐ new |
+
+: Comparison of job queues.
+
 **Decision: Redis with BullMQ 6.3.** BullMQ provides persisted jobs, retries with exponential backoff, job priorities, per-queue rate limiting, and a set of failed jobs for re-run [154]; Redis's publish–subscribe carries results to every API replica, and its atomic counters meter the session budget. Redis holds nothing that cannot be rebuilt from PostgreSQL, and a scheduled reconciliation re-queues any stored answer without a result, so losing Redis loses no answer. pg-boss is the closest alternative and would avoid running Redis during the pilots; BullMQ is chosen to keep queue traffic off the system of record at national scale and for its first-party NestJS integration.
 
 Authentication. The platform must register, sign in, recover, and delete accounts (FR-01, FR-02); hash passwords, protect sessions, and end idle ones (NFR-17); scope roles to occupations (FR-41); and keep identity data in Vietnam (DC-03).
+
+| Criterion | The platform's own module (selected) | Keycloak, self-hosted [186] | Managed service, such as Firebase Authentication [187] |
+|---|---|---|---|
+| TC3 Identity data in Vietnam | ● in the platform's database in Vietnam | ● hosted in Vietnam | ○ held by the provider abroad |
+| Roles scoped to occupations (FR-41) | ● in the application | ◐ roles in Keycloak; occupation scope still checked in the application | ◐ same |
+| Security baseline (NFR-17) | ◐ to be completed to ASVS level 2 [157]: reset, idle expiry, second factor for staff | ● reset, sessions, second factor built in | ● built in |
+| TC8 Operation | ● no extra service | ○ a separate identity server to run, upgrade, and secure | ◐ no server; one vendor for every account |
+| TC9 Feasibility | ● registration, Google sign-in, rotating refresh tokens exist in the prototype | ◐ migration | ◐ migration |
+
+: Comparison of authentication solutions.
 
 **Decision: the platform's own module — argon2id, JWT bearer access and refresh tokens, and optional Google sign-in.** Passwords are hashed with argon2id [155]; a fifteen-minute access token and a rotating refresh token with reuse detection [156] are sent as bearer tokens, the short-lived access token being held in memory by the application; Google ID tokens are verified with google-auth-library. Accounts stay in the platform's database in Vietnam, which an external identity service would hold abroad, and occupation-scoped authorisation must live in the application whichever service is used. The module is completed against ASVS 5.0 level 2 [157]: single-use, short-lived reset tokens; an inactivity limit; account status checked on every refresh and staff request; rate limiting of sign-in; and a second factor for staff. The remaining risk is the security work that Keycloak would supply ready-made, which is why the module is held to ASVS level 2 and tested against it.
 
 Validation and code organisation. Every input and every model output must be checked against a schema (NFR-17, FR-11), and one copy of the rules and contracts must serve both applications, the API, and the worker (FR-15).
 
+| Criterion | Zod 4 (selected) | class-validator [188] | JSON Schema with Ajv [189] |
+|---|---|---|---|
+| TC6 One schema for browser, API, and worker | ● plain TypeScript that runs anywhere | ◐ decorated classes, suited to the server | ● language-neutral |
+| Schemas for model output (FR-11) | ● exported as JSON Schema for providers' structured output [190] | ◐ needs another library to export | ● native |
+| Types in the code | ● inferred from the schema | ◐ classes double as types | ◐ types generated separately |
+| Read by the offline Python harness | ● through the JSON Schema export | ○ | ● |
+| TC9 Feasibility | ● the prototype validates game data with Zod | ◐ | ◐ |
+
+: Comparison of validation libraries.
+
+| Criterion | Nx monorepo (selected) | Separate repositories, shared package published | pnpm workspaces alone |
+|---|---|---|---|
+| TC6 One copy of game-core and the schemas | ● | ◐ versions published and kept in step | ● |
+| TC4 Staff code kept out of the explorer's download | ● module-boundary rules enforced [158] | ● separated by construction | ◐ not enforced |
+| Only what changed is built and tested | ● affected tasks and caching [158] | ◐ per repository | ◐ by hand |
+| TC9 Feasibility | ● the prototype is an Nx workspace | ○ repository split | ◐ Nx already runs on pnpm workspaces |
+
+: Comparison of code organisation.
+
 **Decision: Zod 4.6 schemas in an Nx 23.1 monorepo.** Zod schemas, shared by API, clients, and the rule checks, validate requests, content documents, and model output — scores within rubric anchors, quotations verbatim. Nx keeps *game-core* and the schemas in one repository, enforces module boundaries so staff code never enters the explorer's bundle (NFR-13), and builds and tests only what a change affects [158].
 
 Packaging and hosting. Personal data must be stored in Vietnam (DC-03, NFR-05) — Decree 53/2022 further requires domestic online-service enterprises to store users' data in Vietnam, applicability to be confirmed (Section 4.1.4) [159][160] — and the platform must stay available (NFR-18) while growing from a university pilot to a national service.
+
+| Criterion | Containers hosted in Vietnam (selected) | Cloud region abroad, such as Singapore | Serverless functions |
+|---|---|---|---|
+| TC3 Data in Vietnam | ● system of record in Vietnam; only de-identified text leaves | ○ every account becomes a cross-border transfer [99] | ◐ only where the platform has a region in Vietnam |
+| TC1 Request path | ● long-running processes | ● long-running processes | ◐ cold starts on the request path (Section 5.3.1) |
+| Open streams and queue workers | ● | ● | ○ short-lived functions; streams and workers need other services |
+| TC8 Operation | ◐ the team runs containers; a university server at Stage 1 | ◐ same | ● scaling managed by the platform |
+| Moving host | ● portable services only | ● | ○ tied to one platform's interfaces |
+
+: Comparison of hosting options.
 
 **Decision: Docker containers, hosted in Vietnam.** One image runs as API or worker, with rolling deployment and health checks, and the platform depends only on portable services — PostgreSQL, Redis, and S3-compatible storage — so moving host is a change of configuration. The system of record runs on university infrastructure for the Stage 1 pilot and on a cloud provider in Vietnam from Stage 2 [161]; an international region such as Singapore would make every account a cross-border transfer [99]. Only de-identified text leaves the country, through the model gateway. International providers adding capacity in Vietnam, such as the AWS Hanoi Local Zone, whose control plane remains in Singapore [162], are reassessed with the legal office before Stage 2.
 
@@ -740,31 +890,111 @@ The five components are described in Appendix 3: what each does, the material it
 
 Holding generation to expert content. The narrator (AI-4) must not invent occupational facts (RP-1, NFR-15), must change when an expert revises a seed (BR-14), and must not tie the platform to one provider (TC7).
 
+| Criterion | Whole seed in the prompt, structured output, rule checks (selected) | Retrieval over the expert material | Fine-tuning a model on expert scenarios |
+|---|---|---|---|
+| Fidelity to expert content (RP-1, NFR-15) | ● the whole seed in context; canon shown verbatim; names and numbers checked [120][121] | ◐ retrieval can miss a required fact | ○ facts held in weights; required facts not guaranteed |
+| Data needed in this phase | ● one approved seed | ● the same material, indexed | ○ many expert-written scenarios, which do not yet exist (Section 4.2.1) |
+| Seed revised by an expert (BR-14) | ● takes effect at once | ● re-indexed | ○ model retrained |
+| TC7 Provider replaceable | ● any model with a long enough context | ● | ○ tied to the tuned model |
+| TC8 Cost per call | ◐ long prompts, reduced by prompt caching | ◐ shorter prompts, plus an index to run | ◐ cheaper calls, plus training |
+
+: Comparison of ways to hold generation to expert content.
+
 **Decision: the whole seed in the prompt, with structured output and rule checks.** A seed fits in the context of every candidate model, so retrieval adds a way to miss a fact without saving anything that matters, and fine-tuning needs data the project will not have before Stage B. When the source fits in the prompt, long-context prompting outperformed retrieval on average [121]; holding authored structure outside free generation is the established approach in interactive narrative [120].
 
 Checking generated text while the explorer waits. Every narration and follow-up must be checked before it is shown (NFR-15), within the five seconds of NFR-01.
+
+| Criterion | Deterministic rules at run time, log review by another family afterwards (selected) | A guard model on every turn [199] | Prompt instructions only |
+|---|---|---|---|
+| NFR-01 Time added while waiting | ● milliseconds | ○ a second model call on every turn | ● none |
+| NFR-15 Invented names and numbers | ● every name and number must occur in the seed or the explorer's text | ◐ judged by a model, with its own errors | ○ not checked |
+| Follow-up limits and leaked rubric text | ● counted and matched by the engine | ◐ | ○ |
+| Tone, plausibility, subtle drift | ◐ caught afterwards by the log review | ● caught before display | ○ |
+| TC6 One rule set | ● the same checks in *game-core*, client and server | ○ a separate model to configure | ○ |
+
+: Comparison of ways to check generated text at run time.
 
 **Decision: deterministic rules at run time, and a model of another family reviewing the logs afterwards.** The rules catch exactly the failures that matter most to fidelity, invented names and numbers, and they cost no waiting time; what rules cannot judge, tone and plausibility, is left to a review that does not delay the explorer. A text that fails the rules is regenerated a bounded number of times and then handled as a model failure (Section 5.3.6).
 
 Scoring free-text answers. The scorer (AI-5) must agree with experts (RP-2, NFR-14) without reference answers, be independent of the narrator (DC-01), and tell the expert which cases to review (AI-3).
 
+| Criterion | Panel of three judges from three families, median (selected) | One strong judge | Fine-tuned scoring model |
+|---|---|---|---|
+| Agreement with experts | ◐ reaches the best single judge's level without choosing it in advance [123]; to be measured | ◐ depends on choosing the right model | ● highest on essay benchmarks [125], after training on large human-scored sets |
+| Data needed in this phase | ● rubric only | ● rubric only | ○ large expert-scored sets, unavailable before Stage B |
+| Self-preference and single-model bias (DC-01) | ● three families, none the generator's [128] | ◐ one family; its biases unchecked | ◐ biases of its training data |
+| Signal for expert review (AI-3) | ● disagreement between judges flags a case | ○ confidence separates right from wrong only weakly [117] | ○ same |
+| TC2 One provider down | ● the other tier of the same family | ◐ switching family changes the judge | ○ the self-hosted model must stay up |
+| TC8, NFR-02 Cost and time | ◐ three calls in parallel; time of the slowest | ● one call | ● cheap calls after training |
+
+: Comparison of scoring designs.
+
 **Decision: a panel of three judges from three model families, scored by the median.** The panel costs three calls, but it removes the need to know the best judge in advance, keeps the generator's family out of scoring, and its disagreements tell the expert which cases to review. The median is used rather than the mean or a majority vote because levels are ordinal: the median of three levels is always a level of the scale, it is unaffected by one outlying judge, and it is defined when all three judges differ, where a majority vote is not. A five-judge vote matched the best single judge, with a Pearson correlation with humans of 0.627 against 0.623 [123]; the design therefore does not claim that a panel is more accurate than the best judge, only that it reaches that judge's level without knowing in advance which judge it is.
 
 Obtaining well-formed output. Every model output is data that the platform acts on: a judgment must carry a quote, a rationale, and a level, in that order, for each criterion (Section 5.3.6), and a narration must carry its text and any follow-up separately.
+
+| Criterion | Schema-constrained output where the provider offers it, validation, one retry (selected) | Prompted format, then repair by a second model | Tool (function) calling |
+|---|---|---|---|
+| Output always parses (DC-02) | ● guaranteed by the provider, or checked and retried | ◐ repaired after the fact | ◐ arguments may still fail the schema |
+| Judgment unchanged by the fix | ● a failed output is discarded, never edited | ○ the repairing model can alter the level | ● |
+| Every candidate model | ◐ strict schemas on the judges' providers; Qwen 3.8 Flash outside its Singapore region [200]; JSON only on DeepSeek [201] | ● | ◐ |
+| NFR-01, NFR-02 Time | ● no extra call when valid | ○ a second call on failure | ● |
+
+: Comparison of ways to obtain well-formed model output.
 
 **Decision: the provider's schema-constrained mode where it exists, JSON mode elsewhere, and validation of every output against the same schema.** An output that fails validation is retried once and then treated as a failed call, which triggers failover. A repairing model is not used, because a model that rewrites a judgment can change its level, and a changed level is exactly the error the evaluation must not hide.
 
 Reaching model providers. Providers must be replaceable by configuration (DC-02, NFR-12), judge families kept apart (DC-01), and personal data kept off any path it does not need (TC3).
 
+| Criterion | Own adapter layer, OpenAI-compatible format (selected) | Each provider's SDK in domain code | LiteLLM proxy [191] | OpenRouter, hosted router [192] |
+|---|---|---|---|---|
+| TC7 Provider replaced by configuration (DC-02, NFR-12) | ● | ○ code changed per provider | ● | ● |
+| TC7 Judge families kept apart (DC-01) | ● registry in the gateway | ◐ checks scattered | ◐ still written in the application | ◐ still written in the application |
+| TC3 Path of the data | ● direct to each provider | ● direct | ● through a self-hosted proxy | ○ through an added intermediary abroad |
+| Structured output from every provider | ◐ native adapters where compatibility is limited: Anthropic's layer is not meant for production and ignores strict schemas [195]; Google's ignores unsupported parameters [196] | ● full native features | ◐ depends on the proxy's mapping | ◐ depends on the router's mapping |
+| Local model as a fallback (idea only, Section 5.3.6) | ● Ollama and vLLM serve the same API [193][194] | ◐ another SDK | ● | ○ cannot reach a local model |
+| TC8 Operation | ● a library inside the API and worker | ● | ◐ an extra Python service to run | ◐ no service, but a paid intermediary |
+
+: Comparison of ways to reach model providers.
+
 **Decision: an adapter layer written by the project, with the OpenAI-compatible API as the common format and native adapters where needed.** Most candidates accept the common format, so a provider changes by configuration; the Anthropic judge uses a native adapter, because its compatibility layer does not guarantee schema-conforming output. A chain-composition framework such as LangChain [197] is not used: its abstractions hide the per-call token counts and steps that the cost ledger and the evaluation depend on.
 
 Models. Four model families are needed: one for the narrator and three for the judging panel, each different from the others (DC-01). The criteria are Vietnamese capability (NFR-08), price (NFR-11), schema-constrained output, knowledge of IT work, and response time from Vietnam; the last two have no public benchmark for the pilot roles and are measured in Section 7.3. The table gives Vietnamese scores from the SEA-HELM leaderboard as updated on 24 November 2026 [132] and list prices read on 8 and 9 October 2026 for the narrator candidates and on 3 December 2026 for the judge candidates [133]; where a candidate is not on the leaderboard, the score shown is that of the closest listed model of the same family, under that model's name.
 
-The candidate models, with list prices, Vietnamese benchmark scores, and structured-output support, are tabulated in Appendix 3.
+The candidate models, with list prices, Vietnamese benchmark scores, and structured-output support, are tabulated below.
+
+| Role | Candidates (USD per million tokens, input / output) | SEA-HELM Vietnamese | Schema-constrained output |
+|---|---|---|---|
+| Judge, Anthropic | claude-haiku-5.5 (0.10 / 0.50); claude-sonnet-5.5 (2 / 10); claude-opus-5.5 (4 / 20) | Haiku 4.5: 62.9; Sonnet 5: 76.8; Opus 4.8: 78.8 (earlier models) | Native adapter [195] |
+| Judge, OpenAI | gpt-6-luna (0.10 / 0.50); gpt-6.2-sol (2 / 10); gpt-6.2-astra (8 / 40) | GPT 5.6 Luna: 76.1; GPT 6.1 Sol: 80.2; GPT 6 Astra: 80.7 (earlier models) | Strict schema |
+| Judge, Google | gemini-3.5-flash-lite (0.30 / 2.50); gemini-4-carbon (4 / 20); gemini-4-neon (3 / 15) | Gemini 3.1 Flash Lite: 77.3; gemini-3.8-flash: 80.7 (replaced by gemini-4-carbon, which has no score yet) | Response schema; unsupported parameters ignored [196] |
+| Narrator | qwen3.8-flash (0.15 / 0.47); deepseek-flash (0.30 / 1.20) | Qwen 3.8 Flash Next: 77.8; DeepSeek V4 Flash: 73.2 | Qwen: strict schema except in the Singapore region [200]; DeepSeek: valid JSON only, occasionally empty [201] |
+
+: Candidate models, with list prices, Vietnamese benchmark scores, and structured-output support. The three judge models of each family are its cheaper, middle, and stronger tiers (Section 7.3.2).
+
+| Criterion | qwen3.8-flash (provisional narrator) | deepseek-flash |
+|---|---|---|
+| NFR-08 Vietnamese | ● 77.8, the higher of the two | ◐ 73.2 |
+| NFR-11 Price | ● 0.15 / 0.47 | ◐ 0.30 / 1.20 |
+| Well-formed output | ● strict schema, outside the Singapore region | ◐ JSON mode; empty replies retried |
+| DC-01 Family apart from every judge | ● | ● |
+| Knowledge of IT work; time from Vietnam | measured in Section 7.3 | measured in Section 7.3 |
+
+: Comparison of narrator candidates.
 
 **Decision: judges from the Anthropic, OpenAI, and Google families; qwen3.8-flash as the provisional narrator, with deepseek-flash as its failover.** Scoring is the role whose accuracy the project must demonstrate (RP-2), so the three families with the highest Vietnamese scores judge; the narrator writes short connecting text held by the rules above, so it comes from a fourth, cheaper family. Within each judge family, the tier is chosen by the test of Section 7.3: the cheapest configuration that passes the primary measures is kept, and the adjacent tier of the same family is its failover. With the token counts assumed in Section 5.3.6, one playthrough costs about USD 0.010 with small-tier judges and USD 0.054 with mid-tier judges, narrator included. The data terms of every provider, no training on submitted data and limited retention (NFR-05), are confirmed in writing before any explorer's text is sent.
 
 Testing the composition offline. The test harness must run every judge repeatedly, compute ordinal agreement, and keep every judgment reviewable (Section 7.3).
+
+| Criterion | Inspect AI (selected) [129] | promptfoo [198] | Scripts written by the project |
+|---|---|---|---|
+| Repeated runs, several graders, median | ● built in | ◐ repeats and model-graded rubrics; aggregation by hand | ○ written by hand |
+| Ordinal agreement statistics | ◐ Krippendorff's alpha built in; quadratic weighted kappa added as a metric | ○ computed outside the tool | ◐ written with standard libraries |
+| Custom scorer for the project's rubric | ● scorer interface | ● custom assertions | ● |
+| Logs for reviewing each judgment | ● log viewer | ● web viewer | ◐ |
+| Shares prompts and rubrics with the TypeScript product | ◐ Python, reading the shared data files | ● Node.js with YAML configuration | ● |
+
+: Comparison of offline evaluation harnesses.
 
 **Decision: Inspect AI.** It has the repeated runs, multiple graders, and median reducer the panel needs, and its logs make each judgment reviewable; prompts and rubrics stay in data files that both the harness and the product read. In the product, the judge is the project's own TypeScript module with schema-validated output. These tools have no peer-reviewed papers; the cited science is in the method, rubric-based scoring with reasoning before the score [58] and panels of judges [74].
 
@@ -1109,6 +1339,14 @@ The screens of the explorer application, with their routes and the requirements 
 
 ![Explorer app: screen flow of the core journey (UI-01).](latex/figures/UI-01_ExplorerScreenFlow.png){width=0.9}
 
+Main screens. Figures UI-02 to UI-04 show the three screens that carry the core journey: choosing an occupation, doing its work, and reading the result. They were captured from the implemented explorer application in its demonstration mode, so their data are sample data and the characters are voiced by a scripted stand-in for the model. The interface is in Vietnamese (NFR-08). The other screens of both applications are shown in Appendix 7.
+
+![Explorer app: the Galaxy Map, where occupations are grouped by area and searched (UI-02).](latex/figures/UI-02_GalaxyMap.png){width=0.9}
+
+![Explorer app: the play screen of a shift, with the character, the conversation, the goal, the clock, and the answer box (UI-03).](latex/figures/UI-03_PlayScreen.png){width=0.9}
+
+![Explorer app: the report at the end of a shift, with the outcome, the feedback, and the skills (UI-04).](latex/figures/UI-04_ShiftSummary.png){width=0.9}
+
 Staff screens. The staff application is served under `/staff/` and has one home per role (`ca`, `de`) and the screens below, which follow the activities AD-02 and AD-03 and the sitemaps SITE-02 to SITE-04.
 
 The screens of the staff application, with their routes and the requirements they serve, are tabulated in Appendix 3.
@@ -1168,6 +1406,15 @@ Third parties and what they receive. The table lists every third party the platf
 The third parties, their purpose, the data each receives, where it is processed, and whether it is personal data, are tabulated in Appendix 3.
 
 Options for using foreign models. Four ways to reconcile scoring by language models with data kept in Vietnam were compared.
+
+| Criterion | De-identify, then send to providers abroad, treated as a transfer (selected) | Send answers abroad as they are, under consent | Open-weight models served in Vietnam | No language model on explorer text |
+|---|---|---|---|---|
+| DC-03, NFR-05 Personal data in Vietnam | ◐ identifiers removed before sending; residual risk in free text | ○ every answer leaves with its author's identity | ● nothing leaves | ● nothing leaves |
+| RP-2, NFR-14 Scoring quality | ● the strongest Vietnamese-capable models (Section 5.2.3) | ● | ◐ smaller models; quality to be shown | ○ keyword scoring fails (Section 7.3.3) |
+| TC8, TC9 Cost and feasibility now | ● pay per call; no hardware | ● | ○ GPU hosting beyond the project's means | ● |
+| Legal obligations | ◐ transfer impact assessment and notice | ○ the same, for identified personal data, at scale | ● none for transfer | ● none for transfer |
+
+: Comparison of ways to use language models on explorer text.
 
 **Decision: de-identify before any model call, send only what the task needs, and treat what is sent as a transfer of personal data regardless.** Removing identifiers is what makes the transfer small; treating it as a transfer anyway is what makes the design safe if de-identification of free text misses something. The law treats data that no longer identifies a person as outside its scope, but a free-text answer can name a colleague, a company, or a place, and the platform cannot prove that every such detail is caught, so it does not rely on that exemption. Models served in Vietnam would remove the transfer altogether; they are recorded as later work, starting from the local fallback of Section 5.3.6, once their scoring quality can be measured against the same thresholds.
 
@@ -1739,6 +1986,16 @@ This is a proposed plan for the 15-week capstone phase. It follows from the limi
 | E. Pilot and delivery | 14 to 15 | Comprehension and usability sessions (NFR-09); penetration test; Stage 1 deployment; final report | Deployed system, final report |
 
 : Plan of the capstone phase.
+
+Responsibilities. The three members share the work by the areas they have carried in the present phase. Each phase has one member who leads it and answers for its result; the others contribute within their own area. The allocation is proposed and follows the plan above.
+
+| Member | Area of responsibility | Leads phase | Contributes to |
+|---|---|---|---|
+| Nguyễn Hữu Phúc (team leader) | Game design and occupation content; the reference set and AI evaluation; contact with domain experts and the advisor | D, E | B, C |
+| Trương Gia Kỳ Nam | Backend modules, data model and migrations, shared game rules, infrastructure and CI; the staff functions on the server | A, C | B, D |
+| Châu Anh Nhật | Explorer and staff front ends, design system, model integration, accessibility and performance | B | C, D, E |
+
+: Responsibilities of the team members in the capstone phase.
 
 Dependencies outside the team's control are the availability of domain experts for the reference set and for authoring (Phases C and D), the answers of the university's legal office (before the pilot), and the terms of the model providers (Section 5.3.10). The risks of the plan are below; the likelihood and the effect are the team's own proposed assessment and are to be reviewed with the advisor.
 
@@ -3272,9 +3529,9 @@ Repository packages.
 
 ![Repository packages and their dependencies (PK-01).](latex/figures/PK-01_RepositoryPackages.png){width=0.9}
 
-# Appendix 3 — Requirement verification, technology comparisons, and architecture details {++}
+# Appendix 3 — Requirement verification and architecture details {++}
 
-Tables that support Sections 4.1.5, 4.3.1, 5.2, 5.3.1, and 5.3.4 and are kept out of the main text for length. Ratings in the comparison tables use the three symbols of Section 3.3.2: ● meets the criterion, ◐ meets it in part, ○ does not.
+Tables that support Sections 4.1.5, 4.3.1, 5.3.1, and 5.3.4 and are kept out of the main text for length. Ratings in these tables use the three symbols of Section 3.3.2: ● meets the criterion, ◐ meets it in part, ○ does not.
 
 User requirements.
 
@@ -3368,229 +3625,6 @@ Business model and organisation.
 | Data Protection and Compliance | Data protection officer (1, part-time initially) | Consent; regulatory compliance | DC-03; policies in Section 4.1.4 |
 
 : Proposed organisational structure for sustained operation.
-
-Comparison of technology choices.
-
-| Criterion | React 19 + Vite, single-page application (selected) | Next.js, server rendering [169] | Vue 3 + Vite, single-page application [170] |
-|---|---|---|---|
-| Benefit the framework adds | ○ no server rendering, which no screen needs (FR-01) | ● server rendering and search indexing, unused behind sign-in | ○ none beyond the selected option |
-| TC3 Personal data | ● static files hold no personal data and can sit on a content delivery network | ◐ a rendering server handles personal data and must also be hosted in Vietnam | ● static files |
-| TC4 Weak devices and networks | ● code split on demand; prototype entry about 195 KB | ◐ less script, but each page waits on a server round trip | ● small runtime |
-| TC9 Feasibility | ● prototype screens and 3D map already in React; largest ecosystem [134] | ◐ same components, but server and client boundaries throughout the code | ○ every screen rewritten; React Three Fiber replaced by TresJS [171] |
-
-: Comparison of frontend application frameworks.
-
-| Criterion | 3D view with an SVG view (selected) | 3D view only | 2D view only, in SVG |
-|---|---|---|---|
-| Progression metaphor (FR-05, FR-07) | ● a galaxy of planets to travel between | ● same | ◐ a flat map, with a weaker sense of travel |
-| TC4 Weak devices | ● SVG view used automatically when WebGL is missing or memory is low | ○ excludes devices without WebGL; GPU work every frame [139] | ● lightest |
-| TC5 Accessibility | ● every planet a focusable, named element in the SVG view [140] | ○ a canvas exposes nothing to a screen reader | ● same as the selected option |
-| TC9 Feasibility | ◐ two views drawn from one data model | ● exists in the prototype | ◐ a new view; 3D work discarded |
-
-: Comparison of occupation map renderings.
-
-| Criterion | Tailwind CSS 4 (selected) | CSS Modules [172] | CSS-in-JS with a runtime, such as styled-components [173] |
-|---|---|---|---|
-| TC4 Download | ● only the classes used; no runtime [141] | ● static CSS; no runtime | ◐ styles generated in the browser by script |
-| TC9 Feasibility | ● used throughout the prototype | ◐ styles rewritten | ◐ styles rewritten |
-
-: Comparison of styling approaches.
-
-| Criterion | zustand (selected) | Redux Toolkit [174] | React context with useReducer |
-|---|---|---|---|
-| TC2 Unsent turns kept | ● persistence middleware [142] | ◐ needs an added persistence library | ○ written by hand |
-| TC1 Re-rendering | ● components subscribe to the part they use | ● selectors | ◐ every consumer re-renders on each change |
-| TC4 Download | ● very small | ◐ larger | ● nothing added |
-| TC9 Feasibility | ● used in the prototype | ◐ migration | ◐ persistence and subscriptions written by hand |
-
-: Comparison of client state libraries.
-
-| Criterion | React Router 7 (selected) | TanStack Router [175] | Screens switched by application state, without a router |
-|---|---|---|---|
-| TC4 Code loaded on demand | ● lazy routes | ● lazy routes | ◐ split by hand |
-| Areas separated by role (FR-41) | ● nested layouts | ● nested layouts | ◐ checks written by hand |
-| TC2 Run resumed on any device | ● route loaders fetch the run's state [143] | ● route loaders | ○ no address for a run |
-| TC9 Feasibility | ● used in the prototype | ◐ migration, in exchange for type-checked routes | ○ |
-
-: Comparison of routing approaches.
-
-| Criterion | Server-sent events (selected) | WebSocket [176] | Polling |
-|---|---|---|---|
-| TC1 Result shown when ready | ● pushed | ● pushed | ◐ delayed by the polling interval |
-| TC2, TC4 Dropped connections | ● the browser reconnects and resumes from the last event [144] | ◐ reconnection and replay written by hand | ● each request independent |
-| Proxies and load balancers | ● plain HTTP | ◐ needs support for upgrading the connection | ● plain HTTP |
-| TC8 Load at 5,000 concurrent explorers | ● one open stream each | ● one connection each | ○ a request every few seconds from each explorer |
-| Direction needed: server to client only | ● exactly that | ◐ a two-way channel, half unused | ◐ client asks repeatedly |
-
-: Comparison of result delivery mechanisms.
-
-| Criterion | React Aria, unstyled primitives (selected) [146] | MUI component library [177] | Components built by hand |
-|---|---|---|---|
-| TC5 Accessible dialogs, comboboxes, and grids | ● accessible behaviour built in | ● accessible components | ○ where hand-built interfaces most often fail |
-| Fit with the Tailwind styling | ● unstyled, styled with Tailwind | ◐ its own styling system beside Tailwind | ● |
-| TC9 Feasibility | ◐ a new library with a small surface | ◐ a new library with a large surface | ○ the most code to write and test |
-
-: Comparison of staff interface foundations.
-
-| Criterion | Typed message table with the Intl API (selected) | i18next [178] | Strings written in components |
-|---|---|---|---|
-| TC5 Missing strings caught | ● an unknown key fails compilation; a test checks completeness | ◐ type checking needs extra setup | ○ not detectable |
-| English added later as data | ● | ● | ○ every screen edited |
-| TC4 Download | ● no library | ◐ a library added | ● |
-| TC9 Feasibility | ● used in the prototype | ◐ migration | ○ |
-
-: Comparison of localisation approaches.
-
-| Criterion | NestJS 11 on Node.js (selected) | Spring Boot, Java [179] | FastAPI, Python [181] |
-|---|---|---|---|
-| TC1 Waiting on models and open streams | ● event loop; a waiting request costs memory, not a thread | ◐ a thread per request by default; virtual threads [180] or a reactive stack for thousands of streams | ● asynchronous by design |
-| TC6 Same rules as the browser | ● imports game-core | ○ rules rewritten in Java; two copies to keep equal | ○ rules rewritten in Python |
-| Modules, role guards, queue and stream integration | ● first-party [149] | ● mature equivalents | ◐ assembled from separate libraries |
-| Access to AI libraries | ◐ provider SDKs in TypeScript; statistics offline in Python | ◐ fewer AI libraries | ● the Python ecosystem |
-| TC9 Feasibility | ● the prototype API is NestJS; the team writes TypeScript | ◐ a new language and framework | ◐ a new language for the API |
-
-: Comparison of backend frameworks.
-
-| Criterion | PostgreSQL with Prisma (selected) | MongoDB [182] | MySQL 8 [183] |
-|---|---|---|---|
-| Rules across records enforced by the database (FR-25, FR-33, FR-40) | ● foreign keys, checks, partial unique indexes [151] | ◐ no foreign keys; rules kept in application code | ◐ foreign keys and checks; no partial indexes, functional indexes as a workaround |
-| Publication and its log in one transaction (NFR-16) | ● transactions | ● multi-document transactions [182] | ● transactions |
-| Nested scenario content (NFR-10, NFR-15) | ● indexable jsonb [152] | ● native documents | ◐ JSON type, indexed through functional indexes |
-| Statistics above a threshold (NFR-06) | ● window functions and materialised views | ◐ aggregation pipeline | ◐ window functions; no materialised views |
-| TC9 Feasibility | ● the prototype schema, 19 tables | ○ data re-modelled | ◐ supported by Prisma; migrations rewritten |
-
-: Comparison of databases.
-
-| Criterion | Redis with BullMQ (selected) | RabbitMQ [184] | pg-boss on PostgreSQL [185] |
-|---|---|---|---|
-| Retries with backoff, priorities, failed jobs listed (NFR-04, FR-43) | ● built in [154] | ◐ priorities and dead-letter queues built in; delayed retries configured by hand | ● retries with backoff, priority and dead-letter queues |
-| Rate limits per provider (NFR-11) | ● per-queue limiter | ◐ written by hand | ● queue policies |
-| Results to every API replica (NFR-02) | ● publish–subscribe | ● exchanges | ◐ publish–subscribe through the database |
-| Atomic cost counter per session (NFR-11) | ● atomic counters | ○ needs a separate store | ● transactional update |
-| Load on the system of record at Stage 4 | ● none; Redis holds nothing that cannot be rebuilt | ● none | ◐ about one hundred jobs per second written to PostgreSQL |
-| TC8 Services to operate | ◐ one more service | ◐ one more service, plus a store for counters | ● none added |
-| TC9 Feasibility | ● first-party NestJS integration [149]; declared in the prototype | ◐ new | ◐ new |
-
-: Comparison of job queues.
-
-| Criterion | The platform's own module (selected) | Keycloak, self-hosted [186] | Managed service, such as Firebase Authentication [187] |
-|---|---|---|---|
-| TC3 Identity data in Vietnam | ● in the platform's database in Vietnam | ● hosted in Vietnam | ○ held by the provider abroad |
-| Roles scoped to occupations (FR-41) | ● in the application | ◐ roles in Keycloak; occupation scope still checked in the application | ◐ same |
-| Security baseline (NFR-17) | ◐ to be completed to ASVS level 2 [157]: reset, idle expiry, second factor for staff | ● reset, sessions, second factor built in | ● built in |
-| TC8 Operation | ● no extra service | ○ a separate identity server to run, upgrade, and secure | ◐ no server; one vendor for every account |
-| TC9 Feasibility | ● registration, Google sign-in, rotating refresh tokens exist in the prototype | ◐ migration | ◐ migration |
-
-: Comparison of authentication solutions.
-
-| Criterion | Zod 4 (selected) | class-validator [188] | JSON Schema with Ajv [189] |
-|---|---|---|---|
-| TC6 One schema for browser, API, and worker | ● plain TypeScript that runs anywhere | ◐ decorated classes, suited to the server | ● language-neutral |
-| Schemas for model output (FR-11) | ● exported as JSON Schema for providers' structured output [190] | ◐ needs another library to export | ● native |
-| Types in the code | ● inferred from the schema | ◐ classes double as types | ◐ types generated separately |
-| Read by the offline Python harness | ● through the JSON Schema export | ○ | ● |
-| TC9 Feasibility | ● the prototype validates game data with Zod | ◐ | ◐ |
-
-: Comparison of validation libraries.
-
-| Criterion | Nx monorepo (selected) | Separate repositories, shared package published | pnpm workspaces alone |
-|---|---|---|---|
-| TC6 One copy of game-core and the schemas | ● | ◐ versions published and kept in step | ● |
-| TC4 Staff code kept out of the explorer's download | ● module-boundary rules enforced [158] | ● separated by construction | ◐ not enforced |
-| Only what changed is built and tested | ● affected tasks and caching [158] | ◐ per repository | ◐ by hand |
-| TC9 Feasibility | ● the prototype is an Nx workspace | ○ repository split | ◐ Nx already runs on pnpm workspaces |
-
-: Comparison of code organisation.
-
-| Criterion | Containers hosted in Vietnam (selected) | Cloud region abroad, such as Singapore | Serverless functions |
-|---|---|---|---|
-| TC3 Data in Vietnam | ● system of record in Vietnam; only de-identified text leaves | ○ every account becomes a cross-border transfer [99] | ◐ only where the platform has a region in Vietnam |
-| TC1 Request path | ● long-running processes | ● long-running processes | ◐ cold starts on the request path (Section 5.3.1) |
-| Open streams and queue workers | ● | ● | ○ short-lived functions; streams and workers need other services |
-| TC8 Operation | ◐ the team runs containers; a university server at Stage 1 | ◐ same | ● scaling managed by the platform |
-| Moving host | ● portable services only | ● | ○ tied to one platform's interfaces |
-
-: Comparison of hosting options.
-
-| Criterion | Whole seed in the prompt, structured output, rule checks (selected) | Retrieval over the expert material | Fine-tuning a model on expert scenarios |
-|---|---|---|---|
-| Fidelity to expert content (RP-1, NFR-15) | ● the whole seed in context; canon shown verbatim; names and numbers checked [120][121] | ◐ retrieval can miss a required fact | ○ facts held in weights; required facts not guaranteed |
-| Data needed in this phase | ● one approved seed | ● the same material, indexed | ○ many expert-written scenarios, which do not yet exist (Section 4.2.1) |
-| Seed revised by an expert (BR-14) | ● takes effect at once | ● re-indexed | ○ model retrained |
-| TC7 Provider replaceable | ● any model with a long enough context | ● | ○ tied to the tuned model |
-| TC8 Cost per call | ◐ long prompts, reduced by prompt caching | ◐ shorter prompts, plus an index to run | ◐ cheaper calls, plus training |
-
-: Comparison of ways to hold generation to expert content.
-
-| Criterion | Deterministic rules at run time, log review by another family afterwards (selected) | A guard model on every turn [199] | Prompt instructions only |
-|---|---|---|---|
-| NFR-01 Time added while waiting | ● milliseconds | ○ a second model call on every turn | ● none |
-| NFR-15 Invented names and numbers | ● every name and number must occur in the seed or the explorer's text | ◐ judged by a model, with its own errors | ○ not checked |
-| Follow-up limits and leaked rubric text | ● counted and matched by the engine | ◐ | ○ |
-| Tone, plausibility, subtle drift | ◐ caught afterwards by the log review | ● caught before display | ○ |
-| TC6 One rule set | ● the same checks in *game-core*, client and server | ○ a separate model to configure | ○ |
-
-: Comparison of ways to check generated text at run time.
-
-| Criterion | Panel of three judges from three families, median (selected) | One strong judge | Fine-tuned scoring model |
-|---|---|---|---|
-| Agreement with experts | ◐ reaches the best single judge's level without choosing it in advance [123]; to be measured | ◐ depends on choosing the right model | ● highest on essay benchmarks [125], after training on large human-scored sets |
-| Data needed in this phase | ● rubric only | ● rubric only | ○ large expert-scored sets, unavailable before Stage B |
-| Self-preference and single-model bias (DC-01) | ● three families, none the generator's [128] | ◐ one family; its biases unchecked | ◐ biases of its training data |
-| Signal for expert review (AI-3) | ● disagreement between judges flags a case | ○ confidence separates right from wrong only weakly [117] | ○ same |
-| TC2 One provider down | ● another tier of the same family | ◐ switching family changes the judge | ○ the self-hosted model must stay up |
-| TC8, NFR-02 Cost and time | ◐ three calls in parallel; time of the slowest | ● one call | ● cheap calls after training |
-
-: Comparison of scoring designs.
-
-| Criterion | Schema-constrained output where the provider offers it, validation, one retry (selected) | Prompted format, then repair by a second model | Tool (function) calling |
-|---|---|---|---|
-| Output always parses (DC-02) | ● guaranteed by the provider, or checked and retried | ◐ repaired after the fact | ◐ arguments may still fail the schema |
-| Judgment unchanged by the fix | ● a failed output is discarded, never edited | ○ the repairing model can alter the level | ● |
-| Every candidate model | ◐ strict schemas on the judges' providers; Qwen 3.8 Flash outside its Singapore region [200]; JSON only on DeepSeek [201] | ● | ◐ |
-| NFR-01, NFR-02 Time | ● no extra call when valid | ○ a second call on failure | ● |
-
-: Comparison of ways to obtain well-formed model output.
-
-| Criterion | Own adapter layer, OpenAI-compatible format (selected) | Each provider's SDK in domain code | LiteLLM proxy [191] | OpenRouter, hosted router [192] |
-|---|---|---|---|---|
-| TC7 Provider replaced by configuration (DC-02, NFR-12) | ● | ○ code changed per provider | ● | ● |
-| TC7 Judge families kept apart (DC-01) | ● registry in the gateway | ◐ checks scattered | ◐ still written in the application | ◐ still written in the application |
-| TC3 Path of the data | ● direct to each provider | ● direct | ● through a self-hosted proxy | ○ through an added intermediary abroad |
-| Structured output from every provider | ◐ native adapters where compatibility is limited: Anthropic's layer is not meant for production and ignores strict schemas [195]; Google's ignores unsupported parameters [196] | ● full native features | ◐ depends on the proxy's mapping | ◐ depends on the router's mapping |
-| Local model as a fallback (idea only, Section 5.3.6) | ● Ollama and vLLM serve the same API [193][194] | ◐ another SDK | ● | ○ cannot reach a local model |
-| TC8 Operation | ● a library inside the API and worker | ● | ◐ an extra Python service to run | ◐ no service, but a paid intermediary |
-
-: Comparison of ways to reach model providers.
-
-| Criterion | qwen3.8-flash (provisional narrator) | deepseek-flash |
-|---|---|---|
-| NFR-08 Vietnamese | ● 77.8, the higher of the two | ◐ 73.2 |
-| NFR-11 Price | ● 0.15 / 0.47 | ◐ 0.30 / 1.20 |
-| Well-formed output | ● strict schema, outside the Singapore region | ◐ JSON mode; empty replies retried |
-| DC-01 Family apart from every judge | ● | ● |
-| Knowledge of IT work; time from Vietnam | measured in Section 7.3 | measured in Section 7.3 |
-
-: Comparison of narrator candidates.
-
-| Criterion | Inspect AI (selected) [129] | promptfoo [198] | Scripts written by the project |
-|---|---|---|---|
-| Repeated runs, several graders, median | ● built in | ◐ repeats and model-graded rubrics; aggregation by hand | ○ written by hand |
-| Ordinal agreement statistics | ◐ Krippendorff's alpha built in; quadratic weighted kappa added as a metric | ○ computed outside the tool | ◐ written with standard libraries |
-| Custom scorer for the project's rubric | ● scorer interface | ● custom assertions | ● |
-| Logs for reviewing each judgment | ● log viewer | ● web viewer | ◐ |
-| Shares prompts and rubrics with the TypeScript product | ◐ Python, reading the shared data files | ● Node.js with YAML configuration | ● |
-
-: Comparison of offline evaluation harnesses.
-
-| Criterion | De-identify, then send to providers abroad, treated as a transfer (selected) | Send answers abroad as they are, under consent | Open-weight models served in Vietnam | No language model on explorer text |
-|---|---|---|---|---|
-| DC-03, NFR-05 Personal data in Vietnam | ◐ identifiers removed before sending; residual risk in free text | ○ every answer leaves with its author's identity | ● nothing leaves | ● nothing leaves |
-| RP-2, NFR-14 Scoring quality | ● the strongest Vietnamese-capable models (Section 5.2.3) | ● | ◐ smaller models; quality to be shown | ○ keyword scoring fails (Section 7.3.3) |
-| TC8, TC9 Cost and feasibility now | ● pay per call; no hardware | ● | ○ GPU hosting beyond the project's means | ● |
-| Legal obligations | ◐ transfer impact assessment and notice | ○ the same, for identified personal data, at scale | ● none for transfer | ● none for transfer |
-
-: Comparison of ways to use language models on explorer text.
 
 Architecture.
 
@@ -3696,15 +3730,6 @@ AI-4, narrating during play. The game engine, not the model, controls the order 
 AI-5, grading each answer. The scoring model is separate from the narrating model (DC-01). There is no reference answer: answers are free text, and the judge scores each rubric criterion by how far the answer meets the behaviour described for each level. Each judge is called once per answer, follow-up answers included, with at most three criteria in a call; the call is made as soon as the answer is submitted, and the follow-up is decided only once the grade is known (FR-11, FR-12). For each criterion the judge returns a verbatim quote from the player, then the rationale, then the level, and the quote must be a substring of what the player typed. A panel of three judges from three model families grades each answer and the median is the score; cases where judges differ by more than one level go to the expert through AI-3, and if a judge is unavailable, the system switches to another tier of the same family, so that the panel keeps three families (DC-01); if neither tier is available, the system reports an error and keeps the answers (NFR-04). One call for all criteria was not chosen because batching several rubric checks into one call trades accuracy for cost, with a large loss when the evidence is spread over a long trajectory [122]. A panel was chosen because a five-judge vote matched the best single judge, with a Pearson correlation with humans of 0.627 against 0.623 [123], so a panel reaches the best judge's level without knowing in advance which judge that is. The design does not claim that a panel is more accurate than a single judge.
 
 Candidate models.
-
-| Role | Candidates (USD per million tokens, input / output) | SEA-HELM Vietnamese | Schema-constrained output |
-|---|---|---|---|
-| Judge, Anthropic | claude-haiku-5.5 (0.10 / 0.50); claude-sonnet-5.5 (2 / 10); claude-opus-5.5 (4 / 20) | Haiku 4.5: 62.9; Sonnet 5: 76.8; Opus 4.8: 78.8 (earlier models) | Native adapter [195] |
-| Judge, OpenAI | gpt-6-luna (0.10 / 0.50); gpt-6.2-sol (2 / 10); gpt-6.2-astra (8 / 40) | GPT 5.6 Luna: 76.1; GPT 6.1 Sol: 80.2; GPT 6 Astra: 80.7 (earlier models) | Strict schema |
-| Judge, Google | gemini-3.5-flash-lite (0.30 / 2.50); gemini-4-carbon (4 / 20); gemini-4-neon (3 / 15) | Gemini 3.1 Flash Lite: 77.3; gemini-3.8-flash: 80.7 (replaced by gemini-4-carbon, which has no score yet) | Response schema; unsupported parameters ignored [196] |
-| Narrator | qwen3.8-flash (0.15 / 0.47); deepseek-flash (0.30 / 1.20) | Qwen 3.8 Flash Next: 77.8; DeepSeek V4 Flash: 73.2 | Qwen: strict schema except in the Singapore region [200]; DeepSeek: valid JSON only, occasionally empty [201] |
-
-: Candidate models, with list prices, Vietnamese benchmark scores, and structured-output support. The three judge models of each family are its cheaper, middle, and stronger tiers (Section 7.3.2).
 
 Threats and controls (Section 5.3.10).
 
@@ -5830,3 +5855,51 @@ The counts of Chapter 6 were produced from the repository root with the commands
 | `docs/project-hub/` | Decisions, product notes, open issues |
 
 : Map of the repository.
+
+---
+
+# Appendix 7 — User interface screens {++}
+
+Screens that support Section 5.3.8; the three main screens of the explorer application are Figures UI-02 to UI-04 there. The explorer screens were captured in the demonstration mode, with sample data and a scripted stand-in for the model. The staff screens were captured on a local database with development accounts and the scripted generator. Screens of the sitemaps that are not yet built are not shown (Section 6.1.3).
+
+Explorer application.
+
+![Explorer app: landing page (UI-05).](latex/figures/UI-05_Landing.png){width=0.9}
+
+![Explorer app: start of the Get-to-know-me quiz (UI-06).](latex/figures/UI-06_Quiz.png){width=0.9}
+
+![Explorer app: occupation profile (UI-07).](latex/figures/UI-07_Occupation.png){width=0.9}
+
+![Explorer app: levels of an occupation (UI-08).](latex/figures/UI-08_Levels.png){width=0.9}
+
+![Explorer app: the shifts of a level (UI-09).](latex/figures/UI-09_Island.png){width=0.9}
+
+![Explorer app: briefing before a shift (UI-10).](latex/figures/UI-10_ShiftBriefing.png){width=0.9}
+
+![Explorer app: choice of the next action during a shift (UI-11).](latex/figures/UI-11_ShiftActions.png){width=0.9}
+
+![Explorer app: a work document (the team wiki) opened during a shift (UI-12).](latex/figures/UI-12_WorkDocument.png){width=0.9}
+
+![Explorer app: reflection after a shift (UI-13).](latex/figures/UI-13_Reflection.png){width=0.9}
+
+![Explorer app: personal record (UI-14).](latex/figures/UI-14_Profile.png){width=0.9}
+
+![Explorer app: app feedback (UI-15).](latex/figures/UI-15_Feedback.png){width=0.9}
+
+Staff application.
+
+![Staff app: sign-in (UI-16).](latex/figures/UI-16_StaffSignIn.png){width=0.9}
+
+![Staff app: home of the content administrator (UI-17).](latex/figures/UI-17_AdminHome.png){width=0.9}
+
+![Staff app: assigning the author and the reviewer of a scenario (UI-18).](latex/figures/UI-18_ScenarioAssignment.png){width=0.9}
+
+![Staff app: asset library (UI-19).](latex/figures/UI-19_AssetLibrary.png){width=0.9}
+
+![Staff app: home of the domain expert (UI-20).](latex/figures/UI-20_ExpertHome.png){width=0.9}
+
+![Staff app: the context a domain expert writes before generation (UI-21).](latex/figures/UI-21_AuthoringContext.png){width=0.9}
+
+![Staff app: a generated draft under revision (UI-22).](latex/figures/UI-22_GeneratedDraft.png){width=0.9}
+
+![Staff app: checks on a draft before submission (UI-23).](latex/figures/UI-23_DraftChecks.png){width=0.9}

@@ -1,0 +1,39 @@
+@startuml OV-01_JobQuestOverview
+' Overview of JobQuest (Section 4.2.1): the core loop and the four user groups around it.
+skinparam dpi 200
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam rectangle {
+  BackgroundColor White
+  BorderColor Black
+  RoundCorner 12
+}
+
+actor "Domain Expert" as DE
+actor "Content Administrator" as CA
+actor "System Administrator" as SA
+actor "Explorer" as EX
+
+rectangle "JobQuest" {
+  rectangle "<b>1. Author</b>\nExpert knowledge becomes\na scenario seed and rubrics" as Author
+  rectangle "<b>2. Generate and review</b>\nAI drafts the scenario,\nthe expert approves it" as Generate
+  rectangle "<b>3. Publish</b>\nPresentation, play-test,\nimmutable release" as Publish
+  rectangle "<b>4. Experience</b>\nThe explorer performs\nthe tasks of the occupation" as Play
+  rectangle "<b>5. Assess</b>\nAI judges grade each answer;\nresult, feedback, guidance" as Assess
+  rectangle "<b>6. Progress</b>\nCompetence unlocks levels and\noccupations on the Galaxy Map" as Progress
+  rectangle "Language models behind one gateway\n(narrator and judges of different families)" as Models
+}
+
+DE -down-> Author
+Author -right-> Generate
+Generate -right-> Publish
+CA -down-> Publish
+Publish -down-> Play
+EX -up-> Play
+Progress -up-> Play : choose what\nto try next
+Play -left-> Assess
+Assess -left-> Progress
+Generate -[dashed]down-> Models
+Assess -[dashed]up-> Models
+SA -right-> Models
+@enduml

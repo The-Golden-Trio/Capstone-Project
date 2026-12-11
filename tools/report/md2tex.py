@@ -325,7 +325,7 @@ def convert(md, outdir):
     front = [n for n, _ in files if n.startswith("00-")]
     chapters = [n for n, _ in files if n.startswith("ch") or n.startswith("ym-")]
     back = [n for n, _ in files if n.startswith("zz-")]
-    main = MAIN.replace("Report: Chapters 1 to 5.1", inl(rt.group(1)) if rt else "Report: Chapters 1 to 5.1")
+    main = MAIN.replace("%%REPORTTYPE%%", inl(rt.group(1)) if rt else "")
     main = main.replace("%%FRONT%%", "\n".join(
         f"\\input{{chapters/{n}}}\n\\newpage" + ("\n\\tableofcontents\n\\newpage" if n == front[0] else "")
         for n in front
@@ -389,7 +389,7 @@ MAIN = r"""% Sinh tự động từ report.md bằng tools/report/md2tex.py. S�
 \setlength{\emergencystretch}{3em}
 
 \coursename{Specialized Project}
-\reporttype{Report: Chapters 1 to 5.1}
+\reporttype{%%REPORTTYPE%%}
 \title{JobQuest: An AI-Native Experiential Career-Exploration Platform}
 \advisor{& Assoc. Prof. Võ Thị Ngọc Châu &}
 \groupname{& Golden Trio &}
@@ -401,14 +401,17 @@ MAIN = r"""% Sinh tự động từ report.md bằng tools/report/md2tex.py. S�
 
 \begin{document}
 
+\pagenumbering{alph} % the cover has no printed number; keeps hyperref anchors unique
 \coverpage%
+\pagenumbering{roman}
 
 %%FRONT%%
+\clearpage\phantomsection\addcontentsline{toc}{section}{List of Figures}
 \listoffigures
-\addcontentsline{toc}{section}{List of Figures}
+\clearpage\phantomsection\addcontentsline{toc}{section}{List of Tables}
 \listoftables
-\addcontentsline{toc}{section}{List of Tables}
 
+\clearpage\pagenumbering{arabic}
 %%CHAPTERS%%
 
 \input{references}

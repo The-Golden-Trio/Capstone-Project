@@ -53,7 +53,7 @@
 \setlength{\emergencystretch}{3em}
 
 \coursename{Specialized Project}
-\reporttype{Report: Chapters 1 to 8}
+\reporttype{}
 \title{JobQuest: An AI-Native Experiential Career-Exploration Platform}
 \advisor{& Assoc. Prof. Võ Thị Ngọc Châu &}
 \groupname{& Golden Trio &}
@@ -65,7 +65,9 @@
 
 \begin{document}
 
+\pagenumbering{alph} % the cover has no printed number; keeps hyperref anchors unique
 \coverpage%
+\pagenumbering{roman}
 
 \input{chapters/00-abstract}
 \newpage
@@ -73,11 +75,12 @@
 \newpage
 \input{chapters/00-list-of-abbreviations}
 \newpage
+\clearpage\phantomsection\addcontentsline{toc}{section}{List of Figures}
 \listoffigures
-\addcontentsline{toc}{section}{List of Figures}
+\clearpage\phantomsection\addcontentsline{toc}{section}{List of Tables}
 \listoftables
-\addcontentsline{toc}{section}{List of Tables}
 
+\clearpage\pagenumbering{arabic}
 \input{chapters/ch1}
 \input{chapters/ch2}
 \input{chapters/ch3}
@@ -91,8 +94,9 @@
 \input{references}
 \input{chapters/zz-appendix-1-use-case-descriptions}
 \input{chapters/zz-appendix-2-additional-diagrams}
-\input{chapters/zz-appendix-3-requirement-verification-technology-comparisons-and-architecture-details}
+\input{chapters/zz-appendix-3-requirement-verification-and-architecture-details}
 \input{chapters/zz-appendix-4-traceability-from-requirements-to-design-and-implementation}
 \input{chapters/zz-appendix-5-test-plan-details-and-test-cases}
 \input{chapters/zz-appendix-6-repository-map-and-commands}
+\input{chapters/zz-appendix-7-user-interface-screens}
 \end{document}
