@@ -559,12 +559,12 @@ TC8 Operation & $\bullet$ a library inside the API and worker & $\bullet$ & $\om
 
 \textbf{Decision: an adapter layer written by the project, with the OpenAI-\allowbreak{}compatible API as the common format and native adapters where needed.} Most candidates accept the common format, so a provider changes by configuration; the Anthropic judge uses a native adapter, because its compatibility layer does not guarantee schema-\allowbreak{}conforming output. A chain-\allowbreak{}composition framework such as LangChain\cite{r197} is not used: its abstractions hide the per-call token counts and steps that the cost ledger and the evaluation depend on.
 
-Models. Four model families are needed: one for the narrator and three for the judging panel, each different from the others (DC-01). The criteria are Vietnamese capability (NFR-08), price (NFR-11), schema-\allowbreak{}constrained output, knowledge of IT work, and response time from Vietnam; the last two have no public benchmark for the pilot roles and are measured in Section 7.3. The table gives Vietnamese scores from the SEA-HELM leaderboard of 18 September 2026\cite{r132} and list prices read on 8 and 9 October 2026\cite{r133}; where a candidate is not on the leaderboard, the score shown is that of the closest listed model of the same family, under that model's name.
+Models. Four model families are needed: one for the narrator and three for the judging panel, each different from the others (DC-01). The criteria are Vietnamese capability (NFR-08), price (NFR-11), schema-\allowbreak{}constrained output, knowledge of IT work, and response time from Vietnam; the last two have no public benchmark for the pilot roles and are measured in Section 7.3. The table gives Vietnamese scores from the SEA-HELM leaderboard as updated on 24 November 2026\cite{r132} and list prices read on 8 and 9 October 2026 for the narrator candidates and on 3 December 2026 for the judge candidates\cite{r133}; where a candidate is not on the leaderboard, the score shown is that of the closest listed model of the same family, under that model's name.
 
 The candidate models, with list prices, Vietnamese benchmark scores, and structured-\allowbreak{}output support, are tabulated below.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.148\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.342\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.278\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.227\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.148\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.330\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.299\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.219\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Candidate models, with list prices, Vietnamese benchmark scores, and structured-\allowbreak{}output support. The three judge models of each family are its cheaper, middle, and stronger tiers (Section 7.3.2).} \\
 \hline
 \textbf{Role} & \textbf{Candidates (USD per million tokens, input / output)} & \textbf{SEA-HELM Vietnamese} & \textbf{Schema-\allowbreak{}constrained output} \\ \hline
@@ -572,10 +572,10 @@ The candidate models, with list prices, Vietnamese benchmark scores, and structu
 \hline
 \textbf{Role} & \textbf{Candidates (USD per million tokens, input / output)} & \textbf{SEA-HELM Vietnamese} & \textbf{Schema-\allowbreak{}constrained output} \\ \hline
 \endhead
-Judge, Anthropic & claude-\allowbreak{}haiku-\allowbreak{}5.\allowbreak{}5 (0.10 / 0.50); claude-\allowbreak{}sonnet-\allowbreak{}5.\allowbreak{}5 (2 / 10); claude-\allowbreak{}opus-\allowbreak{}5.\allowbreak{}5 (4 / 20) & Sonnet 5: 77.0; Haiku 4.5: 67.7 (earlier models) & Native adapter\cite{r195} \\ \hline
-Judge, OpenAI & gpt-6-luna (0.10 / 0.50); gpt-6.2-sol (2 / 10); gpt-\allowbreak{}6.\allowbreak{}2-\allowbreak{}astra (8 / 40) & GPT 5.6 Sol: 77.1; GPT 5.6 Luna: 71.9 (earlier models) & Strict schema \\ \hline
-Judge, Google & gemini-\allowbreak{}3.\allowbreak{}5-\allowbreak{}flash-\allowbreak{}lite (0.30 / 2.50); gemini-\allowbreak{}4-\allowbreak{}carbon (4 / 20); gemini-\allowbreak{}4-\allowbreak{}neon (3 / 15) & gemini-\allowbreak{}3.\allowbreak{}8-\allowbreak{}flash: 78.4 (replaced by gemini-\allowbreak{}4-\allowbreak{}carbon, which has no score yet); Gemini 3.1 Flash Lite: 75.2 & Response schema; unsupported parameters ignored\cite{r196} \\ \hline
-Narrator & qwen3.\allowbreak{}8-\allowbreak{}flash (0.15 / 0.47); deepseek-\allowbreak{}flash (0.30 / 1.20) & Qwen 3.8 Flash Next: 74.9; DeepSeek V4 Flash: 72.1 & Qwen: strict schema except in the Singapore region\cite{r200}; DeepSeek: valid JSON only, occasionally empty\cite{r201} \\ \hline
+Judge, Anthropic & claude-\allowbreak{}haiku-\allowbreak{}5.\allowbreak{}5 (0.10 / 0.50); claude-\allowbreak{}sonnet-\allowbreak{}5.\allowbreak{}5 (2 / 10); claude-\allowbreak{}opus-\allowbreak{}5.\allowbreak{}5 (4 / 20) & Haiku 4.5: 62.9; Sonnet 5: 76.8; Opus 4.8: 78.8 (earlier models) & Native adapter\cite{r195} \\ \hline
+Judge, OpenAI & gpt-6-luna (0.10 / 0.50); gpt-6.2-sol (2 / 10); gpt-\allowbreak{}6.\allowbreak{}2-\allowbreak{}astra (8 / 40) & GPT 5.6 Luna: 76.1; GPT 6.1 Sol: 80.2; GPT 6 Astra: 80.7 (earlier models) & Strict schema \\ \hline
+Judge, Google & gemini-\allowbreak{}3.\allowbreak{}5-\allowbreak{}flash-\allowbreak{}lite (0.30 / 2.50); gemini-\allowbreak{}4-\allowbreak{}carbon (4 / 20); gemini-\allowbreak{}4-\allowbreak{}neon (3 / 15) & Gemini 3.1 Flash Lite: 77.3; gemini-\allowbreak{}3.\allowbreak{}8-\allowbreak{}flash: 80.7 (replaced by gemini-\allowbreak{}4-\allowbreak{}carbon, which has no score yet) & Response schema; unsupported parameters ignored\cite{r196} \\ \hline
+Narrator & qwen3.\allowbreak{}8-\allowbreak{}flash (0.15 / 0.47); deepseek-\allowbreak{}flash (0.30 / 1.20) & Qwen 3.8 Flash Next: 77.8; DeepSeek V4 Flash: 73.2 & Qwen: strict schema except in the Singapore region\cite{r200}; DeepSeek: valid JSON only, occasionally empty\cite{r201} \\ \hline
 \end{longtable}
 }
 
@@ -588,7 +588,7 @@ Narrator & qwen3.\allowbreak{}8-\allowbreak{}flash (0.15 / 0.47); deepseek-\allo
 \hline
 \textbf{Criterion} & \textbf{qwen3.\allowbreak{}8-\allowbreak{}flash (provisional narrator)} & \textbf{deepseek-\allowbreak{}flash} \\ \hline
 \endhead
-NFR-08 Vietnamese & $\bullet$ 74.9, the higher of the two & $\ominus$ 72.1 \\ \hline
+NFR-08 Vietnamese & $\bullet$ 77.8, the higher of the two & $\ominus$ 73.2 \\ \hline
 NFR-11 Price & $\bullet$ 0.15 / 0.47 & $\ominus$ 0.30 / 1.20 \\ \hline
 Well-formed output & $\bullet$ strict schema, outside the Singapore region & $\ominus$ JSON mode; empty replies retried \\ \hline
 DC-01 Family apart from every judge & $\bullet$ & $\bullet$ \\ \hline
@@ -645,7 +645,7 @@ Removing AI leaves steps 1 and 2, the parts any quiz has; steps 3 to 5, which ma
 Summary. The table summarises the selected stack and the requirements each choice serves.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.204\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.293\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.497\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.204\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.297\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.493\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Selected technology stack.} \\
 \hline
 \textbf{Component} & \textbf{Technology} & \textbf{Requirements served} \\ \hline
@@ -667,7 +667,7 @@ Packaging, hosting & Docker, host in Vietnam & DC-03, NFR-05; portable scaling a
 Model access & Own adapter layer, OpenAI-\allowbreak{}compatible format, native adapters where needed & Provider replaceable (DC-02, NFR-12); judge families kept apart (DC-01) \\ \hline
 Generation & Whole seed in the prompt; schema-\allowbreak{}constrained output; rule checks at run time & Fidelity to expert content (RP-1, NFR-15); waiting time (NFR-01) \\ \hline
 Scoring & Panel of three judge families, median; quote, rationale, level per criterion & Agreement with experts (RP-2, NFR-14); cases for expert review (FR-28) \\ \hline
-Models & Judges: Anthropic, OpenAI, Google, tier chosen by test; narrator: qwen3.\allowbreak{}8-\allowbreak{}flash, failover deepseek-\allowbreak{}flash & Vietnamese (NFR-08); cost (NFR-11); failover (NFR-04) \\ \hline
+Models & Judges: Anthropic, OpenAI, Google, middle tier until the test chooses; narrator: qwen3.\allowbreak{}8-\allowbreak{}flash, failover deepseek-\allowbreak{}flash & Vietnamese (NFR-08); cost (NFR-11); failover (NFR-04) \\ \hline
 Offline evaluation & Inspect AI & RP-1, RP-2; regression after a provider change (NFR-12) \\ \hline
 \end{longtable}
 }
@@ -789,7 +789,7 @@ The assessed turn. A free-text answer in Perform scenario tests the architecture
   \item Follow-up: with the grade known, the narrator is sent the graded exchange and the seed, without the rubric or scoring keys, and returns a follow-up or none. A follow-up is shown only if it passes the rule checks --- numbers and names from the seed or the player's text, follow-ups within the count the engine allows --- and otherwise, or on a provider error, the expert's default follow-up is shown (FR-12, NFR-15). It reaches the explorer through Redis and the event stream, and its answer returns to step 1.
   \item Result: once no further follow-up is asked, \textit{game-core} applies the hint cap and the credit within the cap of BR-11; the activity result is stored as an event with its provenance, and Redis carries it to the API replica holding the explorer's stream, which shows the NPC's closing line. Each event carries its sequence number, so a reconnecting stream replays whatever it missed from the database.
   \item Feedback note: a further job asks the narrator for a hidden feedback note built from the rubric anchors, checks it, and redrafts it until it passes; the note is stored with its check result (FR-14, DR-07). At the end of the scenario the notes are combined, and result, feedback, and guidance appear as separate parts on the summary screen.
-  \item Failure: the gateway retries, then switches to another model in the same role: another narrator model for narration, and for a judge the adjacent tier of the same family, the stronger one first, so that the panel keeps three families (DC-01); this is still AI (DC-02). If every judge fails, the job is marked as failed and the explorer receives a delay notice within ten seconds (NFR-04); the session pauses with every answer and all progress saved, play resumes when a model is available again, and pages that do not use AI, such as sign-in, the map, and the record, stay available. The scheduler re-queues any request left without a result, so not even loss of Redis loses an answer.
+  \item Failure: the gateway retries, then switches to another model in the same role: another narrator model for narration, and for a judge another tier of the same family, so that the panel keeps three families (DC-01); this is still AI (DC-02). If every judge fails, the job is marked as failed and the explorer receives a delay notice within ten seconds (NFR-04); the session pauses with every answer and all progress saved, play resumes when a model is available again, and pages that do not use AI, such as sign-in, the map, and the record, stay available. The scheduler re-queues any request left without a result, so not even loss of Redis loses an answer.
 \end{enumerate}
 
 A closed-\allowbreak{}format answer skips steps 2 and 3: the client shows \textit{game-\allowbreak{}core}'s score at once, the server recomputes it from the stored event, and the feedback note is still drafted for the activity. Resuming after an interruption (flow 7c) folds the stored events and returns the state at the last recorded position on any device.
