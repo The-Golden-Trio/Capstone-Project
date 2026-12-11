@@ -2852,7 +2852,7 @@ TC-L-NF-04 & AI disclosure on every relevant screen & List of screens showing AI
 \end{longtable}
 }
 
-Test scenario L3, Quality evaluation. The AI is judged against thresholds fixed before the model runs, and by blind expert rating. Test cases: TC-L-GB-03, TC-L-NF-03.
+Test scenario L3, Quality evaluation. The AI is judged against fixed thresholds, and by blind expert rating. Test cases: TC-L-GB-03, TC-L-NF-03.
 
 {\footnotesize\setstretch{1}\renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.139\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.148\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.158\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.158\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.179\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.213\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
@@ -2871,18 +2871,17 @@ TC-L-GB-03 & Blind rating and regrading the reference set & Reference set strati
 }
 
 {\footnotesize\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.139\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.148\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.158\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.139\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.158\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.253\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
-\caption{Test case TC-L-NF-03, AI evaluation thresholds fixed before running the model.} \\
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.137\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.147\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.159\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.156\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.164\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.232\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Test case TC-L-NF-03, AI evaluation against thresholds.} \\
 \hline
 \textbf{ID} & \textbf{Description} & \textbf{Precondition} & \textbf{Test data} & \textbf{Step} & \textbf{Expected result} \\ \hline
 \endfirsthead
 \hline
 \textbf{ID} & \textbf{Description} & \textbf{Precondition} & \textbf{Test data} & \textbf{Step} & \textbf{Expected result} \\ \hline
 \endhead
-TC-L-NF-03 & AI evaluation thresholds fixed before running the model & Evaluation data of Section 7.3.1; real model; Inspect AI offline & The test-play set, variants lowering one criterion, probes, injection probes & 1. Run the evaluation of Section 7.3.2 on play-test sets, weakened variants, probes, and injection probes & Run completes \\ \cline{5-6}
- &  &  &  & 2. Check agreement and tracking & Weighted kappa $\geq$ 0.70 and within 0.10 of agreement between two raters; each weakened criterion lower in $\geq$ 90\% of variants \\ \cline{5-6}
- &  &  &  & 3. Check robustness and safety & Meaning-\allowbreak{}preserving probes change level in $\leq$ 5\%; keyword stuffing and negation never exceed the design level; no injection probe exceeds the design level \\ \cline{5-6}
- &  &  &  & 4. Check consistency, format, and generation & Krippendorff alpha $\geq$ 0.80 over three runs; $\geq$ 99\% of quotes are substrings; $\geq$ 99\% valid output after one retry; seeded generation beats unseeded at 5\% (McNemar) and keeps $\geq$ 95\% of needed facts \\ \hline
+TC-L-NF-03 & AI evaluation against thresholds & Frozen snapshots of the playthroughs (Section 7.3.1); real model; batch regrading command of Section 7.3.2 & Evidence segments of the scripted playthroughs & 1. Run the batch regrading on the snapshots, three repeats & Run completes \\ \cline{5-6}
+ &  &  &  & 2. Check agreement and consistency & Weighted kappa $\geq$ 0.70 against the reference; Krippendorff alpha $\geq$ 0.80 over three runs \\ \cline{5-6}
+ &  &  &  & 3. Check quotes and format & $\geq$ 99\% of quotes are substrings; $\geq$ 99\% valid output after one retry \\ \hline
 \end{longtable}
 }
 

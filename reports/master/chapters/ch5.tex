@@ -472,7 +472,7 @@ TC8 Cost per call & $\ominus$ long prompts, reduced by prompt caching & $\ominus
 \end{longtable}
 }
 
-\textbf{Decision: the whole seed in the prompt, with structured output and rule checks.} A seed fits in the context of every candidate model, so retrieval adds a way to miss a fact without saving anything that matters, and fine-tuning needs data the project will not have before Stage B. When the source fits in the prompt, long-\allowbreak{}context prompting outperformed retrieval on average\cite{r121}; holding authored structure outside free generation is the established approach in interactive narrative\cite{r120}.
+\textbf{Decision: the whole seed in the prompt, with structured output and rule checks.} A seed fits in the context of every candidate model, so retrieval adds a way to miss a fact without saving anything that matters, and fine-tuning needs expert-\allowbreak{}scored data the project does not have. When the source fits in the prompt, long-\allowbreak{}context prompting outperformed retrieval on average\cite{r121}; holding authored structure outside free generation is the established approach in interactive narrative\cite{r120}.
 
 Checking generated text while the explorer waits. Every narration and follow-up must be checked before it is shown (NFR-15), within the five seconds of NFR-01.
 
@@ -498,7 +498,7 @@ TC6 One rule set & $\bullet$ the same checks in \textit{game-\allowbreak{}core},
 Scoring free-text answers. The scorer (AI-5) must agree with experts (RP-2, NFR-14) without reference answers, be independent of the narrator (DC-01), and tell the expert which cases to review (AI-3).
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.189\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.331\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.213\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.261\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.191\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.336\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.216\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.252\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Comparison of scoring designs.} \\
 \hline
 \textbf{Criterion} & \textbf{Panel of three judges from three families, median (selected)} & \textbf{One strong judge} & \textbf{Fine-tuned scoring model} \\ \hline
@@ -507,7 +507,7 @@ Scoring free-text answers. The scorer (AI-5) must agree with experts (RP-2, NFR-
 \textbf{Criterion} & \textbf{Panel of three judges from three families, median (selected)} & \textbf{One strong judge} & \textbf{Fine-tuned scoring model} \\ \hline
 \endhead
 Agreement with experts & $\ominus$ reaches the best single judge's level without choosing it in advance\cite{r123}; to be measured & $\ominus$ depends on choosing the right model & $\bullet$ highest on essay benchmarks\cite{r125}, after training on large human-\allowbreak{}scored sets \\ \hline
-Data needed in this phase & $\bullet$ rubric only & $\bullet$ rubric only & $\circ$ large expert-\allowbreak{}scored sets, unavailable before Stage B \\ \hline
+Data needed in this phase & $\bullet$ rubric only & $\bullet$ rubric only & $\circ$ large expert-\allowbreak{}scored sets, not available \\ \hline
 Self-\allowbreak{}preference and single-\allowbreak{}model bias (DC-01) & $\bullet$ three families, none the generator's\cite{r128} & $\ominus$ one family; its biases unchecked & $\ominus$ biases of its training data \\ \hline
 Signal for expert review (AI-3) & $\bullet$ disagreement between judges flags a case & $\circ$ confidence separates right from wrong only weakly\cite{r117} & $\circ$ same \\ \hline
 TC2 One provider down & $\bullet$ the other tier of the same family & $\ominus$ switching family changes the judge & $\circ$ the self-hosted model must stay up \\ \hline
@@ -1078,7 +1078,7 @@ Main screens. Figures UI-02 to UI-04 show the three screens that carry the core 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.9\textwidth,height=0.85\textheight,keepaspectratio]{figures/UI-03_PlayScreen.png}
-\caption{Explorer app: the play screen of a shift, with the character, the conversation, the goal, the clock, and the answer box (UI-03)}
+\caption{Explorer app: the play screen of a shift: the scene with the date and the clock, and the work panel with the chat, the goal, and the answer box (UI-03)}
 \end{figure}
 
 \begin{figure}[H]
