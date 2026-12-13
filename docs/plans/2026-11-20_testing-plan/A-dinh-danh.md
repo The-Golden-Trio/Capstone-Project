@@ -161,12 +161,12 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 - **Tự động hoá:** `auth.concurrency.integration.spec.ts` (dự kiến)
 - **Trạng thái:** Chạy được
 
-### TC-A-BLK-01 · Đồng ý của người giám hộ (người dưới 18 tuổi)
+### TC-A-BLK-01 · Đồng ý trước khi chơi màn có AI
 
-- **Nguồn:** `Hồ sơ JobQuest cơ chế game.md` mục "Cần chốt" C7; 07 A28(3); D-97 đã bỏ khỏi báo cáo; ERD `USER_ACCOUNT.date_of_birth`
+- **Nguồn:** D-110 về chuyển dữ liệu khi gọi model ở nước ngoài (đề xuất, dòng 159 của sổ quyết định)
 - **Cấp · loại · kỹ thuật:** Acceptance · riêng tư
 - **Ưu tiên:** Cao
-- **Trạng thái:** Chặn – chờ chốt. Mục tiêu: người dưới ngưỡng tuổi do nhóm chốt không dùng được app nếu thiếu đồng ý. Lý do chặn: ngưỡng tuổi và cách thu đồng ý chưa chốt; Prisma có `ParentalConsent` ngoài ERD
+- **Trạng thái:** Chặn – chờ nhóm duyệt thiết kế xin đồng ý. Mục tiêu: hỏi trước khi vào màn có AI. Thử cả đồng ý và từ chối. Đồng ý thì vào được màn. Từ chối thì vẫn dùng được phần không gọi AI.
 
 ### TC-A-NF-01 · Bảo mật phiên và mật khẩu
 

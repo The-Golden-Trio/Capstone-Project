@@ -6,29 +6,29 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 
 - **ERD:** `SCENARIO` (`clock`, `difficulty`, `ambient_min_points`, `wait_window`, `review_max`, `promise_*`, `ot_offers`, `sidequest_hooks`, `estimated_minutes`), `SCENARIO_SLOT`, `FACT`, `ARTEFACT`, `ACTION`, `TIMELINE_EVENT`, `AMBIENT`, `STORY_FLAG`, `CHECK`, `NODE`, `OPTION`, `REVIEW_PROBE`, `OBSERVED_ITEM`, `REFERENCE_ANSWER`.
 - **Yêu cầu:** FR-09, FR-10, FR-12, FR-22, FR-24, FR-33; NFR-09, NFR-10, NFR-15; D-116. **Use case:** UC-D01, UC-D02, UC-E08, UC-E11…E15. **Diagram:** `AD-04`, `SD-01`, `SD-05`; class `CL-03` (ScenarioAuthoringAndLifecycle).
-- **Code:** Prisma có `Scenario`, `Activity`, `ActivityItem`, `RubricCriterion`, `RandomEvent`, `Ending`, `ReferenceAnswer` (prototype) và `ShiftSeedDoc` (JSON). `ContentValidator` (509 dòng) có spec. `game-core/src/shift/` (`engine.ts`, `lint.ts`, `context.ts`, `flags.ts`, `time.ts`) có `engine.spec.ts`. `domain/grading/structuredGrading.ts` chưa có spec. Seed vàng: `occupation-data/seeds/SWE_BACKEND/L3.m2.json` (bản 4; phần `_draft` chờ DE duyệt).
+- **Code:** Prisma có `Scenario`, `Activity`, `ActivityItem`, `RubricCriterion`, `RandomEvent`, `Ending`, `ReferenceAnswer` (prototype) và `ShiftSeedDoc` (JSON). `ContentValidator` (509 dòng) có spec. `game-core/src/shift/` (`engine.ts`, `lint.ts`, `context.ts`, `flags.ts`, `time.ts`) có `engine.spec.ts`. `domain/grading/structuredGrading.ts` chưa có spec. Seed nháp dùng làm mẫu kiểm: `occupation-data/seeds/SWE_BACKEND/L3.m2.json` (chờ DE duyệt).
 
 ## Lớp tương đương và biên
 
-| Biến                               | Lớp hoặc giá trị                                                                                 | Biên              | Nguồn                      |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------- | -------------------------- |
-| Định dạng nút (`NODE.format`)      | 9: trắc nghiệm, chọn có giờ, chọn nhiều, sắp thứ tự, nối, đúng/sai, tự luận, email ngắn, mã ngắn | giá trị thứ 10    | Seed scenario D3           |
-| `FACT.visibility`                  | hiện sẵn, hiện khi hỏi (`on_ask`), chỉ AI biết (`ai_only`)                                       |                   | Seed scenario B2           |
-| `NODE.kind`                        | mở, giữa, kết                                                                                    |                   | Seed scenario D1           |
-| `NODE.trigger.type`                | giờ, người chơi, dữ kiện                                                                         |                   | Seed scenario D5           |
-| Biểu cảm                           | 8 mã: `binh_thuong`, `vui`, `cuoi_lon`, `ngac_nhien`, `suy_nghi`, `lo_lang`, `kho_chiu`, `buon`  | mã thứ 9          | Luật dẫn truyện A5         |
-| Hướng hỏi thêm                     | 5: làm rõ, vì sao, nếu thì, ai bị ảnh hưởng, bước tiếp                                           |                   | Seed scenario D4           |
-| Số slot (`HAS_SLOT`)               | 2–6, ít nhất 1 slot thường trú                                                                   | 1; 2; 6; 7        | ERD                        |
-| Mục quan sát (`HAS_OBSERVED_ITEM`) | 3–6                                                                                              | 2; 3; 6; 7        | ERD, Seed E1               |
-| Keyword trọng tâm (`FOCUSES_ON`)   | 1–2                                                                                              | 0; 1; 2; 3        | ERD                        |
-| Thời lượng (`estimated_minutes`)   | 10–15 phút                                                                                       | 9,9; 10; 15; 15,1 | Seed scenario, Khối 1      |
-| Nút giữa                           | 1–3; ít nhất 1 nút đóng; tối đa 1 nút có giờ; có nút kết                                         | 0; 1; 3; 4        | Seed scenario D1, D2       |
-| Nhịp thoại (R4)                    | ≤ 120 ký tự mỗi nhịp; ≤ 5 nhịp mỗi lượt (số tạm)                                                 | 120/121; 5/6      | Luật dẫn truyện C2         |
-| Câu hỏi mỗi lượt (R2)              | ≤ 1, ở nhịp cuối, do chính NPC đang nói hỏi                                                      | 0; 1; 2           | Luật dẫn truyện C2         |
-| Cửa sổ hứa                         | giữ lời nếu hứa từ −2 đến +1 điểm quanh mốc, kiểm ở mốc +1                                       | −3; −2; +1; +2    | Luật dẫn truyện A1b        |
-| "Tạm làm việc khác"                | chỉ hiện khi nút có giờ kế tiếp cách ≤ 6 điểm                                                    | 6; 7              | Luật dẫn truyện A1b        |
-| Ambient chèn                       | sau hành động từ 2 điểm trở lên, mỗi cái dùng một lần                                            | 1; 2 điểm         | Seed mẫu L3 m2 (`ambient`) |
-| Độ dư thời gian                    | ≥ 30% so với quỹ điểm                                                                            | 29%; 30%          | Luật dẫn truyện A1         |
+| Biến                               | Lớp hoặc giá trị                                                                                 | Biên                                  | Nguồn                             |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------- | --------------------------------- |
+| Định dạng nút (`NODE.format`)      | 9: trắc nghiệm, chọn có giờ, chọn nhiều, sắp thứ tự, nối, đúng/sai, tự luận, email ngắn, mã ngắn | giá trị thứ 10                        | Seed scenario D3                  |
+| `FACT.visibility`                  | hiện sẵn, hiện khi hỏi (`on_ask`), chỉ AI biết (`ai_only`)                                       |                                       | Seed scenario B2                  |
+| `NODE.kind`                        | mở, giữa, kết                                                                                    |                                       | Seed scenario D1                  |
+| `NODE.trigger.type`                | giờ, người chơi, dữ kiện                                                                         |                                       | Seed scenario D5                  |
+| Biểu cảm                           | 8 mã: `binh_thuong`, `vui`, `cuoi_lon`, `ngac_nhien`, `suy_nghi`, `lo_lang`, `kho_chiu`, `buon`  | mã thứ 9                              | Luật dẫn truyện A5                |
+| Hướng hỏi thêm                     | 5: làm rõ, vì sao, nếu thì, ai bị ảnh hưởng, bước tiếp                                           |                                       | Seed scenario D4                  |
+| Số slot (`HAS_SLOT`)               | 2–6, ít nhất 1 slot thường trú                                                                   | 1; 2; 6; 7                            | ERD                               |
+| Mục quan sát (`HAS_OBSERVED_ITEM`) | 3–6                                                                                              | 2; 3; 6; 7                            | ERD, Seed E1                      |
+| Keyword trọng tâm (`FOCUSES_ON`)   | 1–2                                                                                              | 0; 1; 2; 3                            | ERD                               |
+| Thời lượng (`estimated_minutes`)   | 10–15 phút                                                                                       | 9,9; 10; 15; 15,1                     | Seed scenario, Khối 1             |
+| Nút giữa                           | 1–3; ít nhất 1 nút đóng; tối đa 1 nút có giờ; có nút kết                                         | 0; 1; 3; 4                            | Seed scenario D1, D2              |
+| Nhịp thoại (R4)                    | ≤ 120 ký tự mỗi nhịp; ≤ 5 nhịp mỗi lượt (số tạm)                                                 | 120/121; 5/6                          | Luật dẫn truyện C2                |
+| Câu hỏi mỗi lượt (R2)              | ≤ 1, ở nhịp cuối, do chính NPC đang nói hỏi                                                      | 0; 1; 2                               | Luật dẫn truyện C2                |
+| Cửa sổ hứa                         | Liên hệ trực tiếp NPC được hứa từ −2 đến +1 điểm quanh hạn. Kiểm ở +1.                           | −3; −2; +1; +2                        | Luật dẫn truyện A1b               |
+| "Tạm làm việc khác"                | chỉ hiện khi nút có giờ kế tiếp cách ≤ 6 điểm                                                    | 6; 7                                  | Luật dẫn truyện A1b               |
+| Ambient chèn                       | sau hành động từ 2 điểm trở lên, mỗi cái dùng một lần                                            | 1; 2 điểm                             | Seed mẫu L3 m2 (`ambient`)        |
+| Độ dư thời gian                    | So quỹ với chi phí đường ngắn nhất qua mọi nút bắt buộc. Mốc 30% chờ chốt mẫu số.                | Quỹ thấp hơn, bằng và cao hơn chi phí | Luật dẫn truyện A1, `TC-E-BVA-03` |
 
 ## Thẻ ca kiểm
 
@@ -63,23 +63,23 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 - **Nguồn:** Seed scenario D1, D5; Luật dẫn truyện A1b; ERD `NODE.kind`, `trigger`
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, phân hoạch tương đương
 - **Ưu tiên:** Cao
-- **Tiền điều kiện:** seed có nút mở (0 điểm), nút giữa theo giờ (kèm `fallback_at`), nút giữa theo người chơi, nút kết
-- **Dữ liệu vào:** người chơi chạm hoặc bỏ lỡ từng kích hoạt
-- **Các bước:** 1. Chạy màn theo từng kịch bản. 2. Đọc thứ tự nút đã xảy ra.
-- **Kết quả mong đợi:** nút kích hoạt theo giờ tới mốc thì xảy ra hoặc dùng `fallback_at`; nút theo người chơi chỉ xảy ra khi bấm; nút kết chỉ bấm được khi mọi nút giữa đã xảy ra; nút chưa tới vì hết giờ ghi "không xét" và giữ phần quỹ
+- **Tiền điều kiện:** seed có nút mở (0 điểm), nút giữa theo giờ cố định, nút giữa do người chơi bật có `fallback_at` và nút kết
+- **Dữ liệu vào:** đồng hồ tới giờ cố định. Người chơi bật nút còn lại trước `fallback_at` hoặc để tới giờ dự phòng.
+- **Các bước:** 1. Tới mốc cố định. 2. Bật nút theo người chơi trước `fallback_at`. Chạy lại và không bấm. 3. Thử bấm nút kết trước khi qua mọi nút giữa. 4. Để hết giờ trước khi tới một nút.
+- **Kết quả mong đợi:** Nút theo giờ mở đúng mốc. Nút theo người chơi mở khi bấm hoặc khi NPC nhắc ở `fallback_at` nếu chưa bấm. Nút kết chưa bấm được khi còn nút giữa. Nút chưa tới vì hết giờ được ghi "không xét".
 - **Hậu điều kiện:** sự kiện nút ghi vào `RUN_EVENT` theo đúng thứ tự
 - **Tự động hoá:** `shift/engine.spec.ts` (mở rộng)
 - **Trạng thái:** Chạy được
 
 ### TC-E-EP-04 · Bộ biểu cảm 8 mã
 
-- **Nguồn:** Luật dẫn truyện A5, R4; ERD `SCENARIO_SLOT.voice`
+- **Nguồn:** D-130, Luật dẫn truyện R4, report §5.3.6
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, phân hoạch tương đương
 - **Ưu tiên:** Vừa
-- **Tiền điều kiện:** schema lượt kể chuyện `{beats: [{speaker, text, expression}], question_by}`
-- **Dữ liệu vào:** từng mã trong 8 mã; một mã ngoài bộ
-- **Các bước:** 1. Kiểm tra đầu ra kể chuyện. 2. Kiểm tra seed có lời soạn sẵn.
-- **Kết quả mong đợi:** 8 mã hợp lệ; mã ngoài bộ làm đầu ra bị loại theo luật khuôn R4
+- **Tiền điều kiện:** luồng kiểm đầu ra kể chuyện theo schema `{beats, question_by}`
+- **Dữ liệu vào:** từng mã trong 8 mã biểu cảm, một mã ngoài bộ và một lượt sai cấu trúc
+- **Các bước:** 1. Kiểm từng mã hợp lệ. 2. Gửi nhịp thoại hợp lệ với mã biểu cảm ngoài bộ. 3. Gửi lượt thiếu trường bắt buộc.
+- **Kết quả mong đợi:** Giữ các mã hợp lệ. Đưa biểu cảm ngoài bộ về trung tính trước khi hiển thị. Schema từ chối lượt thiếu trường bắt buộc.
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** `domain/narration/rules.spec.ts` (đã có, mở rộng)
 - **Trạng thái:** Chạy được
@@ -116,9 +116,9 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, giá trị biên
 - **Ưu tiên:** Cao
 - **Tiền điều kiện:** `minutes_per_point` = 5; quỹ = (hạn − bắt đầu) ÷ `minutes_per_point`
-- **Dữ liệu vào:** tổng điểm hành động bắt buộc chiếm 70% và 71% quỹ; nút có giờ kế tiếp cách 6 và 7 điểm; còn 20% quỹ
-- **Các bước:** 1. Lint seed. 2. Chạy màn đến các mốc.
-- **Kết quả mong đợi:** độ dư đúng 30% đạt, 29% không đạt; "tạm làm việc khác" hiện khi cách 6 điểm, không hiện khi cách 7; cảnh báo sắp hết giờ xuất hiện quanh còn 20% quỹ
+- **Dữ liệu vào:** đường ngắn nhất qua mọi nút bắt buộc và ba mức quỹ thấp hơn, bằng, cao hơn chi phí đường đi. Nút theo giờ kế tiếp cách 6 hoặc 7 điểm. Quỹ còn 20%.
+- **Các bước:** 1. Tính chi phí đường ngắn nhất và so với từng quỹ. 2. Chạy tới mốc cách nút kế tiếp 6 và 7 điểm. 3. Chạy tới khi còn 20% quỹ.
+- **Kết quả mong đợi:** Đường đi vừa quỹ khi quỹ bằng hoặc lớn hơn chi phí. Tăng quỹ thì tăng độ dư. Mốc đề xuất 30% chờ chốt mẫu số. "Tạm làm việc khác" hiện ở 6 điểm, không hiện ở 7 điểm. Cảnh báo sắp hết giờ hiện khi còn 20% quỹ.
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** `shift/lint.spec.ts`, `shift/time.spec.ts` (dự kiến)
 - **Trạng thái:** Chạy được
@@ -128,10 +128,10 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 - **Nguồn:** Luật dẫn truyện A1b; ERD `SCENARIO.promise_reminders`, `promise_events`, `OPTION.promise`
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, giá trị biên
 - **Ưu tiên:** Vừa
-- **Tiền điều kiện:** người chơi hứa với một NPC, mốc kiểm có định nghĩa
-- **Dữ liệu vào:** lời hứa đặt tại −3, −2, +1, +2 điểm so với mốc
-- **Các bước:** 1. Đặt lời hứa. 2. Đi tới mốc +1.
-- **Kết quả mong đợi:** −2 và +1 được tính là hứa đúng lúc; −3 và +2 không; kết quả kiểm lời hứa khớp
+- **Tiền điều kiện:** đã ghi lời hứa với một NPC và giờ đến hạn
+- **Dữ liệu vào:** liên hệ ở các mốc −3, −2, +1, +2 điểm quanh hạn. Nhắn kênh chung hoặc nhắn NPC khác trong cửa sổ.
+- **Các bước:** 1. Liên hệ trực tiếp NPC được hứa ở −2 và +1 trong hai lượt riêng. 2. Lặp ở −3, +2, trên kênh chung và với NPC khác. 3. Kiểm lời hứa ở +1 sau khi xử lý liên hệ tại mốc đó.
+- **Kết quả mong đợi:** Liên hệ đúng người ở −2 hoặc +1 được tính đúng hạn. Liên hệ ngoài cửa sổ, sai người hoặc qua kênh chung đều không được tính. NPC nhắc ở +1 nếu lời hứa còn treo.
 - **Hậu điều kiện:** danh sách lời hứa còn mở của engine cập nhật đúng
 - **Tự động hoá:** `shift/engine.spec.ts` (mở rộng)
 - **Trạng thái:** Chạy được
@@ -261,32 +261,33 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 
 ### TC-E-CL-01 · Luật soạn seed A1…A13: luật nào máy kiểm
 
-- **Nguồn:** Luật dẫn truyện, Phần A, B, C
+- **Nguồn:** Luật dẫn truyện phần A, B, C và D-148
 - **Cấp · loại · kỹ thuật:** Static · chất lượng nội dung · checklist
 - **Ưu tiên:** Vừa
-- **Tiền điều kiện:** seed vàng và một seed lỗi cho từng luật
-- **Dữ liệu vào:** bảng dưới
-- **Các bước:** 1. Với mỗi luật, tìm lint hiện có. 2. Nếu thiếu lint, ghi vào hàng chờ viết lint hoặc kiểm tay. 3. Chạy seed lỗi và seed vàng.
-- **Kết quả mong đợi:** cột "Kiểm bằng" được xác nhận với `lint.ts` ở bước B2; seed vàng không lỗi, mỗi seed lỗi bị đúng luật tương ứng bắt
+- **Tiền điều kiện:** mẫu seed lint cô lập và mỗi luật có một bản sao cài lỗi. Checklist có quy tắc sàn độ khó D-148.
+- **Dữ liệu vào:** bảng dưới. Seed từ cấp 1 ở k ngay dưới 1,75 và k = 1,75, lần lượt có một hoặc hai biến độ khó ở mức Vừa trở lên.
+- **Các bước:** 1. Tìm lint cho từng luật, ghi các luật thiếu lint để kiểm tay hoặc bổ sung. 2. Chạy lint trên mẫu gốc và từng bản cài lỗi. 3. Đổi các biến đạt mức Vừa trở lên trong mẫu biên D-148.
+- **Kết quả mong đợi:** Mẫu gốc qua những luật đang kiểm. Mỗi bản lỗi bị đúng luật tương ứng bắt. Từ cấp 1 của nghề có k ≥ 1,75, ít nhất hai trong bốn biến phải ở mức Vừa trở lên. Dưới ngưỡng k này, quy tắc sàn không áp dụng.
 
-| Luật    | Nội dung rút gọn                                                 | Kiểm bằng (đề xuất, đối chiếu với lint khi đọc code) |
-| ------- | ---------------------------------------------------------------- | ---------------------------------------------------- |
-| A1, A1b | điểm thời gian cố định, việc có giờ chen ngang                   | Máy                                                  |
-| A2      | nút mở là một cuộc trò chuyện                                    | Người                                                |
-| A3, A4  | lời soạn chỉ nói điều người nói biết; gọi tên sau khi giới thiệu | Người (R1 máy kiểm một phần)                         |
-| A5      | biểu cảm lấy trong bộ có sẵn                                     | Máy                                                  |
-| A6      | mỗi lựa chọn có người đáp lại                                    | Máy                                                  |
-| A7      | câu hỏi thêm là câu của nhân vật                                 | Máy                                                  |
-| A8      | hành động làm bằng chứng phải có chỗ làm thật                    | Máy                                                  |
-| A9      | cờ truyện: nút sau nhớ chuyện đã xảy ra                          | Máy                                                  |
-| A10     | có chỗ cho chuyện đời thường                                     | Người                                                |
-| A11     | nút soạn sẵn thích ứng theo việc đã làm                          | Máy                                                  |
-| A12     | điều kiện đọc chữ khai thành câu hỏi có/không                    | Máy                                                  |
-| A13     | khúc mắc cho nút kết giấu tới nút kết                            | Máy                                                  |
+| Luật    | Nội dung rút gọn                                                                                                       | Kiểm bằng (đề xuất, đối chiếu với lint khi đọc code) |
+| ------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| A1, A1b | điểm thời gian cố định, việc có giờ chen ngang                                                                         | Máy                                                  |
+| A2      | nút mở là một cuộc trò chuyện                                                                                          | Người                                                |
+| A3, A4  | lời soạn chỉ nói điều người nói biết; gọi tên sau khi giới thiệu                                                       | Người (R1 máy kiểm một phần)                         |
+| A5      | biểu cảm lấy trong bộ có sẵn                                                                                           | Máy                                                  |
+| A6      | mỗi lựa chọn có người đáp lại                                                                                          | Máy                                                  |
+| A7      | câu hỏi thêm là câu của nhân vật                                                                                       | Máy                                                  |
+| A8      | hành động làm bằng chứng phải có chỗ làm thật                                                                          | Máy                                                  |
+| A9      | cờ truyện: nút sau nhớ chuyện đã xảy ra                                                                                | Máy                                                  |
+| A10     | có chỗ cho chuyện đời thường                                                                                           | Người                                                |
+| A11     | nút soạn sẵn thích ứng theo việc đã làm                                                                                | Máy                                                  |
+| A12     | điều kiện đọc chữ khai thành câu hỏi có/không                                                                          | Máy                                                  |
+| A13     | khúc mắc cho nút kết giấu tới nút kết                                                                                  | Máy                                                  |
+| D-148   | k ≥ 1,75 từ cấp 1: ít nhất hai trong bốn biến ở mức Vừa trở lên (mơ hồ, số bên liên quan, thiếu thông tin, áp lực giờ) | Người cho tới khi có lint                            |
 
 - **Hậu điều kiện:** danh sách luật chưa có lint được ghi để nhóm quyết định viết hay kiểm tay
 - **Tự động hoá:** `shift/lint.spec.ts` (dự kiến), phần "Người" kiểm tay trong play-test
-- **Trạng thái:** Chạy được
+- **Trạng thái:** Chạy được cho luật đã có lint. Kiểm tay sàn độ khó D-148 tới khi có lint.
 
 ### TC-E-GB-01 · Mọi keyword đầu ra được luyện ở ít nhất 2 màn
 
@@ -327,28 +328,28 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 - **Tự động hoá:** `content-validator.spec.ts` (mở rộng)
 - **Trạng thái:** Chạy được
 
-### TC-E-EG-01 · Seed vàng Back-end L3 m2 qua lint
+### TC-E-EG-01 · Lint mẫu kiểm từ seed nháp Back-end L3 m2
 
-- **Nguồn:** `occupation-data/seeds/SWE_BACKEND/L3.m2.json`; Seed mẫu Back-end L3 m2 (bản 4); AGENTS.md (phần `_draft` chờ DE duyệt)
+- **Nguồn:** `occupation-data/seeds/SWE_BACKEND/L3.m2.json`, Seed mẫu Back-end L3 m2, 07 A30(6) và A31
 - **Cấp · loại · kỹ thuật:** Unit · hồi quy · đoán lỗi
 - **Ưu tiên:** Cao
 - **Tiền điều kiện:** `pnpm data:build` đã chạy
-- **Dữ liệu vào:** seed vàng; từng bản sao có một lỗi cố ý (thiếu `reaction` của một lựa chọn, cờ đọc mà chưa ai đặt, biểu cảm ngoài bộ, thiếu `fallback_at`)
-- **Các bước:** 1. Chạy `lintSeed` trên seed vàng. 2. Chạy trên từng bản lỗi.
-- **Kết quả mong đợi:** seed vàng không lỗi nghiêm trọng (cảnh báo phần `_draft` được ghi lại, không bị coi là đạt); mỗi bản lỗi bị đúng luật bắt, không lan sang luật khác
+- **Dữ liệu vào:** bản sao cô lập của seed nháp và các bản sao cài mỗi bản một lỗi: thiếu `reaction`, đọc cờ chưa đặt, mã biểu cảm sai hoặc thiếu `fallback_at` ở nút do người chơi bật
+- **Các bước:** 1. Chạy `lintSeed` trên mẫu gốc. 2. Chạy trên từng bản cài lỗi.
+- **Kết quả mong đợi:** Mẫu gốc không có lỗi nghiêm trọng theo luật đang kiểm. Cảnh báo bản nháp được ghi và seed vẫn chờ DE duyệt. Mỗi lỗi cài vào bị luật tương ứng phát hiện.
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** `shift/lint.spec.ts` (dự kiến)
 - **Trạng thái:** Chạy được
 
 ### TC-E-UC-01 · UC-E11, UC-E13, UC-E14: chơi một màn
 
-- **Nguồn:** FR-10…FR-14; `AD-01d`, `SD-01`, `SD-02`
+- **Nguồn:** FR-10…FR-14, `AD-01i`, `SD-10`
 - **Cấp · loại · kỹ thuật:** E2E · chức năng · use case
 - **Ưu tiên:** Cao
-- **Tiền điều kiện:** explorer đã vào cấp; seed Back-end L3 m2 đã xuất bản; `AI_MODE=fake`
-- **Dữ liệu vào:** luồng chính: mở đầu → hành động → nút giữa → nút kết → nhìn lại ca; luồng phụ: tạm làm việc khác, hint, câu hỏi thêm; luồng lỗi: đóng trình duyệt giữa chừng, mất mạng, model lỗi
-- **Các bước:** 1. Chạy luồng chính. 2. Chạy từng luồng phụ và luồng lỗi. Chi tiết bước đối chiếu với `AD-01d` và `SD-01`.
-- **Kết quả mong đợi:** nộp lượt trả về trước khi có lời gọi model; kết quả về qua SSE; sau khi đóng trình duyệt, mở lại tiếp đúng chỗ (NFR-03); lỗi model hiện thông báo và giữ tiến độ (NFR-04)
+- **Tiền điều kiện:** explorer đã vào cấp. Mẫu kiểm cô lập từ seed nháp Back-end L3 m2 được đánh dấu đã xuất bản trong DB kiểm thử. `AI_MODE=fake`.
+- **Dữ liệu vào:** mở đầu → hành động → nút giữa → nút kết → Nhìn lại ca với mục nhìn lại đã bật. Luồng phụ gồm tạm làm việc khác, hint và câu hỏi thêm. Luồng lỗi gồm đóng trình duyệt giữa chừng, mất mạng và model lỗi.
+- **Các bước:** 1. Chạy từ mở đầu đến Nhìn lại ca. 2. Thử các luồng phụ. 3. Đóng trình duyệt giữa chừng rồi mở lại. 4. Cho model lỗi.
+- **Kết quả mong đợi:** Lượt được nhận trước khi gọi model. Kết quả về qua SSE. Các luồng phụ hoạt động theo thiết kế. Mở lại thì tiếp đúng chỗ (NFR-03). Model lỗi thì hiện thông báo và giữ tiến độ (NFR-04).
 - **Hậu điều kiện:** `RUN_EVENT` ghi đủ và không trùng
 - **Tự động hoá:** Playwright (đề xuất)
 - **Trạng thái:** Chờ hiện thực (cần E2E; ca làm chưa chấm điểm)

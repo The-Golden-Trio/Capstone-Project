@@ -10,17 +10,17 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 
 ## Lớp tương đương và biên
 
-| Biến                 | Giá trị hoặc lớp                                                     | Biên cần kiểm                                                                                              | Nguồn                            |
-| -------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| `difficulty_k`       | [1, 2]                                                               | 0,99; 1; 2; 2,01                                                                                           | D-115                            |
-| `difficulty_tier`    | dễ: k < 1,4; vừa: < 1,75; khó: < 1,9; rất khó: còn lại               | 1,39 / 1,4 / 1,74 / 1,75 / 1,89 / 1,9                                                                      | D-115                            |
-| `xu_per_mission`     | 100·√(lương / 13 triệu), sàn 60, trần 250                            | xu theo công thức < 60 → 60; = 60 (lương khoảng 4,68 triệu); = 250 (lương khoảng 81,25 triệu); > 250 → 250 | Kinh tế và sức khoẻ K2 (đã chốt) |
-| `main_mission_count` | số keyword đầu ra + 1, kẹp trong [3, 6]                              | keyword đầu ra: 0, 1, 2, 3, 5 → 3, 3, 3, 4, 6                                                              | D-119                            |
-| `side_quest_budget`  | ≤ 10% quỹ của cấp; quỹ = base × 0,746 × k^1,4                        | k = 1 và 2 ở L1 (base 300): khoảng 223,8 và 590,6; ngân sách phụ ≤ 22,4 và ≤ 59,1                          | D-114, D-119                     |
-| Số cấp nghề ngoài IT | 4–7                                                                  | 3; 4; 7; 8                                                                                                 | D-117                            |
-| `evidence_grade`     | A, B, C                                                              | giá trị khác                                                                                               | D-117                            |
-| `OCCUPATION.status`  | nháp → xuất bản → ngừng                                              | chuyển ngược                                                                                               | FR-30, BR-16                     |
-| Vùng quan tâm        | đúng 1 vùng mỗi nghề; 6 vùng; 221 nghề (50 + 33 + 48 + 38 + 17 + 35) | nghề không vùng; nghề hai vùng                                                                             | D-125                            |
+| Biến                 | Giá trị hoặc lớp                                                                | Biên cần kiểm                                                                                           | Nguồn        |
+| -------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------ |
+| `difficulty_k`       | [1, 2]                                                                          | 0,99; 1; 2; 2,01                                                                                        | D-115        |
+| `difficulty_tier`    | dễ: k < 1,4; vừa: < 1,75; khó: < 1,9; rất khó: còn lại                          | 1,39 / 1,4 / 1,74 / 1,75 / 1,89 / 1,9                                                                   | D-115        |
+| `xu_per_mission`     | `max(30, round(100 × (lương tháng / 13)^0,7))`; lương tính theo triệu đồng      | 1; 4; 4,68; 13; 81,25; 100 triệu → 30; 44; 49; 100; 361; 417 xu                                         | D-147        |
+| `main_mission_count` | số keyword đầu ra + 1, kẹp trong [3, 6]; số màn xếp lịch không vượt số ngày làm | 0, 1, 2, 3, 5 keyword → 3, 3, 3, 4, 6 màn dự kiến; 6 màn dự kiến trong tuần 5/6 ngày → 5/6 màn thực xếp | D-119, D-137 |
+| `side_quest_budget`  | ≤ 10% quỹ của cấp; quỹ = base × 0,746 × k^1,4                                   | k = 1 và 2 ở L1 (base 300): khoảng 223,8 và 590,6; ngân sách phụ ≤ 22,4 và ≤ 59,1                       | D-114, D-119 |
+| Số cấp nghề ngoài IT | 4–7                                                                             | 3; 4; 7; 8                                                                                              | D-117        |
+| `evidence_grade`     | A, B, C                                                                         | giá trị khác                                                                                            | D-117        |
+| `OCCUPATION.status`  | nháp → xuất bản → ngừng                                                         | chuyển ngược                                                                                            | FR-30, BR-16 |
+| Vùng quan tâm        | đúng 1 vùng mỗi nghề; 6 vùng; 221 nghề (50 + 33 + 48 + 38 + 17 + 35)            | nghề không vùng; nghề hai vùng                                                                          | D-125        |
 
 ## Thẻ ca kiểm
 
@@ -39,26 +39,26 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 
 ### TC-B-BVA-02 · Xu mỗi màn quy từ lương
 
-- **Nguồn:** Kinh tế và sức khoẻ, khối 1 "quy lương ra xu" (K2 chốt); D-133; ERD `OCCUPATION_LEVEL.xu_per_mission`
+- **Nguồn:** D-147; Kinh tế và sức khoẻ §B2.4; ERD `OCCUPATION_LEVEL.xu_per_mission`
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, giá trị biên (kèm property-based)
 - **Ưu tiên:** Cao
-- **Tiền điều kiện:** lương đại diện của cấp lấy theo mục "quy lương ra xu" của nguồn
-- **Dữ liệu vào:** lương đại diện: 4 triệu, 4,68 triệu, 13 triệu, 81,25 triệu, 100 triệu
-- **Các bước:** 1. Tính xu cho từng giá trị.
-- **Kết quả mong đợi:** 60 (sàn), 60, 100, 250, 250 (trần); với mọi lương > 0 kết quả nằm trong [60, 250] và không giảm khi lương tăng
+- **Tiền điều kiện:** lương tháng của cấp đã kiểm nguồn
+- **Dữ liệu vào:** lương tháng chính xác theo triệu đồng: 1; 4; 4,68; 13; 81,25; 100
+- **Các bước:** 1. Tính `max(30, round(100 × (lương / 13)^0,7))` cho từng mức. 2. Tăng dần lương dương và tính lại.
+- **Kết quả mong đợi:** lần lượt 30, 44, 49, 100, 361 và 417 xu/màn. Đơn giá từ 30 trở lên, không giảm khi lương tăng và không có trần
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** `packages/game-core/src/domain/economy.spec.ts` (dự kiến, thêm property-based)
 - **Trạng thái:** Chờ hiện thực
 
 ### TC-B-BVA-03 · Số màn chính mỗi cấp
 
-- **Nguồn:** D-119 (đã chốt); Cơ chế game, khối G; ERD `main_mission_count`
+- **Nguồn:** D-119, D-137; Kinh tế và sức khoẻ §B2.1; ERD `main_mission_count`
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, giá trị biên
 - **Ưu tiên:** Vừa
-- **Tiền điều kiện:** số keyword đầu ra của cấp (tối đa 5 theo G2, giữ tạm)
-- **Dữ liệu vào:** 0, 1, 2, 3, 5 keyword đầu ra
-- **Các bước:** 1. Tính số màn chính.
-- **Kết quả mong đợi:** 3, 3, 3, 4, 6 (số keyword + 1, kẹp tối thiểu 3, tối đa 6)
+- **Tiền điều kiện:** có số keyword đầu ra của cấp và lịch ngày làm trong tuần
+- **Dữ liệu vào:** 0, 1, 2, 3, 5 keyword đầu ra; tuần làm 5 và 6 ngày
+- **Các bước:** 1. Tính số màn dự kiến: số keyword + 1, kẹp trong [3, 6]. 2. Xếp 6 màn dự kiến vào tuần làm 5 và 6 ngày.
+- **Kết quả mong đợi:** số màn dự kiến lần lượt là 3, 3, 3, 4, 6. Tuần 5 ngày xếp 5 màn, tuần 6 ngày xếp 6 màn, tối đa một màn mỗi ngày làm. Gộp lượt nâng keyword khi cần và giữ quỹ điểm của cấp
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** `packages/game-core/src/domain/levels.spec.ts` (dự kiến)
 - **Trạng thái:** Chờ hiện thực
@@ -104,22 +104,22 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 
 ### TC-B-DT-01 · Vào nghề cấp cao (D-121)
 
-- **Nguồn:** D-121 (đã chốt); ERD `OCCUPATION.is_senior_entry`, `REQUIRES_PRIOR`
+- **Nguồn:** D-114, D-121; ERD `OCCUPATION.is_senior_entry`, `REQUIRES_PRIOR`
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, bảng quyết định
 - **Ưu tiên:** Cao
 - **Tiền điều kiện:** nghề đích có `is_senior_entry` = đúng (12 nghề không có cấp vào tự do)
-- **Dữ liệu vào:** hai điều kiện
-- **Các bước:** 1. Dựng người chơi theo từng hàng. 2. Hỏi quyền vào.
+- **Dữ liệu vào:** band của cấp đã hoàn thành ở nghề đi trước, ngay dưới và đúng ngưỡng; bậc từng nhóm theo mốc tham chiếu 60% quỹ điểm
+- **Các bước:** 1. Dựng người chơi theo từng hàng. 2. Kiểm quyền vào nghề và mức keyword khởi tạo.
 - **Kết quả mong đợi:**
 
-| Đã xong một cấp nghề đi trước với band ≥ (band vào − 1) | Mọi nhóm soft skill ở mốc 60% | Vào được |
-| ------------------------------------------------------- | ----------------------------- | -------- |
-| có                                                      | có                            | có       |
-| có                                                      | không                         | không    |
-| không                                                   | có                            | không    |
-| không                                                   | không                         | không    |
+| Đã xong cấp ở nghề đi trước được chỉ định với band ≥ (band vào − 1) | Đủ bậc từng nhóm theo người chơi tham chiếu đạt 60% quỹ ở mốc đó | Kết quả                                            |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------- | -------------------------------------------------- |
+| có                                                                  | có                                                               | Vào được. Keyword nghề đích bắt đầu ở mức Làm quen |
+| có                                                                  | không                                                            | Từ chối                                            |
+| không                                                               | có                                                               | Từ chối                                            |
+| không                                                               | không                                                            | Từ chối                                            |
 
-Thêm hai ca biên: band đúng bằng (band vào − 1) → thoả; (band vào − 2) → không thoả.
+Kiểm band đúng bằng (band vào − 1), band thấp hơn và nghề đi trước không được chỉ định.
 
 - **Hậu điều kiện:** màn giải thích nêu điều kiện còn thiếu
 - **Tự động hoá:** `packages/game-core/src/domain/bands.spec.ts` (mở rộng)
@@ -166,13 +166,13 @@ Thêm hai ca biên: band đúng bằng (band vào − 1) → thoả; (band vào 
 
 ### TC-B-DU-01 · Thuộc tính dẫn xuất nhóm B tính lại được
 
-- **Nguồn:** ERD nhóm B; mục 6 file chiến lược
+- **Nguồn:** ERD nhóm B; mục 6 file chiến lược; D-119, D-121, D-137, D-147
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · white box, luồng dữ liệu (def-use)
 - **Ưu tiên:** Vừa
-- **Tiền điều kiện:** bộ dữ liệu gốc của một nghề
-- **Dữ liệu vào:** như `TC-B-BVA-01…04` và `TC-B-DT-01`
-- **Các bước:** 1. Với mỗi thuộc tính, xoá giá trị lưu rồi tính lại từ nguồn gốc. 2. So sánh.
-- **Kết quả mong đợi:** `difficulty_tier` ← `difficulty_k`; `is_senior_entry` ← `REQUIRES_PRIOR.kind`; `xu_per_mission` ← `salary`; `main_mission_count` ← `TRAINS`; `side_quest_budget` ← `BAND`, `difficulty_k`; `min_band` ← `AT_BAND` của nghề đi trước. Giá trị tính lại bằng giá trị lưu
+- **Tiền điều kiện:** bộ dữ liệu nghề có phiên bản, lịch ngày làm và lương đã kiểm nguồn ở độ chính xác dùng để tính
+- **Dữ liệu vào:** như `TC-B-BVA-01…04` và `TC-B-DT-01`, có một mức lương chỉ được làm tròn khi hiển thị
+- **Các bước:** 1. Xoá từng giá trị dẫn xuất đã lưu. 2. Tính lại các thuộc tính. 3. So với giá trị lưu của cùng phiên bản dữ liệu.
+- **Kết quả mong đợi:** tính `difficulty_tier` từ `difficulty_k`; `is_senior_entry` và `min_band` từ hồ sơ nghề đi trước; `side_quest_budget` từ `BAND` và `difficulty_k`; `xu_per_mission` từ lương đầy đủ độ chính xác, theo cùng quy tắc làm tròn; `main_mission_count` từ `TRAINS` và lịch ngày làm. Số màn không vượt số ngày làm. Các giá trị tính lại khớp giá trị lưu
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** `game-core` spec, mỗi thuộc tính một dòng kiểm (dự kiến)
 - **Trạng thái:** Chờ hiện thực
@@ -203,10 +203,10 @@ Thêm hai ca biên: band đúng bằng (band vào − 1) → thoả; (band vào 
 - **Tự động hoá:** Playwright (đề xuất)
 - **Trạng thái:** Chờ hiện thực (chưa có `GET /occupations/{id}`, 07 A26(7))
 
-### TC-B-BLK-01 · Bộ phận trong công ty (`DEPARTMENT`, 353 bộ phận)
+### TC-B-BLK-01 · Bộ phận theo loại hình nơi làm việc
 
-- **Nguồn:** ERD chú thích `[CAM]`; `Hồ sơ NPC JobQuest.md` §5.7, §8; `HAS_DEPARTMENT (2,4)`
-- **Trạng thái:** Chặn – chờ chốt. Mục tiêu: mỗi loại công ty có 2–4 bộ phận, mỗi bộ phận có quy tắc trang phục. Lý do chặn: danh sách 353 bộ phận chờ nhóm duyệt
+- **Nguồn:** ERD `DEPARTMENT`, `HAS_DEPARTMENT` [CAM]; Hồ sơ NPC §5.7, §8
+- **Trạng thái:** Chặn – chờ chốt. Mục tiêu: kiểm cách gán bộ phận và quy tắc trang phục theo loại hình nơi làm việc. Bản nháp đề xuất 2–4 bộ phận mỗi loại hình. Chờ nhóm duyệt danh sách và quy tắc trang phục
 
 ## Mục tiêu white box
 

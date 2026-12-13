@@ -8,8 +8,8 @@ Ngày: 20/11/2026. Trạng thái: **đề xuất, chờ nhóm duyệt**. Đây l
 
 **Nguồn, theo thứ tự ưu tiên.**
 
-1. `research/reports/*.md` (theo yêu cầu 20/11, research thắng khi lệch; xem mục 12).
-2. Quyết định ✅ trong `docs/project-hub/02-quyet-dinh.md`.
+1. Quyết định ✅ trong `docs/project-hub/02-quyet-dinh.md` còn hiệu lực.
+2. `research/reports/*.md` để lấy chi tiết và bộ dữ liệu thử; đề xuất chưa duyệt giữ nhãn tạm (xem mục 12).
 3. ERD Chen, SM-01 (`reports/master/plantuml/SM-01_ScenarioLifecycle.puml`), UC-00 và activity/sequence trong `reports/master/plantuml/`.
 4. FR/NFR/DR/BR/DC trong `reports/master/report.md` §4.3; Chương 7 cho phần đã đo.
 
@@ -29,7 +29,7 @@ Ghi chú: các tham chiếu class diagram (`CL-0x`) ở file nhóm theo tên fil
 | Chặn – chờ chốt  | Dựa trên mục `[CAM]`/`[VANG]` của ERD hoặc "Cần chốt" của research; chỉ ghi ý định và lý do chặn, không ghi kết quả mong đợi |
 | Chặn – mâu thuẫn | Hai nguồn lệch mà research chưa phân xử. Sau 20/11 không còn ca nào ở trạng thái này (mục 12)                                |
 
-**Số chưa chốt thì kiểm bất biến, không kiểm giá trị.** Giá cửa hàng (C5), mức hồi sức khoẻ (S3), số mức thân (N2), tiền chơi lại (K5), hệ số giảm khi dùng hint: tham số hoá; ca kiểm kiểm quan hệ (trần, không âm, không tụt).
+**Số chưa chốt thì kiểm bất biến, không kiểm giá trị.** Dùng cấu hình thử cho giá mỗi món (C5), mức hồi ngoài phần đã chốt ở D-146, giới hạn thói quen, cảnh báo OT và hệ số giảm khi dùng hint. Ngưỡng thân theo D-142 và tiền chơi lại theo D-139.
 
 **Không có đường không AI (D-92).** `AI_MODE=fake` chỉ dùng để kiểm luồng (queue, sự kiện, failover, provenance). Chất lượng chấm của AI chỉ đo theo §7.3 của report.
 
@@ -56,18 +56,18 @@ Ca white box (`WB-…`) thay "Dữ liệu vào, Các bước" bằng "Hàm/file,
 
 ### 2.1 Kỹ thuật thiết kế ca kiểm
 
-| Họ          | Kỹ thuật                                      | Dùng khi                                     | Ví dụ trong dự án                                    |
-| ----------- | --------------------------------------------- | -------------------------------------------- | ---------------------------------------------------- |
-| Black box   | Phân hoạch tương đương (EP)                   | Đầu vào chia được thành lớp xử lý giống nhau | 9 định dạng câu hỏi, 4 bậc sức khoẻ                  |
-|             | Giá trị biên (BVA)                            | Có khoảng, trần, bản số                      | Sức khoẻ 0–100, buff ≤ +50%, `HAS_HABIT (0,3)`       |
-|             | Bảng quyết định (DT)                          | Nhiều điều kiện cùng quyết định một kết quả  | Mở nghề kề, ba ô gợi ý nghề, điều kiện mở chương NPC |
-|             | Chuyển trạng thái (ST)                        | Đối tượng có vòng đời                        | SM-01, lượt duyệt, ghế judge                         |
-|             | Theo use case (UC)                            | Kiểm luồng nghiệp vụ đầu cuối                | UC-E11 chơi một màn                                  |
-| White box   | Phủ câu lệnh, phủ nhánh, phủ điều kiện, MC/DC | Hàm nhiều nhánh                              | `transitions.ts`, `judge-combine.ts`                 |
-|             | Đường cơ sở (basis path)                      | Hàm có độ phức tạp cao                       | `shift/engine.ts` `step`                             |
-|             | Luồng dữ liệu (def-use)                       | Giá trị dẫn xuất                             | 27 thuộc tính `<<derived>>` (mục 6)                  |
-| Grey box    | API kèm kiểm ràng buộc trong DB (GB)          | Bất biến nằm ở lược đồ                       | Sổ chỉ ghi thêm, log cùng transaction, unique        |
-| Kinh nghiệm | Đoán lỗi (EG), checklist (CL), thăm dò (EX)   | Chỗ dễ sai, chỗ có bộ QA sẵn                 | Bộ QA hồ sơ NPC §9, probe set §7.3                   |
+| Họ          | Kỹ thuật                                      | Dùng khi                                     | Ví dụ trong dự án                                                         |
+| ----------- | --------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------- |
+| Black box   | Phân hoạch tương đương (EP)                   | Đầu vào chia được thành lớp xử lý giống nhau | 9 định dạng câu hỏi, 4 bậc sức khoẻ                                       |
+|             | Giá trị biên (BVA)                            | Có khoảng, trần, bản số                      | Sức khoẻ 0–100, trần điểm nhóm sau buff, giới hạn thói quen theo cấu hình |
+|             | Bảng quyết định (DT)                          | Nhiều điều kiện cùng quyết định một kết quả  | Mở nghề kề, ba ô gợi ý nghề, điều kiện mở chương NPC                      |
+|             | Chuyển trạng thái (ST)                        | Đối tượng có vòng đời                        | SM-01, lượt duyệt, ghế judge                                              |
+|             | Theo use case (UC)                            | Kiểm luồng nghiệp vụ đầu cuối                | UC-E11 chơi một màn                                                       |
+| White box   | Phủ câu lệnh, phủ nhánh, phủ điều kiện, MC/DC | Hàm nhiều nhánh                              | `transitions.ts`, `judge-combine.ts`                                      |
+|             | Đường cơ sở (basis path)                      | Hàm có độ phức tạp cao                       | `shift/engine.ts` `step`                                                  |
+|             | Luồng dữ liệu (def-use)                       | Giá trị dẫn xuất                             | 27 thuộc tính `<<derived>>` (mục 6)                                       |
+| Grey box    | API kèm kiểm ràng buộc trong DB (GB)          | Bất biến nằm ở lược đồ                       | Sổ chỉ ghi thêm, log cùng transaction, unique                             |
+| Kinh nghiệm | Đoán lỗi (EG), checklist (CL), thăm dò (EX)   | Chỗ dễ sai, chỗ có bộ QA sẵn                 | Bộ QA hồ sơ NPC §9, probe set §7.3                                        |
 
 ### 2.2 Cấp kiểm thử
 
@@ -143,6 +143,17 @@ Mỗi file nhóm có: FR/UC liên quan và trạng thái code; bảng lớp tư�
 | K    | [K-kinh-te-suc-khoe.md](2026-11-20_testing-plan/K-kinh-te-suc-khoe.md)                       | 17 thẻ ca kiểm, 1 mục tiêu white box |
 | L    | [L-chat-luong-cham-van-hanh-ai.md](2026-11-20_testing-plan/L-chat-luong-cham-van-hanh-ai.md) | 19 thẻ ca kiểm, 5 mục tiêu white box |
 
+| Kịch bản cập nhật theo Appendix 5         | Phạm vi kiểm                                                                                                |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| G3 · Màn làm việc, nhiệm vụ phụ và mở lá  | Thẻ màn làm việc giống nhau ở mọi mức thân. Nhiệm vụ phụ không chấm. Kiểm bốc và mở lá bằng bộ bài thử tạm. |
+| I1 · Vào cấp và nhảy nghề                 | Lên cấp xét keyword và bậc yêu cầu. Sang nghề khác xét độ phủ và bậc.                                       |
+| I2 · Chơi lại và onboarding               | Mỗi sổ lấy nguyên lượt có tổng cao nhất. Vào cấp mới, onboarding theo công ty.                              |
+| J5 · Hiệu năng và luồng chơi              | Đo độ trễ đầu cuối của dẫn truyện và chấm từng đoạn, cùng luồng chơi qua hai bước này.                      |
+| K2 · Tăng ca                              | Điều kiện, lịch và giới hạn OT; tác động của OT liên tiếp còn theo cấu hình thử.                            |
+| K3 · Buff, giá và sổ xu                   | Giới hạn buff, bảng giá chung và sổ xu chỉ ghi thêm.                                                        |
+| K4 · Thói quen, ô rảnh và thành tựu       | Kiểm giới hạn thói quen theo cấu hình, ô rảnh theo lịch và điều kiện mở thành tựu.                          |
+| K5 · Bất biến, cân bằng và luồng chuẩn bị | Kiểm bất biến kinh tế qua chuỗi sự kiện, mô phỏng cân bằng và luồng chuẩn bị của người chơi.                |
+
 Tổng: 187 thẻ ca kiểm (`TC-…`) và 38 mục tiêu white box (`WB-…`), đếm bằng `rg -c '^### TC-'` và `rg -c '^### WB-'` trên các file nhóm.
 
 _24/11: thêm 7 thẻ sau khi rà report (SM-02, SD-10 và các NFR chưa có thẻ riêng): `TC-J-ST-02`, `TC-J-ST-03`, `TC-J-EG-03`, `TC-J-NF-03` (NFR-19), `TC-J-NF-04` (NFR-13), `TC-H-NF-01` (NFR-08), `TC-L-NF-05` (NFR-18)._
@@ -151,18 +162,18 @@ _24/11: thêm 7 thẻ sau khi rà report (SM-02, SD-10 và các NFR chưa có th
 
 Mỗi use case chính có một ca UC ở file nhóm (cấp E2E hoặc system). Luồng chính, luồng phụ và luồng lỗi lấy từ activity diagram `AD-*` và sequence `SD-*` trong `reports/master/plantuml/`; thẻ ghi đúng ID diagram đã đọc. Danh sách use case theo vai:
 
-| Vai           | Use case                                                                                                                                                                                                                                                                                                                                                 | Nhóm ca UC          |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| Explorer      | E01 đăng ký · E02 quản lý tài khoản · E03 GTKM · E04 chân dung · E05 khám phá nghề · E06 hồ sơ nghề · E07 nghề kề · E08 chọn scenario · E09 mô tả cấp · E10 nhiệm vụ phụ · E11 chơi màn · E12 ngữ cảnh · E13 xử lý hoạt động · E14 câu hỏi thêm · E15 hint · E16 báo nội dung sai · E17 đánh giá nghề · E18 lộ trình · E19 hồ sơ cá nhân · E20 góp ý app | A, B, G, H, I, J, L |
-| Domain expert | D01 soạn · D02 sinh nội dung · D03 bộ tham chiếu · D04 duyệt · D05 tiêu chí · D06 xác nhận lại · D07 duyệt nội dung bị báo · D08 play-test · D09 độ tin cậy chấm · D10 chấm mù · D11 hồ sơ nghề                                                                                                                                                          | B, E, F, L          |
-| Content admin | C01 nghề · C02 import · C03 tiêu chí duyệt · C04 mở scenario · C05 giao DE · C06 giao lại · C07 trình bày · C08 sinh asset · C09 xuất bản · C10 gỡ · C11 thống kê · C12 độ phủ · C13 yêu cầu xác nhận lại                                                                                                                                                | B, C, F             |
-| System admin  | S01 tài khoản · S02 phân công · S03 nhật ký · S04 khoá · S05 xoá · S06 model · S07 chi phí · S08 chạy lại job · S09 phản hồi                                                                                                                                                                                                                             | A, L                |
+| Vai           | Use case                                                                                                                                                                                                                                                                                                                                                                      | Nhóm ca UC          |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| Explorer      | E01 đăng ký · E02 quản lý tài khoản · E03 GTKM · E04 kết quả RIASEC và vùng nên thử · E05 khám phá nghề · E06 hồ sơ nghề · E07 nghề kề · E08 chọn scenario · E09 mô tả cấp · E10 nhiệm vụ phụ · E11 chơi màn · E12 ngữ cảnh · E13 xử lý hoạt động · E14 câu hỏi thêm · E15 hint · E16 báo nội dung sai · E17 đánh giá nghề · E18 lộ trình · E19 hồ sơ cá nhân · E20 góp ý app | A, B, G, H, I, J, L |
+| Domain expert | D01 soạn · D02 sinh nội dung · D03 bộ tham chiếu · D04 duyệt · D05 tiêu chí · D06 xác nhận lại · D07 duyệt nội dung bị báo · D08 play-test · D09 độ tin cậy chấm · D10 chấm mù · D11 hồ sơ nghề                                                                                                                                                                               | B, E, F, L          |
+| Content admin | C01 nghề · C02 import · C03 tiêu chí duyệt · C04 mở scenario · C05 giao DE · C06 giao lại · C07 trình bày · C08 sinh asset · C09 xuất bản · C10 gỡ · C11 thống kê · C12 độ phủ · C13 yêu cầu xác nhận lại                                                                                                                                                                     | B, C, F             |
+| System admin  | S01 tài khoản · S02 phân công · S03 nhật ký · S04 khoá · S05 xoá · S06 model · S07 chi phí · S08 chạy lại job · S09 phản hồi                                                                                                                                                                                                                                                  | A, L                |
 
 Ghi chú: nhóm K không có use case riêng trong UC-00; ca kiểm nhóm K đi từ research (G-12).
 
 ## 6. Thuộc tính dẫn xuất: kiểm luồng dữ liệu
 
-ERD đánh dấu 27 thuộc tính `<<derived>>`. Mỗi thuộc tính có một dòng kiểm "tính lại được từ dữ liệu gốc" (def-use: nơi định nghĩa giá trị, nơi dùng), gom trong thẻ `TC-<nhóm>-DU-01` của file nhóm chứa nó (nhóm B, C, D, E, G, H, I, J, K; nhóm A, F, L không có thuộc tính dẫn xuất).
+ERD đánh dấu 27 thuộc tính `<<derived>>`. Các ca `TC-<nhóm>-DU-01` của nhóm B, C, D, E, G, H, I, J và K kiểm tính lại thuộc tính từ dữ liệu gốc theo thiết kế hiện hành. Bảng giữ tên thuộc tính trong ERD để đối chiếu. `replay_pay_rate` là tên trong ERD cũ; ca chơi lại kiểm không phát sinh lương theo D-139.
 
 | Entity hoặc relationship | Thuộc tính                                                                                                  | Nhóm |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------- | ---- |
@@ -292,50 +303,47 @@ Thẻ cụ thể nằm ở file nhóm liên quan (ký hiệu `NF`); mục này l
 
 ### 12.1 Nguyên tắc
 
-Theo yêu cầu 20/11, mâu thuẫn được gỡ theo `research/`:
-
-- Research thắng FR và D-ID cũ hơn.
-- Giữa hai chỗ trong research, chọn chỗ mới hơn hoặc ghi "đã chốt".
-- Dữ liệu do pipeline research sinh ra thắng câu ước lượng trong văn bản.
+Khi đồng bộ Appendix 5, dùng quyết định đã chốt còn hiệu lực để phân xử mâu thuẫn. Research bổ sung chi tiết và dữ liệu thử. Ghi rõ phiên bản dữ liệu khi đối chiếu snapshot và đánh dấu tham số chưa duyệt trong từng ca.
 
 Đây là **cách đọc để viết ca kiểm**, không phải quyết định của nhóm. Testing plan không sửa `02-quyet-dinh.md`, ERD, SM-01 hay report; nhóm xác nhận thì thêm D-ID mới (CLAUDE.md §1).
 
 ### 12.2 Bảng gỡ
 
-| #    | Mâu thuẫn                                                                                                                     | Chọn                                                                                                      | Căn cứ                                                                                                      | Ca kiểm bị ảnh hưởng |
-| ---- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------- |
-| G-01 | Nhiệm vụ phụ có chấm không: D-101 (qua AI-5) và Cơ chế game ("chủ yếu cho điểm soft skill", ở bảng "ý tưởng để thiết kế sau") | **Không chấm**; thưởng cố định từ quỹ 10% của cấp                                                         | Kinh tế và sức khoẻ (N5, Phúc chốt 4/11) và bảng cửa hàng nhóm 2; D-133                                     | G, J                 |
-| G-02 | Quy A/B/C ra mức: Seed E2 và `occupation-data/specs/spec-checklist-softskill.md`                                              | **Seed E2**: A và B → 1; A, B và C → 2; còn lại → 0                                                       | Seed scenario E2 ("Quy ra mức"); E2 còn nháp nên thẻ gắn nhãn "nháp E2"                                     | C, E, J              |
-| G-03 | `KEYWORD` ↔ nhóm ESCO: M:N hay một nhóm                                                                                       | **M:N**; mức của nhóm = lớn nhất trong nhóm; mỗi keyword lấy nhóm tốt nhất, không cộng                    | Cơ chế game, khối G ("Nhảy nghề tính theo nhóm kỹ năng"); ERD vẽ M:N                                        | C, I                 |
-| G-04 | FR-33 "một scenario mỗi task" và mô hình màn                                                                                  | **Nhiều màn cùng việc**, tách bằng tổ hợp việc × keyword trọng tâm × loại tình huống, theo hai luật trùng | Seed scenario, Khối 1 (đã chốt)                                                                             | E, F                 |
-| G-05 | FR-22 (DE chọn định dạng câu hỏi, hint) và FR-35 (trang phục, hình cảnh)                                                      | DE chọn định dạng trong seed, engine sinh hint; engine tính trang phục, CA chọn hình cảnh                 | Seed scenario D3, D4; Hồ sơ NPC §5; 07 A28(2)                                                               | E, F, G              |
-| G-06 | FR-03 "5 nghề gợi ý" từ quiz                                                                                                  | GTKM ra **2–3 vùng nên thử** trong 6 vùng; gợi ý nghề theo ba ô khối E                                    | D-125; Cơ chế game khối C và E                                                                              | H                    |
-| G-07 | FR-13 "hint hạ +2 xuống 0"                                                                                                    | **Giảm trọng số mức** của mục con; hệ số chốt khi chơi thử                                                | Seed scenario E1 mục 4 (đã chốt)                                                                            | J                    |
-| G-08 | FR-07/DR-03 bảng kề tĩnh và luật theo người chơi (07 A27)                                                                     | **Theo người chơi** (D-122, D-124); bảng tĩnh nếu còn chỉ là cache theo cặp (suy ra)                      | Cơ chế game khối G; D-124                                                                                   | I                    |
-| G-09 | Điểm thời gian việc lớn: Seed D2 (3) và Luật dẫn truyện A1 (5)                                                                | **5**                                                                                                     | Luật dẫn truyện bản 3, chốt 5/11, mới hơn Seed D2                                                           | E                    |
-| G-10 | Số keyword mỗi nghề: văn bản "6–10" và ERD `(5,10)`                                                                           | **(5,10)**; ca biên kiểm 5 và 10                                                                          | `occupation-data/generated/keyword_map.json`: nghề `ONET-43-4031.00` có 5 keyword, bù bằng kỹ năng tuỳ chọn | C                    |
-| G-11 | Buff cột mốc: C2 "đã chốt 4/11" và L3 còn trong bảng "Cần chốt"                                                               | **+5% một nhóm, không cộng dồn trong cùng nhóm**, nằm trong trần +50%                                     | Kinh tế và sức khoẻ, C2 và khối 3 mục 3; giá trị ở L3 trùng. Giá cột mốc (L1) vẫn mở                        | K                    |
-| G-12 | Nhóm K không có FR                                                                                                            | Ca kiểm truy về D-133 và research                                                                         | Không sửa report                                                                                            | K                    |
+| #    | Mâu thuẫn                                                                        | Chọn                                                                                                                               | Căn cứ                                                                | Ca kiểm bị ảnh hưởng |
+| ---- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | -------------------- |
+| G-01 | Nhiệm vụ phụ có chấm không (D-101 cũ)                                            | Không chấm bằng AI-5. Thưởng cố định trong quỹ 10% của cấp, cộng điểm thân. Dùng một ô rảnh và áp tác động sức khoẻ theo nhiệm vụ. | D-119, D-133, D-135, D-137, D-146                                     | G, J, K              |
+| G-02 | Quy A/B/C ra mức: Seed E2 và `occupation-data/specs/spec-checklist-softskill.md` | Ca kiểm dùng fixture tạm. Bảng ánh xạ chờ chốt.                                                                                    | 07 A30(7)                                                             | C, E, J              |
+| G-03 | `KEYWORD` ↔ nhóm ESCO: M:N hay một nhóm                                          | Thử M:N theo fixture. Mỗi keyword dùng tín chỉ hợp lệ cao nhất và được đếm một lần. Quan hệ còn chờ duyệt.                         | D-120, D-124; 07 A28(2)                                               | C, I                 |
+| G-04 | FR-33 "một scenario mỗi task" và mô hình màn                                     | **Nhiều màn cùng việc**, tách bằng tổ hợp việc × keyword trọng tâm × loại tình huống, theo hai luật trùng                          | Seed scenario, Khối 1 (đã chốt)                                       | E, F                 |
+| G-05 | FR-22 (DE chọn định dạng câu hỏi, hint) và FR-35 (trang phục, hình cảnh)         | DE chọn định dạng trong seed, engine sinh hint; engine tính trang phục, CA chọn hình cảnh                                          | Seed scenario D3, D4; Hồ sơ NPC §5; 07 A28(2)                         | E, F, G              |
+| G-06 | FR-03 "5 nghề gợi ý" từ quiz                                                     | GTKM ra **2–3 vùng nên thử** trong 6 vùng; gợi ý nghề theo ba ô khối E                                                             | D-125; Cơ chế game khối C và E                                        | H                    |
+| G-07 | FR-13 "hint hạ +2 xuống 0"                                                       | **Giảm trọng số mức** của mục con; hệ số chốt khi chơi thử                                                                         | Seed scenario E1 mục 4 (đã chốt)                                      | J                    |
+| G-08 | FR-07/DR-03 bảng kề tĩnh và luật theo người chơi (07 A27)                        | **Theo người chơi** (D-122, D-124); bảng tĩnh nếu còn chỉ là cache theo cặp (suy ra)                                               | Cơ chế game khối G; D-124                                             | I                    |
+| G-09 | Điểm thời gian việc lớn: Seed D2 (3) và Luật dẫn truyện A1 (5)                   | **5**                                                                                                                              | Luật dẫn truyện bản 3, chốt 5/11, mới hơn Seed D2                     | E                    |
+| G-10 | Số keyword mỗi nghề theo thiết kế và theo snapshot                               | Thiết kế 6–10. Tách ca kiểm luật khỏi số liệu snapshot; `ONET-43-4031.00` có 5 keyword, chờ rà.                                    | D-120, D-123; 07 H9/H14; `occupation-data/generated/keyword_map.json` | C                    |
+| G-11 | Cột mốc đời sống, vật phẩm buff và huy hiệu thành tựu                            | Huy hiệu là ghi nhận. Tác dụng thuộc vật phẩm. Chọn buff trước ca, giữ giới hạn từng bậc món và trần điểm từng nhóm.               | D-110 (§J), D-136, D-138, D-152                                       | K                    |
+| G-12 | Nhóm K không có FR                                                               | Ca kiểm truy về D-133 và các quyết định cập nhật về kinh tế, sức khoẻ và lịch                                                      | Không sửa report                                                      | K                    |
 
 ### 12.3 Mục còn chặn vì research chưa chốt
 
-Những mục này không phải mâu thuẫn nên không gỡ được. Thẻ tương ứng ghi trạng thái _Chặn – chờ chốt_.
+Thẻ bị chặn ghi trạng thái _Chặn – chờ chốt_. Các ca có phần đã chốt, chẳng hạn hồi sức, vẫn kiểm được phần đó với dữ liệu thử.
 
-| Mục                                                                                                                                              | Nguồn chờ chốt              | Nhóm |
-| ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- | ---- |
-| `DEPARTMENT` (353 bộ phận)                                                                                                                       | Hồ sơ NPC §5.7, §8          | B    |
-| `CHECK_QUESTION`, `CONDUCT_FLAG`, `SOFT_SKILL_ITEM.consider_condition`                                                                           | Seed E2 (nháp)              | C    |
-| `SOFT_SKILL_GROUP.onet_elements`                                                                                                                 | Cơ chế game B2              | C    |
-| `SKILL_TIER` và `TIER_NAME` (35 tên bậc)                                                                                                         | Cơ chế game H5/D2           | C    |
-| `followup_cap` (chưa có số)                                                                                                                      | Seed D4, FR-12              | D, E |
-| `SCENARIO.outcomes`                                                                                                                              | Seed scenario "chưa chốt"   | E    |
-| `OUTFIT_GROUP`, `DRESSES`, `FALLS_BACK_TO`                                                                                                       | Hồ sơ NPC (chờ duyệt)       | G    |
-| `DISTRESS_TERM` (H4), `ACHIEVEMENT` (D3, khoảng 100)                                                                                             | Cơ chế game                 | H    |
-| `CASTS` (vai cố định theo cấp, N4)                                                                                                               | Seed scenario (`[VANG]`)    | I    |
-| Giá cửa hàng (C5), giá cột mốc (L1), hồi sức khoẻ (S3), số mức thân (N2), tiền chơi lại (K5), `CAREER_HABIT` (S6), `PLACES_DECOR`, `WARNED` (S5) | Kinh tế và sức khoẻ         | K    |
-| Ngưỡng ẩn số tổng hợp (NFR-06, `RATING_MIN_RESPONSES` mặc định 5 chưa có nguồn)                                                                  | 07 A26                      | L    |
-| Hệ số giảm trọng số khi dùng hint                                                                                                                | Seed E1 (chốt khi chơi thử) | J    |
-| Ngưỡng ở G2 (60%, 50%/30%, k^1,4, trần 5 keyword mỗi cấp)                                                                                        | Cơ chế game, "giữ tạm"      | I    |
+| Mục                                                                                                              | Nguồn chờ chốt                                                     | Nhóm |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ---- |
+| Đồng ý trước khi chơi phần có AI (TC-A-BLK-01)                                                                   | Thiết kế đồng ý chờ nhóm duyệt                                     | A    |
+| `DEPARTMENT` theo loại hình nơi làm việc, gán bộ phận và quy tắc trang phục                                      | Hồ sơ NPC §5.7, §8                                                 | B    |
+| `CHECK_QUESTION`, `CONDUCT_FLAG`, `SOFT_SKILL_ITEM.consider_condition`                                           | Câu hỏi, danh sách cờ và luật hợp nhất còn chờ duyệt (07 A28, A30) | C    |
+| `SOFT_SKILL_GROUP.onet_elements`                                                                                 | Cơ chế game B2                                                     | C    |
+| `SKILL_TIER` và `TIER_NAME` (35 tên bậc)                                                                         | Cơ chế game H5/D2                                                  | C    |
+| `followup_cap` (chưa có số)                                                                                      | Seed D4, FR-12                                                     | D, E |
+| `SCENARIO.outcomes`                                                                                              | Seed scenario "chưa chốt"                                          | E    |
+| `OUTFIT_GROUP`, `DRESSES`, `FALLS_BACK_TO`                                                                       | Hồ sơ NPC (chờ duyệt)                                              | G    |
+| `DISTRESS_TERM` (H4), `ACHIEVEMENT` (D3, khoảng 100)                                                             | Cơ chế game                                                        | H    |
+| `CASTS` (vai cố định theo cấp, N4)                                                                               | Seed scenario (`[VANG]`)                                           | I    |
+| Giá từng món (C5), mức hồi ngoài D-146 (S3), giới hạn và danh sách thói quen (S6), `PLACES_DECOR`, `WARNED` (S5) | Kinh tế và sức khoẻ                                                | K    |
+| Ngưỡng ẩn số tổng hợp (NFR-06, `RATING_MIN_RESPONSES` mặc định 5 chưa có nguồn)                                  | 07 A26                                                             | L    |
+| Hệ số giảm trọng số khi dùng hint                                                                                | Seed E1 (chốt khi chơi thử)                                        | J    |
+| Ngưỡng ở G2 (60%, 50%/30%, k^1,4, trần 5 keyword mỗi cấp)                                                        | Cơ chế game, "giữ tạm"                                             | I    |
 
 ### 12.4 Còn lại cần nhóm xác nhận
 
