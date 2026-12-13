@@ -51,10 +51,11 @@ export function fakeChecklistService(
     flags: [],
   });
   const clock = new FakeClock();
-  const slots = judgePanel({
-    openrouter: { apiKey: 'fake' },
-    allowUnconfirmedProviders: false,
-  }).slots;
+  // Bậc small để các test luồng không phụ thuộc bảng giá của bậc giữa (đổi giá không làm chạm trần 0,35 USD).
+  const slots = judgePanel(
+    { openrouter: { apiKey: 'fake' }, allowUnconfirmedProviders: false },
+    { primaryTier: 'small' },
+  ).slots;
   return new JudgePanelService(
     new ModelGateway(
       { openrouter: 'fake' },
