@@ -11,20 +11,45 @@ The proposed system, JobQuest, addresses this by allowing a user to perform repr
 
 \subsubsection{Business processes}
 
-Three processes constitute the operation of the platform. They are modelled formally in Section 5.1.1.
+Three business processes involve the system: exploration, the content lifecycle, and evaluation. They are described as the system supports them, each by its purpose, its participants, and its steps; the description does not compare them with how guidance or content work is done without the system, since the project develops a system rather than reorganising an existing practice. Section 5.1.1 models them as activity diagrams.
 
-The exploration process is the primary user-facing process. A registered user optionally completes an orientation conversation, which is provided for users who do not know which occupation to begin with and is not a prerequisite. The user selects an occupation and a level within it, is shown an introduction to the role and team, may open the full working context before any task begins, and then works through the tasks comprising that level. Each task is a scenario drawn from the occupation and is answered in one of nine formats --- multiple choice, multiple selection, ordering, matching, true/false, timed choice, free text, simplified email, or simplified code --- with hints available throughout. Tasks ask what the user does in the situation, a behavioural-\allowbreak{}tendency instruction\cite{r28}, because how a user tends to act is itself information about fit; scoring uses expert effectiveness keys in either case. Each response option is of one of three types: correct, the most effective response; trade-off, effective for one competency at a cost to another; or wrong, ineffective or harmful. Options and rubric criteria are scored on a single ordinal scale per competency, from $-$1 (ineffective or harmful) through 0 and +1 to +2 (most effective), so that evidence from choices and from written responses accumulates in the same competence record and agreement with experts can be computed on an ordinal scale. Using a hint is recorded and lowers the weight of that response as evidence of independent competence without blocking progress; a timed task that expires is recorded as unanswered, with its response time, and carries no separate penalty. The system evaluates each response, records the competencies it evidences, and returns a result, feedback specific to the response, and guidance for improvement. Completing a level awards competence credit; accumulated credit unlocks higher levels of the same occupation or, where competencies overlap sufficiently, entry to an adjacent occupation above its entry level. On completing an occupation, the user may rate it on five attributes, which contribute to that occupation's aggregate profile.
+Exploration process. Its purpose is to let a person try the work of an occupation and decide what to explore next. The explorer is the participant; the system, and the language models it calls, act within the steps.
 
-The content lifecycle process governs how occupations enter the catalogue, and it involves two roles with distinct responsibilities. Domain experts own the occupational content and author it in the system: for each scenario they enter the required facts, the competencies it must elicit, the critical incidents from which response options are drawn, the effectiveness of each option, and the rubric against which free responses are judged, which together form the scenario's seed. A seed is a template rather than a script: it fixes the canon events of a scenario --- the situations every run must pass through, at set points --- together with the keyed options and rubric attached to them, and leaves the narrative between those events to be developed by the model in response to the user's answers. Validation accordingly has two layers. In the first, the system generates a sample of scenarios from the seed, and experts other than the seed's authors review the seed and the sample in the system, judging their accuracy and returning approvals, rejections, or corrections, each recorded with the identity of the reviewing expert. In the second, every scenario generated at run time is checked automatically against its seed --- that it passes through every canon event, preserves the required facts, and leaves each option's keyed profile unchanged (NFR-15) --- and one that fails is regenerated or replaced by an instance from the approved sample. The content administrator does not author occupational content. The administrator manages the occupation as an entry in the catalogue, arranges how approved content is laid out and presented in gameplay, reviews the occupation as a whole before release, publishes it, and operates its lifecycle thereafter. Published content is revalidated annually by the experts, since occupational practice changes. In the present phase, in which no industry experts are yet engaged, the project team performs the expert role on provisional seeds (Section 4.2.1).
+\begin{enumerate}[leftmargin=1.5em]
+  \item Orientation, optional. A registered user who does not know where to begin may complete Get to know me, a three-\allowbreak{}minute orientation of tapped cards that shows the user's six interest scores and two or three occupation regions to try first; it calls no model and is not a prerequisite (D-125).
+  \item Choosing an occupation. The user browses occupations on the Galaxy Map, reads an occupation's profile, including the unfavourable aspects of the work (BR-07), and enters a level for which they are eligible (BR-01, BR-02). A level is one calendar week of play whose main scenes are working shifts placed on the working days (D-137).
+  \item Playing a shift. A shift is a stretch of one working day in a simulated company; in the sample seed it is a morning of incident duty for a back-end engineer. A short introduction presents the company, the role, the colleagues, and the team's rules. The shift then runs against a clock on which actions cost time according to their kind, one time point standing for a fixed number of minutes set by the pace of the occupation, five in an IT office (D-127). Within that budget the user works as a practitioner would: opening simulated tools such as an IDE, a wiki, logs, a terminal, and mail; talking with non-player characters; and producing work artefacts such as a patch or an e-mail.
+  \item Meeting the nodes. The shift is structured by nodes, the expert-\allowbreak{}authored canon events of the seed, which arrive at set times or when the user's actions trigger them; between nodes the user decides what to do and in what order. Some nodes offer keyed options and others ask the user to write; questions ask what the user does in the situation, a behavioural-\allowbreak{}tendency instruction\cite{r28}, because how a user tends to act is itself information about fit. A node adapts its lead-in to what the user has already done, but its core and the wording and keys of its options do not change (D-128).
+  \item Receiving the result. After the closing node, a short review, ``Looking back on the shift'', asks the questions that no character could raise naturally during the shift, if any remain (D-128, D-144). The user then receives, for each competency observed, a result, the evidence quoted from what they wrote and did, and guidance for improvement.
+  \item Progressing. Results accumulate into competence credit, which opens the next level, and the user chooses what to explore next; on completing an occupation, the user may rate it on five attributes, which contribute to that occupation's aggregate profile.
+\end{enumerate}
 
-The evaluation process is internal and supports the research objectives. What has been measured in the present phase is reported in Section 7.3.
+The assessment applied in steps 5 and 6 is formative and rests on evidence. Each closed segment of a shift (a node, the open work between nodes, or the closing review) is judged against a checklist of observable behaviours drawn from a library of 43 soft-skill sub-items in seven groups (D-116, D-143, D-144). Each sub-item that the segment observes receives a level of 0, 1, or 2. Counterproductive behaviour is recorded as a separate flag rather than as a negative level, and a sub-item the segment gave no occasion to show is marked not assessed and left out rather than scored zero. Using a hint is recorded and lowers the weight of the response as evidence of independent competence without blocking progress; an action left undone when time runs out is recorded as unanswered and carries no separate penalty (D-86). Levels accumulate into competence credit in each soft-skill group. The next level of an occupation opens when the user has completed the current one, whose outcome keywords the next level requires, and holds in every group the tier that 60\% of the points available so far would reach (BR-02, D-114). When the week ends without the credit to advance, the user replays the scenarios of the level with the calendar stopped and the original date, situation, and health restored, at no cost in coins or health; for each scenario the attempt with the highest total counts as a whole, and replay cannot raise credit beyond what the scenario awards (BR-11, D-139). Competence that overlaps an adjacent occupation's requirements may let the user enter it above its entry level (BR-03); this function is designed but its implementation is deferred (FR-07). The prototype that preceded this design represented a scenario as a fixed sequence of activities answered in nine formats; that activity model is kept only as prototype history (Appendix 2).
+
+Around the shifts, a layer of working life gives the week its texture; it is designed and not yet built. One calendar runs across occupations and shows only the day and month (D-137). Each main shift earns coins at a rate derived from the verified salary of the level and paid on a weekly payslip; the coin ledger only appends, coins cannot pass between users, and none are taken as a penalty (D-133, D-147). Coins buy items from one price table for every occupation, including buffs chosen before a shift, which multiply the graded points of a soft-skill group without exceeding the shift's cap (D-138, D-152). Health has four levels, shown in words rather than numbers, which lengthen or shorten a shift's time budget but never end the game or block a level (D-146). Side quests take an evening or a day off, cost health, and give fixed soft-skill points and closeness with a character, without AI grading (D-135); closeness rises through four levels and never falls (D-142). Achievements are badges that record what the user has done (D-136), and the user's sun sign adds 12\% to the positive points of two soft-skill groups; the sign itself is not an input to any model call or occupation suggestion (D-113). Buffed and raw points are kept in two ledgers: the buffed ledger opens levels, and the raw ledger drives the feedback, so that the feedback stays truthful (D-141). Prices, recovery amounts, and the list of badges are still being balanced.
+
+Content lifecycle process. Its purpose is to bring accurate occupational content to explorers. The participants are the content administrator, who manages the occupation and its presentation, and the domain experts, who own the occupational content; the system and its language models assist.
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item Opening. The content administrator opens a scenario for an occupation and assigns its authoring expert and an independent reviewing expert.
+  \item Authoring. The authoring expert supplies the occupational knowledge, through a structured interview with an AI assistant or by editing the draft directly, and the system drafts the scenario's seed from it; the expert completes the seed and sets every effectiveness key and rubric anchor, which no model sets (D-99). A seed is a template rather than a script: it fixes the canon events, the nodes with their keyed options and the behaviours to be observed, and leaves the narration between them to a model, within rules the system checks (D-67, D-89).
+  \item Review. An expert other than the author reviews the seed in the system and approves it, rejects it, or returns it with corrections, each decision recorded with the reviewer's identity.
+  \item Presentation and play-test. The content administrator arranges how the approved content is laid out and presented in gameplay, without changing it, and the author play-tests the assembled scenario, assisted by an AI player that plays it through and selects runs to inspect; these runs form the generated sample that BR-05 requires.
+  \item Publication. Only then does the content administrator publish the scenario (BR-13).
+  \item Checking at run time. Every piece of narration generated while an explorer plays is checked against the seed by deterministic rules before it is shown (NFR-15). Output that fails is regenerated up to twice, then passed to another model of the same role, and if none succeeds the session pauses with the user's progress kept (D-92, D-108); no pre-written text stands in for the model.
+  \item Maintenance. Experts revalidate published content annually, since occupational practice changes (BR-15), and the content administrator retires a scenario that is replaced (BR-16).
+\end{enumerate}
+
+In the present phase, in which no industry experts are yet engaged, the project team performs the expert role on provisional seeds, which are not presented as expert-\allowbreak{}validated (Section 4.2.1).
+
+Evaluation process. Its purpose is to establish whether generation and assessment can be trusted (RP-1, RP-2). It is internal to the project: experts rate scenarios and responses, and the team computes agreement. What has been measured in the present phase is reported in Section 7.3.
 
 \subsubsection{Business rules}
 
-Business rules are stated here as policies and constraints of the domain that hold independently of any particular implementation. Constraints arising from implementation choices --- which models are used, how cost is bounded, where data is processed --- are recorded separately as design constraints in Section 4.3.3.
+Business rules are stated here as policies and constraints of the domain that hold independently of any particular implementation. Constraints arising from implementation choices --- which models are used, how cost is bounded, where data is processed --- are recorded separately as design constraints in Section 4.4.2.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.597\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.295\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.665\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.227\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Business rules governing the proposed system.} \\
 \hline
 \textbf{ID} & \textbf{Rule} & \textbf{Origin} \\ \hline
@@ -32,56 +57,57 @@ Business rules are stated here as policies and constraints of the domain that ho
 \hline
 \textbf{ID} & \textbf{Rule} & \textbf{Origin} \\ \hline
 \endhead
-BR-01 & The entry level of every occupation is accessible without prerequisite. & Exploration is the purpose; gating discovery defeats it \\ \hline
-BR-02 & Access to a higher level requires the competence credit specified for that level. & Competency-\allowbreak{}based progression (Section 2.2) \\ \hline
-BR-03 & Demonstrated competencies that overlap an adjacent occupation's requirements, as determined from the occupational taxonomy, count towards that occupation's levels, so that a user may enter it above its entry level. & Sections 2.2, 2.6; a user exploring related work need not restart \\ \hline
+BR-01 & The entry level of every occupation is accessible without prerequisite. The exception is the twelve occupations whose entry level itself demands experience in another occupation, such as senior or lateral-\allowbreak{}entry roles; each opens once the user has completed a sufficiently senior level of a preceding occupation and holds the soft-skill tiers that level implies. & Exploration is the purpose; gating discovery defeats it. Exception: D-121 \\ \hline
+BR-02 & Access to the next level of an occupation requires completing the level below it, whose outcome keywords are the entry keywords of the next, and holding in every soft-skill group the tier that a user who earned 60\% of the points available in the preceding levels would reach. Credit is earned only by playing; it cannot be declared or bought. & Competency-\allowbreak{}based progression (Section 2.2); D-114, D-141 \\ \hline
+BR-03 & Demonstrated competencies that overlap an adjacent occupation's requirements, as determined from the occupational taxonomy, count towards that occupation's levels, so that a user may enter it above its entry level. Overlap is computed for each user from the keywords they have reached, not from a fixed table. & Sections 2.2, 2.6; D-122, D-124. Implementation deferred (FR-07) \\ \hline
 BR-04 & An occupation may be rated only by a user who has completed it. & Rating validity depends on exposure \\ \hline
 BR-05 & No scenario seed or rubric is published without domain-\allowbreak{}expert validation of the seed and of a sample of the scenarios generated from it. & Section 2.5; accuracy of occupational representation \\ \hline
 BR-06 & Assessment results are formative. They are not transmitted to employers and do not determine access to any external opportunity. & Section 2.7; proportionality to assessment reliability \\ \hline
 BR-07 & Occupational representation must include the unfavourable aspects of the work. & Realistic job preview evidence (Section 2.1) \\ \hline
-BR-11 & Replaying a scenario cannot raise a competency beyond the credit that scenario can award. & Keeps unlocks tied to demonstrated competence (BR-02) \\ \hline
-BR-13 & An occupation's content becomes available to explorers only when the content administrator publishes it, which requires approved seeds (BR-05). & Scenario lifecycle (Section 5.1.3) \\ \hline
-BR-14 & Revising a seed withdraws the scenarios generated from it until the revised seed is approved. & Scenario lifecycle; accuracy of occupational representation \\ \hline
-BR-15 & Published content is revalidated by domain experts every year. & Occupational practice changes \\ \hline
-BR-16 & A retired occupation remains in the records of users who attempted it but can no longer be started. & Scenario lifecycle; continuity of users' records \\ \hline
+BR-11 & Replaying a scenario cannot raise a competency beyond the credit that scenario can award. The attempt with the highest total counts as a whole; results of different attempts are not combined. & Keeps unlocks tied to demonstrated competence (BR-02); D-139 \\ \hline
+BR-13 & A scenario becomes available to explorers only when the content administrator publishes it, which requires an approved seed (BR-05) and a completed play-test. & Scenario lifecycle (Section 5.1.3) \\ \hline
+BR-14 & Revising a seed withdraws the scenarios built from it until the revised seed is approved. & Scenario lifecycle; accuracy of occupational representation \\ \hline
+BR-15 & Every published scenario is revalidated by domain experts every year. & Occupational practice changes \\ \hline
+BR-16 & A retired scenario remains in the records of users who played it but can no longer be started. & Scenario lifecycle; continuity of users' records \\ \hline
 \end{longtable}
 }
 
-BR-01 and BR-03 are complementary. BR-01 keeps discovery free: the entry level of any occupation can be tried without prerequisite. BR-03 concerns what earlier work is worth: competence already demonstrated in one occupation is credited towards an adjacent one, so that the user does not begin it again from the entry level.
+BR-01 and BR-03 are complementary. BR-01 keeps discovery free: the entry level of almost any occupation can be tried without prerequisite, and the twelve exceptions are occupations whose real entry point is itself a later career step. BR-03 concerns what earlier work is worth: competence already demonstrated in one occupation is credited towards an adjacent one, so that the user does not begin it again from the entry level. BR-13 to BR-16 apply to scenarios, the unit that is authored, reviewed, and published (SM-01); an occupation is visible to explorers through its published scenarios.
 
 \subsubsection{Organisational policies and legal-\allowbreak{}ethical considerations}
 
-The platform processes personal data, including performance data, and is therefore subject to Vietnam's Law on Personal Data Protection and its implementing decree\cite{r99,r100} and to comparable frameworks for users in other jurisdictions. Three policies follow. Data minimisation limits collection to what the exploration and assessment functions require. Aggregate-\allowbreak{}only publication governs any statistic derived from user performance, with suppression thresholds applied so that small populations cannot be de-\allowbreak{}anonymised; as a privacy measure rather than a rule of the domain, it is specified as a non-\allowbreak{}functional requirement (NFR-06). Formative-\allowbreak{}use limitation (BR-06) prevents assessment output from acquiring consequences the method's reliability does not support.
+The policies below belong to the organisation that operates JobQuest: they state how it deals with users, experts, and partners, independently of how the system is built. Section 5.3.10 turns each of them into processing policies, the rules by which the system handles personal data and connects to third parties, and gives the correspondence between the two. The platform processes personal data, including performance data, and is therefore subject to Vietnam's Law on Personal Data Protection and its implementing decree [99;100], and to comparable frameworks for users in other jurisdictions.
 
-One provision of the law shapes the design directly. Sending a user's response to a model provider located abroad is a cross-\allowbreak{}border transfer of personal data; responses are therefore stripped of identifying details before they leave the platform, since de-\allowbreak{}identified data is not personal data under the law. How this provision applies to a university-\allowbreak{}hosted project, and whether behavioural logs fall within the decree's sensitive categories, are to be confirmed with the university's legal office.
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.092\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.687\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.216\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Organisational policies.} \\
+\hline
+\textbf{ID} & \textbf{Organisational policy} & \textbf{Reason} \\ \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Organisational policy} & \textbf{Reason} \\ \hline
+\endhead
+OP-1 & Data minimisation: users are asked only for the data that exploration and assessment require, and that data is used only for those purposes. & Law on Personal Data Protection\cite{r99} \\ \hline
+OP-2 & Aggregate-\allowbreak{}only publication: a statistic derived from user performance is published only in aggregate, with suppression thresholds so that small populations cannot be de-\allowbreak{}anonymised. & Privacy; specified as NFR-06, since it is a privacy measure rather than a rule of the domain \\ \hline
+OP-3 & Formative use: assessment output serves the user's own exploration; it is not passed to employers and does not decide access to any opportunity (BR-06). & The method's reliability does not support other consequences \\ \hline
+OP-4 & Controlled sharing abroad: a user's response is shared with a model provider abroad only as far as the task needs, stripped of identifying details, and only with providers that commit not to train on it; every such sharing is treated as a cross-\allowbreak{}border transfer. & Law on Personal Data Protection, Art. 20\cite{r99} \\ \hline
+OP-5 & Provenance disclosure: users are told that scenarios are machine-\allowbreak{}generated from expert-\allowbreak{}authored material and that assessments are machine-\allowbreak{}produced. & Honesty towards users; the law on artificial intelligence \\ \hline
+OP-6 & Expert accountability: responsibility for the occupational accuracy of published content lies with the authoring and reviewing domain experts recorded in the system, not with the generating model. & Accuracy of occupational representation (BR-05) \\ \hline
+OP-7 & Partner governance: under the intended partnership of Section 4.1.5, data governance also follows the requirements of the Ministry of Education and Training for systems serving students. & Partnership \\ \hline
+\end{longtable}
+}
 
-Two further policies concern the system's use of generative models. Provenance disclosure requires that users be informed that scenarios are machine-\allowbreak{}generated from expert-\allowbreak{}authored material and that assessments are machine-\allowbreak{}produced. Expert accountability assigns responsibility for the occupational accuracy of published content to the authoring and reviewing domain experts, as recorded in the system, rather than to the generating model. Under the intended partnership described in Section 4.1.5, data governance would additionally follow the requirements of the Ministry of Education and Training for systems serving students. Detailed processing policies, including third-party model providers, are specified in Section 5.3.10.
+OP-4 is the policy that shapes the design most. De-\allowbreak{}identification lowers the risk of sharing a response abroad, but the organisation does not rely on it to take the sharing outside the law, so every call to a provider abroad is subject to the controls and pre-pilot conditions of Section 5.3.10. How this provision applies to a university-\allowbreak{}hosted project, and whether behavioural logs fall within the decree's sensitive categories, are to be confirmed with the university's legal office.
 
 \subsubsection{Business model and organisation}
 
-JobQuest is designed as a public-\allowbreak{}benefit platform rather than a commercial product, and its business model follows from that position and from the evidence on which the system rests.
+JobQuest is designed as a public-\allowbreak{}benefit platform rather than a commercial product. It offers learners experiential occupational information before commitment, and offers education authorities and institutions a scalable complement to limited counselling capacity. All content is free to all users, and access to levels and occupations is governed by demonstrated competence (BR-01 to BR-03) rather than by payment, because the users who most need occupational information, secondary students choosing a field under examination and family pressure, are those least able to pay for it.
 
-Value and beneficiaries. The platform offers learners experiential occupational information before commitment, and offers education authorities and institutions a scalable complement to limited counselling capacity. All content is available to all users without charge; access to levels and occupations is governed by demonstrated competence (BR-01 to BR-03) rather than by payment. The choice is deliberate: the users who most need occupational information --- secondary students choosing a field under examination and family pressure --- are those least able to pay for it, and the platform's effect depends on reaching them.
+Partners and funding. The Ministry of Education and Training, preceded by city-level education departments, may supply distribution through schools, legitimacy with schools and families, a governance framework for students' data, and programme funding; educational-\allowbreak{}technology organisations may supply pilot hosting, technical cooperation, grants, and cloud credits; industry partners and professional associations supply domain experts; and the host university provides academic oversight. Without user revenue, operation is funded by grants, company sponsorship, a donation box on the platform, and in-kind expert consultation; the first expert panel, in Stage 1, contributes voluntarily, and an honorarium for experts is budgeted from Stage 2. One set of safeguards applies to every partner and funder: none authors, validates, or ranks occupational content; none receives identifiable user data, only aggregate statistics (NFR-06); none may introduce charges, promotional content, or monetisation of users; and every partnership and source of funding is disclosed. Sponsorship is admitted only as acknowledgement, never within scenarios, assessments, or rankings, because paying to shape how occupations are portrayed would conflict with the realistic job preview evidence (Section 2.1) and with BR-07; how it is shown, and how a free service signals its credibility, are set out in Appendix 3.
 
-Partners and funders. The Ministry of Education and Training and educational-\allowbreak{}technology organisations may each act both as partners and as funders. As a partner, the Ministry --- preceded by city-level education departments --- supplies distribution through schools, legitimacy with schools and families, and a governance framework for students' data, while edtech organisations supply pilot hosting, distribution, and technical cooperation. As funders, both may provide programme funding, grants, or in-kind support such as cloud credits. Industry partners and professional associations supply and coordinate domain experts, and the host university provides academic oversight. One set of safeguards applies to every partner and funder, whatever its role: none authors, validates, or ranks occupational content; none receives identifiable user data, only aggregate statistics (NFR-06); none may introduce charges, promotional content, or monetisation of users; and every partnership and source of funding is disclosed on the platform.
+Cost. The dominant variable cost is language-\allowbreak{}model inference, incurred per session, which is why per-session cost is a monitored requirement with a configured ceiling (NFR-11). The dominant fixed cost is expert authoring, incurred per occupation, which is why coverage expands field by field rather than all at once. Model access is provider-\allowbreak{}portable (NFR-12, DC-02), so inference can move to lower-cost or institutionally hosted models; a panel of smaller judging models from different families is less expensive than a single large judge\cite{r74}; and because a seed fixes a scenario's canon events, keyed options, and rubric in advance (BR-05), run-time generation is confined to the narrative between those events, which bounds its length and therefore its cost.
 
-Funding and sustainability. Without user revenue, operation is funded through public and philanthropic support: grant funding sought from the Ministry and from educational-\allowbreak{}technology organisations; sponsorship from companies, which may contribute experts as well as funds; voluntary donations through a donation box on the platform; and in-kind contribution of expert consultation. The first expert panel, in Stage 1, contributes voluntarily; from Stage 2 an honorarium for experts is budgeted within grant funding. The cost structure determines how that funding must be managed. The dominant variable cost is language-\allowbreak{}model inference, incurred per session, which is why per-session cost is a monitored requirement (NFR-11). The system manages it by enforcing a configured ceiling on the model cost of each session, a cost-\allowbreak{}management mechanism specified with the design in Chapter 5. The dominant fixed cost is expert authoring, incurred per occupation, which is why coverage expands field by field rather than all at once. Model access is provider-\allowbreak{}portable (NFR-12, DC-02), so that inference can move to lower-cost or institutionally hosted models as funding conditions change. Two further levers reduce cost. A panel of smaller judging models from different families is less expensive than a single large judge\cite{r74}, and because a seed fixes a scenario's canon events, keyed options, and rubric in advance (BR-05), run-time generation is confined to the narrative between those events, which bounds the length and therefore the cost of each generation.
-
-Sponsorship and content integrity. A model in which employers paid to shape how occupations are portrayed would reward favourable portrayal, in direct conflict with the realistic job preview evidence (Section 2.1) and with BR-07. Sponsorship is therefore admitted only as acknowledgement. Sponsoring companies are named, with their logos, under a plain ``Supported by'' heading; the acknowledgement carries no slogans, product claims, or links to product pages, and it never appears within scenarios, assessments, or rankings. Sponsors do not author, approve, or rank content, and every sponsorship is disclosed. Whether such an acknowledgement falls within the advertising regulations is subject to legal review, to be settled with the university's legal or partnership office before any logo is displayed.
-
-Perception of a free service. A service offered without charge can be taken to be of low quality. The platform answers this with signals of credibility rather than with a price. Sponsor acknowledgements and the donation box are present from the outset. A badge marks scenarios validated by domain experts; it is shown only on scenarios that experts have actually approved, and therefore from Stage 1. Evaluation results are published with what they establish stated, since the pilots do not establish agreement with experts. Endorsement by the Ministry or by partner institutions is deferred to Stage 3. No paid tier is introduced.
-
-Starting point and growth roadmap. A public authority does not adopt an unproven platform, so the project begins where it stands and advances only as evidence accumulates. The policy direction supports the end goal: the national scheme on career guidance and student streaming in general education, approved by Decision 522/QĐ-TTg, covered the period 2018--2025\cite{r95}; its results were reviewed in November 2025, with a decree on career guidance and educational streaming in preparation\cite{r96}; and Ho Chi Minh City has set a 2030 target of at least 35\% of students in basic sciences, engineering, and technology\cite{r97}. Table 4.2 sets out the stages. Each has a gate --- the evidence required before the next begins --- and meeting the thresholds of the two research problems is the evidence that justifies approaching funders and authorities.
-
-The stages, their periods, activities, funding, and the gate to the next stage are tabulated in Appendix 3.
-
-The project remains university-\allowbreak{}hosted during Stages 0 and 1, which gives it institutional standing without a separate legal entity. The operating organisation formed in Stage 2 is to take a non-\allowbreak{}commercial form consistent with free access, such as a social enterprise or a university-\allowbreak{}affiliated centre, to be settled with legal advice at that stage.
-
-Organisational structure. The organisation is staged. During the present phase and the capstone phase, the three-\allowbreak{}member project team holds every operating role, one member holding several where necessary; domain experts join from the capstone phase; and the project advisor provides academic oversight. For sustained operation after the capstone phase, the proposed structure places a steering committee --- with representatives of the Ministry, the host university, funding organisations, and the project lead --- above five operating units, advised by an expert board of senior domain and assessment specialists. Table 4.3 sets out the units, their positions, and their responsibilities. The indicative core is about eleven full-time positions, with domain leads part-time and contributing experts engaged per occupation, a size chosen to remain sustainable on grant funding. The numbers of positions are indicative and the structure is not rigid: in the early stages one person may hold more than one position.
-
-The units, positions, and responsibilities are tabulated in Appendix 3.
-
-Occupational domains are the unit of content governance: each has a domain lead accountable for its accuracy. Within the information technology field covered in the present phase, the proposed domains are software engineering; data and artificial intelligence; network and systems infrastructure; information security; and IT product and business analysis. Each further field is added as a new domain with its own lead, which is how coverage expands without restructuring the organisation.
+Roadmap and organisation. A public authority does not adopt an unproven platform, so the project advances in stages, each with a gate, the evidence required before the next begins (Appendix 3); meeting the thresholds of RP-1 and RP-2 is the evidence that justifies approaching funders and authorities. The policy direction supports the end goal: the national scheme on career guidance and student streaming in general education, approved by Decision 522/QĐ-TTg, covered 2018--2025\cite{r95} and was reviewed in November 2025\cite{r96}; Circular 16/\allowbreak{}2026/\allowbreak{}TT-\allowbreak{}BGDĐT, in force from 24 March 2026, sets out how general education institutions provide career guidance, including career experiences and the use of digital tools\cite{r206}; and Ho Chi Minh City's plan for 2026--2030 targets at least 35\% of school and tertiary students pursuing basic sciences, engineering, or technology by 2030\cite{r97}. During the present and capstone phases, the three-\allowbreak{}member team holds every operating role within the host university, domain experts join from the capstone phase, and the advisor provides academic oversight. For sustained operation, a steering committee is proposed above five operating units, with occupational domains as the unit of content governance, each under a domain lead accountable for its accuracy (Appendix 3).
 
 \subsection{System Description}
 
@@ -89,49 +115,79 @@ Occupational domains are the unit of content governance: each has a domain lead 
 
 JobQuest is a web-based platform that presents occupations as sequences of performable tasks, assesses the competencies a user demonstrates while performing them, and uses those assessments to structure further exploration. Its purpose is to supply occupational information experientially, at a breadth that authored content cannot reach, to people who must choose or change an occupation.
 
-Figure OV-01 gives the platform at a glance: experts supply the content, AI generates and assesses it under their control, and the explorer performs the tasks and uses the assessment to choose what to try next.
+Figure OV-01 gives the platform at a glance: experts supply the content, AI generates and assesses it under their control, and the explorer performs the tasks and uses the assessment to choose what to try next. Its colours separate the three groups whose interaction forms the main flow, author (the domain expert), publish (the content administrator), and experience (the explorer), from the processing done by the system (steps 2, 5, and 6 and the model gateway) and from the supporting and external parts, system administration and the language models. Solid arrows are the flow between steps and the actions of users; dashed arrows are calls from the system to a language model, which only ever receives de-\allowbreak{}identified text.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/OV-01_JobQuestOverview.png}
-\caption{Overview of JobQuest: the core loop and its four user groups (OV-01)}
+\caption{Overview of JobQuest: the main flow of the three interacting user groups, the processing of the system, and the supporting and external parts (OV-01)}
 \end{figure}
 
 The experience is delivered through three presentation and progression conventions selected against the evidence in Section 2.3 rather than by preference. Progression follows a role-\allowbreak{}playing convention, in which levels and access to further occupations are earned through demonstrated competence rather than time spent, which the role-play evidence supports as the genre most associated with skill acquisition. Scenarios are presented in a branching narrative form comparable to a visual novel, the narrative moderator being among the strongest identified in the gamification meta-\allowbreak{}analyses. Career and life events are introduced probabilistically across sessions, a convention drawn from roguelike design, so that the circumstances bearing on occupational fit vary between runs; consistent with the harm evidence in Section 2.3, this randomisation governs narrative variety only and is not coupled to any reward schedule or monetisation. These conventions carry engagement; consistent with Section 2.8 they are not relied upon for competence development, which rests on task authenticity and assessment.
 
-The system serves four user groups: the explorer, the domain expert, the content administrator, and the system administrator.
+The system serves four user groups. The table gives the part each plays; their full descriptions are in Appendix 3.
 
-The explorer is the primary user: a student choosing a field of study, a graduate entering the labour market, or a worker considering transition. The explorer performs tasks, receives assessment and guidance, accumulates competence credit, and navigates among occupations. All other groups exist to make this possible.
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.193\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.302\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.500\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{User groups of the system.} \\
+\hline
+\textbf{User group} & \textbf{Who they are} & \textbf{What they do in the system} \\ \hline
+\endfirsthead
+\hline
+\textbf{User group} & \textbf{Who they are} & \textbf{What they do in the system} \\ \hline
+\endhead
+Explorer & A student choosing a field of study, a graduate entering the labour market, or a worker considering transition; the primary user & Performs tasks, receives assessment and guidance, accumulates competence credit, and navigates among occupations \\ \hline
+Domain expert & A senior or lead practitioner, typically with five or more years in the role; three to four per role, from at least two types of organisation & Authors and owns the occupational content of scenarios and reviews generated scenarios and disputed judgments; the guarantor that the representations correspond to real work \\ \hline
+Content administrator & Staff of the operating organisation & Manages the occupation catalogue, arranges the presentation of expert content, publishes scenarios, and operates their lifecycle, without authoring occupational content \\ \hline
+System administrator & Staff of the operating organisation & Configures and monitors the generation and assessment models, manages cost, accounts, and access, and oversees data protection controls \\ \hline
+\end{longtable}
+}
 
-The content administrator manages the occupation catalogue and is responsible for how expert-\allowbreak{}authored content reaches explorers: arranging its layout and presentation in gameplay; creating, reviewing, and publishing occupations; and operating the content lifecycle, including monitoring coverage and currency across occupations and arranging revalidation. The content administrator does not author or alter occupational content, which belongs to the domain experts.
+Four counts describe the scope of the present phase, and they measure different things. The table keeps them apart, so that the size of the data catalogue is not read as the number of playable occupations.
 
-The system administrator operates the platform: configuring and monitoring the generation and assessment models, managing capacity and cost, administering accounts and access, and overseeing data protection controls.
-
-Domain experts are senior or lead practitioners in an occupation, typically with around five or more years in the role and experience supervising junior staff, who therefore know what entry-level work demands and where newcomers typically fail. They use the system directly: they author and own the occupational content of scenarios --- the required facts, target competencies, response options and their effectiveness keys, and rubrics --- and they review the scenarios the system generates and the cases in which automated judgment departs from their own. Each role is served by three to four experts, three being the accepted minimum for content validation\cite{r69}, drawn from at least two types of organisation --- such as product, outsourcing, startup, and in-house enterprise IT --- because the same job title involves different work in different organisations; no expert reviews scenarios generated from a seed they helped prepare. Their involvement is heaviest when an occupation's seeds are first prepared and lighter thereafter, through annual revalidation, and is arranged part-time through partner organisations; the first panel is recruited through the advisor's and the university's alumni networks and contributes voluntarily. Across the approximately twenty-two IT roles in scope, the full network is some sixty-six to eighty-\allowbreak{}eight experts, reached progressively (Section 4.1.5). In the present phase the project team prepares provisional seeds from authoritative public sources under the advisor's guidance, and these are not presented as expert-\allowbreak{}validated. This group is the guarantor of the system's central claim, that its representations correspond to real work.
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.182\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.126\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.688\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Scope of the present phase.} \\
+\hline
+\textbf{Scope} & \textbf{Count} & \textbf{Status in the present phase} \\ \hline
+\endfirsthead
+\hline
+\textbf{Scope} & \textbf{Count} & \textbf{Status in the present phase} \\ \hline
+\endhead
+Occupational profiles in the data catalogue & 221 (22 in IT, 199 outside IT) & Standardised from O*NET and ESCO for design and progression; the 199 outside IT have 1,195 levels, four to seven each (D-117); not playable content \\ \hline
+Pilot roles planned for Stage 1 & 3 & Planned: back-end engineering, DevOps and cloud engineering, business analysis \\ \hline
+Playable shift seeds & 1 (\texttt{SWE\_\allowbreak{}BACKEND.\allowbreak{}L3.\allowbreak{}m2}) & Implemented; a draft written by the team from public sources, pending domain-\allowbreak{}expert review (BR-05). Two earlier activity scenarios remain from the prototype \\ \hline
+Seeds on which the AI tier has been evaluated & 1, in pilots only & The judge panel at three model tiers and the narrator were piloted on the sample seed, without independent labels (Section 7.3.4); Section 7.3.3 reports a baseline of the earlier keyword grader. No evaluation against expert labels has been run \\ \hline
+\end{longtable}
+}
 
 \subsubsection{Research problems}
 
-In this report, a research problem is a question that meets three conditions: the answer is not established in the existing literature; the answer constitutes knowledge that generalises beyond this particular system; and the project's evaluation produces evidence that answers it. A question resolved by a design decision fails the second condition, and a question about how evidence is gathered concerns method rather than a problem. Two questions meet all three conditions, both in artificial intelligence applied to education, and they correspond to the first two specific objectives in Section 1.2.
+A research problem here is a problem that the project must solve to reach its objectives and for which no ready-made solution exists. Four are identified. Each is stated first as a problem, what must be achieved and what makes it hard, and then, separately, as the approach the project takes and where that approach is designed and evaluated: the approach answers the problem and is not part of it. RP-1 and RP-2 correspond to the first two specific objectives of Section 1.2. RP-3 and RP-4 concern the engine that runs a shift and the orchestration of its story, on which the first and third objectives also depend.
 
-RP-1, grounded generation of occupational scenarios. The literature establishes that language models generate fluent instructional content but that fidelity to a specified domain requires explicit constraint (Section 2.5); it does not establish how accurate expert-\allowbreak{}seeded generation is for task-based occupational content, nor whether generated tasks preserve the competency they target (Section 2.2). The question is therefore: when generation is constrained by an expert-\allowbreak{}authored seed specifying required facts and target competencies, what proportion of generated scenarios do domain experts judge to be occupationally accurate and to require the target competency, and how does this compare with generation from the same instructions without the seed? The comparison is what makes the answer knowledge rather than description, since without it an accuracy figure cannot be attributed to the seeding.
+RP-1, grounded generation of occupational scenarios.
 
-RP-2, validity of language-\allowbreak{}model stealth assessment. Reported agreement between automated judges and human raters is systematically optimistic, and chance-\allowbreak{}corrected, difficulty-\allowbreak{}stratified validation is rarely reported (Section 2.5); nor has such assessment been validated where the evidence of competence is the performance of a task rather than an answer to a test item (Section 2.2). The question is therefore: to what extent does rubric-\allowbreak{}based automated judgment of task responses agree with domain-\allowbreak{}expert judgment of the same responses, measured by quadratic weighted kappa, relative to the agreement between experts themselves, and how does that agreement vary with item difficulty and across repeated runs? Expert--expert agreement provides the ceiling against which the automated judge is interpreted.
+\textit{Problem.} The literature establishes that language models generate fluent instructional content but that fidelity to a specified domain requires explicit constraint (Section 2.5); it does not establish how accurate expert-\allowbreak{}seeded generation is for task-based occupational content, nor whether generated tasks preserve the competency they target (Section 2.2). The question is therefore: when generation is constrained by an expert-\allowbreak{}authored seed specifying required facts and target competencies, what proportion of generated scenarios do domain experts judge to be occupationally accurate and to require the target competency, and how does this compare with generation from the same instructions without the seed? The comparison is what makes the answer knowledge rather than description, since without it an accuracy figure cannot be attributed to the seeding.
 
-Two further questions arise in the project and are addressed, but they are not research problems under these conditions.
+\textit{Approach.} Generation is constrained by an expert-\allowbreak{}authored seed: the narrator receives a filtered view of the scene, never the scoring keys, and every output passes deterministic rule checks before it is shown (Sections 5.2.3 and 5.3.6). Expert judgment of accuracy, compared with generation without the seed, is the evaluation planned in Section 7.3; it has not yet been run.
 
-{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.351\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.484\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.159\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
-\caption{Questions addressed in the project but not treated as research problems.} \\
-\hline
-\textbf{Question} & \textbf{Condition not met} & \textbf{Where it is addressed} \\ \hline
-\endfirsthead
-\hline
-\textbf{Question} & \textbf{Condition not met} & \textbf{Where it is addressed} \\ \hline
-\endhead
-How should demonstrated competence determine access to adjacent occupations? & Resolved by a design decision based on occupational taxonomies; the project does not generate new knowledge about it & Design (Chapter 5) \\ \hline
-Does the engagement design sustain exploration without displacing learning? & Answerable only through longitudinal user study, which the offline evaluation does not provide & Subsequent work \\ \hline
-\end{longtable}
-}
+RP-2, validity of language-\allowbreak{}model stealth assessment.
+
+\textit{Problem.} Reported agreement between automated judges and human raters is systematically optimistic, and chance-\allowbreak{}corrected, difficulty-\allowbreak{}stratified validation is rarely reported (Section 2.5); nor has such assessment been validated where the evidence of competence is the performance of a task rather than an answer to a test item (Section 2.2). The question is therefore: to what extent does rubric-\allowbreak{}based automated judgment of task responses agree with domain-\allowbreak{}expert judgment of the same responses, measured by quadratic weighted kappa, relative to the agreement between experts themselves, and how does that agreement vary with item difficulty and across repeated runs? Expert--expert agreement provides the ceiling against which the automated judge is interpreted.
+
+\textit{Approach.} A panel of three judges from three model families answers yes-or-no questions about observable behaviour, each yes backed by a quotation, and code computes the levels (Sections 5.2.3 and 5.3.6). In the shift design the unit of judgment is one soft-skill sub-item in one segment, on the ordinal levels 0, 1, and 2 (Section 4.1.2); counterproductive flags are compared as a separate yes-or-no judgment, and an item marked not assessed is excluded from agreement rather than counted as zero. Agreement with experts is measured by the method of Section 7.3; so far the panel has been piloted without independent labels.
+
+RP-3, an engine that turns an occupation into a playable and assessable shift.
+
+\textit{Problem.} A day of work is open-ended: the user may open tools, talk to colleagues, and act in any order, under time pressure. To be playable and fair, the same situations must nevertheless reach every user at the right moment, and what the user does must be divided into parts that can be graded and compared. To be trusted, the score that unlocks a level must be the same whether it is computed in the browser for immediate feedback or on the server, and a run must be reproducible from what happened, so that any grade can be checked later. A fixed branching script would bound the user's freedom, and a free simulation would make outcomes hard to compare. The problem is to represent a shift as data that an expert can author and an engine can run: the clock and the cost of actions, the canon events and when they fall due, the segments that are graded, and the rules of credit and unlocking.
+
+\textit{Approach.} A framework-\allowbreak{}free engine, \textit{game-\allowbreak{}core}, shared by browser and server, runs the shift from its seed: actions cost time points, nodes fire at set times or when triggered, segments close and are queued for grading, and credit follows D-114; a run is an append-only log of events whose fold gives its state (Sections 5.3.1 and 5.3.5). It is verified by the automated tests of Chapter 6 and the test plan of Section 5.3.9.
+
+RP-4, adaptive orchestration of the story.
+
+\textit{Problem.} Characters must answer what this user actually did, so the story has to adapt; yet the expert's canon must hold, every user must meet the same assessed situations, and no character may reveal the scoring keys or events not yet reached. A language model left to run the story would drift from canon and could disclose what it is given, while a fixed script cannot react. A non-player character only voices the story; something else must decide it. The problem is to decide, at every turn, what the story does next and what each character knows: when the main script applies and when it adapts, who speaks, whether a question may be asked, and what information about this user a character receives.
+
+\textit{Approach.} The engine acts as the director. It fires the canon nodes, adapts the lead-in of a node to what the user has done without changing its core or its options (D-128), sets narrative flags from yes-or-no checks of the user's words (D-129), and assigns each turn to a character with a hook. The narrator receives only a filtered view of the scene, the cards of the characters present limited to what each knows, and writes the lines of that turn (D-130); rule checks hold the lines to canon (Section 5.3.6). How well adaptation preserves the expert's intent has not yet been measured.
 
 \subsubsection{Challenges and difficulties}
 
@@ -147,7 +203,7 @@ Evaluation without deployment limits what the project can establish. Offline ben
 
 Operating without user revenue makes cost a design constraint rather than a commercial concern. Inference cost per session must remain within what grant funding can sustain, which constrains model choice, response length, and caching strategy.
 
-Interaction modality limits what the platform can represent, and the limit differs by competency. Hamstra et al.\cite{r98} argue that the realism of a simulation should be understood not as physical resemblance but as functional task alignment --- the correspondence between what a task demands and what the real situation demands --- noting that physical fidelity has been found largely independent of educational effectiveness. On this view the relevant question is not whether a screen-\allowbreak{}based task looks like a workplace but whether it demands what the work demands. Table 4.5 compares the competencies a JobQuest task can involve with their counterparts in a live work situation, rating alignment on four levels: high, moderate, partial, and low.
+Interaction modality limits what the platform can represent, and the limit differs by competency. Hamstra et al.\cite{r98} argue that the realism of a simulation should be understood not as physical resemblance but as functional task alignment --- the correspondence between what a task demands and what the real situation demands --- noting that physical fidelity has been found largely independent of educational effectiveness. On this view the relevant question is not whether a screen-\allowbreak{}based task looks like a workplace but whether it demands what the work demands. The table below compares the competencies a JobQuest task can involve with their counterparts in a live work situation, rating alignment on four levels: high, moderate, partial, and low.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.264\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.350\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.222\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.159\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
@@ -174,15 +230,124 @@ Two consequences follow. Alignment is highest for the competencies at the core o
 
 Localisation presents a further difficulty: occupational taxonomies are authored in English for other labour markets, and their occupational structures do not map cleanly onto Vietnamese practice, requiring expert adaptation rather than translation.
 
-\subsection{User's Requirements}
+\subsection{User Requirements}
 
-Requirements are expressed first as user requirements per group, each with a priority (Must, Should, Could). These are then analysed into functional, non-\allowbreak{}functional, and data requirements. Each of these carries two verification methods: a business verification, by which a stakeholder --- an explorer, a domain expert, a content administrator, or a system administrator --- confirms that the requirement meets its purpose, through acceptance tests, walkthroughs, or expert review; and a technical verification, by which the development team confirms that the implementation behaves correctly, through automated, integration, boundary, load, or fault-\allowbreak{}injection tests. The requirements are aligned with the use case diagram UC-00, the activity diagrams AD-01a to AD-05e, and the state machine SM-01 of Chapter 5. The business verification and the technical verification of each functional, non-\allowbreak{}functional, and data requirement are given in Appendix 3.
+User requirements state what each group of users needs from the system, in the users' own terms; Section 4.4 analyses them into system requirements. They are 20 for explorers, 9 for domain experts, 8 for content administrators, and 4 for system administrators, each with a priority of Must, Should, or Could. They are summarised below by group; Appendix 3 gives each in full as a user story, for example UR-E11: ``As an explorer, I want to resume where I stopped after an interruption or a system failure, and to be told promptly if something has failed, so that I never lose work I have done'' (Must).
 
-\subsubsection{User requirements}
+Explorers. Explorers need to try occupations freely, to work in the forms the work takes, to be judged as an expert would judge them, and to keep their progress and their privacy.
 
-The user requirements are 20 for explorers (UR-E01 to UR-E20), 9 for domain experts (UR-D01 to UR-D09), 8 for content administrators (UR-C01 to UR-C08), and 4 for system administrators (UR-S01 to UR-S04). Each is written as a user story with a priority of Must, Should, or Could, and all are listed in Appendix 3. The functional, non-\allowbreak{}functional, and data requirements below are derived from them.
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.114\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.744\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.137\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{User requirements of explorers.} \\
+\hline
+\textbf{ID} & \textbf{The user wants to} & \textbf{Priority} \\ \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{The user wants to} & \textbf{Priority} \\ \hline
+\endhead
+UR-E01 & Create an account or sign in with Google, recover it, and find my progress on every visit & Must \\ \hline
+UR-E02 & Browse occupations, read what each involves at every level, including its downsides, and try any entry level & Must \\ \hline
+UR-E03 & Get optional suggestions of where to start, with a description of myself that explains them & Should \\ \hline
+UR-E04 & Read my role, team, and working context before each scenario & Must \\ \hline
+UR-E05 & Perform tasks that practitioners would recognise, with an objective I understand & Must \\ \hline
+UR-E06 & Respond in the forms the work takes: choosing, ordering, prioritising, or writing & Must \\ \hline
+UR-E07 & Get hints when stuck, at a small cost to my best possible score & Should \\ \hline
+UR-E08 & Have my response judged as an expert would, probed when unclear, and returned with result, explanation, and guidance & Must \\ \hline
+UR-E09 & Receive follow-up questions and feedback without long waits, and see progress while I wait & Must \\ \hline
+UR-E10 & Play on a phone, over a weak connection, with assistive technology, without installing anything & Must \\ \hline
+UR-E11 & Resume after an interruption or failure and be told promptly when something fails & Must \\ \hline
+UR-E12 & Know which content and judgments are produced by AI & Must \\ \hline
+UR-E13 & Choose scenarios in a level, have my competencies recorded, and open higher levels as they grow & Must \\ \hline
+UR-E14 & Start an adjacent occupation at a level my competencies support & Should \\ \hline
+UR-E15 & See the career path across the levels of an occupation & Should \\ \hline
+UR-E16 & Rate an occupation after completing it and see how others rated it, without exposing anyone & Should \\ \hline
+UR-E17 & Keep a private record of what I have attempted and demonstrated & Should \\ \hline
+UR-E18 & Keep my responses and results private, never passed to employers, and deleted when I ask & Must \\ \hline
+UR-E19 & Answer short side quests for bonus points & Could \\ \hline
+UR-E20 & Send feedback about the whole app & Should \\ \hline
+\end{longtable}
+}
+
+Domain experts. Domain experts need to author content with AI assistance while keeping control of every fact and key, and to review one another's work.
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.114\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.744\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.137\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{User requirements of domain experts.} \\
+\hline
+\textbf{ID} & \textbf{The user wants to} & \textbf{Priority} \\ \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{The user wants to} & \textbf{Priority} \\ \hline
+\endhead
+UR-D01 & Write a scenario's context with AI assistance and set task types, option scores, rubric, hints, events, and side quests & Must \\ \hline
+UR-D02 & Have every published scenario keep the facts and option scores exactly as I set them & Must \\ \hline
+UR-D03 & Review another expert's scenario against shared criteria: approve, request changes, or reject & Must \\ \hline
+UR-D04 & See where the automated judge disagrees with expert judgments & Should \\ \hline
+UR-D05 & Revalidate published content when practice changes & Should \\ \hline
+UR-D06 & Create and update the profile of an occupation: levels, descriptions, future roles, downsides, salary & Should \\ \hline
+UR-D07 & Rate responses and generated scenarios blind, independently of other experts & Should \\ \hline
+UR-D08 & Play the draft game before publication without my play counting as explorer data & Must \\ \hline
+UR-D09 & Add sample answers with expert scores & Should \\ \hline
+\end{longtable}
+}
+
+Content administrators. Content administrators need to carry a scenario from opening to publication and retirement, and to present expert content without changing it.
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.114\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.744\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.137\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{User requirements of content administrators.} \\
+\hline
+\textbf{ID} & \textbf{The user wants to} & \textbf{Priority} \\ \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{The user wants to} & \textbf{Priority} \\ \hline
+\endhead
+UR-C01 & Add an occupation and track it through authoring, review, publication, and retirement without developers & Must \\ \hline
+UR-C02 & Arrange how approved content is presented, without altering its substance & Must \\ \hline
+UR-C03 & Publish a scenario only after approval and the author's play-test & Must \\ \hline
+UR-C04 & See coverage and play statistics for my occupations & Should \\ \hline
+UR-C05 & Replace an outdated scenario by retiring it and opening a new one & Should \\ \hline
+UR-C06 & Open a scenario for each task and assign a reviewer other than its author, with a deadline & Must \\ \hline
+UR-C07 & Import occupational reference data from O*NET and ESCO & Should \\ \hline
+UR-C08 & Define the criteria experts use to review scenarios & Must \\ \hline
+\end{longtable}
+}
+
+System administrators. System administrators need to operate the AI tier within budget and to manage accounts and access.
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.114\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.744\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.137\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{User requirements of system administrators.} \\
+\hline
+\textbf{ID} & \textbf{The user wants to} & \textbf{Priority} \\ \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{The user wants to} & \textbf{Priority} \\ \hline
+\endhead
+UR-S01 & Configure which models generate and which assess, keep them separate, and change provider without touching content & Must \\ \hline
+UR-S02 & Monitor usage, cost, and failures, re-run failed AI jobs, and keep each session within budget & Must \\ \hline
+UR-S03 & Manage every account: roles, occupations, activity logs, disabling and deleting & Must \\ \hline
+UR-S04 & Review feedback sent about the app & Should \\ \hline
+\end{longtable}
+}
+
+\subsection{System Requirements}
+
+System requirements state what the system must do to meet the user requirements: its functions (Section 4.4.1), the qualities those functions must have (Section 4.4.2), and the data it holds (Section 4.4.3). Each traces back to the user requirements of Section 4.3, and the table at the end of Section 4.4.3 follows four representative needs from user requirement to test case.
+
+Each functional, non-\allowbreak{}functional, and data requirement carries two verification methods. A business verification is the means by which a stakeholder (an explorer, a domain expert, a content administrator, or a system administrator) confirms that the requirement meets its purpose, through acceptance tests, walkthroughs, or expert review. A technical verification is the means by which the development team confirms that the implementation behaves correctly, through automated, integration, boundary, load, or fault-\allowbreak{}injection tests. Both are given for every requirement in Appendix 3. The requirements are aligned with the use case diagram UC-00, the activity diagrams AD-01a to AD-05e, and the state machine SM-01 of Chapter 5. They specify the target system; which of them the prototype already meets is traced in Appendix 4.
 
 \subsubsection{Functional requirements}
+
+The functional requirements are grouped by the role they serve, and each group is analysed before the table.
+
+Explorer requirements (FR-01 to FR-20) cover the exploration process of Section 4.1.2. Their Must group, derived from the Must user requirements, comprises the account, browsing and entry, the shift itself, and its assessment and feedback (FR-01, FR-02, FR-05, FR-06, FR-08 to FR-12, FR-14, FR-15). Without these the platform cannot convey an occupation. The remaining requirements extend that core: orientation (FR-03, FR-04), adjacency (FR-07), hints (FR-13), side quests (FR-16), the career path (FR-17), the private record (FR-18), and feedback (FR-19, FR-20). FR-10 to FR-15 are worded for the shift, the unit of play of the present design: a scenario is played as a shift, and it is graded by segment rather than by answer. FR-11 depends on the judge configuration of FR-42 and on the assessment records of DR-07; FR-12 depends on the canon events an expert sets under FR-22. FR-07 is designed, but its implementation is deferred until the team settles how adjacency is computed for each explorer (D-122, D-124).
+
+Domain-\allowbreak{}expert requirements (FR-21 to FR-29) place occupational accuracy in the hands of experts. The authoring expert supplies knowledge and sets every key (FR-22, FR-23), an expert other than the author reviews the scenario (FR-25), and the author play-tests it before release (FR-26). FR-24, FR-28, and FR-29 produce the expert judgments against which generation and assessment are measured (RP-1, RP-2).
+
+Content-\allowbreak{}administrator requirements (FR-30 to FR-39) carry a scenario through the lifecycle of SM-01 without touching its substance. FR-33, FR-34, and FR-37 enforce the independence and the order of the gates of BR-05 and BR-13; FR-35 and FR-36 govern presentation only.
+
+System-\allowbreak{}administrator requirements (FR-40 to FR-43) operate the AI tier. FR-42 enforces DC-01 whenever models are configured, and FR-43 makes cost and failures visible and lets failed jobs be re-run.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.699\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.193\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
@@ -195,19 +360,19 @@ The user requirements are 20 for explorers (UR-E01 to UR-E20), 9 for domain expe
 \endhead
 FR-01 & Register, sign in with a password or Google, and recover the account & Explorer \\ \hline
 FR-02 & Edit, sign out of, and delete the account & Explorer \\ \hline
-FR-03 & Run an optional, retakable RIASEC orientation quiz suggesting occupations\cite{r41} & Explorer \\ \hline
+FR-03 & Run an optional, retakable RIASEC orientation quiz suggesting two or three occupation regions to try first\cite{r41} & Explorer \\ \hline
 FR-04 & Show the explorer's portrait for their RIASEC profile, including the social index & Explorer \\ \hline
 FR-05 & Browse occupations on the Galaxy Map and show each profile with its downsides and level descriptions & Explorer \\ \hline
-FR-06 & Open the entry level of every published occupation to every explorer & Explorer \\ \hline
-FR-07 & Let explorers start an adjacent occupation at a higher level when overlap conditions are met & Explorer \\ \hline
+FR-06 & Open the entry level of every published occupation to every explorer, except the twelve occupations covered by the exception of BR-01 & Explorer \\ \hline
+FR-07 & Let explorers start an adjacent occupation at a higher level when overlap conditions are met (implementation deferred) & Explorer \\ \hline
 FR-08 & Enrol in levels, choose scenarios, award credit, and unlock the next level & Explorer \\ \hline
 FR-09 & Offer the role, team, and context before each scenario & Explorer \\ \hline
-FR-10 & Support choice, ordering, prioritising, and free-text answers & Explorer \\ \hline
-FR-11 & Score each free-text answer, including every follow-up answer, with anchor points backed by quotations & Explorer \\ \hline
-FR-12 & Answer follow-up questions generated by AI on free-text answers & Explorer \\ \hline
-FR-13 & Offer hints when the explorer is stuck & Explorer \\ \hline
-FR-14 & Return result, feedback, and guidance separately & Explorer \\ \hline
-FR-15 & Record evidenced expertise and soft-skill competencies, capped per skill per scenario & Explorer \\ \hline
+FR-10 & Let the explorer act in a shift through keyed options, including ordering and prioritising, through free text in conversations and work artefacts, and through actions in simulated work tools & Explorer \\ \hline
+FR-11 & Grade each closed segment of a shift against its checklist of soft-skill sub-items, at levels 0, 1, or 2 with separate counterproductive flags, every positive finding backed by a quotation of the explorer's own words or by an action they took & Explorer \\ \hline
+FR-12 & Let non-player characters reply and ask follow-up questions in their own voice, written by AI within the turn the engine assigns, and let the explorer answer them & Explorer \\ \hline
+FR-13 & Offer hints when the explorer is stuck; record hint use and weight the response lower as evidence & Explorer \\ \hline
+FR-14 & Return the result, the quoted evidence with feedback, and guidance separately at the end of each shift & Explorer \\ \hline
+FR-15 & Record evidenced soft-skill levels and occupational keywords, with credit capped per soft-skill group per shift & Explorer \\ \hline
 FR-16 & Offer optional side quests for bonus points & Explorer \\ \hline
 FR-17 & Show the career path of each occupation level & Explorer \\ \hline
 FR-18 & Show a private record of attempts, expertise and soft-skill points, awards, and past scenario feedback & Explorer \\ \hline
@@ -241,6 +406,8 @@ FR-43 & Monitor usage, cost, and errors, and re-run failed AI jobs & System admi
 
 \subsubsection{Non-\allowbreak{}functional requirements}
 
+The non-\allowbreak{}functional requirements fall into three groups. Trust and quality requirements (NFR-05 to NFR-07, NFR-14 to NFR-17) protect the explorer and the integrity of content and judgment; NFR-14 and NFR-15 are the operational form of RP-2 and RP-1. Runtime and operations requirements (NFR-01 to NFR-04, NFR-11, NFR-12, NFR-18) keep play responsive and recoverable at a bounded cost. NFR-01 and NFR-02 are measured from the explorer's action to the signal the explorer sees: NFR-01 from the submission of a turn that needs AI to its narrated lines, and NFR-02 from the close of a segment to its judgement. Grading runs in the background and holds back only the end-\allowbreak{}of-\allowbreak{}shift summary, so NFR-02 bounds that wait rather than the pace of play. Access and maintainability requirements (NFR-08 to NFR-10, NFR-13, NFR-19) keep the platform usable by its intended users and extensible through content alone. NFR-08 restricts the interface and content to Vietnamese (D-96), and NFR-19 states WCAG 2.1 level AA as the target. Every figure in these requirements is a target; Chapter 7 states how each is measured.
+
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.114\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.665\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.216\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Non-\allowbreak{}functional requirements.} \\
@@ -250,8 +417,8 @@ FR-43 & Monitor usage, cost, and errors, and re-run failed AI jobs & System admi
 \hline
 \textbf{ID} & \textbf{Non-\allowbreak{}functional requirement} & \textbf{Category} \\ \hline
 \endhead
-NFR-01 & Follow-up generation within 5 s (95th percentile); progress shown after 2 s & Performance \\ \hline
-NFR-02 & Free-text assessment within 8 s (95th percentile) & Performance \\ \hline
+NFR-01 & Narration of a turn that needs AI within 5 s (95th percentile), from submission to the narrated lines; progress shown after 2 s & Performance \\ \hline
+NFR-02 & Grading of a closed segment within 8 s (95th percentile), from segment close to its judgement; grading never blocks play & Performance \\ \hline
 NFR-03 & Progress survives interruption & Reliability \\ \hline
 NFR-04 & Failover to another model when a model fails; no progress lost and user notified within 10 s when no model is available & Reliability \\ \hline
 NFR-05 & Minimal, encrypted, deletable personal data; only de-\allowbreak{}identified answers sent to AI providers & Security and privacy \\ \hline
@@ -272,7 +439,7 @@ NFR-19 & Explorer screens meet WCAG 2.1 level AA & Accessibility \\ \hline
 \end{longtable}
 }
 
-Design constraints are recorded separately from business rules, since they arise from implementation choices rather than from the domain. Each derives from at least one non-\allowbreak{}functional requirement: the requirement states what must be achieved, and the constraint fixes or prohibits a design choice so that it can be.
+Design constraints are recorded separately from business rules, since they arise from implementation choices rather than from the domain. Each derives from at least one non-\allowbreak{}functional requirement: the requirement states what must be achieved, and the constraint limits the design choices available to achieve it.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.477\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.126\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.289\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
@@ -290,10 +457,16 @@ DC-05 & The platform is delivered as a web application usable through standard b
 \end{longtable}
 }
 
+Identifiers are kept stable across versions of this specification, so a gap marks an item that was withdrawn rather than renumbered. DC-04, a per-session ceiling on model cost, was withdrawn because it is a solution rather than a constraint; the ceiling is now part of NFR-11. The gaps among the business rules follow the same convention: BR-08 became NFR-06, BR-09 became DC-01, BR-12, on staff test runs, is covered by the exclusion of play-tests from statistics (NFR-06), and BR-10, a rule on cardinality, was dropped.
+
+DC-01 constrains model families, not the route by which a model is reached. The three judges are called through one routing service restricted to endpoints with zero data retention (D-131); the constraint still holds, because each judge belongs to a different family from the other two and from the narrator.
+
 \subsubsection{Data requirements}
 
+The data requirements fall into five groups by owner and lifecycle. Occupational reference data (DR-01 to DR-03, DR-15) is imported from O*NET 31.0 and ESCO 1.2.1 with their attribution kept, and it is adapted by experts, since neither taxonomy is written for Vietnamese practice. Content data (DR-04, DR-05, DR-13, DR-14, DR-19) is versioned: a published release is immutable, and every change of state is logged (NFR-16). Explorer data (DR-06 to DR-08, DR-11, DR-12, DR-18) is personal and subject to Section 4.1.4. Play-test sessions are flagged (DR-11) so that they never enter explorer statistics. The expert reference set (DR-09) is evaluation data, and operational data (DR-10, DR-16, DR-17) supports administration.
+
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.587\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.305\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.602\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.290\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Data requirements.} \\
 \hline
 \textbf{ID} & \textbf{Data requirement} & \textbf{Source} \\ \hline
@@ -303,11 +476,11 @@ DC-05 & The platform is delivered as a web application usable through standard b
 \endhead
 DR-01 & Occupational reference data (occupations, tasks, skills) & O*NET and ESCO, imported by the content administrator and adapted for Vietnamese practice by domain experts \\ \hline
 DR-02 & Competency taxonomy with observable indicators & Derived from DR-01 under expert adaptation \\ \hline
-DR-03 & Occupational adjacency with overlap measures & Computed from DR-01/DR-02 \\ \hline
+DR-03 & Similarity between pairs of occupations, from which each explorer's adjacency is computed & Computed from DR-01/DR-02 \\ \hline
 DR-04 & Scenario content: context, activities, option scores, rubric, hints, random events, side quests & Author domain expert with AI assistance \\ \hline
 DR-05 & Generated scenarios with provenance & System \\ \hline
 DR-06 & User progress: enrolled levels, competence credit capped per scenario, side-quest points, play history, end-\allowbreak{}of-\allowbreak{}scenario feedback, awards & System \\ \hline
-DR-07 & Assessment records, including each judge's score and the combined grade per answer, hidden feedback notes, hint use, and explorer flags & System and AI judges, with flags from explorers \\ \hline
+DR-07 & Assessment records: each judge's answers with quotations, the combined level per sub-item and segment, counterproductive flags, the provenance of every model call, hint use, and explorer content flags & System and AI judges, with flags from explorers \\ \hline
 DR-08 & Five-\allowbreak{}attribute occupation ratings (project-\allowbreak{}defined) & Explorers \\ \hline
 DR-09 & Expert reference set stratified by difficulty & Domain experts \\ \hline
 DR-10 & Operational telemetry & System \\ \hline
@@ -323,8 +496,26 @@ DR-19 & Scenario review criteria & Content administrator \\ \hline
 \end{longtable}
 }
 
-Personal data within DR-06, DR-07, DR-08, DR-11, DR-12, DR-16, and DR-18 is subject to the policies in Section 4.1.4. DR-09 contains no personal data and is retained as a research asset.
+Personal data within DR-06, DR-07, DR-08, DR-11, DR-12, DR-16, and DR-18 is subject to the policies in Section 4.1.4. DR-09 will include real responses from volunteer participants once an evaluation with expert labels is run. The copies exchanged for rating are de-\allowbreak{}identified and checked, the originals stay under access control, and the set is retained as a research asset only within the participants' consent.
+
+The table below traces four representative needs from user requirement to test case, one for each group of users. Appendix 4 maps every requirement to its use case, design, and implementation status, and Appendix 5 lists the test cases by group.
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.193\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.331\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.471\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Representative trace from user requirement to test case.} \\
+\hline
+\textbf{Need} & \textbf{Trace} & \textbf{Business and technical acceptance} \\ \hline
+\endfirsthead
+\hline
+\textbf{Need} & \textbf{Trace} & \textbf{Business and technical acceptance} \\ \hline
+\endhead
+An explorer chooses an occupation and tries its entry level with an explanation & UR-E02, UR-E14 $\rightarrow$ FR-05 to FR-07, BR-01, BR-03, DR-01, DR-03, DR-15 $\rightarrow$ UC-E05, UC-E07, UC-E08, AD-01c & The explorer can state the unfavourable aspects of the work and why a level is open / boundary tests of open entry levels and of the BR-01 exception; FR-07 deferred (TC-\allowbreak{}I-\allowbreak{}DT-\allowbreak{}01, TC-I-UC-01) \\ \hline
+An explorer plays a shift and loses no progress & UR-E05, UR-E06, UR-E08, UR-E11 $\rightarrow$ FR-09, FR-10, FR-12, FR-14, NFR-03, NFR-04, DR-06, DR-07 $\rightarrow$ UC-E11, AD-01i, SD-10 & A volunteer completes the sample shift / a resubmitted turn identifier appends nothing, and a paused run resumes (TC-\allowbreak{}J-\allowbreak{}EG-\allowbreak{}03, TC-J-ST-02, TC-J-NF-01) \\ \hline
+Experts and the administrator review independently before release & UR-D02, UR-D03, UR-D08, UR-C03, UR-C06 $\rightarrow$ FR-25, FR-26, FR-34, FR-37, BR-05, BR-13, NFR-15, NFR-16, DR-11, DR-13 $\rightarrow$ UC-D04, UC-D08, UC-C09, SM-01 & A full review round is walked through / self-review is blocked, the state change and its log are written in one transaction, and play-tests stay out of statistics (TC-\allowbreak{}F-\allowbreak{}ST-\allowbreak{}02, TC-F-GB-01, TC-J-GB-05) \\ \hline
+The system administrator monitors models and cost & UR-S01, UR-S02 $\rightarrow$ FR-42, FR-43, NFR-04, NFR-11, NFR-12, NFR-14, DC-01, DC-02, DR-10, DR-17 $\rightarrow$ UC-S06 to UC-S08, SD-12 & The administrator finds a failure and its cost / injected provider faults and the session ceiling (TC-\allowbreak{}L-\allowbreak{}NF-\allowbreak{}01, TC-L-GB-01, TC-L-DT-02) \\ \hline
+\end{longtable}
+}
 
 \subsection{Summary}
 
-This chapter specified the proposed system against the domain established in Chapters 1 to 3. The business context identified three operating processes --- exploration, content lifecycle, and evaluation --- and twelve business rules, several of which derive from the evidence reviewed in Chapter 2 rather than from product preference: accessible entry levels, competence-\allowbreak{}gated progression, taxonomy-\allowbreak{}derived adjacency, mandatory expert validation, and formative-\allowbreak{}only assessment. It set out a public-\allowbreak{}benefit business model in which all content is free to users, operation is funded through grants, acknowledged sponsorship, donations, and an intended partnership with the Ministry of Education and Training, and sponsors are excluded from content so that the candour of occupational representation is protected, together with a five-stage roadmap in which each stage is gated by evidence, and a staged organisation of five operating units under a steering committee, with content governed by occupational domain. The system description identified four user groups --- explorers, domain experts, content administrators, and system administrators --- two research problems in AI applied to education --- grounded generation and the validity of stealth assessment, each stated with the comparison that makes its answer knowledge --- and the principal difficulties, the most consequential being generation fidelity, assessment validity, expert availability, cost sustainability without revenue, and the uneven alignment between screen-\allowbreak{}based tasks and live work. The requirements analysis produced forty-three prioritised user requirements, from which forty-four functional, nineteen non-\allowbreak{}functional, and nineteen data requirements were derived, each paired with a business and a technical verification method, together with four design constraints, each derived from a non-\allowbreak{}functional requirement and recorded separately from the business rules. Chapter 5 models the processes and interactions these requirements imply.
+This chapter specified the proposed system. The business context identified three processes (exploration, content lifecycle, and evaluation) and twelve business rules, several of which derive from the evidence of Chapter 2 rather than from product preference: accessible entry levels, competence-\allowbreak{}gated progression, taxonomy-\allowbreak{}derived adjacency, mandatory expert validation, and formative-\allowbreak{}only assessment. It set out a public-\allowbreak{}benefit business model, free to users and funded by grants, acknowledged sponsorship, and donations, with sponsors excluded from content and a five-stage roadmap gated by evidence. The system description identified four user groups, four research problems (grounded generation of scenarios, the validity of stealth assessment, an engine that makes a shift playable and assessable, and the adaptive orchestration of its story), and the principal difficulties: generation fidelity, assessment validity, expert availability, cost without revenue, and the uneven alignment between screen-\allowbreak{}based tasks and live work. The requirements were stated first as forty-one prioritised user requirements, by user group, and then analysed into system requirements: forty-three functional, nineteen non-\allowbreak{}functional, and nineteen data requirements, each with a business and a technical verification, together with four design constraints. Chapter 5 models the processes and interactions these requirements imply.

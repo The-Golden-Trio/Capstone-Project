@@ -10,9 +10,9 @@ state "Run (RunStatus)" as RunS {
 }
 
 state "Assessment (AssessmentStatus)" as AsmS {
-  [*] --> QUEUED : answer stored with job
-  QUEUED --> GRADED : enough judges agree
-  QUEUED --> PENDING : too few judges (D-108)\nanswer kept
+  [*] --> QUEUED : segment closes,\njob recorded
+  QUEUED --> GRADED : enough judges answer (D-132)
+  QUEUED --> PENDING : too few judges (D-108)\nturns kept
   PENDING --> QUEUED : regrade later
   QUEUED --> FAILED : attempts exhausted
   GRADED --> [*]

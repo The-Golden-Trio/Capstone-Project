@@ -1,0 +1,58 @@
+@startuml AI-01_AiLoops
+' End-to-end flow of the AI components (Section 5.3.6): who decides and who writes.
+' Every AI step passes through the model gateway and is recorded in the cost ledger.
+skinparam dpi 200
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 15
+skinparam ActivityFontSize 15
+skinparam ActivityDiamondFontSize 14
+skinparam ArrowFontSize 14
+skinparam SwimlaneTitleFontSize 18
+skinparam ActivityBackgroundColor #F1F1F1
+skinparam ActivityBorderColor #181818
+skinparam ActivityDiamondBackgroundColor #F1F1F1
+skinparam ActivityDiamondBorderColor #181818
+skinparam ArrowColor #181818
+skinparam SwimlaneBorderColor #181818
+skinparam shadowing false
+
+|Domain expert|
+|Engine (game-core)|
+|AI|
+
+|Domain expert|
+start
+:**Authoring:** supply knowledge;
+|AI|
+:AI-1 interviews,
+AI-2 drafts the seed;
+|Domain expert|
+:Set keys and checklists,
+another expert reviews;
+|AI|
+:**Test:** AI-3 plays the
+assembled scenario;
+|Domain expert|
+:Rule on selected cases
+before publication;
+|Engine (game-core)|
+:**Play:** decide node, speaker,
+and whether to ask;
+|AI|
+:Checker answers yes or no,
+AI-4 writes the lines;
+|Engine (game-core)|
+:Check output, set flags,
+record the event;
+:Close a segment;
+|AI|
+:AI-5: three judges answer
+the segment's checklist;
+|Engine (game-core)|
+:Verify quotations,
+compute levels, combine;
+|Domain expert|
+:**Review:** rate a sample blind,
+revise seeds and checklists;
+stop
+@enduml

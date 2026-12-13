@@ -9,7 +9,7 @@ database "PostgreSQL" as DB
 == Rate occupation (FR-19) ==
 Explorer -> App : Open rating form of an occupation
 App -> Fb : Request form
-Fb -> DB : Check full completion of the level
+Fb -> DB : Check every level of the occupation is completed
 alt not fully completed
   Fb --> App : Refused
   App --> Explorer : Explain when the form opens

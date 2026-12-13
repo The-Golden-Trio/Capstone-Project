@@ -11,18 +11,18 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 
 ## Lớp tương đương và biên
 
-| Biến                      | Lớp hoặc giá trị                                                                     | Biên                                       | Nguồn                |
-| ------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------ | -------------------- |
-| Loại lỗi model            | xác thực, hết giờ, mạng, máy chủ                                                     |                                            | `model-gateway.ts`   |
-| Họ model                  | 4 họ khác nhau cho 1 model sinh và 3 judge; narrator khác họ judge                   | 3 họ; 4 họ; hai ghế cùng họ                | DC-01, FR-42, UC-S06 |
-| Trần chi phí mỗi phiên    | cấu hình                                                                             | trần − ε; trần; trần + ε                   | NFR-11               |
-| Giá model theo ngày       | dùng giá có `effective_from` gần nhất không sau lúc gọi                              | `effective_from` − 1 giây, bằng, + 1 giây  | ERD `MODEL_PRICE`    |
-| Đánh giá nghề             | đủ 5 tiêu chí; chỉ khi xong mọi cấp; mỗi (explorer, nghề) một lần                    | thiếu 1 tiêu chí; 1 trên 2 cấp xong; lần 2 | DR-08, FR-19, 07 A26 |
-| Số tổng hợp hiển thị      | chỉ khi đủ số phản hồi tối thiểu (`RATING_MIN_RESPONSES`, mặc định 5, chưa có nguồn) | n − 1 và n                                 | NFR-06; 07 A26(6)    |
-| Trạng thái `APP_FEEDBACK` | mới → đã xử lý                                                                       |                                            | DR-18, UC-S09        |
-| Trạng thái `AI_JOB`       | xếp hàng → đang chạy → xong hoặc thất bại → chạy lại (suy ra từ UC-S08)              |                                            | ERD `AI_JOB.status`  |
-| Phản hồi sau kiểm đầu ra  | đạt: hiện nội dung model; không đạt: hiện câu hỏi thêm mặc định của chuyên gia       |                                            | NFR-15               |
-| Độ trễ                    | thông báo khi không còn model: trong 10 giây                                         | 10 giây                                    | NFR-04               |
+| Biến                      | Lớp hoặc giá trị                                                                                   | Biên                                       | Nguồn                |
+| ------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------ | -------------------- |
+| Loại lỗi model            | xác thực, hết giờ, mạng, máy chủ                                                                   |                                            | `model-gateway.ts`   |
+| Họ model                  | 4 họ khác nhau cho 1 model sinh và 3 judge; narrator khác họ judge                                 | 3 họ; 4 họ; hai ghế cùng họ                | DC-01, FR-42, UC-S06 |
+| Trần chi phí mỗi phiên    | cấu hình                                                                                           | trần − ε; trần; trần + ε                   | NFR-11               |
+| Giá model theo ngày       | dùng giá có `effective_from` gần nhất không sau lúc gọi                                            | `effective_from` − 1 giây, bằng, + 1 giây  | ERD `MODEL_PRICE`    |
+| Đánh giá nghề             | đủ 5 tiêu chí; chỉ khi xong mọi cấp; mỗi (explorer, nghề) một lần                                  | thiếu 1 tiêu chí; 1 trên 2 cấp xong; lần 2 | DR-08, FR-19, 07 A26 |
+| Số tổng hợp hiển thị      | chỉ khi đủ số phản hồi tối thiểu (`RATING_MIN_RESPONSES`, mặc định 5, chưa có nguồn)               | n − 1 và n                                 | NFR-06; 07 A26(6)    |
+| Trạng thái `APP_FEEDBACK` | mới → đã xử lý                                                                                     |                                            | DR-18, UC-S09        |
+| Trạng thái `AI_JOB`       | xếp hàng → đang chạy → xong hoặc thất bại → chạy lại (suy ra từ UC-S08)                            |                                            | ERD `AI_JOB.status`  |
+| Phản hồi sau kiểm đầu ra  | đạt: hiện nội dung model; không đạt: sinh lại ≤ 2 lần, đổi model, hết model thì dừng               |                                            | NFR-15, D-92, D-108  |
+| Độ trễ                    | Mục tiêu báo trong 10 giây từ khi nộp lượt nếu hết model kể chuyện hoặc bộ phán. Ghi lần vượt mốc. | 10 giây                                    | NFR-04, `TC-L-NF-01` |
 
 ## Thẻ ca kiểm
 
@@ -138,18 +138,18 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 - **Tự động hoá:** `app-feedback.service.spec.ts` (dự kiến, hiện chưa có spec)
 - **Trạng thái:** Chạy được cho phía explorer; phần admin Chờ hiện thực (07 A26(8))
 
-### TC-L-DT-04 · Kiểm đầu ra: nội dung model hay câu mặc định của chuyên gia
+### TC-L-DT-04 · Kiểm đầu ra: hiện, sinh lại, hay tạm dừng
 
-- **Nguồn:** NFR-15; DR-07; ERD `MODEL_CALL.check_result`
+- **Nguồn:** NFR-15; DR-07; D-92; D-108 mục 2; ERD `MODEL_CALL.check_result`
 - **Cấp · loại · kỹ thuật:** Unit · chính xác · black box, bảng quyết định
 - **Ưu tiên:** Cao
-- **Tiền điều kiện:** câu hỏi thêm hoặc phản hồi do model sinh; câu hỏi thêm mặc định của chuyên gia có trong seed
-- **Dữ liệu vào:** đầu ra qua kiểm (R1…R4); đầu ra trượt một luật; đầu ra sai schema sau một lần thử lại
+- **Tiền điều kiện:** lời đáp hoặc câu hỏi do AI-4 sinh trong ca làm; cấu hình hai model dẫn truyện
+- **Dữ liệu vào:** đầu ra qua kiểm (R1…R4); đầu ra trượt một luật rồi đạt; đầu ra trượt ở mọi lần thử của mọi model
 - **Các bước:** 1. Sinh. 2. Kiểm. 3. Đọc nội dung hiển thị và `check_result`.
-- **Kết quả mong đợi:** đạt → hiện nội dung model; không đạt → hiện câu mặc định của chuyên gia (không hiện nội dung trượt); mỗi phản hồi hiện đều có `check_result` lưu cùng lời gọi
+- **Kết quả mong đợi:** đạt → hiện nội dung model; trượt rồi đạt → chỉ hiện bản sinh lại; hết model → run tạm dừng, giữ tiến độ, không có câu soạn sẵn thay thế; mỗi phản hồi hiện đều có `check_result` lưu cùng lời gọi
 - **Hậu điều kiện:** không có nội dung trượt kiểm nào tới người chơi
 - **Tự động hoá:** `narrator.service.spec.ts`, `follow-up.service.spec.ts` (mở rộng)
-- **Trạng thái:** Chạy được
+- **Trạng thái:** Chạy được ở luồng ca làm (luồng activity cũ còn dùng câu mặc định trong `follow-up.service.ts`)
 
 ### TC-L-GB-03 · Chấm mù và chấm lại bộ tham chiếu
 
@@ -205,26 +205,26 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 
 ### TC-L-NF-01 · Tiêm lỗi nhà cung cấp, không mất tiến độ
 
-- **Nguồn:** NFR-04; D-92; report §7.3.2 ("Does failover work?")
+- **Nguồn:** NFR-04, D-92, D-108 về AI, D-132 và report §5.3.1
 - **Cấp · loại · kỹ thuật:** Integration · độ tin cậy · tiêm lỗi
 - **Ưu tiên:** Cao
-- **Tiền điều kiện:** server nhà cung cấp chặt (`strict-provider.ts`), run đang chơi
-- **Dữ liệu vào:** lỗi 5xx, hết giờ, 429, ngắt kết nối, trả sai schema; lặp ở mọi model của vai
-- **Các bước:** 1. Tiêm lỗi giữa lượt. 2. Quan sát chuyển model. 3. Cho hết model.
-- **Kết quả mong đợi:** thay thế trong cùng vai; không mất bản ghi tiến độ; người chơi được thông báo trong 10 giây khi không còn model; run tạm dừng và tiếp tục được khi model trở lại
+- **Tiền điều kiện:** server mô phỏng nhà cung cấp (`strict-provider.ts`), ca đang chơi và đồng hồ điều khiển được lần thử lại của job chấm
+- **Dữ liệu vào:** 5xx, hết giờ, 429, ngắt kết nối và sai schema. Cho hết model của vai kể chuyện hoặc bộ phán. Thử riêng một hoặc nhiều ghế judge không dùng được.
+- **Các bước:** 1. Tiêm từng lỗi khi vai còn model thay thế. 2. Cho hết model kể chuyện hoặc bộ phán sau khi đã nộp lượt. Khôi phục một model rồi yêu cầu chơi tiếp. 3. Cho hỏng cả hai model của một ghế judge. Lặp với ít hơn hai judge còn dùng được.
+- **Kết quả mong đợi:** Đổi model trong cùng vai. Judge đổi sang model cùng họ. Giữ bản ghi tiến độ. Khi hết model kể chuyện hoặc bộ phán, giữ lượt, tạm dừng rồi tiếp tục được. Đo thời gian báo từ lúc nộp lượt theo mục tiêu 10 giây và ghi lần vượt mốc. Lỗi judge vẫn cho chơi và giữ câu trả lời. Lần chấm 1 và 2 chờ. Từ lần 3, nếu còn hai judge thì lấy mức thấp hơn. Nếu còn ít hơn hai, chờ rồi báo chấm thất bại khi hết lần thử.
 - **Hậu điều kiện:** `MODEL_CALL` ghi mọi lần thử
 - **Tự động hoá:** `provider-contract.spec.ts`, `model-gateway.spec.ts` (mở rộng); đo thời gian thông báo bằng kịch bản integration (dự kiến)
-- **Trạng thái:** Chạy được cho phần cổng; thông báo trong 10 giây Chờ hiện thực
+- **Trạng thái:** Chạy được cho phần cổng. Kiểm tích hợp các nhánh và đo mục tiêu báo trong 10 giây còn chờ.
 
 ### TC-L-NF-02 · Thay nhà cung cấp, nội dung giữ nguyên
 
 - **Nguồn:** NFR-12; DC-02
 - **Cấp · loại · kỹ thuật:** System · tính khả chuyển · hồi quy
 - **Ưu tiên:** Vừa
-- **Tiền điều kiện:** bộ hồi quy (seed vàng, `npc-card-goldens`, tập tham chiếu)
+- **Tiền điều kiện:** bộ hồi quy gồm mẫu seed nháp cô lập, mẫu chuẩn thẻ NPC (`npc-card-goldens`) và tập tham chiếu
 - **Dữ liệu vào:** đổi nhà cung cấp của một ghế bằng cấu hình
-- **Các bước:** 1. Chạy bộ hồi quy với nhà cung cấp mới. 2. DE xác nhận chất lượng cảnh mẫu.
-- **Kết quả mong đợi:** không sửa nội dung hay logic lõi; bộ hồi quy qua; DE xác nhận chất lượng không đổi theo kiểm nghiệm (business verification)
+- **Các bước:** 1. Đổi nhà cung cấp của một ghế bằng cấu hình. 2. Chạy bộ hồi quy. 3. DE xác nhận chất lượng cảnh mẫu.
+- **Kết quả mong đợi:** Đổi được mà không sửa code. Bộ hồi quy qua, giữ nguyên nội dung và logic lõi. DE xác nhận chất lượng không đổi.
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** kịch bản cấu hình và hồi quy (dự kiến)
 - **Trạng thái:** Chờ hiện thực

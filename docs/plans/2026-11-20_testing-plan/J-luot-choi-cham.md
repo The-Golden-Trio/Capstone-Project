@@ -11,17 +11,17 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 
 ## Lớp tương đương và biên
 
-| Biến                                | Lớp hoặc giá trị                                                                                                                                             | Biên                           | Nguồn                         |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------ | ----------------------------- |
-| Phản hồi `submitTurn`               | nhận; `TURN_IN_PROGRESS`; `RUN_ENDED`; `TURN_INVALID`                                                                                                        |                                | `shift-run.service.ts`        |
-| Hệ số phạt cờ (`BAND.penalty_rate`) | 0,25 (L1–L2); 0,35 (L3–L5); 0,5 (L6 trở lên)                                                                                                                 | L2/L3 và L5/L6                 | D-116                         |
-| Điểm nhóm mỗi màn                   | trần × (trung bình mức ÷ 2 − hệ số phạt × số cờ); có thể âm                                                                                                  | trung bình 0, 1, 2; cờ 0, 1, 2 | D-116 (đã chốt)               |
-| Cung hoàng đạo                      | nhân 1,12 chỉ cho phần dương                                                                                                                                 | điểm dương, bằng 0, âm         | D-116, D-133                  |
-| Mức mục con                         | 0, 1, 2; "không xét" bị loại khỏi trung bình                                                                                                                 |                                | D-116                         |
-| Số judge còn dùng được              | 3, 2, dưới 2                                                                                                                                                 | 3; 2; 1; 0                     | D-132                         |
-| Lần thử chấm                        | 1–2 chờ; từ lần 3 (khoảng 45 giây, backoff 15 giây và 30 giây) dùng thấp hơn trong 2; hết lần thì thất bại                                                   | lần 2 và lần 3                 | D-132                         |
-| Độ trễ (p95)                        | theo dõi câu hỏi thêm ≤ 5 giây, tiến độ hiện sau 2 giây; chấm tự luận ≤ 8 giây; mục tiêu kỹ thuật kể chuyện ≤ 4,6 giây và panel ≤ 7,6 giây (thời gian model) |                                | NFR-01, NFR-02; report §7.3.2 |
-| Số lần OT trong một run             | 0–2                                                                                                                                                          | lần 3                          | S2 (nhóm K)                   |
+| Biến                                | Lớp hoặc giá trị                                                                                                                                 | Biên                                                  | Nguồn                        |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- | ---------------------------- |
+| Phản hồi `submitTurn`               | nhận; `TURN_IN_PROGRESS`; `RUN_ENDED`; `TURN_INVALID`                                                                                            |                                                       | `shift-run.service.ts`       |
+| Hệ số phạt cờ (`BAND.penalty_rate`) | 0,25 (L1–L2); 0,35 (L3–L5); 0,5 (L6 trở lên)                                                                                                     | L2/L3 và L5/L6                                        | D-116                        |
+| Điểm nhóm mỗi màn                   | trần × (trung bình mức ÷ 2 − hệ số phạt × số cờ); có thể âm                                                                                      | trung bình 0, 1, 2; cờ 0, 1, 2                        | D-116 (đã chốt)              |
+| Cung hoàng đạo                      | nhân 1,12 chỉ cho phần dương                                                                                                                     | điểm dương, bằng 0, âm                                | D-116, D-133                 |
+| Mức mục con                         | 0, 1, 2; "không xét" bị loại khỏi trung bình                                                                                                     |                                                       | D-116                        |
+| Số judge còn dùng được              | 3, 2, dưới 2                                                                                                                                     | 3; 2; 1; 0                                            | D-132                        |
+| Lần thử chấm                        | 1–2 chờ; từ lần 3 (khoảng 45 giây, backoff 15 giây và 30 giây) dùng thấp hơn trong 2; hết lần thì thất bại                                       | lần 2 và lần 3                                        | D-132                        |
+| Độ trễ (p95)                        | Nộp lượt đến khi hiện lời kể ≤ 5 giây. Đóng đoạn đến khi có kết quả chấm ≤ 8 giây. Chỉ báo 2 giây là mục tiêu. Worker báo chậm sau 4 giây xử lý. | Lượt qua cả bộ phán và model kể chuyện, đoạn chờ chấm | NFR-01, NFR-02, `TC-J-NF-02` |
+| Số lần OT trong một run             | 0–2                                                                                                                                              | lần 3                                                 | S2 (nhóm K)                  |
 
 ## Thẻ ca kiểm
 
@@ -87,13 +87,13 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 
 ### TC-J-BVA-01 · Điểm nhóm mỗi màn (D-116)
 
-- **Nguồn:** D-116 (đã chốt); Cơ chế game khối G; ERD `BAND.penalty_rate`, `EARNS_POINTS`
+- **Nguồn:** D-113, D-116, Cơ chế game khối G, ERD `BAND.penalty_rate` và `EARNS_POINTS`
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, giá trị biên
 - **Ưu tiên:** Cao
 - **Tiền điều kiện:** trần nhóm 240 (ví dụ L3 trong Kinh tế và sức khoẻ); hệ số phạt đọc từ `BAND`
 - **Dữ liệu vào:** theo bảng, thêm ca đổi cấp để thấy biên của hệ số phạt
-- **Các bước:** 1. Tính điểm nhóm. 2. Áp cung hoàng đạo. 3. Làm tròn theo luật của nguồn.
-- **Kết quả mong đợi:** (kết quả trước làm tròn; sau đó làm tròn theo luật D-116, xác nhận bội số khi viết test)
+- **Các bước:** 1. Tính điểm thô theo bảng. 2. Áp buff cung hoàng đạo 12% cho các điểm thô 36, 0 và −84 ở một nhóm được buff.
+- **Kết quả mong đợi:** Điểm thô khớp bảng. Sau buff, trước khi làm tròn: 40,32, 0 và −84. Quy tắc làm tròn còn chờ duyệt.
 
 | Cấp | Trung bình mức | Số cờ | Điểm nhóm                                  |
 | --- | -------------- | ----- | ------------------------------------------ |
@@ -107,7 +107,7 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 | L5  | 2              | 1     | 156                                        |
 | L6  | 2              | 1     | 240 × (1 − 0,5) = 120                      |
 
-Cung hoàng đạo: nhân 1,12 cho phần dương (ví dụ 100 thành 112), không nhân phần âm (−84 giữ nguyên).
+Buff cung hoàng đạo chỉ nhân 1,12 cho điểm dương của nhóm được buff. Điểm 0 và điểm âm giữ nguyên.
 
 - **Hậu điều kiện:** hàm thuần, kết quả như nhau ở browser và server
 - **Tự động hoá:** `packages/game-core/src/shift/summary.spec.ts` hoặc `domain/scoring.spec.ts` (dự kiến)
@@ -118,10 +118,10 @@ Cung hoàng đạo: nhân 1,12 cho phần dương (ví dụ 100 thành 112), kh�
 - **Nguồn:** Seed scenario E1 (đã chốt); D-116; ERD `ASSESSMENT.level`, `RAISES_FLAG`, `OBSERVED_ITEM`
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, bảng quyết định
 - **Ưu tiên:** Cao
-- **Tiền điều kiện:** màn có 3 mục con; judge giả trả mức theo kịch bản
-- **Dữ liệu vào:** mục con có bằng chứng (mức 0, 1, 2); mục con không có cơ hội thể hiện; hành vi có hại mọi nơi làm việc; hành vi trái quy định đã nói trong màn; hành vi kém nhưng không thuộc hai loại
-- **Các bước:** 1. Chấm. 2. Tính trung bình theo nhóm.
-- **Kết quả mong đợi:** mục con không có cơ hội thể hiện là "không xét", bị loại khỏi trung bình (không tính là 0); cờ chỉ ghi cho hai loại hành vi: có hại ở mọi nơi làm việc (đổ lỗi, xúc phạm, bịa số liệu, làm lộ bí mật…) và trái quy định đã nói ra; hành vi kém không thuộc hai loại không ghi cờ; mỗi cờ kèm `quote` và `turn_ref`; chấm theo đoạn bằng chứng (nút: câu trả lời cộng follow-up; pha: cả pha), mỗi đoạn một lần cho mỗi mục con
+- **Tiền điều kiện:** màn có 3 mục con và judge giả theo kịch bản. Mẫu cờ còn tạm.
+- **Dữ liệu vào:** bằng chứng mức 0, 1, 2, mục con không có cơ hội thể hiện, hành vi có và không có cờ, một cờ nặng dự kiến và một cờ lặp ở hai đoạn
+- **Các bước:** 1. Chấm từng mức có bằng chứng. 2. Chấm mục không có cơ hội thể hiện. 3. Chấm mẫu có và không có cờ phản tác dụng. 4. Thử cờ nặng dự kiến và cùng một cờ xuất hiện ở hai đoạn.
+- **Kết quả mong đợi:** Ghi nhận từng mức. Mục "không xét" bị loại khỏi trung bình. Ghi mức và cờ riêng. Ghi nhận hành vi hiện tại của prototype với hai mẫu cờ. Luật đổi mức do cờ nặng và hợp nhất cờ qua các đoạn còn chờ nhóm chốt.
 - **Hậu điều kiện:** chip kỹ năng suy ra từ `observes`; keyword không chấm theo màn (D-114)
 - **Tự động hoá:** `shift` spec và `grading.processor.spec.ts` (dự kiến)
 - **Trạng thái:** Chờ hiện thực
@@ -150,15 +150,15 @@ Số lần thử tối đa là cấu hình; ca kiểm chạy ở biên (lần cu
 - **Tự động hoá:** `judge-combine.spec.ts`, `judge-panel.service.spec.ts` (mở rộng)
 - **Trạng thái:** Chạy được cho phần tổng hợp và vòng failover; ngưỡng thời gian xác nhận khi đọc code
 
-### TC-J-EG-01 · Trích dẫn của judge phải nguyên văn
+### TC-J-EG-01 · Bằng chứng kiểm được và độ tin cậy của judge
 
-- **Nguồn:** Seed scenario E1 ("mỗi chữ có phải trích lại câu của người chơi"); report §7.3.2 (trích dẫn là chuỗi con ≥ 99%); AI-5; `judge.output.ts`
+- **Nguồn:** D-145, AI-5 và `judge.output.ts`
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · đoán lỗi
 - **Ưu tiên:** Cao
-- **Tiền điều kiện:** câu trả lời người chơi mẫu
-- **Dữ liệu vào:** trích đúng nguyên văn; trích đổi một chữ; trích rỗng; trích từ lời NPC thay vì người chơi; trích nằm trong đoạn người chơi nhưng thuộc lượt khác
-- **Các bước:** 1. Cho judge giả trả từng trường hợp. 2. Chạy kiểm đầu ra.
-- **Kết quả mong đợi:** chỉ trích nguyên văn thuộc lời người chơi được chấp nhận; các trường hợp còn lại làm kết quả judge đó bị loại và ghế đó coi như chưa trả (chuyển sang `TC-J-ST-01`); "chỉ chấm lời người chơi"
+- **Tiền điều kiện:** đoạn mẫu có lượt nói của người chơi, lượt NPC và hành động đã ghi
+- **Dữ liệu vào:** trích đúng 3 tiếng, trích trọn lượt ngắn hơn, trích một phần ngắn hơn, ID hành động hợp lệ, trích đổi chữ hoặc rỗng, trích lời NPC hoặc lượt khác. Số câu "có" bị bác trên tổng số câu "có": 1/3, 2/7, 2/6, 2/5.
+- **Các bước:** 1. Thử trích đúng 3 tiếng, trích trọn lượt ngắn hơn và ID hành động hợp lệ. 2. Thử từng bằng chứng sai. 3. Chạy riêng từng tỉ lệ bác bằng chứng.
+- **Kết quả mong đợi:** Ba bằng chứng ở bước 1 được nhận. Mỗi câu "có" có bằng chứng sai chuyển thành "không", giữ các câu khác. Chỉ 2/6 và 2/5 gắn cảnh báo ghế không đáng tin ở đoạn đó. Cảnh báo giữ nguyên mức đã tính.
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** `judge.output.spec.ts` (mở rộng)
 - **Trạng thái:** Chạy được
@@ -230,13 +230,13 @@ Số lần thử tối đa là cấu hình; ca kiểm chạy ở biên (lần cu
 
 ### TC-J-DU-01 · `time_budget` tính lại được
 
-- **Nguồn:** ERD `SCENARIO_RUN.time_budget` (dẫn xuất); `health_tier` và `buff_total` xem `TC-K-DU-01`
+- **Nguồn:** D-127, D-146, ERD `SCENARIO_RUN.time_budget` và `TC-K-DU-01`
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · white box, luồng dữ liệu (def-use)
 - **Ưu tiên:** Thấp
-- **Tiền điều kiện:** run mẫu có OT và tác động sức khoẻ
-- **Dữ liệu vào:** `clock`, `minutes_per_point`, số lần OT, số lượt thêm do sức khoẻ
-- **Các bước:** 1. Tính lại `time_budget` từ dữ liệu gốc. 2. So sánh.
-- **Kết quả mong đợi:** `time_budget` = quỹ điểm của màn ± điểm thêm do sức khoẻ và OT; khớp giá trị lưu
+- **Tiền điều kiện:** ca mẫu có đồng hồ, mức sức khoẻ và OT đã ghi
+- **Dữ liệu vào:** giờ bắt đầu và hạn chót, `minutes_per_point`, từng mức sức khoẻ và phần tăng thời gian OT theo cấu hình
+- **Các bước:** 1. Tính quỹ gốc từ đồng hồ và `minutes_per_point`. Áp tỉ lệ của mức sức khoẻ và cộng phần OT đã ghi. 2. So với quỹ đã lưu ở cùng thời điểm trong ca.
+- **Kết quả mong đợi:** Quỹ gốc tính bằng điểm thời gian. Sức khoẻ điều chỉnh quỹ +10%, 0%, −10% hoặc −25%. OT cộng phần thời gian quy định trong mẫu kiểm. Quỹ tính lại khớp khi dùng cùng quy tắc làm tròn điểm.
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** `shift/engine.spec.ts` (mở rộng)
 - **Trạng thái:** Chờ hiện thực
@@ -254,28 +254,28 @@ Số lần thử tối đa là cấu hình; ca kiểm chạy ở biên (lần cu
 - **Tự động hoá:** `shift-run.flow.spec.ts` (mở rộng); acceptance: đóng trình duyệt rồi quay lại (thủ công)
 - **Trạng thái:** Chạy được cho `/shift-runs`; luồng activity kiểm lại
 
-### TC-J-NF-02 · Độ trễ theo dõi, chấm
+### TC-J-NF-02 · Độ trễ đầu cuối của kể chuyện và chấm theo đoạn
 
-- **Nguồn:** NFR-01, NFR-02; report §7.3.2 ("Is it fast enough?")
+- **Nguồn:** NFR-01, NFR-02 và report §5.3.1, §7.3.2
 - **Cấp · loại · kỹ thuật:** System · hiệu năng · giám sát
 - **Ưu tiên:** Vừa
-- **Tiền điều kiện:** model thật, đo từ Việt Nam
-- **Dữ liệu vào:** ít nhất 200 lời gọi mỗi loại, lấy từ các run đánh giá
-- **Các bước:** 1. Đo phân vị 95 của câu hỏi thêm và của chấm. 2. Đo thời điểm hiện tiến độ.
-- **Kết quả mong đợi:** câu hỏi thêm ≤ 5 giây (p95) và tiến độ hiện sau 2 giây; chấm tự luận ≤ 8 giây (p95); kể chuyện trong 4,6 giây và panel trong 7,6 giây thời gian model
+- **Tiền điều kiện:** luồng ca làm chạy model thật, đo từ Việt Nam
+- **Dữ liệu vào:** ít nhất 200 lượt cần AI và 200 đoạn đã đóng từ các lượt đánh giá. Có lượt qua bộ phán rồi tới model kể chuyện, đoạn chờ chấm và bước AI chậm.
+- **Các bước:** 1. Đo từ lúc nộp lượt đến khi hiện lời kể đã qua kiểm, gồm cả thời gian bộ phán nếu có. 2. Đo từ lúc đóng đoạn đến khi có kết quả chấm. 3. Với lượt chậm, đo riêng thời điểm hiện tiến độ ở giao diện và thời điểm worker gửi sự kiện báo chậm.
+- **Kết quả mong đợi:** Mục tiêu NFR-01: p95 ≤ 5 giây. Báo riêng các lượt đi qua cả bộ phán và model kể chuyện. Mục tiêu NFR-02: p95 ≤ 8 giây. Báo riêng đoạn chờ và đoạn chấm thất bại. Chấm chạy nền, người chơi vẫn tiếp tục được. Chỉ báo giao diện ở 2 giây là mục tiêu chưa hiện thực ở prototype. Worker hiện gửi sự kiện sau 4 giây xử lý bước AI.
 - **Hậu điều kiện:** số liệu đưa vào chương đánh giá
 - **Tự động hoá:** k6 và script đo (dự kiến)
 - **Trạng thái:** Chờ hiện thực (cần model thật; chưa đo, theo report §7.4)
 
 ### TC-J-UC-01 · UC-E14, UC-E15, UC-E16: câu hỏi thêm, hint, báo lỗi
 
-- **Nguồn:** FR-12, FR-13, FR-14; `AD-01d`, `AD-01h`, `SD-01`
+- **Nguồn:** FR-12, FR-13, FR-14, D-128, D-130, `AD-01i`, `AD-01h`, `SD-10`
 - **Cấp · loại · kỹ thuật:** E2E · chức năng · use case
 - **Ưu tiên:** Cao
-- **Tiền điều kiện:** explorer đang chơi màn Back-end L3 m2; `AI_MODE=fake`
-- **Dữ liệu vào:** luồng chính: trả lời → câu hỏi thêm → trả lời → hint ở nút khác → báo nội dung sai; luồng lỗi: hết lượt hỏi thêm, model chậm, model lỗi
-- **Các bước:** 1. Chạy luồng chính. 2. Chạy từng luồng lỗi.
-- **Kết quả mong đợi:** câu hỏi thêm có tiến độ hiện sau 2 giây; không vượt giới hạn hỏi thêm (`followup_cap`, chờ chốt: kiểm bất biến "có giới hạn"); lỗi model hiện thông báo tiếng Việt và giữ tiến độ; mọi nội dung AI có nhãn công bố (NFR-07)
+- **Tiền điều kiện:** explorer chơi bằng mẫu kiểm từ seed nháp Back-end L3 m2. `AI_MODE=fake`.
+- **Dữ liệu vào:** hook chưa được trả lời có NPC được giao hỏi, hook đã trả lời trong pha tự do, hook chưa trả lời nhưng không có NPC nào hỏi tự nhiên trong cảnh, hint, báo nội dung sai, model chậm và model lỗi
+- **Các bước:** 1. Tới nút có hook chưa trả lời và trả lời câu hỏi của NPC. 2. Dùng hint ở nút khác rồi báo nội dung sai. 3. Tới hook đã trả lời. Ở lượt khác, để một hook mở khi không có NPC hỏi tự nhiên. 4. Cho model chậm rồi lỗi.
+- **Kết quả mong đợi:** NPC được giao hỏi đúng một câu ở nhịp cuối của probe, không gọi tên phần bỏ sót. Hint và báo nội dung sai hoạt động. Bỏ hook đã trả lời, dời hook còn lại sang Nhìn lại ca. Khi model lỗi, hiện thông báo tiếng Việt và giữ tiến độ. Đo mốc báo chậm theo `TC-J-NF-02`. Nội dung AI có nhãn công bố (NFR-07).
 - **Hậu điều kiện:** `RUN_EVENT` đủ
 - **Tự động hoá:** Playwright (đề xuất)
 - **Trạng thái:** Chờ hiện thực (cần E2E)
