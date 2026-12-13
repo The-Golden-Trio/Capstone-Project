@@ -1108,6 +1108,32 @@ Principles. Four rules shape every test case.
   \item Where research and an older requirement disagree, cases follow the research and say so. Twelve such readings (for example that side quests are not graded, and that several scenarios may share a task) are listed in the plan; they are a way of reading for writing tests, not decisions of the team.
 \end{itemize}
 
+Design techniques. The test cases are designed with techniques from four families. The case identifier \texttt{TC-\allowbreak{}<group>-\allowbreak{}<technique>-\allowbreak{}<nn>} names the technique used, so a reader can see how each case was derived.
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.159\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.217\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.258\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.360\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Families of test design techniques and their use in the plan.} \\
+\hline
+\textbf{Family} & \textbf{Technique (code)} & \textbf{Used when} & \textbf{Example in the project} \\ \hline
+\endfirsthead
+\hline
+\textbf{Family} & \textbf{Technique (code)} & \textbf{Used when} & \textbf{Example in the project} \\ \hline
+\endhead
+Black box & Equivalence partitioning (EP) & The input divides into classes handled alike & Nine question formats, four health bands \\ \cline{2-4}
+ & Boundary value analysis (BVA) & There is a range, a ceiling, or a cardinality & Health 0 to 100, a buff of at most +50\%, \texttt{HAS\_\allowbreak{}HABIT (0,3)} \\ \cline{2-4}
+ & Decision table (DT) & Several conditions decide one outcome & Entering a neighbouring occupation, the three suggestion slots, the unlocking of an NPC chapter \\ \cline{2-4}
+ & State transition (ST) & An object has a lifecycle & SM-01, a review round, a judge seat \\ \cline{2-4}
+ & Use case (UC) & A business flow is checked from end to end & UC-E11, play one scenario screen \\ \hline
+White box & Statement, branch, condition coverage, and MC/DC & A function has many branches & \texttt{transitions.\allowbreak{}ts}, \texttt{judge-\allowbreak{}combine.\allowbreak{}ts} \\ \cline{2-4}
+ & Basis path & A function has high cyclomatic complexity & The \texttt{step} function of the shift engine \\ \cline{2-4}
+ & Data flow, def--use (DU) & A value is derived from others & The 27 derived attributes of the data model \\ \hline
+Grey box & API call plus a check of constraints in the database (GB) & An invariant lives in the schema & Append-only ledger, log written in the same transaction, unique keys \\ \hline
+Experience-\allowbreak{}based & Error guessing (EG), checklist (CL), exploratory (EX) & A place is known to fail, or a ready checklist exists & Parallel registration of one email, the NPC profile checklist, the probe set of Section 7.3 \\ \hline
+\end{longtable}
+}
+
+Black-box techniques derive cases from the specification (the data model, the requirements, the use cases, and the state machines) without reading the code, and they make up most of the 187 cases. White-box techniques are applied to the 38 targets below, where the plan sets a coverage criterion on the code itself. Grey-box cases call the interface and then query the database, because several invariants of the design (an append-only run log, a transaction that writes the state change and its log together) cannot be seen through the interface alone. Beyond the design of cases, the plan names the other kinds of test: functional tests by requirement; non-\allowbreak{}functional tests for performance, security, reliability, accessibility, privacy, and cost (case code NF, with the measurements in Chapter 7); static checks (lint, type check, format) and regression runs of the whole suite on every change in continuous integration; contract checks of the interface against the OpenAPI file, which are planned and not yet run; and checks of each migration to the new data model, which wait for the migration plan. The quality of the AI's grading is evaluated by the method of Section 7.3 and is not designed again here. Techniques not used are fuzzing, combinatorial testing, and usability testing; mutation testing is optional.
+
 Coverage by group. The plan has 187 test cases and 38 white-box targets, shown below by group of the data model.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
@@ -1140,7 +1166,7 @@ The test cases are arranged in 50 test scenarios, numbered by group (A1, A2, and
 
 Levels and tools. Each case names its level in the plan: unit (pure functions and services, Vitest and Jest), integration (API with PostgreSQL, Redis, and the worker, using the fake model), system and end-to-end (flows in a browser, accessibility and performance audits; the browser test tool is not chosen yet), and acceptance (review by experts and users, manual). The table of levels, the assignment of use cases to groups, the 38 white-box targets, and the eleven cases blocked by a decision of the team are in Appendix 5.
 
-Coverage criteria, proposed. No project sets a coverage threshold yet and the continuous integration does not measure it. The plan proposes branch coverage of at least 85\% for the pure functions of \textit{game-core} and 75\% for the multi-\allowbreak{}branch services of the API, 90\% for the model gateway and the judges, MC/DC for the guards of SM-01 and the rules of unlocking, overtime, and buffs, and one def--use case for each of the 27 derived attributes. Mutation testing is optional.
+Coverage criteria, proposed. No project sets a coverage threshold yet and the continuous integration does not measure it (the one-off measurement is in Section 6.2.4). The plan proposes branch coverage of at least 85\% for the pure functions of \textit{game-core} and 75\% for the multi-\allowbreak{}branch services of the API, 90\% for the model gateway and the judges, MC/DC for the guards of SM-01 and the rules of unlocking, overtime, and buffs, and one def--use case for each of the 27 derived attributes. Mutation testing is optional. The coverage measured on the code at the end of the phase is reported in Section 6.2.4 and compared there with these thresholds.
 
 Entry and exit, and defects. A round of testing starts when the design of the part is fixed or its cases are marked blocked, the environment is ready, and the fixtures exist. It ends when every high-\allowbreak{}priority case of the group has run and passed, no high-\allowbreak{}severity defect is open, and coverage meets the threshold for the part that has code; cases still awaiting implementation are listed and do not count as passed. A defect is recorded with the case, the group, a severity (high when progress is lost, a score is wrong, personal data leaks, or an invariant is broken), the steps, and the design source it breaks. A defect that shows a missing or wrong design is not mended by changing the design to fit; it goes to the list of open issues.
 

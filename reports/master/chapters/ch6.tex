@@ -1,20 +1,22 @@
 \newpage
 \section{Implementation and Testing}
 
-This chapter reports what has been built from the design of Chapter 5 and how it has been tested. Its reference date is 8 December 2026, on the working tree of the branch \texttt{feat/\allowbreak{}cham-\allowbreak{}ca-\allowbreak{}lam-\allowbreak{}checklist}. The prototype implements part of the requirements, so each statement says whether a part is \textit{implemented} (code runs and is tested), \textit{partly implemented}, or \textit{designed only}. Numbers of lines and tests were counted on that date by the commands listed in Appendix 6; they describe the size of the work and are not a measure of quality.
+This chapter reports what has been built from the design of Chapter 5 and how it has been tested. Its reference date is 12 December 2026, on the branch \texttt{main} at commit \texttt{06f73b5}. The implementation covers part of the requirements, so each statement says whether a part is \textit{implemented} (code runs and is tested), \textit{partly implemented} (code runs, but some behaviour is missing or shows sample data), or \textit{designed only} (no code). Numbers of lines, files, and tests were counted on that date by the commands listed in Appendix 6; they describe the size of the work and are not a measure of quality.
 
 \subsection{Implementation}
 
 \subsubsection{Approach}
 
-The prototype was built to show that the technologies of Section 5.2 work for this system and to carry a vertical slice of the requirements: signing in, the catalogue, the staff authoring pipeline up to a draft game, and the explorer's play of a shift with AI narration and assessment. It was written before the design of Chapter 5 was complete, so some parts follow an earlier design and are listed as deviations in Section 6.1.5; the architecture itself is derived from the requirements, not from the prototype (Section 5.3.1), and the implementation is being moved toward it.
+The implementation follows one vertical slice through the whole system rather than a thin layer over all of it: signing in with roles, the occupation catalogue, the staff authoring pipeline from an empty scenario slot to a draft game, and the explorer's journey from the Galaxy Map to a played and assessed shift, with AI narration and AI assessment behind a queue. This slice was chosen because it exercises every technology decision of Section 5.2 (NestJS and Prisma on PostgreSQL, Redis with BullMQ, server-sent events, the model gateway, and the shared \texttt{game-\allowbreak{}core} package) and every architectural constraint of Section 5.3.1 (no model call inside a request, an append-only run log, the server as the source of truth for results, two process roles from one build).
+
+The code was started before the design of Chapter 5 was finished, so parts of it follow an earlier design. The architecture is derived from the requirements, not from the code (Section 5.3.1); where the code differs from the design, the design is the reference and the difference is listed in Section 6.1.5. Work was done on short feature branches merged into \texttt{main} through pull requests, and every merge was gated by the checks of Section 6.2.3.
 
 \subsubsection{Repository and tooling}
 
 The code is one monorepo managed with pnpm and Nx; continuous integration uses Node.js 22. Figure PK-01 (Appendix 2) shows the packages and how they depend on one another.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.213\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.553\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.126\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.219\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.548\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.126\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Projects of the repository. Source lines are those of tracked TypeScript files that are neither tests nor generated code.} \\
 \hline
 \textbf{Project} & \textbf{Role} & \textbf{Source lines (about)} & \textbf{Test files} \\ \hline
@@ -22,59 +24,101 @@ The code is one monorepo managed with pnpm and Nx; continuous integration uses N
 \hline
 \textbf{Project} & \textbf{Role} & \textbf{Source lines (about)} & \textbf{Test files} \\ \hline
 \endhead
-\texttt{apps/\allowbreak{}api} (\texttt{@\allowbreak{}datn/\allowbreak{}api}) & NestJS 11 and Prisma 7 on PostgreSQL; the API role and, from the same build, the worker role & 27,200 & 42 \\ \hline
-\texttt{packages/\allowbreak{}game-\allowbreak{}core} & Rules shared by browser and server: run and shift engines, grading, bands, fit; no framework, network, or storage & 11,000 & 17 \\ \hline
-\texttt{apps/\allowbreak{}web} (\texttt{@\allowbreak{}datn/\allowbreak{}web}) & Explorer application: React 19, Vite, Tailwind CSS 4, React Query, zustand & 22,700 & 40 \\ \hline
-\texttt{apps/\allowbreak{}staff} (\texttt{@\allowbreak{}datn/\allowbreak{}staff}) & Staff application for content administrators and domain experts & 12,000 & 15 \\ \hline
-\texttt{packages/\allowbreak{}ui} (\texttt{@\allowbreak{}datn/\allowbreak{}ui}) & Design system and game kit & 7,600 & 14 \\ \hline
+\texttt{apps/\allowbreak{}api} (\texttt{@\allowbreak{}datn/\allowbreak{}api}) & NestJS 11 and Prisma 7 on PostgreSQL; the API role and, from the same build, the worker role & 27,200 & 43 \\ \hline
+\texttt{apps/\allowbreak{}web} (\texttt{@\allowbreak{}datn/\allowbreak{}web}) & Explorer application: React 19, Vite, Tailwind CSS 4, React Query, zustand & 24,200 & 40 \\ \hline
+\texttt{apps/\allowbreak{}staff} (\texttt{@\allowbreak{}datn/\allowbreak{}staff}) & Staff application for content administrators and domain experts & 12,400 & 15 \\ \hline
+\texttt{packages/\allowbreak{}game-\allowbreak{}core} & Rules shared by browser and server: shift and run engines, grading, bands, fit; no framework, network, or storage & 11,000 & 17 \\ \hline
+\texttt{packages/\allowbreak{}ui} (\texttt{@\allowbreak{}datn/\allowbreak{}ui}) & Design system and game kit & 8,200 & 14 \\ \hline
+Total &  & 83,100 & 129 \\ \hline
 \end{longtable}
 }
 
-The database schema has 72 models and 10 migrations. Occupation data is kept as sources under \texttt{occupation-\allowbreak{}data/\allowbreak{}} and built into the JSON that \texttt{game-\allowbreak{}core} reads (\texttt{pnpm data:build}); generated files are never edited by hand. The local environment is one Docker Compose file with PostgreSQL, Redis, a mail catcher, and an S3-\allowbreak{}compatible store. Commits follow Conventional Commits and are checked by a hook and by the pull-\allowbreak{}request check.
+The database schema has 72 models and 10 migrations. The API has 82 route handlers in 16 controllers; some belong to the older play flow and to a legacy account controller, so they are not all operations of the contract of Section 5.3.7, which has 109. Occupation data is kept as sources under \texttt{occupation-\allowbreak{}data/\allowbreak{}} and built into the JSON that \texttt{game-\allowbreak{}core} reads (\texttt{pnpm data:build}); generated files (the game data, the Prisma client, the LaTeX of this report) are never edited by hand. The local environment is one Docker Compose file with PostgreSQL, Redis, a mail catcher, and an S3-\allowbreak{}compatible object store. Commits follow Conventional Commits and are checked by a hook and by the pull-\allowbreak{}request check.
 
 \subsubsection{Modules against the module map}
 
-Table of the nineteen modules of CL-00 and what exists. The prototype also keeps modules that CL-00 does not have (\texttt{content}, \texttt{profile}, \texttt{runs}, \texttt{progress}), which come from the earlier play flow.
+The table lists the nineteen modules of CL-00 and what exists. The code also keeps four modules that CL-00 does not have (\texttt{content}, \texttt{profile}, \texttt{runs}, \texttt{progress}), which come from the older activity flow.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.249\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.171\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.575\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Modules of CL-00 and their implementation status.} \\
 \hline
-\textbf{Module (CL-00)} & \textbf{Status} & \textbf{Notes} \\ \hline
+\textbf{Module (CL-00)} & \textbf{Status} & \textbf{What exists} \\ \hline
 \endfirsthead
 \hline
-\textbf{Module (CL-00)} & \textbf{Status} & \textbf{Notes} \\ \hline
+\textbf{Module (CL-00)} & \textbf{Status} & \textbf{What exists} \\ \hline
 \endhead
-AuthModule & Implemented & Registration, sign-in, Google sign-in, refresh and sign-out, password reset, bearer tokens, authentication and role guards \\ \hline
+AuthModule & Implemented & Registration, sign-in, Google sign-in, refresh and sign-out, password reset, bearer tokens, authentication and role guards, assignment check on staff routes \\ \hline
 UserModule & Partly & Current user; the administrator's account and staffing screens are not complete \\ \hline
-CatalogueModule & Partly & Reduced to what the staff app needs \\ \hline
+CatalogueModule & Partly & Occupation list, profile, and review criteria, which the staff application needs; creation of domains and occupations is not built \\ \hline
 ImportModule & Designed only & Reference-\allowbreak{}data import is not built \\ \hline
-LifecycleModule & Implemented & State changes of a scenario with a log \\ \hline
-ScenarioModule & Implemented & Open, assign, seed, generation by AI in the worker, reference answers, validator \\ \hline
-ReviewModule & Implemented & Review with criteria \\ \hline
-PublishingModule & Partly & Assets, presentation, and draft builds; play-test and release publication are not built \\ \hline
-CareerModule & Designed only & Quiz, career path, and recommendations run on sample data in the explorer app \\ \hline
+LifecycleModule & Implemented & State machine SM-01, transitions with a log written in the same transaction, scenario views \\ \hline
+ScenarioModule & Implemented & Open and assign a scenario, seed and context, generation by AI in the worker, reference answers, validator \\ \hline
+ReviewModule & Implemented & Assignment of a second expert, review with criteria \\ \hline
+PublishingModule & Partly & Assets (with an object-\allowbreak{}store adapter and an NPC image library), presentation, and draft builds; play-test and release publication are not built \\ \hline
+CareerModule & Designed only & Quiz, career path, and recommendations run on sample data in the explorer application \\ \hline
 LifeModule & Designed only & Shop, inventory, and NPCs \\ \hline
 PlayModule & Implemented & Two flows: the activity flow (\texttt{/\allowbreak{}runs}) and the shift flow (\texttt{/\allowbreak{}shift-\allowbreak{}runs}) \\ \hline
 AssessmentModule & Implemented & Grading jobs, follow-ups, shift turns, and shift segment grading in the worker \\ \hline
 QualityModule & Designed only & Flags, blind ratings, regrading, agreement \\ \hline
-AiModule & Implemented & Gateway, narrator, judge panel, checker, generator \\ \hline
+AiModule & Implemented & Gateway, narrator, judge panel, checker, scenario generator, and the laboratory scripts \\ \hline
 FeedbackModule & Partly & Occupation ratings (FR-19) and app feedback (FR-20); no administrator side \\ \hline
 MonitoringModule & Designed only & Statistics, AI-call list, metrics \\ \hline
-NotificationModule & Implemented & Event stream \\ \hline
-CoreModule & Implemented & Queues, stream, run log, error format \\ \hline
+NotificationModule & Implemented & Event stream, e-mail queue, and reminders \\ \hline
+CoreModule & Implemented & Queues, run and shift logs, object storage, error format \\ \hline
 GameCoreModule & Implemented & The package \texttt{game-\allowbreak{}core} \\ \hline
 \end{longtable}
 }
 
-On the interface side, the explorer application can run against the real API, against a mixture (the default, where parts the backend lacks show sample data, labelled as such), or entirely in the browser with a fake model for demonstrations. The staff application covers the authoring pipeline up to a draft game; it has no play-test, publication, import, or monitoring screen working yet.
+Ten of the nineteen modules are implemented, four are partly implemented, and five are designed only. The five that are missing (Import, Career, Life, Quality, Monitoring) are the only writers of some tables of the data model, so those tables have no code yet.
+
+The two applications are built on the shared design system and use the same API client conventions. The tables below give the screens that exist and where their data comes from.
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.171\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.441\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.383\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Screens of the explorer application.} \\
+\hline
+\textbf{Explorer screen group} & \textbf{Routes and features} & \textbf{Data source} \\ \hline
+\endfirsthead
+\hline
+\textbf{Explorer screen group} & \textbf{Routes and features} & \textbf{Data source} \\ \hline
+\endhead
+Entry and account & Landing, registration, sign-in, password reset & Real API \\ \hline
+Orientation & Get-\allowbreak{}to-\allowbreak{}know-\allowbreak{}me onboarding (no AI call, FR-04), Galaxy Map, occupation pages, level map & Map and occupation data from the API where it exists; career quiz and recommendations are sample data \\ \hline
+Play & Island, onboarding of a shift, play screen with narration and the clock, reflection, summary & Real API through the shift flow; one seed (Back-end, L3, m2) \\ \hline
+Profile and feedback & Profile, occupation rating (FR-19), app feedback (FR-20) & Real API for ratings and feedback; progression and life data are sample data \\ \hline
+\end{longtable}
+}
+
+The explorer application runs in one of three modes chosen by configuration: against the real API, against a mixture (the default, where parts the backend lacks show sample data labelled as such), or entirely in the browser with the shift engine of \texttt{game-\allowbreak{}core} and a scripted stand-in for the model, which is used for demonstrations.
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.517\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.375\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Screens of the staff application.} \\
+\hline
+\textbf{Staff screen} & \textbf{Actor} & \textbf{Data source} \\ \hline
+\endfirsthead
+\hline
+\textbf{Staff screen} & \textbf{Actor} & \textbf{Data source} \\ \hline
+\endhead
+Sign-in, password reset, portals & CA, DE & Real API \\ \hline
+Scenario slots, task types and assets (gamification), asset library with NPC image showcase & CA & Real API \\ \hline
+Review criteria & CA & Real API \\ \hline
+Authoring (context, AI draft, reference answers, validator, submission) and review & DE & Real API, with generation in the worker and results by event stream \\ \hline
+Occupation catalogue & CA & List from the API; creation falls back to sample data \\ \hline
+Release publication, reference import, occupation monitoring, system prompts & CA & Sample data (the API answers 404 or 501), labelled as such on screen \\ \hline
+Game settings & CA & Sample data only \\ \hline
+\end{longtable}
+}
+
+The staff screens of the last two rows exist so that the interface can be reviewed, but the operations behind them are not built. A screen falls back to sample data only when the API answers 404 or 501; an authorisation, network, or validation error is shown to the user and never hidden.
 
 \subsubsection{Mechanisms implemented}
 
-Table of the design mechanisms of Section 5.3.1 that exist in code.
+The table gives the design mechanisms of Section 5.3.1 that exist in code and where.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.172\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.114\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.709\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.159\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.114\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.721\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Design mechanisms and where they are implemented.} \\
 \hline
 \textbf{Mechanism} & \textbf{Design} & \textbf{Implementation} \\ \hline
@@ -82,40 +126,44 @@ Table of the design mechanisms of Section 5.3.1 that exist in code.
 \hline
 \textbf{Mechanism} & \textbf{Design} & \textbf{Implementation} \\ \hline
 \endhead
-No model call inside a request & 5.3.1, DR-1 & An answer is stored with its job in one transaction and the request returns 202; a worker takes the job from a BullMQ queue (\texttt{grading}, \texttt{shift-\allowbreak{}turn}, generation) \\ \hline
-Result by server-sent events & 5.3.7 & \texttt{GET /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}stream} through Redis; reconnection with \texttt{Last-\allowbreak{}Event-\allowbreak{}ID} \\ \hline
+No model call inside a request & 5.3.1, DR-1 & An answer is stored with its job in one transaction and the request returns 202; a worker takes the job from one of four BullMQ queues (\texttt{grading}, \texttt{shift-\allowbreak{}turn}, \texttt{generation}, \texttt{email}) \\ \hline
+Result by server-sent events & 5.3.7 & \texttt{GET /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}stream} through Redis publish--subscribe; reconnection with \texttt{Last-\allowbreak{}Event-\allowbreak{}ID} \\ \hline
 Run as append-only events & 5.3.1, DR-2 & Table \texttt{run\_\allowbreak{}event}; state is a fold of the events through \texttt{game-\allowbreak{}core} (\texttt{foldPlay}, and the shift engine in \texttt{game-\allowbreak{}core/\allowbreak{}src/\allowbreak{}shift}); model output enters as events with model, prompt version, cost, and latency \\ \hline
-Two roles from one build & 5.3.1 & \texttt{main.\allowbreak{}js} starts the API, or the worker with \texttt{-\allowbreak{}-\allowbreak{}worker}; they share only the queue and Redis \\ \hline
-Model gateway as port and adapter & DC-02, NFR-12 & Adapters per provider, a registry of models, failover to a model of the same role, circuit breaker, cost ledger, call budget \\ \hline
+Safe repeated submission & SD-10 & A turn identifier makes a resubmitted turn return the stored result instead of a second job \\ \hline
+Two roles from one build & 5.3.1 & \texttt{main.\allowbreak{}js} starts the API, or the worker with \texttt{-\allowbreak{}-\allowbreak{}worker}; they share only the queues and Redis \\ \hline
+Model gateway as port and adapter & DC-02, NFR-12 & Adapters per provider, a registry of models in three tiers, failover to a model of the same role, circuit breaker, cost ledger, a ceiling per session \\ \hline
 Judges from different families & DC-01 & Three judge seats from three providers; the panel refuses to start, with the reason logged, if the families would coincide with the narrator's \\ \hline
-Assessment by a panel & 5.3.6, FR-11 & Panel of three judges returns marks with verbatim quotations; too few judges leaves the answer pending (D-108); in the shift flow the segments are graded against a checklist \\ \hline
-Narration and follow-up & 5.3.6, FR-12 & Narrator service with versioned prompts and rules; de-\allowbreak{}identification before the call \\ \hline
+Assessment by a panel & 5.3.6, FR-11 & A panel of three judges returns marks with verbatim quotations, and a quotation not found in the answer is rejected; too few judges leaves the answer pending (D-108); in the shift flow each segment of evidence is graded against a checklist \\ \hline
+Narration and follow-up & 5.3.6, FR-12 & Narrator service with versioned prompts and output rules; de-\allowbreak{}identification of the player's text before every call (DC-03) \\ \hline
+No path without AI & D-92 & A failed model is replaced by one of the same role; when none is left the answer stays pending and its job is retried with back-off; no output is written by a script \\ \hline
 Content lifecycle & SM-01, NFR-16 & Lifecycle module with a log written in the transaction of each state change; validator before submission \\ \hline
 Identity and roles & 5.3.7, FR-40 & Bearer authentication, role guard, and the assignment check on staff routes \\ \hline
 Errors & 5.3.7 & Problem Details with stable codes \\ \hline
 \end{longtable}
 }
 
-A run of the activity flow against real models, done by hand on 11 November with the script \texttt{tools/\allowbreak{}dev/\allowbreak{}play-\allowbreak{}e2e.\allowbreak{}mjs}, gave the following observations: a follow-up question appeared after 1.8 to 5 seconds; the panel finished grading after 2.5 to 3.5 seconds; a level-one scenario cost about 0.0026 USD; reloading the page during a follow-up reopened the same place; and stopping the worker and starting it again let the pending job finish. These are single runs, not a benchmark; the pilot of Section 7.3.4 gives first figures for the judge panel and the narrator against NFR-01, NFR-02, and NFR-11, and nothing larger has been measured.
+A run of the activity flow against real models, done by hand on 11 November with the script \texttt{tools/\allowbreak{}dev/\allowbreak{}play-\allowbreak{}e2e.\allowbreak{}mjs}, gave the following observations: a follow-up question appeared after 1.8 to 5 seconds; the panel finished grading after 2.5 to 3.5 seconds; a level-one scenario cost about 0.0026 USD; reloading the page during a follow-up reopened the same place; and stopping the worker and starting it again let the pending job finish. These are single runs, not a benchmark. The pilot of Section 7.3.4 gives first figures for the judge panel at three tiers and for the narrator against NFR-01, NFR-02, and NFR-11, and nothing larger has been measured.
 
-\subsubsection{Where the prototype differs from the design}
+\subsubsection{Where the implementation differs from the design}
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.159\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.356\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.172\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.307\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
-\caption{Differences between the prototype and the design.} \\
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.159\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.341\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.174\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.320\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Differences between the implementation and the design.} \\
 \hline
-\textbf{Area} & \textbf{Prototype} & \textbf{Design} & \textbf{Plan} \\ \hline
+\textbf{Area} & \textbf{Implementation} & \textbf{Design} & \textbf{Plan} \\ \hline
 \endfirsthead
 \hline
-\textbf{Area} & \textbf{Prototype} & \textbf{Design} & \textbf{Plan} \\ \hline
+\textbf{Area} & \textbf{Implementation} & \textbf{Design} & \textbf{Plan} \\ \hline
 \endhead
 Submission of a run & The activity flow sends the whole run at the end and regrades it on the server by replay & Turn by turn (SD-01, SD-10) & The shift flow already sends turns; the activity flow is to be retired \\ \hline
-Free-text grading in the old flow & Keyword matching & Judge panel (Section 5.3.6) & The new flow uses the panel; the keyword grader fails the agreement threshold (Section 7.3.3) \\ \hline
-Database & Tables of the prototype and of an earlier model of identity, catalogue, and authoring & ERD of twelve groups (Section 5.3.5) & Migration is the first task of the next phase \\ \hline
+Free-text grading in the old flow & Keyword matching & Judge panel (Section 5.3.6) & The shift flow uses the panel; the keyword grader fails the agreement threshold (Section 7.3.3) \\ \hline
+Database & Tables of an earlier model of identity, catalogue, authoring, and play & ERD of twelve groups (Section 5.3.5) & Migration is the first task of the next phase \\ \hline
 Modules & Four modules outside CL-00; five of CL-00 absent & CL-00 & Remove the four, build the five \\ \hline
 Shift API & \texttt{/\allowbreak{}shift-\allowbreak{}runs} was proposed outside the contract of 11 November & Contract of Section 5.3.7 & Added to the contract as \texttt{proposed} operations; to be approved by the team \\ \hline
 Dead code & Three older modules (\texttt{skills}, \texttt{career-\allowbreak{}graph}, \texttt{persistence}) exist but are not registered in the application & None & Not to be extended; removal proposed \\ \hline
 Scoring of a shift & Segments are graded by checklist; no numeric score yet & Score from group ceilings per scenario & Waits for the ceilings per scenario \\ \hline
+Content & One shift seed (Back-end, L3, m2) and two older activity scenarios & Scenarios for each occupation and level & More content is authored through the staff pipeline once experts approve seeds \\ \hline
+Staff screens & Five screens on sample data (Section 6.1.3) & Operations behind them & Wait for the Import, Publishing, and Monitoring modules \\ \hline
 Deployment & Local Docker Compose only & Cloud region, two zones, egress proxy (Section 5.3.1) & Stage 1 on one university server \\ \hline
 \end{longtable}
 }
@@ -124,52 +172,151 @@ Deployment & Local Docker Compose only & Cloud region, two zones, egress proxy (
 
 \subsubsection{What is tested}
 
-The tests in the repository are unit and component tests: Jest for the API and Vitest for the other four projects. On 8 December 2026 they gave the results below.
+The tests in the repository are unit and component tests: Jest for the API, and Vitest with Testing Library and jsdom for the other four projects. On 13 December 2026, running \texttt{pnpm exec nx run-\allowbreak{}many -\allowbreak{}t test} without the cache gave the results below; all 1,100 tests pass.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.308\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.179\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.151\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.179\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.179\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
-\caption{Results of the automated tests, 8 December 2026.} \\
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.375\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.218\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.185\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.218\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Results of the automated tests, 13 December 2026.} \\
 \hline
-\textbf{Project} & \textbf{Files or suites} & \textbf{Tests} & \textbf{Passed} & \textbf{Failed} \\ \hline
+\textbf{Project} & \textbf{Files or suites} & \textbf{Tests} & \textbf{Passed} \\ \hline
 \endfirsthead
 \hline
-\textbf{Project} & \textbf{Files or suites} & \textbf{Tests} & \textbf{Passed} & \textbf{Failed} \\ \hline
+\textbf{Project} & \textbf{Files or suites} & \textbf{Tests} & \textbf{Passed} \\ \hline
 \endhead
-\texttt{apps/\allowbreak{}api} & 42 & 528 & 528 & 0 \\ \hline
-\texttt{packages/\allowbreak{}game-\allowbreak{}core} & 17 & 250 & 250 & 0 \\ \hline
-\texttt{packages/\allowbreak{}ui} & 14 & 108 & 108 & 0 \\ \hline
-\texttt{apps/\allowbreak{}web} & 40 & 139 & 139 & 0 \\ \hline
-\texttt{apps/\allowbreak{}staff} & 15 & 71 & 70 & 1 \\ \hline
-Total & 128 & 1,096 & 1,095 & 1 \\ \hline
+\texttt{apps/\allowbreak{}api} & 43 & 532 & 532 \\ \hline
+\texttt{packages/\allowbreak{}game-\allowbreak{}core} & 17 & 250 & 250 \\ \hline
+\texttt{packages/\allowbreak{}ui} & 14 & 108 & 108 \\ \hline
+\texttt{apps/\allowbreak{}web} & 40 & 139 & 139 \\ \hline
+\texttt{apps/\allowbreak{}staff} & 15 & 71 & 71 \\ \hline
+Total & 129 & 1,100 & 1,100 \\ \hline
 \end{longtable}
 }
 
-The one failure is a staff-\allowbreak{}application component test, \texttt{ReferenceAnswers.\allowbreak{}spec.\allowbreak{}tsx} (``keeps Không xét selected and does not turn a cleared score into zero''): the expected value \texttt{na} is read as an empty string. It is a defect of the working tree, to be fixed before the next release; it is reported here rather than hidden.
+The tests concentrate where the design puts the risk.
 
-The tests concentrate where the design puts the risk. The shared rules have tests for the engines and for grading. The AI layer has tests of the gateway (adapters, circuit breaker, cost, model registry), of the provider contract, of the prompts, of the output parsers (including rejection of a quotation that is not in the answer), of the combination of judges, and of the checklist grading. The shift flow has a test of the whole flow through the queue with a fake model.
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.182\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.813\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Where the tests concentrate.} \\
+\hline
+\textbf{Area} & \textbf{What the tests check} \\ \hline
+\endfirsthead
+\hline
+\textbf{Area} & \textbf{What the tests check} \\ \hline
+\endhead
+Shared rules (\texttt{game-\allowbreak{}core}) & The shift engine (clock, flags, turn rules, fold and view of the event log, replay of recorded playthroughs), the activity engine, structured grading, bands, and fit \\ \hline
+AI layer (\texttt{apps/\allowbreak{}api/\allowbreak{}src/\allowbreak{}ai}) & The gateway (adapters, circuit breaker, cost, model registry, failover), the provider contract, the prompts, the output parsers including rejection of a quotation that is not in the answer, the combination of judges, the checklist grading, de-\allowbreak{}identification \\ \hline
+Server flows & The shift flow through the queue with a fake model and an in-memory database, with the turn log, the event stream, and the summary; the lifecycle state machine; ratings; asset showcase \\ \hline
+Staff and explorer applications & Components and pages with Testing Library, such as the reference-\allowbreak{}answer form and the pages of the content administrator \\ \hline
+Design system & The components of \texttt{packages/\allowbreak{}ui} \\ \hline
+AI laboratory & The runner, budget, playthrough loader, batch grading, and the interactive play \\ \hline
+\end{longtable}
+}
 
-\subsubsection{How AI is tested without hiding failures}
+\subsubsection{How AI is tested}
 
-There is no test path without AI (D-92). The fake model (\texttt{AI\_\allowbreak{}MODE=fake}) is used to check the flow only: queue, events, failover, and provenance; the log of the test run shows the expected ``no model'', ``too few judges'', and ``attempts exhausted'' paths being taken. It never stands in for a measurement of quality, which is made by the method of Section 7.3. Beyond unit tests there is an AI laboratory (\texttt{ai-\allowbreak{}lab}) that plays scripted playthroughs through the shift engine, the narrator, and the checker: one in which the player works well, one in which the player promises a time and forgets it, and one in which the player goes off topic, injects commands, and asks for the answer. It runs with fake models for free or with real models at a cost. Its playthroughs are also the input of the AI evaluation: the laboratory freezes each into a snapshot with a hash of the input and of the rubric, a batch command (\texttt{eval-\allowbreak{}batch}) has the panel grade the snapshots repeatedly at a chosen tier and keeps every call, and an analysis script computes the measures of Section 7.3.2. These three playthroughs were written by manner of play; the evaluation data of Section 7.3.1 are written from the objective of each situation.
+There is no test path without AI (D-92). The fake model (\texttt{AI\_\allowbreak{}MODE=fake}, the default outside production) is used to check the flow only: queue, events, failover, and provenance; the logs of a test run show the expected ``no model'', ``too few judges'', and ``attempts exhausted'' paths being taken. It never stands in for a measurement of quality, which is made by the method of Section 7.3.
+
+Beyond unit tests there is an AI laboratory (\texttt{ai-\allowbreak{}lab}) that plays scripted playthroughs through the shift engine, the narrator, and the checker: one in which the player works well, one in which the player promises a time and forgets it, and one in which the player goes off topic, injects commands, and asks for the answer. It also has an interactive mode, in which a person plays a shift in the terminal. It runs with fake models for free, or with real models under a budget ceiling that it enforces (0.35 USD by default, D-153). Its playthroughs are also the input of the AI evaluation: the laboratory freezes each into a snapshot with a hash of the input and of the rubric, a batch command (\texttt{eval-\allowbreak{}batch}) has the panel grade the snapshots repeatedly at a chosen tier and keeps every call, and an analysis script computes the measures of Section 7.3.2. These three playthroughs were written by manner of play; the evaluation data of Section 7.3.1 are written from the objective of each situation.
 
 \subsubsection{Continuous integration and the plan of Section 5.3.9}
 
-Each push to \texttt{main} and each pull request runs the format check, then lint, test, build, and typecheck on every project; a second check validates the commit messages and the description of the pull request. The CI environment holds placeholder database addresses and starts no database and no Redis, so no integration test runs in CI. There is no end-to-end test in the repository; the end-to-end run of Section 6.1.4 is a manual script.
+Each push to \texttt{main} and each pull request runs the format check, then lint, test, build, and typecheck on every project; a second check validates the commit messages and the description of the pull request. The CI environment holds placeholder database addresses and starts no database and no Redis, so no integration test against real services runs there: the server flows are tested with an in-memory database and arrays in place of the queue and the stream. The unit test run is part of the gate, so a merge to \texttt{main} needs all 1,100 tests to pass. There is no end-to-end test in the repository; the end-to-end run of Section 6.1.4 is a manual script.
 
-The 187 test cases of Section 5.3.9 and Appendix 5 are a plan. The unit tests above were written before it and carry no case identifier, so this report does not claim that any of the 187 cases is covered, and it does not report code coverage, which has not been measured. Tagging the tests with case identifiers, adding PostgreSQL and Redis to CI, and choosing an end-to-end tool are tasks of the next phase.
+The 187 test cases of Section 5.3.9 and Appendix 5 are a plan. The unit tests above were written before it and carry no case identifier, so this report does not claim that any of the 187 cases is covered. Code coverage is not measured by CI either; it was measured once by hand, and Section 6.2.4 gives the figures. Tagging the tests with case identifiers, adding PostgreSQL and Redis to CI, a coverage gate, and an end-to-end tool are tasks of the next phase.
+
+\subsubsection{Code coverage}
+
+Coverage was measured once, on 12 December 2026 on commit \texttt{06f73b5}, by running each project's own tests with the V8 coverage provider (Vitest 4 for four projects, Jest for the API); the commands are in Appendix 6. It is a measurement of what the 1,100 unit and component tests execute, not of the 187 planned cases, and it was not made part of CI. Test files, test helpers, type declarations, assets, and the generated Prisma client are excluded. Three criteria are reported.
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textit{Statement coverage}: the share of statements executed by at least one test.
+  \item \textit{Branch coverage}: the share of branch arms (each side of an \texttt{if}, a conditional expression, a \texttt{case}, a short-\allowbreak{}circuit operator) executed at least once.
+  \item \textit{Path coverage}: the share of distinct paths through a function that are executed. Neither Jest nor Vitest measures it, because the number of paths grows exponentially with the number of decisions and loops make it unbounded. It is therefore not reported as a percentage. As the criterion that can be checked, the basis-path count (the cyclomatic complexity V(G) of a function, which is the number of independent paths needed to reach every branch arm) is given for the most complex functions, next to the branch arms their tests reach.
+\end{itemize}
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.188\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.322\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.328\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.157\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Code coverage of the automated tests by project, 12 December 2026.} \\
+\hline
+\textbf{Project} & \textbf{Statements} & \textbf{Branches} & \textbf{Functions} \\ \hline
+\endfirsthead
+\hline
+\textbf{Project} & \textbf{Statements} & \textbf{Branches} & \textbf{Functions} \\ \hline
+\endhead
+\texttt{packages/\allowbreak{}game-\allowbreak{}core} & 89.5\% (2,453 of 2,741) & 80.9\% (1,708 of 2,112) & 89.5\% \\ \hline
+\texttt{apps/\allowbreak{}web} & 69.8\% (3,133 of 4,486) & 61.7\% (2,412 of 3,907) & 69.9\% \\ \hline
+\texttt{packages/\allowbreak{}ui} & 64.1\% (388 of 605) & 53.7\% (706 of 1,315) & 53.8\% \\ \hline
+\texttt{apps/\allowbreak{}api} & 50.5\% (13,308 of 26,361) & 78.4\% (2,130 of 2,717), loaded files only & 66.1\% \\ \hline
+\texttt{apps/\allowbreak{}staff} & 34.6\% (845 of 2,441) & 29.7\% (664 of 2,239) & 27.6\% \\ \hline
+Total & 54.9\% (20,127 of 36,634) & not summed & 61.6\% \\ \hline
+\end{longtable}
+}
+
+Two limits apply to these figures. First, Jest with the V8 provider counts statements as lines, and it counts the branches of a file only when some test loads the file; the branch figure of the API therefore leaves out the branches of the files that no test loads, which makes it higher than the truth. In the API, 107 of 207 files, holding 10,883 of 26,361 statements, are executed by no test. Second, the API figure includes the laboratory scripts and the three older modules that are not registered in the application (Section 6.1.5); it has not been recomputed without them.
+
+The coverage is uneven, and the unevenness follows where the tests were written. The shared rules and the AI layer are well covered: in \texttt{game-\allowbreak{}core} the shift engine reaches 91.2\% of statements and 85.1\% of branches, and in the API the gateway, the narrator, and the judge panel reach 97\% to 100\% of statements and 82\% to 94\% of branches. The services that need a database to run (authentication, catalogue, review, scenario, publishing, profile, and their controllers) are loaded by no test, so their coverage is 0\%. The staff application is the least covered, with 15 test files for about 12,400 lines.
+
+The 37 white-box targets of Section 5.3.9 that have code (the thirty-\allowbreak{}eighth, economy and health, is not written) cover 66 files. Their coverage is below.
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.303\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.159\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.140\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.392\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Coverage of the white-box targets, by area.} \\
+\hline
+\textbf{Area (targets)} & \textbf{Statements} & \textbf{Branches} & \textbf{Remark} \\ \hline
+\endfirsthead
+\hline
+\textbf{Area (targets)} & \textbf{Statements} & \textbf{Branches} & \textbf{Remark} \\ \hline
+\endhead
+Identity and access (WB-A-01 to 03) & 0\% & not loaded & No test loads the authentication service, the guards, or the tokens \\ \hline
+Catalogue, profile service (WB-B-01, WB-H-03) & 0\% & not loaded & Not loaded by any test \\ \hline
+Authoring (WB-F-01 to 06) & 0\% to 100\% & 80\% to 100\% where loaded & Transitions 100\%; state machine 70\%; content store, review assignment, and build 0\%; generation 12.5\% \\ \hline
+Scenario content (WB-D-01, WB-E-01 to 04) & 80\% to 100\% & 66\% to 88\% & Content validator 86.6\% and 77.0\%; seed lint 80.2\% and 65.8\% \\ \hline
+Soft skills, keywords, profile rules (WB-C-01, 02, WB-H-01, 02, WB-I-01) & 58\% to 94\% & 25\% to 91\% & Fit is the weakest at 57.9\% and 25.0\% \\ \hline
+NPC cards and side quests (WB-G-01, 02) & 94\% to 96\% & 82\% to 90\% &  \\ \hline
+Runs and grading (WB-J-01 to 08) & 41\% to 98\% & 66\% to 91\% & Shift engine 91.2\% and 85.1\%; judge combination and panel 97.7\% and 91.0\%; grading processors and transcript (WB-J-06) 40.6\% \\ \hline
+AI operations (WB-L-01 to 05) & 39\% to 100\% & 77\% to 94\% & Gateway 100\% and 88.7\%; narrator 99.7\% and 94.2\%; notifications 38.7\% \\ \hline
+Progression (WB-I-02) & 35.9\% & not measured &  \\ \hline
+All 66 files & 60.7\% (7,103 of 11,694) & 81.8\% (2,255 of 2,756), loaded files only &  \\ \hline
+\end{longtable}
+}
+
+Against the thresholds of Section 5.3.9, four of the fifteen targets in \texttt{game-\allowbreak{}core} reach 85\% of branches (scenario flags and context, NPC cards, the RIASEC and zodiac rules, and the shift engine). Among the AI targets the gateway reaches 88.7\% against the proposed 90\%, and the adapters, the narrator, and the judge combination are above it. Eight targets are not loaded by any test.
+
+For path coverage, the table gives the functions of the shift engine, the seed lint, the activity engine, the gateway, and the judges with the highest cyclomatic complexity.
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.497\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.231\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.164\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Basis paths and branch coverage of the most complex functions of the white-box targets.} \\
+\hline
+\textbf{Function} & \textbf{V(G), basis paths} & \textbf{Branch arms reached} & \textbf{Statements reached} \\ \hline
+\endfirsthead
+\hline
+\textbf{Function} & \textbf{V(G), basis paths} & \textbf{Branch arms reached} & \textbf{Statements reached} \\ \hline
+\endhead
+\texttt{lintSeed} (\texttt{shift/\allowbreak{}lint.\allowbreak{}ts}) & 94 & 73 of 111 (66\%) & 138 of 172 \\ \hline
+\texttt{completeAction} (\texttt{shift/\allowbreak{}engine.\allowbreak{}ts}) & 40 & 46 of 65 (71\%) & 58 of 76 \\ \hline
+\texttt{runReducer} (\texttt{domain/\allowbreak{}scenarioEngine.\allowbreak{}ts}) & 25 & 29 of 40 (73\%) & 29 of 40 \\ \hline
+\texttt{actionAvailability} (\texttt{shift/\allowbreak{}context.\allowbreak{}ts}) & 23 & 35 of 38 (92\%) & 27 of 28 \\ \hline
+\texttt{complete} (\texttt{gateway/\allowbreak{}model-\allowbreak{}gateway.\allowbreak{}ts}) & 9 & 13 of 15 (87\%) & 47 of 47 \\ \hline
+\texttt{combineJudgments} (\texttt{judge/\allowbreak{}judge-\allowbreak{}combine.\allowbreak{}ts}) & 5 & 21 of 22 (95\%) & 46 of 47 \\ \hline
+\texttt{pendingRequest} (\texttt{shift/\allowbreak{}engine.\allowbreak{}ts}) & 5 & 4 of 10 (40\%) & 6 of 10 \\ \hline
+\end{longtable}
+}
+
+A basis-path set needs at least V(G) tests per function, and it reaches every branch arm; reaching 66\% of the arms of \texttt{lintSeed} therefore means that its basis set is incomplete, and the same holds for the other functions below 100\%. The table is a statement of the effort a full basis-path test would need, not a measured path coverage. MC/DC, which the plan proposes for the guards of SM-01 and the rules of unlocking, overtime, and buffs, is not measured by any tool in the repository.
 
 \subsection{Summary}
 
-The prototype implements the platform's backbone: identity and roles, the staff authoring pipeline to a draft game, the explorer's journey with the Galaxy Map, the shift play with AI narration, and AI assessment by a panel of judges, all through a queue, an event log, and a model gateway as designed. It does not yet implement reference-\allowbreak{}data import, the career and life modules, grading-\allowbreak{}quality tools, monitoring, release publication, and the migration to the new data model.
+The implementation covers the backbone of the platform: identity and roles, the staff authoring pipeline from a scenario slot to a draft game, the explorer's journey from the Galaxy Map through a shift to its summary, and AI narration and assessment by a panel of judges, all through queues, an event log, and a model gateway as designed. It does not yet implement reference-\allowbreak{}data import, the career and life modules, grading-\allowbreak{}quality tools, monitoring, release publication, or the migration to the new data model; the staff screens for some of these exist on sample data.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.432\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.563\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.415\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.580\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Implementation status by group of requirements.} \\
 \hline
-\textbf{Group of requirements} & \textbf{Status in the prototype} \\ \hline
+\textbf{Group of requirements} & \textbf{Status} \\ \hline
 \endfirsthead
 \hline
-\textbf{Group of requirements} & \textbf{Status in the prototype} \\ \hline
+\textbf{Group of requirements} & \textbf{Status} \\ \hline
 \endhead
 Account and access (FR-01, FR-02, FR-40, FR-41) & FR-01 implemented; account editing and administration partly \\ \hline
 Orientation and map (FR-03 to FR-05, FR-17) & Screens built; data is sample data until CareerModule exists \\ \hline
@@ -177,10 +324,10 @@ Play and assessment (FR-09 to FR-15) & Implemented in the shift flow and in the 
 Progression and life (FR-06 to FR-08, FR-16, FR-18) & Designed; partly shown with sample data \\ \hline
 Feedback (FR-19, FR-20) & Implemented for explorers; administrator side not built \\ \hline
 Authoring and review (FR-21 to FR-25, FR-30, FR-32 to FR-35) & Mostly implemented up to a draft game \\ \hline
-Quality and publication (FR-26 to FR-29, FR-36 to FR-39) & Assets and presentation partly; the rest designed only \\ \hline
-Import and operation (FR-31, FR-42, FR-43) & Designed only \\ \hline
+Quality and publication (FR-26 to FR-29, FR-36 to FR-39) & Assets and presentation partly; the rest designed only, with screens on sample data \\ \hline
+Import and operation (FR-31, FR-42, FR-43) & Designed only, with screens on sample data \\ \hline
 Non-\allowbreak{}functional & Measured only in part (Chapter 7); NFR-01 to NFR-04 and NFR-11 to NFR-15 wait for measurement \\ \hline
 \end{longtable}
 }
 
-The detailed matrix from each requirement to its design elements is Appendix 4.
+All 1,100 automated tests pass. The tests execute 54.9\% of the statements of the five projects, 89.5\% in \texttt{game-\allowbreak{}core} and 50.5\% in the API, where the services that need a database are untested; path coverage is not measurable by the tools in use. The detailed matrix from each requirement to its design elements is Appendix 4.
