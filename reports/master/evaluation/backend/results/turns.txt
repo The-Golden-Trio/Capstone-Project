@@ -1,0 +1,5 @@
+# 20 plays of the whole shift by one explorer, system otherwise idle (2026-12-12T12:59:48Z)
+POST /turns -> 200: n=280 ack p50=6.4 p95=14.6 max=28.5 ms
+POST /turns -> 202: n=300 ack p50=8.7 p95=17.4 max=34.7 ms
+  turn.done after: n=300/300 p50=31.0 p95=72.3 max=137.7 ms
+summary status 200 events seen turn.lines,turn.done,judgement.ready,provider.delay

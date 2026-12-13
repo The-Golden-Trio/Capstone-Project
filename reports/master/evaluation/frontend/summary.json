@@ -4,287 +4,493 @@
     "path": "/",
     "profile": "mobile",
     "finalUrl": "http://localhost:4300/",
-    "performance": 66,
+    "performance": 56,
     "accessibility": 95,
-    "bestPractices": 73,
-    "seo": 83,
-    "perfRange": [64, 66],
-    "fcp_ms": 3753,
-    "lcp_ms": 7987,
-    "tbt_ms": 0,
-    "cls": 0,
-    "si_ms": 4208,
-    "transfer_kb": 32635,
-    "failedA11y": ["color-contrast", "heading-order"]
+    "bestPractices": 100,
+    "seo": 92,
+    "perfRange": [
+      52,
+      71
+    ],
+    "fcp_ms": 3160,
+    "lcp_ms": 4839,
+    "tbt_ms": 863,
+    "cls": 0.003,
+    "si_ms": 3609,
+    "transfer_kb": 724,
+    "failedA11y": [
+      "aria-prohibited-attr"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
   },
   {
     "page": "Landing",
     "path": "/",
     "profile": "desktop",
     "finalUrl": "http://localhost:4300/",
-    "performance": 87,
+    "performance": 76,
     "accessibility": 95,
-    "bestPractices": 73,
-    "seo": 83,
-    "perfRange": [86, 89],
-    "fcp_ms": 1007,
-    "lcp_ms": 1801,
-    "tbt_ms": 0,
+    "bestPractices": 100,
+    "seo": 92,
+    "perfRange": [
+      75,
+      77
+    ],
+    "fcp_ms": 694,
+    "lcp_ms": 937,
+    "tbt_ms": 504,
     "cls": 0.002,
-    "si_ms": 2062,
-    "transfer_kb": 32910,
-    "failedA11y": ["color-contrast", "heading-order"]
+    "si_ms": 1405,
+    "transfer_kb": 724,
+    "failedA11y": [
+      "aria-prohibited-attr"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
   },
   {
     "page": "Sign-in",
-    "path": "/login",
+    "path": "/sign-in",
     "profile": "mobile",
-    "finalUrl": "http://localhost:4300/login",
-    "performance": 60,
+    "finalUrl": "http://localhost:4300/sign-in",
+    "performance": 73,
     "accessibility": 95,
-    "bestPractices": 96,
-    "seo": 83,
-    "perfRange": [60, 66],
-    "fcp_ms": 6801,
-    "lcp_ms": 7064,
+    "bestPractices": 100,
+    "seo": 91,
+    "perfRange": [
+      73,
+      73
+    ],
+    "fcp_ms": 4286,
+    "lcp_ms": 4541,
     "tbt_ms": 0,
     "cls": 0,
-    "si_ms": 6801,
-    "transfer_kb": 615,
-    "failedA11y": ["landmark-one-main", "link-in-text-block"]
+    "si_ms": 4286,
+    "transfer_kb": 552,
+    "failedA11y": [
+      "aria-prohibited-attr"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
   },
   {
     "page": "Sign-in",
-    "path": "/login",
+    "path": "/sign-in",
     "profile": "desktop",
-    "finalUrl": "http://localhost:4300/login",
-    "performance": 87,
+    "finalUrl": "http://localhost:4300/sign-in",
+    "performance": 97,
     "accessibility": 95,
-    "bestPractices": 96,
-    "seo": 83,
-    "perfRange": [82, 88],
-    "fcp_ms": 1614,
-    "lcp_ms": 1614,
+    "bestPractices": 100,
+    "seo": 91,
+    "perfRange": [
+      97,
+      97
+    ],
+    "fcp_ms": 874,
+    "lcp_ms": 897,
     "tbt_ms": 0,
     "cls": 0,
-    "si_ms": 1614,
+    "si_ms": 1260,
+    "transfer_kb": 552,
+    "failedA11y": [
+      "aria-prohibited-attr"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
+  },
+  {
+    "page": "Galaxy map",
+    "path": "/galaxy",
+    "profile": "mobile",
+    "finalUrl": "http://localhost:4300/galaxy",
+    "performance": 33,
+    "accessibility": 96,
+    "bestPractices": 100,
+    "seo": 91,
+    "perfRange": [
+      33,
+      33
+    ],
+    "fcp_ms": 4540,
+    "lcp_ms": 5256,
+    "tbt_ms": 6182,
+    "cls": 0,
+    "si_ms": 9855,
+    "transfer_kb": 611,
+    "failedA11y": [
+      "aria-prohibited-attr"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
+  },
+  {
+    "page": "Galaxy map",
+    "path": "/galaxy",
+    "profile": "desktop",
+    "finalUrl": "http://localhost:4300/galaxy",
+    "performance": 65,
+    "accessibility": 96,
+    "bestPractices": 100,
+    "seo": 91,
+    "perfRange": [
+      59,
+      65
+    ],
+    "fcp_ms": 721,
+    "lcp_ms": 992,
+    "tbt_ms": 1807,
+    "cls": 0.007,
+    "si_ms": 1896,
     "transfer_kb": 617,
-    "failedA11y": ["landmark-one-main", "link-in-text-block"]
+    "failedA11y": [
+      "aria-prohibited-attr"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
   },
   {
-    "page": "Orientation quiz",
-    "path": "/quiz",
+    "page": "Occupation",
+    "path": "/occupations/SWE_BACKEND",
     "profile": "mobile",
-    "finalUrl": "http://localhost:4300/quiz",
-    "performance": 66,
-    "accessibility": 95,
+    "finalUrl": "http://localhost:4300/occupations/SWE_BACKEND",
+    "performance": 74,
+    "accessibility": 87,
     "bestPractices": 100,
-    "seo": 83,
-    "perfRange": [66, 72],
-    "fcp_ms": 4071,
-    "lcp_ms": 6034,
-    "tbt_ms": 4,
-    "cls": 0,
-    "si_ms": 5428,
-    "transfer_kb": 669,
-    "failedA11y": ["link-name"]
+    "seo": 91,
+    "perfRange": [
+      69,
+      74
+    ],
+    "fcp_ms": 3265,
+    "lcp_ms": 5198,
+    "tbt_ms": 1,
+    "cls": 0.002,
+    "si_ms": 3265,
+    "transfer_kb": 587,
+    "failedA11y": [
+      "aria-prohibited-attr",
+      "color-contrast",
+      "definition-list",
+      "dlitem"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
   },
   {
-    "page": "Orientation quiz",
-    "path": "/quiz",
+    "page": "Occupation",
+    "path": "/occupations/SWE_BACKEND",
     "profile": "desktop",
-    "finalUrl": "http://localhost:4300/quiz",
-    "performance": 95,
-    "accessibility": 100,
+    "finalUrl": "http://localhost:4300/occupations/SWE_BACKEND",
+    "performance": 96,
+    "accessibility": 87,
     "bestPractices": 100,
-    "seo": 83,
-    "perfRange": [92, 95],
-    "fcp_ms": 1015,
-    "lcp_ms": 1321,
+    "seo": 91,
+    "perfRange": [
+      96,
+      97
+    ],
+    "fcp_ms": 912,
+    "lcp_ms": 989,
     "tbt_ms": 0,
-    "cls": 0,
-    "si_ms": 1119,
-    "transfer_kb": 671,
-    "failedA11y": []
-  },
-  {
-    "page": "Occupation map (3D)",
-    "path": "/jobs",
-    "profile": "mobile",
-    "finalUrl": "http://localhost:4300/jobs",
-    "performance": 27,
-    "accessibility": 96,
-    "bestPractices": 100,
-    "seo": 83,
-    "perfRange": [27, 29],
-    "fcp_ms": 4849,
-    "lcp_ms": 8058,
-    "tbt_ms": 10768,
-    "cls": 0,
-    "si_ms": 10395,
-    "transfer_kb": 1022,
-    "failedA11y": ["link-name"]
-  },
-  {
-    "page": "Occupation map (3D)",
-    "path": "/jobs",
-    "profile": "desktop",
-    "finalUrl": "http://localhost:4300/jobs",
-    "performance": 53,
-    "accessibility": 100,
-    "bestPractices": 100,
-    "seo": 83,
-    "perfRange": [53, 57],
-    "fcp_ms": 1124,
-    "lcp_ms": 1777,
-    "tbt_ms": 2397,
-    "cls": 0,
-    "si_ms": 3362,
-    "transfer_kb": 1019,
-    "failedA11y": []
+    "cls": 0.066,
+    "si_ms": 1228,
+    "transfer_kb": 587,
+    "failedA11y": [
+      "aria-prohibited-attr",
+      "color-contrast",
+      "definition-list",
+      "dlitem"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
   },
   {
     "page": "Occupation levels",
-    "path": "/jobs/SWE_BACKEND",
+    "path": "/occupations/SWE_BACKEND/levels",
     "profile": "mobile",
-    "finalUrl": "http://localhost:4300/jobs/SWE_BACKEND",
-    "performance": 68,
+    "finalUrl": "http://localhost:4300/occupations/SWE_BACKEND/levels",
+    "performance": 71,
     "accessibility": 96,
     "bestPractices": 100,
-    "seo": 83,
-    "perfRange": [62, 68],
-    "fcp_ms": 3720,
-    "lcp_ms": 5522,
-    "tbt_ms": 0,
-    "cls": 0,
-    "si_ms": 5636,
-    "transfer_kb": 691,
-    "failedA11y": ["link-name"]
+    "seo": 91,
+    "perfRange": [
+      71,
+      76
+    ],
+    "fcp_ms": 4389,
+    "lcp_ms": 4896,
+    "tbt_ms": 1,
+    "cls": 0.003,
+    "si_ms": 4389,
+    "transfer_kb": 581,
+    "failedA11y": [
+      "aria-prohibited-attr"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
   },
   {
     "page": "Occupation levels",
-    "path": "/jobs/SWE_BACKEND",
+    "path": "/occupations/SWE_BACKEND/levels",
     "profile": "desktop",
-    "finalUrl": "http://localhost:4300/jobs/SWE_BACKEND",
-    "performance": 89,
+    "finalUrl": "http://localhost:4300/occupations/SWE_BACKEND/levels",
+    "performance": 97,
     "accessibility": 96,
     "bestPractices": 100,
-    "seo": 83,
-    "perfRange": [88, 91],
-    "fcp_ms": 918,
-    "lcp_ms": 1397,
+    "seo": 91,
+    "perfRange": [
+      92,
+      97
+    ],
+    "fcp_ms": 900,
+    "lcp_ms": 950,
     "tbt_ms": 0,
+    "cls": 0.043,
+    "si_ms": 1214,
+    "transfer_kb": 581,
+    "failedA11y": [
+      "aria-prohibited-attr"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
+  },
+  {
+    "page": "Island",
+    "path": "/islands/demo-enrol-swe_backend-3",
+    "profile": "mobile",
+    "finalUrl": "http://localhost:4300/islands/demo-enrol-swe_backend-3",
+    "performance": 72,
+    "accessibility": 93,
+    "bestPractices": 100,
+    "seo": 92,
+    "perfRange": [
+      59,
+      72
+    ],
+    "fcp_ms": 4388,
+    "lcp_ms": 4819,
+    "tbt_ms": 1,
+    "cls": 0.022,
+    "si_ms": 4388,
+    "transfer_kb": 724,
+    "failedA11y": [
+      "aria-prohibited-attr",
+      "color-contrast"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
+  },
+  {
+    "page": "Island",
+    "path": "/islands/demo-enrol-swe_backend-3",
+    "profile": "desktop",
+    "finalUrl": "http://localhost:4300/islands/demo-enrol-swe_backend-3",
+    "performance": 65,
+    "accessibility": 93,
+    "bestPractices": 100,
+    "seo": 92,
+    "perfRange": [
+      64,
+      96
+    ],
+    "fcp_ms": 700,
+    "lcp_ms": 956,
+    "tbt_ms": 1386,
+    "cls": 0.013,
+    "si_ms": 2068,
+    "transfer_kb": 724,
+    "failedA11y": [
+      "aria-prohibited-attr",
+      "color-contrast"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
+  },
+  {
+    "page": "Shift in play",
+    "path": "/play/1a8dba6a-4670-49e0-ad64-47a31357815c",
+    "profile": "mobile",
+    "finalUrl": "http://localhost:4300/play/1a8dba6a-4670-49e0-ad64-47a31357815c",
+    "performance": 67,
+    "accessibility": 96,
+    "bestPractices": 100,
+    "seo": 92,
+    "perfRange": [
+      64,
+      67
+    ],
+    "fcp_ms": 3409,
+    "lcp_ms": 5266,
+    "tbt_ms": 5,
+    "cls": 0.146,
+    "si_ms": 3800,
+    "transfer_kb": 718,
+    "failedA11y": [
+      "aria-prohibited-attr"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
+  },
+  {
+    "page": "Shift in play",
+    "path": "/play/1a8dba6a-4670-49e0-ad64-47a31357815c",
+    "profile": "desktop",
+    "finalUrl": "http://localhost:4300/play/1a8dba6a-4670-49e0-ad64-47a31357815c",
+    "performance": 67,
+    "accessibility": 96,
+    "bestPractices": 100,
+    "seo": 92,
+    "perfRange": [
+      66,
+      97
+    ],
+    "fcp_ms": 761,
+    "lcp_ms": 1031,
+    "tbt_ms": 955,
     "cls": 0,
-    "si_ms": 2479,
+    "si_ms": 1785,
+    "transfer_kb": 718,
+    "failedA11y": [
+      "aria-prohibited-attr"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
+  },
+  {
+    "page": "Shift summary",
+    "path": "/play/demo-run-1/summary",
+    "profile": "mobile",
+    "finalUrl": "http://localhost:4300/play/demo-run-1/summary",
+    "performance": 76,
+    "accessibility": 96,
+    "bestPractices": 100,
+    "seo": 91,
+    "perfRange": [
+      72,
+      76
+    ],
+    "fcp_ms": 3181,
+    "lcp_ms": 4657,
+    "tbt_ms": 1,
+    "cls": 0,
+    "si_ms": 3572,
     "transfer_kb": 690,
-    "failedA11y": ["color-contrast"]
+    "failedA11y": [
+      "aria-prohibited-attr"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
   },
   {
-    "page": "Level map",
-    "path": "/jobs/SWE_BACKEND/L1",
-    "profile": "mobile",
-    "finalUrl": "http://localhost:4300/jobs/SWE_BACKEND/L1",
-    "performance": 61,
+    "page": "Shift summary",
+    "path": "/play/demo-run-1/summary",
+    "profile": "desktop",
+    "finalUrl": "http://localhost:4300/play/demo-run-1/summary",
+    "performance": 95,
     "accessibility": 96,
     "bestPractices": 100,
-    "seo": 83,
-    "perfRange": [60, 62],
-    "fcp_ms": 4236,
-    "lcp_ms": 6180,
-    "tbt_ms": 24,
+    "seo": 92,
+    "perfRange": [
+      95,
+      98
+    ],
+    "fcp_ms": 699,
+    "lcp_ms": 887,
+    "tbt_ms": 152,
     "cls": 0,
-    "si_ms": 9178,
-    "transfer_kb": 704,
-    "failedA11y": ["link-name"]
-  },
-  {
-    "page": "Level map",
-    "path": "/jobs/SWE_BACKEND/L1",
-    "profile": "desktop",
-    "finalUrl": "http://localhost:4300/jobs/SWE_BACKEND/L1",
-    "performance": 86,
-    "accessibility": 100,
-    "bestPractices": 100,
-    "seo": 83,
-    "perfRange": [84, 96],
-    "fcp_ms": 1026,
-    "lcp_ms": 1395,
-    "tbt_ms": 0,
-    "cls": 0,
-    "si_ms": 3432,
-    "transfer_kb": 704,
-    "failedA11y": []
-  },
-  {
-    "page": "Scenario play",
-    "path": "/play/SWE_BACKEND_L1_S_EXEC",
-    "profile": "mobile",
-    "finalUrl": "http://localhost:4300/play/SWE_BACKEND_L1_S_EXEC",
-    "performance": 51,
-    "accessibility": 95,
-    "bestPractices": 100,
-    "seo": 83,
-    "perfRange": [47, 67],
-    "fcp_ms": 4067,
-    "lcp_ms": 5997,
-    "tbt_ms": 571,
-    "cls": 0,
-    "si_ms": 5788,
-    "transfer_kb": 670,
-    "failedA11y": ["link-name"]
-  },
-  {
-    "page": "Scenario play",
-    "path": "/play/SWE_BACKEND_L1_S_EXEC",
-    "profile": "desktop",
-    "finalUrl": "http://localhost:4300/play/SWE_BACKEND_L1_S_EXEC",
-    "performance": 91,
-    "accessibility": 100,
-    "bestPractices": 100,
-    "seo": 83,
-    "perfRange": [91, 93],
-    "fcp_ms": 954,
-    "lcp_ms": 1431,
-    "tbt_ms": 0,
-    "cls": 0,
-    "si_ms": 1993,
-    "transfer_kb": 666,
-    "failedA11y": []
+    "si_ms": 1300,
+    "transfer_kb": 690,
+    "failedA11y": [
+      "aria-prohibited-attr"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
   },
   {
     "page": "Profile",
     "path": "/profile",
     "profile": "mobile",
     "finalUrl": "http://localhost:4300/profile",
-    "performance": 68,
-    "accessibility": 92,
+    "performance": 69,
+    "accessibility": 97,
     "bestPractices": 100,
-    "seo": 83,
-    "perfRange": [61, 68],
-    "fcp_ms": 4209,
-    "lcp_ms": 6091,
-    "tbt_ms": 17,
-    "cls": 0,
-    "si_ms": 4209,
-    "transfer_kb": 703,
-    "failedA11y": ["color-contrast", "link-name"]
+    "seo": 91,
+    "perfRange": [
+      68,
+      73
+    ],
+    "fcp_ms": 4463,
+    "lcp_ms": 5368,
+    "tbt_ms": 1,
+    "cls": 0.001,
+    "si_ms": 4463,
+    "transfer_kb": 616,
+    "failedA11y": [
+      "aria-prohibited-attr"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
   },
   {
     "page": "Profile",
     "path": "/profile",
     "profile": "desktop",
     "finalUrl": "http://localhost:4300/profile",
-    "performance": 89,
-    "accessibility": 96,
+    "performance": 97,
+    "accessibility": 97,
     "bestPractices": 100,
-    "seo": 83,
-    "perfRange": [80, 89],
-    "fcp_ms": 1000,
-    "lcp_ms": 1308,
+    "seo": 91,
+    "perfRange": [
+      96,
+      97
+    ],
+    "fcp_ms": 720,
+    "lcp_ms": 995,
     "tbt_ms": 0,
-    "cls": 0,
-    "si_ms": 2508,
-    "transfer_kb": 703,
-    "failedA11y": ["color-contrast"]
+    "cls": 0.071,
+    "si_ms": 1270,
+    "transfer_kb": 616,
+    "failedA11y": [
+      "aria-prohibited-attr"
+    ],
+    "failedBP": [],
+    "failedSeo": [
+      "robots-txt"
+    ]
   }
 ]

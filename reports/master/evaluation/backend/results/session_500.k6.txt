@@ -1,40 +1,45 @@
+time="2026-12-12T19:57:56+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxkf2n9x01sajh74i86rvsb5/turns\": read tcp 127.0.0.1:61004->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:58:48+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxkf7kmp021ljh749sdmfi3d/turns\": read tcp 127.0.0.1:63843->127.0.0.1:3000: read: connection reset by peer"
 
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 11423   45.211175/s
-    checks_succeeded...: 100.00% 11423 out of 11423
-    checks_failed......: 0.00%   0 out of 11423
+    checks_total.......: 31727  85.59057/s
+    checks_succeeded...: 99.99% 31724 out of 31727
+    checks_failed......: 0.00%  3 out of 31727
 
-    ✓ GET /content/scenarios/:key 2xx
+    ✓ GET /v1/me 2xx
+    ✓ POST /shift-runs 2xx
+    ✓ GET /shift-runs/:id/scene 2xx
+    ✗ POST /turns 2xx
+      ↳  99% — ✓ 16289 / ✗ 3
+    ✓ GET /shift-runs/:id/scene (poll) 2xx
     ✓ GET /auth/me 2xx
-    ✓ POST /runs 2xx
-    ✓ GET /content/bootstrap 2xx
-    ✓ GET /content/galaxy 2xx
-    ✓ GET /profile 2xx
-    ✓ GET /profile/progress 2xx
-    ✓ GET /profile/roles/:role 2xx
-    ✓ GET /profile/runs 2xx
-    ✓ POST /runs/:id/complete 2xx
+    ✓ GET /shift-runs/tasks 2xx
+    ✓ GET /shift-runs/:id/summary 2xx
 
     CUSTOM
-    t_run_complete.................: avg=12.79ms med=11.85ms p(95)=21.17ms p(99)=34.58ms  max=51.59ms
+    c_settle_polls.................: 8436   22.757968/s
+    c_shifts_finished..............: 435    1.173508/s
+    t_turn_ack_200.................: avg=8.98ms   med=6.64ms   p(95)=19.01ms  p(99)=41.93ms  max=293.88ms
+    t_turn_ack_202.................: avg=11.84ms  med=9.27ms   p(95)=23.7ms   p(99)=50.88ms  max=339.04ms
+    t_turn_settle..................: avg=118.41ms med=112.87ms p(95)=134.18ms p(99)=238.85ms max=787.53ms
 
     HTTP
-    http_req_duration..............: avg=11.41ms med=4.75ms  p(95)=23.52ms p(99)=170.97ms max=438.9ms
-      { expected_response:true }...: avg=11.41ms med=4.75ms  p(95)=23.52ms p(99)=170.97ms max=438.9ms
-    http_req_failed................: 0.00%  0 out of 11923
-    http_reqs......................: 11923  47.190129/s
+    http_req_duration..............: avg=8.57ms   med=5.22ms   p(95)=19.88ms  p(99)=104.1ms  max=339.04ms
+      { expected_response:true }...: avg=8.57ms   med=5.22ms   p(95)=19.88ms  p(99)=104.11ms max=339.04ms
+    http_req_failed................: 0.00%  3 out of 32227
+    http_reqs......................: 32227  86.93943/s
 
     EXECUTION
-    iteration_duration.............: avg=54.8s   med=53.43s  p(95)=1m10s   p(99)=1m14s    max=1m18s  
-    iterations.....................: 1823   7.215265/s
-    vus............................: 189    min=0          max=500
+    iteration_duration.............: avg=1m4s     med=23.35s   p(95)=3m59s    p(99)=4m6s     max=4m15s   
+    iterations.....................: 2116   5.708376/s
+    vus............................: 320    min=0          max=500
     vus_max........................: 500    min=500        max=500
 
     NETWORK
-    data_received..................: 259 MB 1.0 MB/s
-    data_sent......................: 4.9 MB 19 kB/s
+    data_received..................: 452 MB 1.2 MB/s
+    data_sent......................: 16 MB  43 kB/s
 
 
 

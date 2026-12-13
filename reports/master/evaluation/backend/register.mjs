@@ -8,7 +8,7 @@ let next = FROM,
 async function worker() {
   while (next < FROM + N) {
     const i = next++;
-    const r = await fetch(base + '/auth/register', {
+    const r = await fetch(base + '/v1/auth/register', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
