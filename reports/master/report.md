@@ -75,7 +75,7 @@ The overall objective is pursued through four specific objectives:
 3. To convert demonstrated competence into guidance on which occupations a user is prepared to explore next, so that exploration builds on what the user has shown they can do.
 4. To make the platform freely and sustainably available, with occupational content governed by domain experts, so that access to occupational experience does not depend on a user's ability to pay.
 
-The first two specific objectives correspond to the research problems stated in Section 4.2.2; the third and fourth are realised through the system's design and its business model (Section 4.1.5).
+The first two specific objectives correspond to the research problems RP-1 and RP-2 stated in Section 4.2.2, and the first and third also depend on RP-3 and RP-4, the engine and the orchestration of the story; the fourth is realised through the business model (Section 4.1.5).
 
 ## 1.3 Scope
 
@@ -310,70 +310,85 @@ The proposed system, JobQuest, addresses this by allowing a user to perform repr
 
 ### 4.1.2 Business processes
 
-Three processes constitute the operation of the platform. They are modelled formally in Section 5.1.1.
+Three business processes involve the system: exploration, the content lifecycle, and evaluation. They are described as the system supports them, each by its purpose, its participants, and its steps; the description does not compare them with how guidance or content work is done without the system, since the project develops a system rather than reorganising an existing practice. Section 5.1.1 models them as activity diagrams.
 
-The exploration process is the primary user-facing process. A registered user optionally completes an orientation conversation, which is provided for users who do not know which occupation to begin with and is not a prerequisite. The user selects an occupation and a level within it, is shown an introduction to the role and team, may open the full working context before any task begins, and then works through the tasks comprising that level. Each task is a scenario drawn from the occupation and is answered in one of nine formats — multiple choice, multiple selection, ordering, matching, true/false, timed choice, free text, simplified email, or simplified code — with hints available throughout. Tasks ask what the user does in the situation, a behavioural-tendency instruction [28], because how a user tends to act is itself information about fit; scoring uses expert effectiveness keys in either case. Each response option is of one of three types: correct, the most effective response; trade-off, effective for one competency at a cost to another; or wrong, ineffective or harmful. Options and rubric criteria are scored on a single ordinal scale per competency, from −1 (ineffective or harmful) through 0 and +1 to +2 (most effective), so that evidence from choices and from written responses accumulates in the same competence record and agreement with experts can be computed on an ordinal scale. Using a hint is recorded and lowers the weight of that response as evidence of independent competence without blocking progress; a timed task that expires is recorded as unanswered, with its response time, and carries no separate penalty. The system evaluates each response, records the competencies it evidences, and returns a result, feedback specific to the response, and guidance for improvement. Completing a level awards competence credit; accumulated credit unlocks higher levels of the same occupation or, where competencies overlap sufficiently, entry to an adjacent occupation above its entry level. On completing an occupation, the user may rate it on five attributes, which contribute to that occupation's aggregate profile.
+Exploration process. Its purpose is to let a person try the work of an occupation and decide what to explore next. The explorer is the participant; the system, and the language models it calls, act within the steps.
 
-The content lifecycle process governs how occupations enter the catalogue, and it involves two roles with distinct responsibilities. Domain experts own the occupational content and author it in the system: for each scenario they enter the required facts, the competencies it must elicit, the critical incidents from which response options are drawn, the effectiveness of each option, and the rubric against which free responses are judged, which together form the scenario's seed. A seed is a template rather than a script: it fixes the canon events of a scenario — the situations every run must pass through, at set points — together with the keyed options and rubric attached to them, and leaves the narrative between those events to be developed by the model in response to the user's answers. Validation accordingly has two layers. In the first, the system generates a sample of scenarios from the seed, and experts other than the seed's authors review the seed and the sample in the system, judging their accuracy and returning approvals, rejections, or corrections, each recorded with the identity of the reviewing expert. In the second, every scenario generated at run time is checked automatically against its seed — that it passes through every canon event, preserves the required facts, and leaves each option's keyed profile unchanged (NFR-15) — and one that fails is regenerated or replaced by an instance from the approved sample. The content administrator does not author occupational content. The administrator manages the occupation as an entry in the catalogue, arranges how approved content is laid out and presented in gameplay, reviews the occupation as a whole before release, publishes it, and operates its lifecycle thereafter. Published content is revalidated annually by the experts, since occupational practice changes. In the present phase, in which no industry experts are yet engaged, the project team performs the expert role on provisional seeds (Section 4.2.1).
+1. Orientation, optional. A registered user who does not know where to begin may complete Get to know me, a three-minute orientation of tapped cards that shows the user's six interest scores and two or three occupation regions to try first; it calls no model and is not a prerequisite (D-125).
+2. Choosing an occupation. The user browses occupations on the Galaxy Map, reads an occupation's profile, including the unfavourable aspects of the work (BR-07), and enters a level for which they are eligible (BR-01, BR-02). A level is one calendar week of play whose main scenes are working shifts placed on the working days (D-137).
+3. Playing a shift. A shift is a stretch of one working day in a simulated company; in the sample seed it is a morning of incident duty for a back-end engineer. A short introduction presents the company, the role, the colleagues, and the team's rules. The shift then runs against a clock on which actions cost time according to their kind, one time point standing for a fixed number of minutes set by the pace of the occupation, five in an IT office (D-127). Within that budget the user works as a practitioner would: opening simulated tools such as an IDE, a wiki, logs, a terminal, and mail; talking with non-player characters; and producing work artefacts such as a patch or an e-mail.
+4. Meeting the nodes. The shift is structured by nodes, the expert-authored canon events of the seed, which arrive at set times or when the user's actions trigger them; between nodes the user decides what to do and in what order. Some nodes offer keyed options and others ask the user to write; questions ask what the user does in the situation, a behavioural-tendency instruction [28], because how a user tends to act is itself information about fit. A node adapts its lead-in to what the user has already done, but its core and the wording and keys of its options do not change (D-128).
+5. Receiving the result. After the closing node, a short review, "Looking back on the shift", asks the questions that no character could raise naturally during the shift, if any remain (D-128, D-144). The user then receives, for each competency observed, a result, the evidence quoted from what they wrote and did, and guidance for improvement.
+6. Progressing. Results accumulate into competence credit, which opens the next level, and the user chooses what to explore next; on completing an occupation, the user may rate it on five attributes, which contribute to that occupation's aggregate profile.
 
-The evaluation process is internal and supports the research objectives. What has been measured in the present phase is reported in Section 7.3.
+The assessment applied in steps 5 and 6 is formative and rests on evidence. Each closed segment of a shift (a node, the open work between nodes, or the closing review) is judged against a checklist of observable behaviours drawn from a library of 43 soft-skill sub-items in seven groups (D-116, D-143, D-144). Each sub-item that the segment observes receives a level of 0, 1, or 2. Counterproductive behaviour is recorded as a separate flag rather than as a negative level, and a sub-item the segment gave no occasion to show is marked not assessed and left out rather than scored zero. Using a hint is recorded and lowers the weight of the response as evidence of independent competence without blocking progress; an action left undone when time runs out is recorded as unanswered and carries no separate penalty (D-86). Levels accumulate into competence credit in each soft-skill group. The next level of an occupation opens when the user has completed the current one, whose outcome keywords the next level requires, and holds in every group the tier that 60% of the points available so far would reach (BR-02, D-114). When the week ends without the credit to advance, the user replays the scenarios of the level with the calendar stopped and the original date, situation, and health restored, at no cost in coins or health; for each scenario the attempt with the highest total counts as a whole, and replay cannot raise credit beyond what the scenario awards (BR-11, D-139). Competence that overlaps an adjacent occupation's requirements may let the user enter it above its entry level (BR-03); this function is designed but its implementation is deferred (FR-07). The prototype that preceded this design represented a scenario as a fixed sequence of activities answered in nine formats; that activity model is kept only as prototype history (Appendix 2).
+
+Around the shifts, a layer of working life gives the week its texture; it is designed and not yet built. One calendar runs across occupations and shows only the day and month (D-137). Each main shift earns coins at a rate derived from the verified salary of the level and paid on a weekly payslip; the coin ledger only appends, coins cannot pass between users, and none are taken as a penalty (D-133, D-147). Coins buy items from one price table for every occupation, including buffs chosen before a shift, which multiply the graded points of a soft-skill group without exceeding the shift's cap (D-138, D-152). Health has four levels, shown in words rather than numbers, which lengthen or shorten a shift's time budget but never end the game or block a level (D-146). Side quests take an evening or a day off, cost health, and give fixed soft-skill points and closeness with a character, without AI grading (D-135); closeness rises through four levels and never falls (D-142). Achievements are badges that record what the user has done (D-136), and the user's sun sign adds 12% to the positive points of two soft-skill groups; the sign itself is not an input to any model call or occupation suggestion (D-113). Buffed and raw points are kept in two ledgers: the buffed ledger opens levels, and the raw ledger drives the feedback, so that the feedback stays truthful (D-141). Prices, recovery amounts, and the list of badges are still being balanced.
+
+Content lifecycle process. Its purpose is to bring accurate occupational content to explorers. The participants are the content administrator, who manages the occupation and its presentation, and the domain experts, who own the occupational content; the system and its language models assist.
+
+1. Opening. The content administrator opens a scenario for an occupation and assigns its authoring expert and an independent reviewing expert.
+2. Authoring. The authoring expert supplies the occupational knowledge, through a structured interview with an AI assistant or by editing the draft directly, and the system drafts the scenario's seed from it; the expert completes the seed and sets every effectiveness key and rubric anchor, which no model sets (D-99). A seed is a template rather than a script: it fixes the canon events, the nodes with their keyed options and the behaviours to be observed, and leaves the narration between them to a model, within rules the system checks (D-67, D-89).
+3. Review. An expert other than the author reviews the seed in the system and approves it, rejects it, or returns it with corrections, each decision recorded with the reviewer's identity.
+4. Presentation and play-test. The content administrator arranges how the approved content is laid out and presented in gameplay, without changing it, and the author play-tests the assembled scenario, assisted by an AI player that plays it through and selects runs to inspect; these runs form the generated sample that BR-05 requires.
+5. Publication. Only then does the content administrator publish the scenario (BR-13).
+6. Checking at run time. Every piece of narration generated while an explorer plays is checked against the seed by deterministic rules before it is shown (NFR-15). Output that fails is regenerated up to twice, then passed to another model of the same role, and if none succeeds the session pauses with the user's progress kept (D-92, D-108); no pre-written text stands in for the model.
+7. Maintenance. Experts revalidate published content annually, since occupational practice changes (BR-15), and the content administrator retires a scenario that is replaced (BR-16).
+
+In the present phase, in which no industry experts are yet engaged, the project team performs the expert role on provisional seeds, which are not presented as expert-validated (Section 4.2.1).
+
+Evaluation process. Its purpose is to establish whether generation and assessment can be trusted (RP-1, RP-2). It is internal to the project: experts rate scenarios and responses, and the team computes agreement. What has been measured in the present phase is reported in Section 7.3.
 
 ### 4.1.3 Business rules
 
-Business rules are stated here as policies and constraints of the domain that hold independently of any particular implementation. Constraints arising from implementation choices — which models are used, how cost is bounded, where data is processed — are recorded separately as design constraints in Section 4.3.3.
+Business rules are stated here as policies and constraints of the domain that hold independently of any particular implementation. Constraints arising from implementation choices — which models are used, how cost is bounded, where data is processed — are recorded separately as design constraints in Section 4.4.2.
 
 | ID | Rule | Origin |
 |---|---|---|
-| BR-01 | The entry level of every occupation is accessible without prerequisite. | Exploration is the purpose; gating discovery defeats it |
-| BR-02 | Access to a higher level requires the competence credit specified for that level. | Competency-based progression (Section 2.2) |
-| BR-03 | Demonstrated competencies that overlap an adjacent occupation's requirements, as determined from the occupational taxonomy, count towards that occupation's levels, so that a user may enter it above its entry level. | Sections 2.2, 2.6; a user exploring related work need not restart |
+| BR-01 | The entry level of every occupation is accessible without prerequisite. The exception is the twelve occupations whose entry level itself demands experience in another occupation, such as senior or lateral-entry roles; each opens once the user has completed a sufficiently senior level of a preceding occupation and holds the soft-skill tiers that level implies. | Exploration is the purpose; gating discovery defeats it. Exception: D-121 |
+| BR-02 | Access to the next level of an occupation requires completing the level below it, whose outcome keywords are the entry keywords of the next, and holding in every soft-skill group the tier that a user who earned 60% of the points available in the preceding levels would reach. Credit is earned only by playing; it cannot be declared or bought. | Competency-based progression (Section 2.2); D-114, D-141 |
+| BR-03 | Demonstrated competencies that overlap an adjacent occupation's requirements, as determined from the occupational taxonomy, count towards that occupation's levels, so that a user may enter it above its entry level. Overlap is computed for each user from the keywords they have reached, not from a fixed table. | Sections 2.2, 2.6; D-122, D-124. Implementation deferred (FR-07) |
 | BR-04 | An occupation may be rated only by a user who has completed it. | Rating validity depends on exposure |
 | BR-05 | No scenario seed or rubric is published without domain-expert validation of the seed and of a sample of the scenarios generated from it. | Section 2.5; accuracy of occupational representation |
 | BR-06 | Assessment results are formative. They are not transmitted to employers and do not determine access to any external opportunity. | Section 2.7; proportionality to assessment reliability |
 | BR-07 | Occupational representation must include the unfavourable aspects of the work. | Realistic job preview evidence (Section 2.1) |
-| BR-11 | Replaying a scenario cannot raise a competency beyond the credit that scenario can award. | Keeps unlocks tied to demonstrated competence (BR-02) |
-| BR-13 | An occupation's content becomes available to explorers only when the content administrator publishes it, which requires approved seeds (BR-05). | Scenario lifecycle (Section 5.1.3) |
-| BR-14 | Revising a seed withdraws the scenarios generated from it until the revised seed is approved. | Scenario lifecycle; accuracy of occupational representation |
-| BR-15 | Published content is revalidated by domain experts every year. | Occupational practice changes |
-| BR-16 | A retired occupation remains in the records of users who attempted it but can no longer be started. | Scenario lifecycle; continuity of users' records |
+| BR-11 | Replaying a scenario cannot raise a competency beyond the credit that scenario can award. The attempt with the highest total counts as a whole; results of different attempts are not combined. | Keeps unlocks tied to demonstrated competence (BR-02); D-139 |
+| BR-13 | A scenario becomes available to explorers only when the content administrator publishes it, which requires an approved seed (BR-05) and a completed play-test. | Scenario lifecycle (Section 5.1.3) |
+| BR-14 | Revising a seed withdraws the scenarios built from it until the revised seed is approved. | Scenario lifecycle; accuracy of occupational representation |
+| BR-15 | Every published scenario is revalidated by domain experts every year. | Occupational practice changes |
+| BR-16 | A retired scenario remains in the records of users who played it but can no longer be started. | Scenario lifecycle; continuity of users' records |
 
 : Business rules governing the proposed system.
 
-BR-01 and BR-03 are complementary. BR-01 keeps discovery free: the entry level of any occupation can be tried without prerequisite. BR-03 concerns what earlier work is worth: competence already demonstrated in one occupation is credited towards an adjacent one, so that the user does not begin it again from the entry level.
+BR-01 and BR-03 are complementary. BR-01 keeps discovery free: the entry level of almost any occupation can be tried without prerequisite, and the twelve exceptions are occupations whose real entry point is itself a later career step. BR-03 concerns what earlier work is worth: competence already demonstrated in one occupation is credited towards an adjacent one, so that the user does not begin it again from the entry level. BR-13 to BR-16 apply to scenarios, the unit that is authored, reviewed, and published (SM-01); an occupation is visible to explorers through its published scenarios.
 
 ### 4.1.4 Organisational policies and legal-ethical considerations
 
-The platform processes personal data, including performance data, and is therefore subject to Vietnam's Law on Personal Data Protection and its implementing decree [99][100] and to comparable frameworks for users in other jurisdictions. Three policies follow. Data minimisation limits collection to what the exploration and assessment functions require. Aggregate-only publication governs any statistic derived from user performance, with suppression thresholds applied so that small populations cannot be de-anonymised; as a privacy measure rather than a rule of the domain, it is specified as a non-functional requirement (NFR-06). Formative-use limitation (BR-06) prevents assessment output from acquiring consequences the method's reliability does not support.
+The policies below belong to the organisation that operates JobQuest: they state how it deals with users, experts, and partners, independently of how the system is built. Section 5.3.10 turns each of them into processing policies, the rules by which the system handles personal data and connects to third parties, and gives the correspondence between the two. The platform processes personal data, including performance data, and is therefore subject to Vietnam's Law on Personal Data Protection and its implementing decree [99;100], and to comparable frameworks for users in other jurisdictions.
 
-One provision of the law shapes the design directly. Sending a user's response to a model provider located abroad is a cross-border transfer of personal data; responses are therefore stripped of identifying details before they leave the platform, since de-identified data is not personal data under the law. How this provision applies to a university-hosted project, and whether behavioural logs fall within the decree's sensitive categories, are to be confirmed with the university's legal office.
+| ID | Organisational policy | Reason |
+|---|---|---|
+| OP-1 | Data minimisation: users are asked only for the data that exploration and assessment require, and that data is used only for those purposes. | Law on Personal Data Protection [99] |
+| OP-2 | Aggregate-only publication: a statistic derived from user performance is published only in aggregate, with suppression thresholds so that small populations cannot be de-anonymised. | Privacy; specified as NFR-06, since it is a privacy measure rather than a rule of the domain |
+| OP-3 | Formative use: assessment output serves the user's own exploration; it is not passed to employers and does not decide access to any opportunity (BR-06). | The method's reliability does not support other consequences |
+| OP-4 | Controlled sharing abroad: a user's response is shared with a model provider abroad only as far as the task needs, stripped of identifying details, and only with providers that commit not to train on it; every such sharing is treated as a cross-border transfer. | Law on Personal Data Protection, Art. 20 [99] |
+| OP-5 | Provenance disclosure: users are told that scenarios are machine-generated from expert-authored material and that assessments are machine-produced. | Honesty towards users; the law on artificial intelligence |
+| OP-6 | Expert accountability: responsibility for the occupational accuracy of published content lies with the authoring and reviewing domain experts recorded in the system, not with the generating model. | Accuracy of occupational representation (BR-05) |
+| OP-7 | Partner governance: under the intended partnership of Section 4.1.5, data governance also follows the requirements of the Ministry of Education and Training for systems serving students. | Partnership |
 
-Two further policies concern the system's use of generative models. Provenance disclosure requires that users be informed that scenarios are machine-generated from expert-authored material and that assessments are machine-produced. Expert accountability assigns responsibility for the occupational accuracy of published content to the authoring and reviewing domain experts, as recorded in the system, rather than to the generating model. Under the intended partnership described in Section 4.1.5, data governance would additionally follow the requirements of the Ministry of Education and Training for systems serving students. Detailed processing policies, including third-party model providers, are specified in Section 5.3.10.
+: Organisational policies.
+
+OP-4 is the policy that shapes the design most. De-identification lowers the risk of sharing a response abroad, but the organisation does not rely on it to take the sharing outside the law, so every call to a provider abroad is subject to the controls and pre-pilot conditions of Section 5.3.10. How this provision applies to a university-hosted project, and whether behavioural logs fall within the decree's sensitive categories, are to be confirmed with the university's legal office.
 
 ### 4.1.5 Business model and organisation
 
-JobQuest is designed as a public-benefit platform rather than a commercial product, and its business model follows from that position and from the evidence on which the system rests.
+JobQuest is designed as a public-benefit platform rather than a commercial product. It offers learners experiential occupational information before commitment, and offers education authorities and institutions a scalable complement to limited counselling capacity. All content is free to all users, and access to levels and occupations is governed by demonstrated competence (BR-01 to BR-03) rather than by payment, because the users who most need occupational information, secondary students choosing a field under examination and family pressure, are those least able to pay for it.
 
-Value and beneficiaries. The platform offers learners experiential occupational information before commitment, and offers education authorities and institutions a scalable complement to limited counselling capacity. All content is available to all users without charge; access to levels and occupations is governed by demonstrated competence (BR-01 to BR-03) rather than by payment. The choice is deliberate: the users who most need occupational information — secondary students choosing a field under examination and family pressure — are those least able to pay for it, and the platform's effect depends on reaching them.
+Partners and funding. The Ministry of Education and Training, preceded by city-level education departments, may supply distribution through schools, legitimacy with schools and families, a governance framework for students' data, and programme funding; educational-technology organisations may supply pilot hosting, technical cooperation, grants, and cloud credits; industry partners and professional associations supply domain experts; and the host university provides academic oversight. Without user revenue, operation is funded by grants, company sponsorship, a donation box on the platform, and in-kind expert consultation; the first expert panel, in Stage 1, contributes voluntarily, and an honorarium for experts is budgeted from Stage 2. One set of safeguards applies to every partner and funder: none authors, validates, or ranks occupational content; none receives identifiable user data, only aggregate statistics (NFR-06); none may introduce charges, promotional content, or monetisation of users; and every partnership and source of funding is disclosed. Sponsorship is admitted only as acknowledgement, never within scenarios, assessments, or rankings, because paying to shape how occupations are portrayed would conflict with the realistic job preview evidence (Section 2.1) and with BR-07; how it is shown, and how a free service signals its credibility, are set out in Appendix 3.
 
-Partners and funders. The Ministry of Education and Training and educational-technology organisations may each act both as partners and as funders. As a partner, the Ministry — preceded by city-level education departments — supplies distribution through schools, legitimacy with schools and families, and a governance framework for students' data, while edtech organisations supply pilot hosting, distribution, and technical cooperation. As funders, both may provide programme funding, grants, or in-kind support such as cloud credits. Industry partners and professional associations supply and coordinate domain experts, and the host university provides academic oversight. One set of safeguards applies to every partner and funder, whatever its role: none authors, validates, or ranks occupational content; none receives identifiable user data, only aggregate statistics (NFR-06); none may introduce charges, promotional content, or monetisation of users; and every partnership and source of funding is disclosed on the platform.
+Cost. The dominant variable cost is language-model inference, incurred per session, which is why per-session cost is a monitored requirement with a configured ceiling (NFR-11). The dominant fixed cost is expert authoring, incurred per occupation, which is why coverage expands field by field rather than all at once. Model access is provider-portable (NFR-12, DC-02), so inference can move to lower-cost or institutionally hosted models; a panel of smaller judging models from different families is less expensive than a single large judge [74]; and because a seed fixes a scenario's canon events, keyed options, and rubric in advance (BR-05), run-time generation is confined to the narrative between those events, which bounds its length and therefore its cost.
 
-Funding and sustainability. Without user revenue, operation is funded through public and philanthropic support: grant funding sought from the Ministry and from educational-technology organisations; sponsorship from companies, which may contribute experts as well as funds; voluntary donations through a donation box on the platform; and in-kind contribution of expert consultation. The first expert panel, in Stage 1, contributes voluntarily; from Stage 2 an honorarium for experts is budgeted within grant funding. The cost structure determines how that funding must be managed. The dominant variable cost is language-model inference, incurred per session, which is why per-session cost is a monitored requirement (NFR-11). The system manages it by enforcing a configured ceiling on the model cost of each session, a cost-management mechanism specified with the design in Chapter 5. The dominant fixed cost is expert authoring, incurred per occupation, which is why coverage expands field by field rather than all at once. Model access is provider-portable (NFR-12, DC-02), so that inference can move to lower-cost or institutionally hosted models as funding conditions change. Two further levers reduce cost. A panel of smaller judging models from different families is less expensive than a single large judge [74], and because a seed fixes a scenario's canon events, keyed options, and rubric in advance (BR-05), run-time generation is confined to the narrative between those events, which bounds the length and therefore the cost of each generation.
-
-Sponsorship and content integrity. A model in which employers paid to shape how occupations are portrayed would reward favourable portrayal, in direct conflict with the realistic job preview evidence (Section 2.1) and with BR-07. Sponsorship is therefore admitted only as acknowledgement. Sponsoring companies are named, with their logos, under a plain "Supported by" heading; the acknowledgement carries no slogans, product claims, or links to product pages, and it never appears within scenarios, assessments, or rankings. Sponsors do not author, approve, or rank content, and every sponsorship is disclosed. Whether such an acknowledgement falls within the advertising regulations is subject to legal review, to be settled with the university's legal or partnership office before any logo is displayed.
-
-Perception of a free service. A service offered without charge can be taken to be of low quality. The platform answers this with signals of credibility rather than with a price. Sponsor acknowledgements and the donation box are present from the outset. A badge marks scenarios validated by domain experts; it is shown only on scenarios that experts have actually approved, and therefore from Stage 1. Evaluation results are published with what they establish stated, since the pilots do not establish agreement with experts. Endorsement by the Ministry or by partner institutions is deferred to Stage 3. No paid tier is introduced.
-
-Starting point and growth roadmap. A public authority does not adopt an unproven platform, so the project begins where it stands and advances only as evidence accumulates. The policy direction supports the end goal: the national scheme on career guidance and student streaming in general education, approved by Decision 522/QĐ-TTg, covered the period 2018–2025 [95]; its results were reviewed in November 2025, with a decree on career guidance and educational streaming in preparation [96]; and Ho Chi Minh City has set a 2030 target of at least 35% of students in basic sciences, engineering, and technology [97]. Table 4.2 sets out the stages. Each has a gate — the evidence required before the next begins — and meeting the thresholds of the two research problems is the evidence that justifies approaching funders and authorities.
-
-The stages, their periods, activities, funding, and the gate to the next stage are tabulated in Appendix 3.
-
-The project remains university-hosted during Stages 0 and 1, which gives it institutional standing without a separate legal entity. The operating organisation formed in Stage 2 is to take a non-commercial form consistent with free access, such as a social enterprise or a university-affiliated centre, to be settled with legal advice at that stage.
-
-Organisational structure. The organisation is staged. During the present phase and the capstone phase, the three-member project team holds every operating role, one member holding several where necessary; domain experts join from the capstone phase; and the project advisor provides academic oversight. For sustained operation after the capstone phase, the proposed structure places a steering committee — with representatives of the Ministry, the host university, funding organisations, and the project lead — above five operating units, advised by an expert board of senior domain and assessment specialists. Table 4.3 sets out the units, their positions, and their responsibilities. The indicative core is about eleven full-time positions, with domain leads part-time and contributing experts engaged per occupation, a size chosen to remain sustainable on grant funding. The numbers of positions are indicative and the structure is not rigid: in the early stages one person may hold more than one position.
-
-The units, positions, and responsibilities are tabulated in Appendix 3.
-
-Occupational domains are the unit of content governance: each has a domain lead accountable for its accuracy. Within the information technology field covered in the present phase, the proposed domains are software engineering; data and artificial intelligence; network and systems infrastructure; information security; and IT product and business analysis. Each further field is added as a new domain with its own lead, which is how coverage expands without restructuring the organisation.
+Roadmap and organisation. A public authority does not adopt an unproven platform, so the project advances in stages, each with a gate, the evidence required before the next begins (Appendix 3); meeting the thresholds of RP-1 and RP-2 is the evidence that justifies approaching funders and authorities. The policy direction supports the end goal: the national scheme on career guidance and student streaming in general education, approved by Decision 522/QĐ-TTg, covered 2018–2025 [95] and was reviewed in November 2025 [96]; Circular 16/2026/TT-BGDĐT, in force from 24 March 2026, sets out how general education institutions provide career guidance, including career experiences and the use of digital tools [206]; and Ho Chi Minh City's plan for 2026–2030 targets at least 35% of school and tertiary students pursuing basic sciences, engineering, or technology by 2030 [97]. During the present and capstone phases, the three-member team holds every operating role within the host university, domain experts join from the capstone phase, and the advisor provides academic oversight. For sustained operation, a steering committee is proposed above five operating units, with occupational domains as the unit of content governance, each under a domain lead accountable for its accuracy (Appendix 3).
 
 ## 4.2 System Description
 
@@ -381,38 +396,61 @@ Occupational domains are the unit of content governance: each has a domain lead 
 
 JobQuest is a web-based platform that presents occupations as sequences of performable tasks, assesses the competencies a user demonstrates while performing them, and uses those assessments to structure further exploration. Its purpose is to supply occupational information experientially, at a breadth that authored content cannot reach, to people who must choose or change an occupation.
 
-Figure OV-01 gives the platform at a glance: experts supply the content, AI generates and assesses it under their control, and the explorer performs the tasks and uses the assessment to choose what to try next.
+Figure OV-01 gives the platform at a glance: experts supply the content, AI generates and assesses it under their control, and the explorer performs the tasks and uses the assessment to choose what to try next. Its colours separate the three groups whose interaction forms the main flow, author (the domain expert), publish (the content administrator), and experience (the explorer), from the processing done by the system (steps 2, 5, and 6 and the model gateway) and from the supporting and external parts, system administration and the language models. Solid arrows are the flow between steps and the actions of users; dashed arrows are calls from the system to a language model, which only ever receives de-identified text.
 
-![Overview of JobQuest: the core loop and its four user groups (OV-01).](latex/figures/OV-01_JobQuestOverview.png){width=1}
+![Overview of JobQuest: the main flow of the three interacting user groups, the processing of the system, and the supporting and external parts (OV-01).](latex/figures/OV-01_JobQuestOverview.png){width=1}
 
 The experience is delivered through three presentation and progression conventions selected against the evidence in Section 2.3 rather than by preference. Progression follows a role-playing convention, in which levels and access to further occupations are earned through demonstrated competence rather than time spent, which the role-play evidence supports as the genre most associated with skill acquisition. Scenarios are presented in a branching narrative form comparable to a visual novel, the narrative moderator being among the strongest identified in the gamification meta-analyses. Career and life events are introduced probabilistically across sessions, a convention drawn from roguelike design, so that the circumstances bearing on occupational fit vary between runs; consistent with the harm evidence in Section 2.3, this randomisation governs narrative variety only and is not coupled to any reward schedule or monetisation. These conventions carry engagement; consistent with Section 2.8 they are not relied upon for competence development, which rests on task authenticity and assessment.
 
-The system serves four user groups: the explorer, the domain expert, the content administrator, and the system administrator.
+The system serves four user groups. The table gives the part each plays; their full descriptions are in Appendix 3.
 
-The explorer is the primary user: a student choosing a field of study, a graduate entering the labour market, or a worker considering transition. The explorer performs tasks, receives assessment and guidance, accumulates competence credit, and navigates among occupations. All other groups exist to make this possible.
+| User group | Who they are | What they do in the system |
+|---|---|---|
+| Explorer | A student choosing a field of study, a graduate entering the labour market, or a worker considering transition; the primary user | Performs tasks, receives assessment and guidance, accumulates competence credit, and navigates among occupations |
+| Domain expert | A senior or lead practitioner, typically with five or more years in the role; three to four per role, from at least two types of organisation | Authors and owns the occupational content of scenarios and reviews generated scenarios and disputed judgments; the guarantor that the representations correspond to real work |
+| Content administrator | Staff of the operating organisation | Manages the occupation catalogue, arranges the presentation of expert content, publishes scenarios, and operates their lifecycle, without authoring occupational content |
+| System administrator | Staff of the operating organisation | Configures and monitors the generation and assessment models, manages cost, accounts, and access, and oversees data protection controls |
 
-The content administrator manages the occupation catalogue and is responsible for how expert-authored content reaches explorers: arranging its layout and presentation in gameplay; creating, reviewing, and publishing occupations; and operating the content lifecycle, including monitoring coverage and currency across occupations and arranging revalidation. The content administrator does not author or alter occupational content, which belongs to the domain experts.
+: User groups of the system.
 
-The system administrator operates the platform: configuring and monitoring the generation and assessment models, managing capacity and cost, administering accounts and access, and overseeing data protection controls.
+Four counts describe the scope of the present phase, and they measure different things. The table keeps them apart, so that the size of the data catalogue is not read as the number of playable occupations.
 
-Domain experts are senior or lead practitioners in an occupation, typically with around five or more years in the role and experience supervising junior staff, who therefore know what entry-level work demands and where newcomers typically fail. They use the system directly: they author and own the occupational content of scenarios — the required facts, target competencies, response options and their effectiveness keys, and rubrics — and they review the scenarios the system generates and the cases in which automated judgment departs from their own. Each role is served by three to four experts, three being the accepted minimum for content validation [69], drawn from at least two types of organisation — such as product, outsourcing, startup, and in-house enterprise IT — because the same job title involves different work in different organisations; no expert reviews scenarios generated from a seed they helped prepare. Their involvement is heaviest when an occupation's seeds are first prepared and lighter thereafter, through annual revalidation, and is arranged part-time through partner organisations; the first panel is recruited through the advisor's and the university's alumni networks and contributes voluntarily. Across the approximately twenty-two IT roles in scope, the full network is some sixty-six to eighty-eight experts, reached progressively (Section 4.1.5). In the present phase the project team prepares provisional seeds from authoritative public sources under the advisor's guidance, and these are not presented as expert-validated. This group is the guarantor of the system's central claim, that its representations correspond to real work.
+| Scope | Count | Status in the present phase |
+|---|---|---|
+| Occupational profiles in the data catalogue | 221 (22 in IT, 199 outside IT) | Standardised from O\*NET and ESCO for design and progression; the 199 outside IT have 1,195 levels, four to seven each (D-117); not playable content |
+| Pilot roles planned for Stage 1 | 3 | Planned: back-end engineering, DevOps and cloud engineering, business analysis |
+| Playable shift seeds | 1 (`SWE_BACKEND.L3.m2`) | Implemented; a draft written by the team from public sources, pending domain-expert review (BR-05). Two earlier activity scenarios remain from the prototype |
+| Seeds on which the AI tier has been evaluated | 1, in pilots only | The judge panel at three model tiers and the narrator were piloted on the sample seed, without independent labels (Section 7.3.4); Section 7.3.3 reports a baseline of the earlier keyword grader. No evaluation against expert labels has been run |
+
+: Scope of the present phase.
 
 ### 4.2.2 Research problems
 
-In this report, a research problem is a question that meets three conditions: the answer is not established in the existing literature; the answer constitutes knowledge that generalises beyond this particular system; and the project's evaluation produces evidence that answers it. A question resolved by a design decision fails the second condition, and a question about how evidence is gathered concerns method rather than a problem. Two questions meet all three conditions, both in artificial intelligence applied to education, and they correspond to the first two specific objectives in Section 1.2.
+A research problem here is a problem that the project must solve to reach its objectives and for which no ready-made solution exists. Four are identified. Each is stated first as a problem, what must be achieved and what makes it hard, and then, separately, as the approach the project takes and where that approach is designed and evaluated: the approach answers the problem and is not part of it. RP-1 and RP-2 correspond to the first two specific objectives of Section 1.2. RP-3 and RP-4 concern the engine that runs a shift and the orchestration of its story, on which the first and third objectives also depend.
 
-RP-1, grounded generation of occupational scenarios. The literature establishes that language models generate fluent instructional content but that fidelity to a specified domain requires explicit constraint (Section 2.5); it does not establish how accurate expert-seeded generation is for task-based occupational content, nor whether generated tasks preserve the competency they target (Section 2.2). The question is therefore: when generation is constrained by an expert-authored seed specifying required facts and target competencies, what proportion of generated scenarios do domain experts judge to be occupationally accurate and to require the target competency, and how does this compare with generation from the same instructions without the seed? The comparison is what makes the answer knowledge rather than description, since without it an accuracy figure cannot be attributed to the seeding.
+RP-1, grounded generation of occupational scenarios.
 
-RP-2, validity of language-model stealth assessment. Reported agreement between automated judges and human raters is systematically optimistic, and chance-corrected, difficulty-stratified validation is rarely reported (Section 2.5); nor has such assessment been validated where the evidence of competence is the performance of a task rather than an answer to a test item (Section 2.2). The question is therefore: to what extent does rubric-based automated judgment of task responses agree with domain-expert judgment of the same responses, measured by quadratic weighted kappa, relative to the agreement between experts themselves, and how does that agreement vary with item difficulty and across repeated runs? Expert–expert agreement provides the ceiling against which the automated judge is interpreted.
+*Problem.* The literature establishes that language models generate fluent instructional content but that fidelity to a specified domain requires explicit constraint (Section 2.5); it does not establish how accurate expert-seeded generation is for task-based occupational content, nor whether generated tasks preserve the competency they target (Section 2.2). The question is therefore: when generation is constrained by an expert-authored seed specifying required facts and target competencies, what proportion of generated scenarios do domain experts judge to be occupationally accurate and to require the target competency, and how does this compare with generation from the same instructions without the seed? The comparison is what makes the answer knowledge rather than description, since without it an accuracy figure cannot be attributed to the seeding.
 
-Two further questions arise in the project and are addressed, but they are not research problems under these conditions.
+*Approach.* Generation is constrained by an expert-authored seed: the narrator receives a filtered view of the scene, never the scoring keys, and every output passes deterministic rule checks before it is shown (Sections 5.2.3 and 5.3.6). Expert judgment of accuracy, compared with generation without the seed, is the evaluation planned in Section 7.3; it has not yet been run.
 
-| Question | Condition not met | Where it is addressed |
-|---|---|---|
-| How should demonstrated competence determine access to adjacent occupations? | Resolved by a design decision based on occupational taxonomies; the project does not generate new knowledge about it | Design (Chapter 5) |
-| Does the engagement design sustain exploration without displacing learning? | Answerable only through longitudinal user study, which the offline evaluation does not provide | Subsequent work |
+RP-2, validity of language-model stealth assessment.
 
-: Questions addressed in the project but not treated as research problems.
+*Problem.* Reported agreement between automated judges and human raters is systematically optimistic, and chance-corrected, difficulty-stratified validation is rarely reported (Section 2.5); nor has such assessment been validated where the evidence of competence is the performance of a task rather than an answer to a test item (Section 2.2). The question is therefore: to what extent does rubric-based automated judgment of task responses agree with domain-expert judgment of the same responses, measured by quadratic weighted kappa, relative to the agreement between experts themselves, and how does that agreement vary with item difficulty and across repeated runs? Expert–expert agreement provides the ceiling against which the automated judge is interpreted.
+
+*Approach.* A panel of three judges from three model families answers yes-or-no questions about observable behaviour, each yes backed by a quotation, and code computes the levels (Sections 5.2.3 and 5.3.6). In the shift design the unit of judgment is one soft-skill sub-item in one segment, on the ordinal levels 0, 1, and 2 (Section 4.1.2); counterproductive flags are compared as a separate yes-or-no judgment, and an item marked not assessed is excluded from agreement rather than counted as zero. Agreement with experts is measured by the method of Section 7.3; so far the panel has been piloted without independent labels.
+
+RP-3, an engine that turns an occupation into a playable and assessable shift.
+
+*Problem.* A day of work is open-ended: the user may open tools, talk to colleagues, and act in any order, under time pressure. To be playable and fair, the same situations must nevertheless reach every user at the right moment, and what the user does must be divided into parts that can be graded and compared. To be trusted, the score that unlocks a level must be the same whether it is computed in the browser for immediate feedback or on the server, and a run must be reproducible from what happened, so that any grade can be checked later. A fixed branching script would bound the user's freedom, and a free simulation would make outcomes hard to compare. The problem is to represent a shift as data that an expert can author and an engine can run: the clock and the cost of actions, the canon events and when they fall due, the segments that are graded, and the rules of credit and unlocking.
+
+*Approach.* A framework-free engine, *game-core*, shared by browser and server, runs the shift from its seed: actions cost time points, nodes fire at set times or when triggered, segments close and are queued for grading, and credit follows D-114; a run is an append-only log of events whose fold gives its state (Sections 5.3.1 and 5.3.5). It is verified by the automated tests of Chapter 6 and the test plan of Section 5.3.9.
+
+RP-4, adaptive orchestration of the story.
+
+*Problem.* Characters must answer what this user actually did, so the story has to adapt; yet the expert's canon must hold, every user must meet the same assessed situations, and no character may reveal the scoring keys or events not yet reached. A language model left to run the story would drift from canon and could disclose what it is given, while a fixed script cannot react. A non-player character only voices the story; something else must decide it. The problem is to decide, at every turn, what the story does next and what each character knows: when the main script applies and when it adapts, who speaks, whether a question may be asked, and what information about this user a character receives.
+
+*Approach.* The engine acts as the director. It fires the canon nodes, adapts the lead-in of a node to what the user has done without changing its core or its options (D-128), sets narrative flags from yes-or-no checks of the user's words (D-129), and assigns each turn to a character with a hook. The narrator receives only a filtered view of the scene, the cards of the characters present limited to what each knows, and writes the lines of that turn (D-130); rule checks hold the lines to canon (Section 5.3.6). How well adaptation preserves the expert's intent has not yet been measured.
 
 ### 4.2.3 Challenges and difficulties
 
@@ -428,7 +466,7 @@ Evaluation without deployment limits what the project can establish. Offline ben
 
 Operating without user revenue makes cost a design constraint rather than a commercial concern. Inference cost per session must remain within what grant funding can sustain, which constrains model choice, response length, and caching strategy.
 
-Interaction modality limits what the platform can represent, and the limit differs by competency. Hamstra et al. [98] argue that the realism of a simulation should be understood not as physical resemblance but as functional task alignment — the correspondence between what a task demands and what the real situation demands — noting that physical fidelity has been found largely independent of educational effectiveness. On this view the relevant question is not whether a screen-based task looks like a workplace but whether it demands what the work demands. Table 4.5 compares the competencies a JobQuest task can involve with their counterparts in a live work situation, rating alignment on four levels: high, moderate, partial, and low.
+Interaction modality limits what the platform can represent, and the limit differs by competency. Hamstra et al. [98] argue that the realism of a simulation should be understood not as physical resemblance but as functional task alignment — the correspondence between what a task demands and what the real situation demands — noting that physical fidelity has been found largely independent of educational effectiveness. On this view the relevant question is not whether a screen-based task looks like a workplace but whether it demands what the work demands. The table below compares the competencies a JobQuest task can involve with their counterparts in a live work situation, rating alignment on four levels: high, moderate, partial, and low.
 
 | Competency | In a JobQuest task | In a live work situation | Alignment |
 |---|---|---|---|
@@ -448,33 +486,114 @@ Two consequences follow. Alignment is highest for the competencies at the core o
 
 Localisation presents a further difficulty: occupational taxonomies are authored in English for other labour markets, and their occupational structures do not map cleanly onto Vietnamese practice, requiring expert adaptation rather than translation.
 
-## 4.3 User's Requirements
+## 4.3 User Requirements
 
-Requirements are expressed first as user requirements per group, each with a priority (Must, Should, Could). These are then analysed into functional, non-functional, and data requirements. Each of these carries two verification methods: a business verification, by which a stakeholder — an explorer, a domain expert, a content administrator, or a system administrator — confirms that the requirement meets its purpose, through acceptance tests, walkthroughs, or expert review; and a technical verification, by which the development team confirms that the implementation behaves correctly, through automated, integration, boundary, load, or fault-injection tests. The requirements are aligned with the use case diagram UC-00, the activity diagrams AD-01a to AD-05e, and the state machine SM-01 of Chapter 5. The business verification and the technical verification of each functional, non-functional, and data requirement are given in Appendix 3.
+User requirements state what each group of users needs from the system, in the users' own terms; Section 4.4 analyses them into system requirements. They are 20 for explorers, 9 for domain experts, 8 for content administrators, and 4 for system administrators, each with a priority of Must, Should, or Could. They are summarised below by group; Appendix 3 gives each in full as a user story, for example UR-E11: "As an explorer, I want to resume where I stopped after an interruption or a system failure, and to be told promptly if something has failed, so that I never lose work I have done" (Must).
 
-### 4.3.1 User requirements
+Explorers. Explorers need to try occupations freely, to work in the forms the work takes, to be judged as an expert would judge them, and to keep their progress and their privacy.
 
-The user requirements are 20 for explorers (UR-E01 to UR-E20), 9 for domain experts (UR-D01 to UR-D09), 8 for content administrators (UR-C01 to UR-C08), and 4 for system administrators (UR-S01 to UR-S04). Each is written as a user story with a priority of Must, Should, or Could, and all are listed in Appendix 3. The functional, non-functional, and data requirements below are derived from them.
+| ID | The user wants to | Priority |
+|---|---|---|
+| UR-E01 | Create an account or sign in with Google, recover it, and find my progress on every visit | Must |
+| UR-E02 | Browse occupations, read what each involves at every level, including its downsides, and try any entry level | Must |
+| UR-E03 | Get optional suggestions of where to start, with a description of myself that explains them | Should |
+| UR-E04 | Read my role, team, and working context before each scenario | Must |
+| UR-E05 | Perform tasks that practitioners would recognise, with an objective I understand | Must |
+| UR-E06 | Respond in the forms the work takes: choosing, ordering, prioritising, or writing | Must |
+| UR-E07 | Get hints when stuck, at a small cost to my best possible score | Should |
+| UR-E08 | Have my response judged as an expert would, probed when unclear, and returned with result, explanation, and guidance | Must |
+| UR-E09 | Receive follow-up questions and feedback without long waits, and see progress while I wait | Must |
+| UR-E10 | Play on a phone, over a weak connection, with assistive technology, without installing anything | Must |
+| UR-E11 | Resume after an interruption or failure and be told promptly when something fails | Must |
+| UR-E12 | Know which content and judgments are produced by AI | Must |
+| UR-E13 | Choose scenarios in a level, have my competencies recorded, and open higher levels as they grow | Must |
+| UR-E14 | Start an adjacent occupation at a level my competencies support | Should |
+| UR-E15 | See the career path across the levels of an occupation | Should |
+| UR-E16 | Rate an occupation after completing it and see how others rated it, without exposing anyone | Should |
+| UR-E17 | Keep a private record of what I have attempted and demonstrated | Should |
+| UR-E18 | Keep my responses and results private, never passed to employers, and deleted when I ask | Must |
+| UR-E19 | Answer short side quests for bonus points | Could |
+| UR-E20 | Send feedback about the whole app | Should |
 
-### 4.3.2 Functional requirements
+: User requirements of explorers.
+
+Domain experts. Domain experts need to author content with AI assistance while keeping control of every fact and key, and to review one another's work.
+
+| ID | The user wants to | Priority |
+|---|---|---|
+| UR-D01 | Write a scenario's context with AI assistance and set task types, option scores, rubric, hints, events, and side quests | Must |
+| UR-D02 | Have every published scenario keep the facts and option scores exactly as I set them | Must |
+| UR-D03 | Review another expert's scenario against shared criteria: approve, request changes, or reject | Must |
+| UR-D04 | See where the automated judge disagrees with expert judgments | Should |
+| UR-D05 | Revalidate published content when practice changes | Should |
+| UR-D06 | Create and update the profile of an occupation: levels, descriptions, future roles, downsides, salary | Should |
+| UR-D07 | Rate responses and generated scenarios blind, independently of other experts | Should |
+| UR-D08 | Play the draft game before publication without my play counting as explorer data | Must |
+| UR-D09 | Add sample answers with expert scores | Should |
+
+: User requirements of domain experts.
+
+Content administrators. Content administrators need to carry a scenario from opening to publication and retirement, and to present expert content without changing it.
+
+| ID | The user wants to | Priority |
+|---|---|---|
+| UR-C01 | Add an occupation and track it through authoring, review, publication, and retirement without developers | Must |
+| UR-C02 | Arrange how approved content is presented, without altering its substance | Must |
+| UR-C03 | Publish a scenario only after approval and the author's play-test | Must |
+| UR-C04 | See coverage and play statistics for my occupations | Should |
+| UR-C05 | Replace an outdated scenario by retiring it and opening a new one | Should |
+| UR-C06 | Open a scenario for each task and assign a reviewer other than its author, with a deadline | Must |
+| UR-C07 | Import occupational reference data from O\*NET and ESCO | Should |
+| UR-C08 | Define the criteria experts use to review scenarios | Must |
+
+: User requirements of content administrators.
+
+System administrators. System administrators need to operate the AI tier within budget and to manage accounts and access.
+
+| ID | The user wants to | Priority |
+|---|---|---|
+| UR-S01 | Configure which models generate and which assess, keep them separate, and change provider without touching content | Must |
+| UR-S02 | Monitor usage, cost, and failures, re-run failed AI jobs, and keep each session within budget | Must |
+| UR-S03 | Manage every account: roles, occupations, activity logs, disabling and deleting | Must |
+| UR-S04 | Review feedback sent about the app | Should |
+
+: User requirements of system administrators.
+
+## 4.4 System Requirements
+
+System requirements state what the system must do to meet the user requirements: its functions (Section 4.4.1), the qualities those functions must have (Section 4.4.2), and the data it holds (Section 4.4.3). Each traces back to the user requirements of Section 4.3, and the table at the end of Section 4.4.3 follows four representative needs from user requirement to test case.
+
+Each functional, non-functional, and data requirement carries two verification methods. A business verification is the means by which a stakeholder (an explorer, a domain expert, a content administrator, or a system administrator) confirms that the requirement meets its purpose, through acceptance tests, walkthroughs, or expert review. A technical verification is the means by which the development team confirms that the implementation behaves correctly, through automated, integration, boundary, load, or fault-injection tests. Both are given for every requirement in Appendix 3. The requirements are aligned with the use case diagram UC-00, the activity diagrams AD-01a to AD-05e, and the state machine SM-01 of Chapter 5. They specify the target system; which of them the prototype already meets is traced in Appendix 4.
+
+### 4.4.1 Functional requirements
+
+The functional requirements are grouped by the role they serve, and each group is analysed before the table.
+
+Explorer requirements (FR-01 to FR-20) cover the exploration process of Section 4.1.2. Their Must group, derived from the Must user requirements, comprises the account, browsing and entry, the shift itself, and its assessment and feedback (FR-01, FR-02, FR-05, FR-06, FR-08 to FR-12, FR-14, FR-15). Without these the platform cannot convey an occupation. The remaining requirements extend that core: orientation (FR-03, FR-04), adjacency (FR-07), hints (FR-13), side quests (FR-16), the career path (FR-17), the private record (FR-18), and feedback (FR-19, FR-20). FR-10 to FR-15 are worded for the shift, the unit of play of the present design: a scenario is played as a shift, and it is graded by segment rather than by answer. FR-11 depends on the judge configuration of FR-42 and on the assessment records of DR-07; FR-12 depends on the canon events an expert sets under FR-22. FR-07 is designed, but its implementation is deferred until the team settles how adjacency is computed for each explorer (D-122, D-124).
+
+Domain-expert requirements (FR-21 to FR-29) place occupational accuracy in the hands of experts. The authoring expert supplies knowledge and sets every key (FR-22, FR-23), an expert other than the author reviews the scenario (FR-25), and the author play-tests it before release (FR-26). FR-24, FR-28, and FR-29 produce the expert judgments against which generation and assessment are measured (RP-1, RP-2).
+
+Content-administrator requirements (FR-30 to FR-39) carry a scenario through the lifecycle of SM-01 without touching its substance. FR-33, FR-34, and FR-37 enforce the independence and the order of the gates of BR-05 and BR-13; FR-35 and FR-36 govern presentation only.
+
+System-administrator requirements (FR-40 to FR-43) operate the AI tier. FR-42 enforces DC-01 whenever models are configured, and FR-43 makes cost and failures visible and lets failed jobs be re-run.
 
 | ID | Functional requirement | Group |
 |---|---|---|
 | FR-01 | Register, sign in with a password or Google, and recover the account | Explorer |
 | FR-02 | Edit, sign out of, and delete the account | Explorer |
-| FR-03 | Run an optional, retakable RIASEC orientation quiz suggesting occupations [41] | Explorer |
+| FR-03 | Run an optional, retakable RIASEC orientation quiz suggesting two or three occupation regions to try first [41] | Explorer |
 | FR-04 | Show the explorer's portrait for their RIASEC profile, including the social index | Explorer |
 | FR-05 | Browse occupations on the Galaxy Map and show each profile with its downsides and level descriptions | Explorer |
-| FR-06 | Open the entry level of every published occupation to every explorer | Explorer |
-| FR-07 | Let explorers start an adjacent occupation at a higher level when overlap conditions are met | Explorer |
+| FR-06 | Open the entry level of every published occupation to every explorer, except the twelve occupations covered by the exception of BR-01 | Explorer |
+| FR-07 | Let explorers start an adjacent occupation at a higher level when overlap conditions are met (implementation deferred) | Explorer |
 | FR-08 | Enrol in levels, choose scenarios, award credit, and unlock the next level | Explorer |
 | FR-09 | Offer the role, team, and context before each scenario | Explorer |
-| FR-10 | Support choice, ordering, prioritising, and free-text answers | Explorer |
-| FR-11 | Score each free-text answer, including every follow-up answer, with anchor points backed by quotations | Explorer |
-| FR-12 | Answer follow-up questions generated by AI on free-text answers | Explorer |
-| FR-13 | Offer hints when the explorer is stuck | Explorer |
-| FR-14 | Return result, feedback, and guidance separately | Explorer |
-| FR-15 | Record evidenced expertise and soft-skill competencies, capped per skill per scenario | Explorer |
+| FR-10 | Let the explorer act in a shift through keyed options, including ordering and prioritising, through free text in conversations and work artefacts, and through actions in simulated work tools | Explorer |
+| FR-11 | Grade each closed segment of a shift against its checklist of soft-skill sub-items, at levels 0, 1, or 2 with separate counterproductive flags, every positive finding backed by a quotation of the explorer's own words or by an action they took | Explorer |
+| FR-12 | Let non-player characters reply and ask follow-up questions in their own voice, written by AI within the turn the engine assigns, and let the explorer answer them | Explorer |
+| FR-13 | Offer hints when the explorer is stuck; record hint use and weight the response lower as evidence | Explorer |
+| FR-14 | Return the result, the quoted evidence with feedback, and guidance separately at the end of each shift | Explorer |
+| FR-15 | Record evidenced soft-skill levels and occupational keywords, with credit capped per soft-skill group per shift | Explorer |
 | FR-16 | Offer optional side quests for bonus points | Explorer |
 | FR-17 | Show the career path of each occupation level | Explorer |
 | FR-18 | Show a private record of attempts, expertise and soft-skill points, awards, and past scenario feedback | Explorer |
@@ -506,12 +625,14 @@ The user requirements are 20 for explorers (UR-E01 to UR-E20), 9 for domain expe
 
 : Functional requirements.
 
-### 4.3.3 Non-functional requirements
+### 4.4.2 Non-functional requirements
+
+The non-functional requirements fall into three groups. Trust and quality requirements (NFR-05 to NFR-07, NFR-14 to NFR-17) protect the explorer and the integrity of content and judgment; NFR-14 and NFR-15 are the operational form of RP-2 and RP-1. Runtime and operations requirements (NFR-01 to NFR-04, NFR-11, NFR-12, NFR-18) keep play responsive and recoverable at a bounded cost. NFR-01 and NFR-02 are measured from the explorer's action to the signal the explorer sees: NFR-01 from the submission of a turn that needs AI to its narrated lines, and NFR-02 from the close of a segment to its judgement. Grading runs in the background and holds back only the end-of-shift summary, so NFR-02 bounds that wait rather than the pace of play. Access and maintainability requirements (NFR-08 to NFR-10, NFR-13, NFR-19) keep the platform usable by its intended users and extensible through content alone. NFR-08 restricts the interface and content to Vietnamese (D-96), and NFR-19 states WCAG 2.1 level AA as the target. Every figure in these requirements is a target; Chapter 7 states how each is measured.
 
 | ID | Non-functional requirement | Category |
 |---|---|---|
-| NFR-01 | Follow-up generation within 5 s (95th percentile); progress shown after 2 s | Performance |
-| NFR-02 | Free-text assessment within 8 s (95th percentile) | Performance |
+| NFR-01 | Narration of a turn that needs AI within 5 s (95th percentile), from submission to the narrated lines; progress shown after 2 s | Performance |
+| NFR-02 | Grading of a closed segment within 8 s (95th percentile), from segment close to its judgement; grading never blocks play | Performance |
 | NFR-03 | Progress survives interruption | Reliability |
 | NFR-04 | Failover to another model when a model fails; no progress lost and user notified within 10 s when no model is available | Reliability |
 | NFR-05 | Minimal, encrypted, deletable personal data; only de-identified answers sent to AI providers | Security and privacy |
@@ -532,7 +653,7 @@ The user requirements are 20 for explorers (UR-E01 to UR-E20), 9 for domain expe
 
 : Non-functional requirements.
 
-Design constraints are recorded separately from business rules, since they arise from implementation choices rather than from the domain. Each derives from at least one non-functional requirement: the requirement states what must be achieved, and the constraint fixes or prohibits a design choice so that it can be.
+Design constraints are recorded separately from business rules, since they arise from implementation choices rather than from the domain. Each derives from at least one non-functional requirement: the requirement states what must be achieved, and the constraint limits the design choices available to achieve it.
 
 | ID | Design constraint | Derived from | Rationale |
 |---|---|---|---|
@@ -543,17 +664,23 @@ Design constraints are recorded separately from business rules, since they arise
 
 : Design constraints.
 
-### 4.3.4 Data requirements
+Identifiers are kept stable across versions of this specification, so a gap marks an item that was withdrawn rather than renumbered. DC-04, a per-session ceiling on model cost, was withdrawn because it is a solution rather than a constraint; the ceiling is now part of NFR-11. The gaps among the business rules follow the same convention: BR-08 became NFR-06, BR-09 became DC-01, BR-12, on staff test runs, is covered by the exclusion of play-tests from statistics (NFR-06), and BR-10, a rule on cardinality, was dropped.
+
+DC-01 constrains model families, not the route by which a model is reached. The three judges are called through one routing service restricted to endpoints with zero data retention (D-131); the constraint still holds, because each judge belongs to a different family from the other two and from the narrator.
+
+### 4.4.3 Data requirements
+
+The data requirements fall into five groups by owner and lifecycle. Occupational reference data (DR-01 to DR-03, DR-15) is imported from O\*NET 31.0 and ESCO 1.2.1 with their attribution kept, and it is adapted by experts, since neither taxonomy is written for Vietnamese practice. Content data (DR-04, DR-05, DR-13, DR-14, DR-19) is versioned: a published release is immutable, and every change of state is logged (NFR-16). Explorer data (DR-06 to DR-08, DR-11, DR-12, DR-18) is personal and subject to Section 4.1.4. Play-test sessions are flagged (DR-11) so that they never enter explorer statistics. The expert reference set (DR-09) is evaluation data, and operational data (DR-10, DR-16, DR-17) supports administration.
 
 | ID | Data requirement | Source |
 |---|---|---|
 | DR-01 | Occupational reference data (occupations, tasks, skills) | O\*NET and ESCO, imported by the content administrator and adapted for Vietnamese practice by domain experts |
 | DR-02 | Competency taxonomy with observable indicators | Derived from DR-01 under expert adaptation |
-| DR-03 | Occupational adjacency with overlap measures | Computed from DR-01/DR-02 |
+| DR-03 | Similarity between pairs of occupations, from which each explorer's adjacency is computed | Computed from DR-01/DR-02 |
 | DR-04 | Scenario content: context, activities, option scores, rubric, hints, random events, side quests | Author domain expert with AI assistance |
 | DR-05 | Generated scenarios with provenance | System |
 | DR-06 | User progress: enrolled levels, competence credit capped per scenario, side-quest points, play history, end-of-scenario feedback, awards | System |
-| DR-07 | Assessment records, including each judge's score and the combined grade per answer, hidden feedback notes, hint use, and explorer flags | System and AI judges, with flags from explorers |
+| DR-07 | Assessment records: each judge's answers with quotations, the combined level per sub-item and segment, counterproductive flags, the provenance of every model call, hint use, and explorer content flags | System and AI judges, with flags from explorers |
 | DR-08 | Five-attribute occupation ratings (project-defined) | Explorers |
 | DR-09 | Expert reference set stratified by difficulty | Domain experts |
 | DR-10 | Operational telemetry | System |
@@ -569,11 +696,22 @@ Design constraints are recorded separately from business rules, since they arise
 
 : Data requirements.
 
-Personal data within DR-06, DR-07, DR-08, DR-11, DR-12, DR-16, and DR-18 is subject to the policies in Section 4.1.4. DR-09 contains no personal data and is retained as a research asset.
+Personal data within DR-06, DR-07, DR-08, DR-11, DR-12, DR-16, and DR-18 is subject to the policies in Section 4.1.4. DR-09 will include real responses from volunteer participants once an evaluation with expert labels is run. The copies exchanged for rating are de-identified and checked, the originals stay under access control, and the set is retained as a research asset only within the participants' consent.
 
-## 4.4 Summary
+The table below traces four representative needs from user requirement to test case, one for each group of users. Appendix 4 maps every requirement to its use case, design, and implementation status, and Appendix 5 lists the test cases by group.
 
-This chapter specified the proposed system against the domain established in Chapters 1 to 3. The business context identified three operating processes — exploration, content lifecycle, and evaluation — and twelve business rules, several of which derive from the evidence reviewed in Chapter 2 rather than from product preference: accessible entry levels, competence-gated progression, taxonomy-derived adjacency, mandatory expert validation, and formative-only assessment. It set out a public-benefit business model in which all content is free to users, operation is funded through grants, acknowledged sponsorship, donations, and an intended partnership with the Ministry of Education and Training, and sponsors are excluded from content so that the candour of occupational representation is protected, together with a five-stage roadmap in which each stage is gated by evidence, and a staged organisation of five operating units under a steering committee, with content governed by occupational domain. The system description identified four user groups — explorers, domain experts, content administrators, and system administrators — two research problems in AI applied to education — grounded generation and the validity of stealth assessment, each stated with the comparison that makes its answer knowledge — and the principal difficulties, the most consequential being generation fidelity, assessment validity, expert availability, cost sustainability without revenue, and the uneven alignment between screen-based tasks and live work. The requirements analysis produced forty-three prioritised user requirements, from which forty-four functional, nineteen non-functional, and nineteen data requirements were derived, each paired with a business and a technical verification method, together with four design constraints, each derived from a non-functional requirement and recorded separately from the business rules. Chapter 5 models the processes and interactions these requirements imply.
+| Need | Trace | Business and technical acceptance |
+|---|---|---|
+| An explorer chooses an occupation and tries its entry level with an explanation | UR-E02, UR-E14 → FR-05 to FR-07, BR-01, BR-03, DR-01, DR-03, DR-15 → UC-E05, UC-E07, UC-E08, AD-01c | The explorer can state the unfavourable aspects of the work and why a level is open / boundary tests of open entry levels and of the BR-01 exception; FR-07 deferred (TC-I-DT-01, TC-I-UC-01) |
+| An explorer plays a shift and loses no progress | UR-E05, UR-E06, UR-E08, UR-E11 → FR-09, FR-10, FR-12, FR-14, NFR-03, NFR-04, DR-06, DR-07 → UC-E11, AD-01i, SD-10 | A volunteer completes the sample shift / a resubmitted turn identifier appends nothing, and a paused run resumes (TC-J-EG-03, TC-J-ST-02, TC-J-NF-01) |
+| Experts and the administrator review independently before release | UR-D02, UR-D03, UR-D08, UR-C03, UR-C06 → FR-25, FR-26, FR-34, FR-37, BR-05, BR-13, NFR-15, NFR-16, DR-11, DR-13 → UC-D04, UC-D08, UC-C09, SM-01 | A full review round is walked through / self-review is blocked, the state change and its log are written in one transaction, and play-tests stay out of statistics (TC-F-ST-02, TC-F-GB-01, TC-J-GB-05) |
+| The system administrator monitors models and cost | UR-S01, UR-S02 → FR-42, FR-43, NFR-04, NFR-11, NFR-12, NFR-14, DC-01, DC-02, DR-10, DR-17 → UC-S06 to UC-S08, SD-12 | The administrator finds a failure and its cost / injected provider faults and the session ceiling (TC-L-NF-01, TC-L-GB-01, TC-L-DT-02) |
+
+: Representative trace from user requirement to test case.
+
+## 4.5 Summary
+
+This chapter specified the proposed system. The business context identified three processes (exploration, content lifecycle, and evaluation) and twelve business rules, several of which derive from the evidence of Chapter 2 rather than from product preference: accessible entry levels, competence-gated progression, taxonomy-derived adjacency, mandatory expert validation, and formative-only assessment. It set out a public-benefit business model, free to users and funded by grants, acknowledged sponsorship, and donations, with sponsors excluded from content and a five-stage roadmap gated by evidence. The system description identified four user groups, four research problems (grounded generation of scenarios, the validity of stealth assessment, an engine that makes a shift playable and assessable, and the adaptive orchestration of its story), and the principal difficulties: generation fidelity, assessment validity, expert availability, cost without revenue, and the uneven alignment between screen-based tasks and live work. The requirements were stated first as forty-one prioritised user requirements, by user group, and then analysed into system requirements: forty-three functional, nineteen non-functional, and nineteen data requirements, each with a business and a technical verification, together with four design constraints. Chapter 5 models the processes and interactions these requirements imply.
 
 ---
 
@@ -583,33 +721,31 @@ This chapter specified the proposed system against the domain established in Cha
 
 ### 5.1.1 Business process modelling
 
-The three processes identified in Section 4.1.2 are modelled below as activity diagrams, one for each flow of an actor. Swimlanes separate the actor, the system, and, where it takes part, the AI model.
+Of the processes identified in Section 4.1.2, exploration and the content lifecycle are modelled as activity diagrams, one for each flow of an actor, together with the system administrator's work. Swimlanes separate the actor, the system, and, where it takes part, the AI model.
 
-Exploration process. The explorer's part of the platform is modelled in eight diagrams, from access to the platform to viewing a hint (AD-01a to AD-01h). Perform scenario (AD-01d) is shown here, as it is the core flow; the other seven are in Appendix 2.
+Exploration process. The explorer's part of the platform is modelled in nine diagrams, AD-01a to AD-01i. Play a shift (AD-01i) is shown here, as it is the core flow. The explorer chooses actions against the clock, and each action is sent as a turn with its own identifier. The engine resolves most turns alone; when it needs AI, the turn is acknowledged at once and a worker calls the checker or the narrator, whose output is checked before use; if no model of the role passes, the run pauses with its progress kept. Each segment is graded behind the play as soon as it closes. The calls behind this flow are SD-10 (Section 5.3.1). The other eight diagrams are in Appendix 2, among them AD-01d, the activity flow of the earlier prototype, kept as history.
 
-![Explorer: perform scenario (AD-01d).](latex/figures/AD-01d_Explorer_PerformScenario.png){width=1}
+![Explorer: play a shift (AD-01i).](latex/figures/AD-01i_Explorer_PlayShift.png){width=0.72}
 
 Content lifecycle process. This process governs occupational accuracy and is the operational expression of BR-05. Domain experts author and review content in the system; the content administrator presents, publishes, and maintains it. AD-04 follows one scenario across both roles, from opening it for a task to publication; its states are those of SM-01 (Section 5.1.3).
 
 ![Scenario generation, from opening to publication (AD-04).](latex/figures/AD-04_GeneratingScenario.png){width=1}
 
-The content administrator's other flows are modelled in AD-02a to AD-02f (Appendix 2).
+The content administrator's other flows are modelled in AD-02a to AD-02f and the domain expert's in AD-03a to AD-03d, all in Appendix 2.
 
-The domain expert's other flows are modelled in AD-03a to AD-03d (Appendix 2).
-
-Evaluation process. This process is internal to the project and supports RP-1 and RP-2. Experts construct reference items stratified by difficulty; generation output and assessor output are compared against them; agreement is computed with chance correction and reported per stratum, together with test–retest consistency.
+Evaluation process. This process is internal to the project and supports RP-1 and RP-2. Experts construct reference items stratified by difficulty; generation output and assessor output are compared against them; agreement is computed with chance correction and reported per stratum, together with test–retest consistency. It is a research procedure rather than a flow of the platform, so it is specified in Sections 4.2.2 and 7.3 rather than as an activity diagram; the part a domain expert performs in the system, checking the reliability of the automated judge, is AD-03c.
 
 Platform administration. Besides the three processes, the system administrator's flows are modelled in AD-05a to AD-05e (Appendix 2).
 
 ### 5.1.2 Use case modelling
 
-Four actors correspond to the user groups in Section 4.2.1. Two external systems also participate, though they are not drawn in the diagram: the model provider, which performs generation and assessment, and the occupational data source, which supplies reference data. Use cases in the diagram are named; the descriptions below also give each an identifier by actor (UC-E for the explorer, UC-D for the domain expert, UC-C for the content administrator, and UC-S for the system administrator), and the traceability matrix refers to them by name. A use case joined to another by an include relation is always performed as part of it; one joined by an extend relation is performed only under the condition stated in the flow of the use case it extends.
+Four actors correspond to the user groups in Section 4.2.1. Two external systems also participate, though they are not drawn in the diagram: the model provider, which performs generation and assessment, and the occupational data source, which supplies reference data. Use cases in the diagram are named; the descriptions in Appendix 1 also give each an identifier by actor (UC-E for the explorer, UC-D for the domain expert, UC-C for the content administrator, and UC-S for the system administrator), and the traceability matrix refers to them by name. A use case joined to another by an include relation is always performed as part of it; one joined by an extend relation is performed only under the condition stated in the flow of the use case it extends.
 
 ![Use case diagram for the proposed system (UC-00).](latex/figures/UC-00_JobQuest.png)
 
-The use case descriptions are in Appendix 1, grouped by actor. Use cases associated directly with an actor, and those involving the AI model, are described in full; small included or extending use cases are described in abbreviated form. Author scenario and Review scenario are the use cases on which RP-1 depends, and Perform scenario, through Resolve activity, is the one on which RP-2 depends.
+The use case descriptions are in Appendix 1, grouped by actor. Use cases associated directly with an actor, and those involving the AI model, are described in full; small included or extending use cases are described in abbreviated form. Author scenario and Review scenario are the use cases on which RP-1 depends, and Perform scenario is the one on which RP-2 depends. Perform scenario follows the shift of AD-01i step by step.
 
-The matrix that traces every requirement to the use case realising it is in Appendix 4, so that no requirement is left unrealised and no use case introduces behaviour the requirements do not specify.
+The matrix that traces every functional, non-functional, and data requirement to the use case realising it is in Appendix 4, so that no such requirement is left unrealised and no use case introduces behaviour the requirements do not specify.
 
 ### 5.1.3 State modelling
 
@@ -617,441 +753,152 @@ The scenario is the unit of content that passes between the domain expert and th
 
 ![Scenario lifecycle (SM-01).](latex/figures/SM-01_ScenarioLifecycle.png)
 
-A scenario begins in Draft when the content administrator opens it for a task, and only one scenario per task may be active at a time (FR-33). Draft, Submitted, and In Review belong to the domain experts: the author prepares the content, and a second expert judges it against the review criteria. Approved, In Playtest, and Ready belong to presentation: the content administrator turns the approved content into a game, and the author confirms that the game presents it correctly. Published and Retired are the states explorers can encounter, the first as playable content and the second only in the records of explorers who played it. Retired is final: there is no separate Rejected state, since rejecting or deleting a scenario retires it; a retired scenario cannot be reopened and no longer counts as the active scenario of its task. The table below lists the transitions and the requirement that governs each.
+A scenario begins in Draft when the content administrator opens it for a task, and only one scenario per task may be active at a time (FR-33). Draft, Submitted, and In Review belong to the domain experts: the author prepares the content, and a second expert judges it against the review criteria. Approved, In Playtest, and Ready belong to presentation: the content administrator turns the approved content into a game, and the author confirms that the game presents it correctly. Published and Retired are the states explorers can encounter, the first as playable content and the second only in the records of explorers who played it. Retired is final: there is no separate Rejected state, since rejecting or deleting a scenario retires it; a retired scenario cannot be reopened and no longer counts as the active scenario of its task. The transitions, each with its trigger, its actor, and the requirement that governs it, are tabulated in Appendix 3.
 
-| From | To | Trigger and actor | Requirement |
-|---|---|---|---|
-| (start) | Draft | Open scenario: the content administrator opens a scenario for a task, and the author is notified. A second active scenario for the same task is refused. | FR-33 |
-| Draft | Draft | Generate content, edit content, or submit with failing checks: the author writes the context and generates scenario content with AI, each run kept with its context, model, cost, and check result; a submission that fails the automatic checks leaves the scenario in Draft. | FR-22, FR-23 |
-| Draft | Submitted | Submit: the author submits the scenario after the automatic checks pass; the reviewer assigned with a deadline when the scenario was opened is notified. | FR-23, FR-34 |
-| Submitted | In Review | Reviewer opens scenario: the assigned reviewer, a domain expert other than the author, opens the scenario from the review queue. | FR-25, FR-34 |
-| In Review | Draft | Request changes: the reviewer returns the scenario to its author. | FR-25 |
-| In Review | Approved | Approve: the reviewer approves after answering every review criterion. | FR-25, FR-32 |
-| In Review | Retired | Reject: the reviewer rejects the scenario, which is retired and cannot be reopened. | FR-25 |
-| Approved | In Playtest | Build draft game: the content administrator designs the presentation without changing the content, the draft game is built, and the author is invited to play-test it. | FR-26, FR-35 |
-| In Playtest | Approved | Report display issue: the author finds a presentation problem, and the scenario returns to presentation. | FR-26 |
-| In Playtest | Draft | Report content issue: the author finds a content problem, and the scenario returns to its author and then to review. | FR-26 |
-| In Playtest | Ready | Pass play-test: the author confirms the draft game. Play-test sessions are excluded from explorer data. | FR-26, DR-11 |
-| Ready | Published | Publish: the content administrator publishes the scenario with an effective date and a release note. Publishing is disabled in every other state. | FR-37 |
-| Published | Published | Revalidate, still accurate: a domain expert checks the scenario, on the content administrator's request or after flagged content; it stays published and playable meanwhile, and the result is recorded. | FR-27 |
-| Published | Retired | Delete: the content administrator deletes the scenario, which is retired whether or not explorers have played it; its play history is kept and the task's scenario slot is freed. | FR-38 |
 
-: Transitions of the scenario lifecycle (SM-01).
-
-Besides the lifecycle of content, three statuses decide how a play session behaves, and they are modelled as SM-02: the run, the assessment of an answer, and the AI job that produces it. A run is in progress while turns are appended to its event log, and it finishes when its last turn closes or is abandoned when the explorer leaves for good; a pause because no model is available is not a status of the run but an event on its log, so the run stays in progress and its progress is kept (D-92). An assessment is queued when the answer is stored with its job; it is graded when enough judges agree, it stays pending when too few judges answered (D-108) so that it can be regraded later without losing the answer, and it fails when the attempts are used up. An AI job moves from queued to running when a worker takes it, to succeeded when its result is stored and published, back to queued for a retry while attempts remain, and to failed after the last attempt; the system administrator can re-run a failed job (FR-43).
+Besides the lifecycle of content, three statuses decide how a play session behaves, and they are modelled as SM-02: the run, the assessment of a segment, and the AI job that produces it. A run is in progress while turns are appended to its event log, and it finishes when its last turn closes or is abandoned when the explorer leaves for good; a pause because no model is available is not a status of the run but an event on its log, so the run stays in progress and its progress is kept (D-92). An assessment is queued when a segment closes and its grading job is recorded; it is graded when enough judges answer (D-132), it stays pending when too few judges answered (D-108) so that it can be regraded later without losing a turn, and it fails when the attempts are used up, in which case the segment is shown as not available. An AI job moves from queued to running when a worker takes it, to succeeded when its result is stored and published, back to queued for a retry while attempts remain, and to failed after the last attempt; the system administrator can re-run a failed job (FR-43).
 
 ![States of a run, an assessment, and an AI job (SM-02).](latex/figures/SM-02_RunAssessmentJobStates.png)
 
 ## 5.2 Technology Solution
 
-Each technology in JobQuest is selected by comparing it with its main alternatives against criteria derived from the requirements; the text below states the criteria, compares the alternatives for each component, and records the decisions. Three properties of the requirements drive most choices: a written answer waits several seconds on external models that can fail (NFR-01, NFR-02, NFR-04); scores unlock levels and occupations, so the server must score authoritatively by the same rules the browser uses for immediate feedback (BR-02, BR-11, FR-15); and personal data must be processed and stored in Vietnam (DC-03). The table below sets out nine criteria. The first eight are derived from non-functional requirements and design constraints; the ninth records the project's own constraints, a three-person team and a working prototype written in TypeScript.
+Each technology in JobQuest is selected by comparing it with its main alternatives against criteria derived from the requirements; the text below states the criteria, compares the alternatives for each component, and records the decisions. Three properties of the requirements drive most choices: a turn that needs AI waits several seconds on external models that can fail (NFR-01, NFR-02, NFR-04); scores unlock levels and occupations, so the server must score authoritatively by the same rules the browser uses for immediate feedback (BR-02, BR-11, FR-15); and personal data is stored in Vietnam and leaves it only by a controlled, de-identified path (DC-03). The table below sets out nine selection criteria, SC1 to SC9. The first eight are derived from non-functional requirements and design constraints; the ninth records the project's own constraints, a three-person team and a working prototype written in TypeScript.
 
 | ID | Criterion | Derived from | Applies to |
 |---|---|---|---|
-| TC1 | Responsiveness while a model works | NFR-01, NFR-02 | Frontend, backend, AI |
-| TC2 | No answer or progress lost on interruption or provider failure | NFR-03, NFR-04 | Frontend, backend, AI |
-| TC3 | Personal data protected and kept in Vietnam | NFR-05, NFR-17, DC-03 | Frontend, backend, AI |
-| TC4 | Usable on mid-range phones and weak networks, without installation | NFR-13, DC-05 | Frontend, backend |
-| TC5 | Accessible, and complete in every supported language | NFR-19, NFR-08 | Frontend |
-| TC6 | One copy of the game rules in browser and server; content kept as versioned data | FR-15, BR-11, NFR-10, NFR-16 | Frontend, backend |
-| TC7 | Model providers replaceable, judge families kept apart | NFR-12, DC-01, DC-02 | Backend, AI |
-| TC8 | Cost and operation sustainable on grant funding | NFR-11, NFR-18 | Backend, AI |
-| TC9 | Feasibility: team skills, maturity, reuse of the working prototype | Project constraint | All |
+| SC1 | Responsiveness while a model works | NFR-01, NFR-02 | Frontend, backend, AI |
+| SC2 | No answer or progress lost on interruption or provider failure | NFR-03, NFR-04 | Frontend, backend, AI |
+| SC3 | Personal data protected and kept in Vietnam | NFR-05, NFR-17, DC-03 | Frontend, backend, AI |
+| SC4 | Usable on mid-range phones and weak networks, without installation | NFR-13, DC-05 | Frontend, backend |
+| SC5 | Accessible, and complete in every supported language | NFR-19, NFR-08 | Frontend |
+| SC6 | One copy of the game rules in browser and server; content kept as versioned data | FR-15, BR-11, NFR-10, NFR-16 | Frontend, backend |
+| SC7 | Model providers replaceable, judge families kept apart | NFR-12, DC-01, DC-02 | Backend, AI |
+| SC8 | Cost and operation sustainable on grant funding | NFR-11, NFR-18 | Backend, AI |
+| SC9 | Feasibility: team skills, maturity, reuse of the working prototype | Project constraint | All |
 
 : Criteria for comparing technology solutions.
 
-Ratings use the three symbols of Section 3.3.2, with meanings adapted to technologies: ● the option meets the criterion through built-in, documented features; ◐ it meets the criterion with additional work or within a stated limit; ○ it works against the criterion, or meets it only by replacing part of the option. For each component, Sections 5.2.1 to 5.2.3 state what it must do, compare the selected technology with its alternatives on the criteria and requirements that tell them apart, and record the decision; a criterion on which every option rates alike is left out of that component's table. Ratings are the team's assessment from the cited documentation. Where an alternative rates as well as the selected option on the technical criteria, the text says so and states what decided the choice. The selected stack is summarised at the end of Section 5.2.3. Versions are those resolved in the workspace lockfile at the time of writing.
+Each subsection compares the choices of its tier in one table: what the component must do, the option selected, the main alternatives considered, and what decided between them, with the criteria cited by their identifiers. The choices that shape the architecture are then explained in the text. Where an alternative is as good as the selected option on the technical criteria, the table says so and states what decided the choice. Versions are those resolved in the workspace lockfile at the time of writing.
 
 ### 5.2.1 Frontend
 
-The frontend serves two populations. Explorers, in twenty of the fifty-three use cases of Section 5.1.2, play on their own phones over weak connections (NFR-13), may use assistive technology (NFR-19), read the interface in Vietnamese (NFR-08), and wait seconds while a model assesses a written answer (NFR-01, NFR-02). Staff, in the other thirty-three, work at desktops in forms, review queues, and tables (FR-21 to FR-43).
+The frontend serves two populations. Explorers, in twenty of the fifty-three use cases of Section 5.1.2, play on their own phones over weak connections (NFR-13), may use assistive technology (NFR-19), read the interface in Vietnamese (NFR-08), and wait seconds while a model writes a character's reply (NFR-01). Staff, in the other thirty-three, work at desktops in forms, review queues, and tables (FR-21 to FR-43).
 
-Application framework. The frontend must render a game interface with many interacting states — the occupation map, conversations with characters, the four response forms of FR-10, hints, follow-up questions, and results (FR-05, FR-07, FR-10 to FR-14). It must show provisional feedback on closed formats at once, by the same rules the server applies (FR-15, BR-11), stay responsive while a model works (NFR-01, NFR-02), and load quickly on a mid-range phone without installation (NFR-13, DC-05). Every route except the landing page requires sign-in (FR-01), so no screen needs search indexing.
-
-| Criterion | React 19 + Vite, single-page application (selected) | Next.js, server rendering [169] | Vue 3 + Vite, single-page application [170] |
+| Need | Selected | Alternatives considered | What decided |
 |---|---|---|---|
-| Benefit the framework adds | ○ no server rendering, which no screen needs (FR-01) | ● server rendering and search indexing, unused behind sign-in | ○ none beyond the selected option |
-| TC3 Personal data | ● static files hold no personal data and can sit on a content delivery network | ◐ a rendering server handles personal data and must also be hosted in Vietnam | ● static files |
-| TC4 Weak devices and networks | ● code split on demand; prototype entry about 195 KB | ◐ less script, but each page waits on a server round trip | ● small runtime |
-| TC9 Feasibility | ● prototype screens and 3D map already in React; largest ecosystem [134] | ◐ same components, but server and client boundaries throughout the code | ○ every screen rewritten; React Three Fiber replaced by TresJS [171] |
+| Application framework: a game interface of many interacting states (FR-05, FR-10 to FR-14); provisional results in the browser by the server's rules (FR-15, SC6); a light first load on a phone, without installation (SC4) | React 19 + Vite 8, client-rendered single-page application | Next.js with server rendering [169]; Vue 3 + Vite [170] | Gameplay is behind sign-in (FR-01), so server rendering brings no indexing benefit and adds a server that renders personal data (SC3). Vue 3 rates as well technically; React is kept because the prototype screens and map are written in it, and Vue would replace React Three Fiber with TresJS [171] (SC9) |
+| Occupation map: the progression metaphor (FR-05, FR-07); keyboard and screen-reader use (SC5); low-end devices (SC4) | three.js with @react-three/fiber, together with an SVG view drawn from the same data | A 3D view only; a 2D view only, in SVG | A canvas exposes nothing to a screen reader, and a 3D scene costs GPU work every frame [139]; the SVG view keeps the map accessible and light [140], and the 3D view keeps the sense of travel |
+| Result delivery: results shown when ready (NFR-02, FR-14, SC1), over connections that drop (SC2, SC4) | Server-sent events, read with fetch | WebSocket [176]; polling | Only the server pushes, so a two-way channel is half unused and needs connection upgrades at proxies; polling delays results and, at 5,000 concurrent explorers, sends a request every few seconds from each (SC8) |
+| Styling: little added to the download (NFR-13); a theme per occupation without code changes (NFR-10) | Tailwind CSS 4.3; occupation themes as CSS variables supplied by content data | CSS Modules [172]; CSS-in-JS with a runtime, such as styled-components [173] | Only the classes used are generated, with no runtime [141]. CSS Modules rate as well technically; Tailwind is kept because the prototype is written in it |
+| Client state: the session, and a turn never applied twice (NFR-03) | zustand 5.0 for the session; the run itself held on the server | Redux Toolkit [174]; React context with useReducer | A small store with no provider tree [142]. The shift screen restores the run from the server when it opens and resends an unconfirmed turn under the same identifier, so a retry never appends a second turn; a queue of unsent turns kept in the browser is a later option |
+| Routing: staff code out of the explorer's download (NFR-13); areas separated by role (FR-41); a run resumed on any device (NFR-03) | React Router 7.18 | TanStack Router [175]; screens switched by application state, without a router | Routes load on demand and protected layouts separate the areas by role [143]. TanStack Router rates as well and adds type-checked routes, at the cost of a migration |
+| Staff interface: queues, lists, and statistics (FR-21 to FR-43), with accessible dialogs, comboboxes, and grids (NFR-19) | The shared component library; TanStack Query [145] and React Aria [146] as the target | MUI component library [177]; components built by hand | React Aria gives accessible behaviour without a second styling system beside Tailwind. The staff screens now use their own request hooks and the shared components, and move to the target as they grow; TanStack Query already serves the explorer |
+| Localisation: Vietnamese only (NFR-08, D-96), Vietnamese formats, no markup injected by generated text (NFR-17) | Vietnamese strings in the components; the standard *Intl* API for dates and numbers [147] | A typed message catalogue; i18next [178] | With one language a catalogue adds indirection without benefit; it is the path if a second language is planned. Generated text is inserted as text, which React escapes [148] |
 
-: Comparison of frontend application frameworks.
+: Frontend choices, with the alternatives considered and what decided.
 
-**Decision: React 19 with Vite 8, as a client-rendered single-page application.** React's component model fits an interface of many independent, stateful parts, and it is the most used web framework, by 44.7% of developers [134], so libraries for drag-and-drop ordering, 3D rendering, and accessibility are mature. Running in the browser lets the shared rules package, *game-core*, compute provisional scores without a round trip. React 19's optimistic-update hook shows "saved, assessing" the moment an answer is sent [135]. Vite's production build splits code into chunks loaded on demand [136]: the prototype's entry was about 195 KB compressed in the build of 18 September 2026, and a budget of 200 KB for the first interactive screen, about one second under the Lighthouse mobile profile [137], is checked in continuous integration. Server-side rendering is not used: with every screen behind sign-in it brings no indexing benefit, and it would add a server that renders personal data, whereas static files hold none and can be cached on a content delivery network without affecting DC-03. Vue 3 rates as well on the technical criteria; the choice rests on feasibility, since moving to it would rewrite every screen and the 3D map.
+**Decision: React 19 with Vite 8, as a client-rendered single-page application.** React's component model fits an interface of many independent, stateful parts, and it is the most used web framework, by 44.7% of developers [134], so libraries for drag-and-drop ordering, 3D rendering, and accessibility are mature. Running in the browser lets the shared rules package, *game-core*, compute provisional state and the result of closed choices without a round trip. React 19 keeps the interface responsive while state changes [135], and the shift screen shows the submission and the waiting state the moment a turn is sent. Vite's production build splits code into chunks loaded on demand [136], and the explorer loads each route on demand. A budget of 200 KB compressed for the first interactive screen, about one second under the Lighthouse mobile profile [137], is the design target; it is not yet checked in continuous integration, and Chapter 7 measures it. Server-side rendering is not used: with the game behind sign-in it brings little indexing benefit, and it would add a server that renders personal data, whereas static files hold none and can be cached on a content delivery network without affecting DC-03.
 
-Occupation map. The map must convey the progression metaphor of Section 4.2.1 (FR-05, FR-07), remain operable with a keyboard and a screen reader (NFR-19), and not exclude low-end devices (NFR-13).
+**Decision: three.js 0.186 through @react-three/fiber 9.7 as the target design, with an SVG view drawn from the same data.** @react-three/fiber writes the 3D scene as React components that share state with the rest of the interface [138]. Because a canvas exposes nothing to a screen reader and a 3D scene costs GPU work every frame [139], an SVG view, in which each planet is a focusable, named element [140], is the accessible equivalent. It can be chosen at any time and is to be used automatically when WebGL is missing or lost, when reduced motion or data saving is requested, or on low-memory devices, and the 3D libraries are to load only when the 3D view opens. The present explorer implements the SVG view, which adapts its camera animation to the reduced-motion preference, together with a list view of the same catalogue; the 3D view is designed but not yet built.
 
-| Criterion | 3D view with an SVG view (selected) | 3D view only | 2D view only, in SVG |
-|---|---|---|---|
-| Progression metaphor (FR-05, FR-07) | ● a galaxy of planets to travel between | ● same | ◐ a flat map, with a weaker sense of travel |
-| TC4 Weak devices | ● SVG view used automatically when WebGL is missing or memory is low | ○ excludes devices without WebGL; GPU work every frame [139] | ● lightest |
-| TC5 Accessibility | ● every planet a focusable, named element in the SVG view [140] | ○ a canvas exposes nothing to a screen reader | ● same as the selected option |
-| TC9 Feasibility | ◐ two views drawn from one data model | ● exists in the prototype | ◐ a new view; 3D work discarded |
-
-: Comparison of occupation map renderings.
-
-**Decision: three.js 0.186 through @react-three/fiber 9.7, with an SVG view drawn from the same data.** @react-three/fiber writes the 3D scene as React components that share state with the rest of the interface [138]. Because a canvas exposes nothing to a screen reader and a 3D scene costs GPU work every frame [139], an SVG view, in which each planet is a focusable, named element [140], is the accessible equivalent. It can be chosen at any time and is used automatically when WebGL is missing or lost, when reduced motion or data saving is requested, or on low-memory devices. The 3D libraries, about 310 KB compressed, load only when the 3D view opens.
-
-Styling. Styles must add little to the download (NFR-13) and let each occupation carry its own theme without code changes (NFR-10).
-
-| Criterion | Tailwind CSS 4 (selected) | CSS Modules [172] | CSS-in-JS with a runtime, such as styled-components [173] |
-|---|---|---|---|
-| TC4 Download | ● only the classes used; no runtime [141] | ● static CSS; no runtime | ◐ styles generated in the browser by script |
-| TC9 Feasibility | ● used throughout the prototype | ◐ styles rewritten | ◐ styles rewritten |
-
-: Comparison of styling approaches.
-
-**Decision: Tailwind CSS 4.3.** It generates CSS only for the classes used and has no runtime [141]; occupation themes are design tokens held as CSS variables and supplied by content data. CSS Modules rate as well technically, and occupation themes as CSS variables work in either; Tailwind is kept because the prototype is already written in it.
-
-Client state. Client state must apply *game-core*'s reducer directly (FR-10, FR-15) and keep unsent turns through a lost connection (NFR-03).
-
-| Criterion | zustand (selected) | Redux Toolkit [174] | React context with useReducer |
-|---|---|---|---|
-| TC2 Unsent turns kept | ● persistence middleware [142] | ◐ needs an added persistence library | ○ written by hand |
-| TC1 Re-rendering | ● components subscribe to the part they use | ● selectors | ◐ every consumer re-renders on each change |
-| TC4 Download | ● very small | ◐ larger | ● nothing added |
-| TC9 Feasibility | ● used in the prototype | ◐ migration | ◐ persistence and subscriptions written by hand |
-
-: Comparison of client state libraries.
-
-**Decision: zustand 5.0.** A store wraps the reducer, so one dispatch updates both screen and rules state; its persistence middleware keeps unsent turns in browser storage, resent with an idempotency key on reconnection [142]. It needs no provider tree and adds little to the bundle.
-
-Routing. Routing must keep the 3D map and all staff code out of the explorer's first download (NFR-13), separate explorer and staff areas by role (FR-41), and resume a run on any device (NFR-03).
-
-| Criterion | React Router 7 (selected) | TanStack Router [175] | Screens switched by application state, without a router |
-|---|---|---|---|
-| TC4 Code loaded on demand | ● lazy routes | ● lazy routes | ◐ split by hand |
-| Areas separated by role (FR-41) | ● nested layouts | ● nested layouts | ◐ checks written by hand |
-| TC2 Run resumed on any device | ● route loaders fetch the run's state [143] | ● route loaders | ○ no address for a run |
-| TC9 Feasibility | ● used in the prototype | ◐ migration, in exchange for type-checked routes | ○ |
-
-: Comparison of routing approaches.
-
-**Decision: React Router 7.18.** Routes load on demand, nested layouts separate the areas by role, and route loaders fetch the state of an interrupted run from the server [143].
-
-Result delivery. Assessment results must reach the explorer as soon as they are ready (NFR-02, FR-14) over connections that drop (NFR-13). Only the server needs to push; the client submits answers by ordinary requests.
-
-| Criterion | Server-sent events (selected) | WebSocket [176] | Polling |
-|---|---|---|---|
-| TC1 Result shown when ready | ● pushed | ● pushed | ◐ delayed by the polling interval |
-| TC2, TC4 Dropped connections | ● the browser reconnects and resumes from the last event [144] | ◐ reconnection and replay written by hand | ● each request independent |
-| Proxies and load balancers | ● plain HTTP | ◐ needs support for upgrading the connection | ● plain HTTP |
-| TC8 Load at 5,000 concurrent explorers | ● one open stream each | ● one connection each | ○ a request every few seconds from each explorer |
-| Direction needed: server to client only | ● exactly that | ◐ a two-way channel, half unused | ◐ client asks repeatedly |
-
-: Comparison of result delivery mechanisms.
-
-**Decision: server-sent events.** The browser's built-in *EventSource* receives pushed events over plain HTTP, through any proxy, and reconnects by itself [144]; a bidirectional WebSocket channel is not needed. Polling is kept only as a fallback where a stream cannot be opened (Section 5.3.1).
-
-Staff application. Staff work in review queues, lists, and statistics (FR-21 to FR-43), in dialogs, comboboxes, and grids, where hand-built interfaces most often fail accessibility (NFR-19).
-
-| Criterion | React Aria, unstyled primitives (selected) [146] | MUI component library [177] | Components built by hand |
-|---|---|---|---|
-| TC5 Accessible dialogs, comboboxes, and grids | ● accessible behaviour built in | ● accessible components | ○ where hand-built interfaces most often fail |
-| Fit with the Tailwind styling | ● unstyled, styled with Tailwind | ◐ its own styling system beside Tailwind | ● |
-| TC9 Feasibility | ◐ a new library with a small surface | ◐ a new library with a large surface | ○ the most code to write and test |
-
-: Comparison of staff interface foundations.
-
-**Decision: the same stack, plus TanStack Query and React Aria.** TanStack Query caches and refreshes server data [145]; React Aria supplies accessible interaction primitives [146]. The staff application is a separate bundle on the same origin and sign-in screen. For server data, the alternative to TanStack Query is fetching by hand, which repeats loading, caching, and refresh logic on every staff screen.
-
-Localisation. Only Vietnamese is supported in this phase (NFR-08). Interface strings must be complete in every supported language, and adding English later must not require changes to the screens.
-
-| Criterion | Typed message table with the Intl API (selected) | i18next [178] | Strings written in components |
-|---|---|---|---|
-| TC5 Missing strings caught | ● an unknown key fails compilation; a test checks completeness | ◐ type checking needs extra setup | ○ not detectable |
-| English added later as data | ● | ● | ○ every screen edited |
-| TC4 Download | ● no library | ◐ a library added | ● |
-| TC9 Feasibility | ● used in the prototype | ◐ migration | ○ |
-
-: Comparison of localisation approaches.
-
-**Decision: a typed message table with the standard *Intl* API.** An unknown key fails compilation and a test fails a missing translation; plurals, dates, and numbers are formatted by *Intl* [147]; content fields carry a locale, so a second language is added as data. Generated text is inserted as text, which React escapes, so model output cannot inject markup (NFR-17) [148].
+**Decision: server-sent events, read with fetch.** A server-sent event stream is plain HTTP, needs no protocol upgrade at a proxy provided that buffering is off, and resumes from the last event identifier [144]; a bidirectional WebSocket channel is not needed. The browser's built-in *EventSource* cannot send the bearer token the API requires, so both applications read the stream with fetch, attach the token and the Last-Event-ID header, and reconnect by themselves. While a result is awaited, the shift screen also re-reads the scene every eight seconds, so a missed event delays the screen but never loses a result (Section 5.3.1).
 
 ### 5.2.2 Backend
 
 The backend carries five kinds of work: short requests for navigation, records, and staff edits; durable recording of every turn as it happens (NFR-03); assessment and follow-up generation, which wait seconds on external models and occasionally fail (NFR-01, NFR-02, NFR-04); authoritative scoring (BR-02, BR-11); and a governed content lifecycle with logged transitions (NFR-16).
 
-Application framework. Most backend time is spent waiting — on models, on the database, on open result streams — and at Stage 4 about five thousand explorers are connected at once (Section 5.3.1). The framework must also give the modular structure of Section 5.3.1 clear module boundaries, check occupation-scoped roles on every request (FR-40, FR-41), integrate a job queue and server-sent events, and score by the same rules as the browser (FR-15, BR-11).
-
-| Criterion | NestJS 11 on Node.js (selected) | Spring Boot, Java [179] | FastAPI, Python [181] |
+| Need | Selected | Alternatives considered | What decided |
 |---|---|---|---|
-| TC1 Waiting on models and open streams | ● event loop; a waiting request costs memory, not a thread | ◐ a thread per request by default; virtual threads [180] or a reactive stack for thousands of streams | ● asynchronous by design |
-| TC6 Same rules as the browser | ● imports game-core | ○ rules rewritten in Java; two copies to keep equal | ○ rules rewritten in Python |
-| Modules, role guards, queue and stream integration | ● first-party [149] | ● mature equivalents | ◐ assembled from separate libraries |
-| Access to AI libraries | ◐ provider SDKs in TypeScript; statistics offline in Python | ◐ fewer AI libraries | ● the Python ecosystem |
-| TC9 Feasibility | ● the prototype API is NestJS; the team writes TypeScript | ◐ a new language and framework | ◐ a new language for the API |
+| Application framework: waiting on models and open streams for about 5,000 connected explorers (SC1); modules and occupation-scoped role checks (FR-40, FR-41); the same rules as the browser (FR-15, SC6) | NestJS 11.1 on Node.js, in TypeScript | Spring Boot, Java [179]; FastAPI, Python [181] | Both alternatives rewrite the game rules in a second language. Spring Boot needs virtual threads [180] or a reactive stack for thousands of open streams; FastAPI's advantage, the Python AI ecosystem, is not needed on the request path, where models are called over HTTP. The prototype API is NestJS (SC9) |
+| Database: rules across records (FR-25, FR-33, FR-40); publication and its log in one transaction (NFR-16); nested scenario content (NFR-10); thresholded statistics (NFR-06) | PostgreSQL, through Prisma ORM 7.10 | MongoDB [182]; MySQL 8 [183] | MongoDB has no foreign keys and leaves cross-record rules to application code; MySQL has no partial indexes or materialised views. The prototype schema is already in PostgreSQL (SC9) |
+| Job queue and messaging: retries, priorities, and failed jobs listed (NFR-04, FR-43); per-provider rate limits and an atomic cost counter (NFR-11); results to every API replica (NFR-02) | Redis with BullMQ 6.3 | RabbitMQ [184]; pg-boss on PostgreSQL [185] | RabbitMQ needs hand-written rate limits and a separate store for cost counters. pg-boss is the closest alternative and would avoid running Redis during the pilots; BullMQ keeps about one hundred jobs per second off the system of record at Stage 4 and integrates with NestJS [149] |
+| Packaging and hosting: system of record in Vietnam (DC-03, NFR-05, SC3); long-running streams and workers; availability (NFR-18) | Docker containers, hosted in Vietnam | A cloud region abroad, such as Singapore; serverless functions | A region abroad makes every account a cross-border transfer [99]; serverless functions add cold starts to the request path, need other services for streams and workers, and tie the platform to one provider's interfaces |
+| Authentication: accounts and recovery (FR-01, FR-02), roles scoped to occupations (FR-41), protected sessions (NFR-17), identity data in Vietnam (DC-03) | The platform's own module: argon2id, a fifteen-minute JWT access token and a rotating refresh token sent as bearer tokens, and optional Google sign-in | Keycloak, self-hosted [186]; a managed service, such as Firebase Authentication [187] | Accounts stay in the platform's database in Vietnam, which a managed service would hold abroad; occupation-scoped authorisation lives in the application whichever service is used; Keycloak adds an identity server to run, upgrade, and secure |
+| Validation: every input and every model output checked against a schema (NFR-17, FR-11), in browser, API, and worker (FR-15) | Zod 4.6 | class-validator [188]; JSON Schema with Ajv [189] | Plain TypeScript that runs anywhere, with types inferred from the schema and an export to JSON Schema for providers' structured output [190]; domain checks then confirm that every quotation occurs verbatim |
+| Code organisation: one copy of *game-core* and the schemas; staff code out of the explorer's bundle (NFR-13) | Nx 23.1 monorepo | Separate repositories with a published shared package; pnpm workspaces alone | One repository builds and tests only what a change affects [158]; the two applications have separate entry points, and module-boundary tags that let Nx enforce the split are a planned step |
 
-: Comparison of backend frameworks.
+: Backend choices, with the alternatives considered and what decided.
 
-**Decision: NestJS 11.1 on Node.js, in TypeScript.** Node.js serves I/O on an event loop, so a waiting request or open stream costs memory rather than a thread. NestJS modules and dependency injection give each bounded context its own module; guards enforce occupation-scoped roles; interceptors write the activity log; and first-party integrations provide BullMQ queues and server-sent events [149]. Dependency injection also binds the model port to the provider adapter named in configuration (DC-02, NFR-12) [150]. The server imports the same *game-core* package as the browser and recomputes every score from stored events. Models are called over HTTP and run nowhere in the process, so the request path needs no Python; the statistics for evaluating RP-1 and RP-2 run offline in Python scripts. Long computation, which would block an event loop, runs in worker processes. FastAPI's advantage, the Python AI ecosystem, is not needed on the request path, because models are called over HTTP; it would cost a second copy of the game rules.
+**Decision: NestJS 11.1 on Node.js, in TypeScript.** Node.js serves I/O on an event loop, so a waiting request or open stream costs memory rather than a thread. NestJS modules and dependency injection give each bounded context its own module; guards enforce roles and occupation assignment; and BullMQ queues and server-sent events plug into its modules [149]. Dependency injection also binds the model port to the provider adapter named in configuration (DC-02, NFR-12) [150]. The server imports the same *game-core* package as the browser and recomputes every score from stored events. Models are called over HTTP and run nowhere in the process, so the request path needs no Python; the statistics for evaluating RP-1 and RP-2 run offline in Python scripts. Long computation, which would block an event loop, runs in worker processes.
 
-Database. Much of the data is relational, with rules that span records: a reviewer is never the author (FR-25), one active scenario per task (FR-33), exactly one content administrator per occupation (FR-40), and the replay cap (BR-11). Publication and its log must be atomic, and published content immutable (NFR-16); scenario content is nested documents (NFR-10, NFR-15); statistics are shown only above a population threshold (NFR-06, FR-19, FR-39); and the store must be hostable in Vietnam (DC-03).
+**Decision: PostgreSQL, accessed through Prisma ORM 7.10.** Foreign keys, check constraints, partial unique indexes, and transactions enforce the cross-record rules in the database itself — "one active scenario per task" is a single partial index [151]. A transition and its log entry share one transaction, and a trigger refuses updates to an assembled draft in the prototype and to published releases in the design. Content is stored in *jsonb* columns [152], validated by *game-core*'s schemas on write and read. Thresholded statistics are SQL grouping, window functions, and materialised views. PostgreSQL is open source, offered by every cloud provider, and the most used database, at 55.6% [134]. Prisma generates a typed client from the schema and, from version 7, runs over the standard *pg* driver [153]; partial indexes, checks, and triggers, which Prisma does not express, live in SQL migrations and are tested against the database.
 
-| Criterion | PostgreSQL with Prisma (selected) | MongoDB [182] | MySQL 8 [183] |
-|---|---|---|---|
-| Rules across records enforced by the database (FR-25, FR-33, FR-40) | ● foreign keys, checks, partial unique indexes [151] | ◐ no foreign keys; rules kept in application code | ◐ foreign keys and checks; no partial indexes, functional indexes as a workaround |
-| Publication and its log in one transaction (NFR-16) | ● transactions | ● multi-document transactions [182] | ● transactions |
-| Nested scenario content (NFR-10, NFR-15) | ● indexable jsonb [152] | ● native documents | ◐ JSON type, indexed through functional indexes |
-| Statistics above a threshold (NFR-06) | ● window functions and materialised views | ◐ aggregation pipeline | ◐ window functions; no materialised views |
-| TC9 Feasibility | ● the prototype schema, 19 tables | ○ data re-modelled | ◐ supported by Prisma; migrations rewritten |
+**Decision: Redis with BullMQ 6.3.** BullMQ provides persisted jobs, retries with exponential backoff, job priorities, per-queue rate limiting, and a set of failed jobs for re-run [154]. The prototype runs separate queues for shift turns, grading, generation, and e-mail; job priorities and per-provider limits belong to the target design. Redis's publish–subscribe carries results to every API replica. Every turn is committed to PostgreSQL before its job is queued, so the loss of Redis loses no recorded turn, although it can lose jobs and the recent events of the stream; the transactional outbox and reconciler of Section 5.3.1 close that gap. The session budget is metered from the costs recorded in PostgreSQL; an atomic counter in Redis is the target once several workers serve one session.
 
-: Comparison of databases.
+**Decision: Docker containers, hosted in Vietnam.** The API and the worker are two processes started from one codebase; the deployment design packages them as one image, run in either role with rolling deployment and health checks. The platform depends only on portable services — PostgreSQL, Redis, and S3-compatible storage — so moving host is a change of configuration. Decree 53/2022 required domestic online-service enterprises to store listed categories of user data in Vietnam, and from 1 July 2026 the Cybersecurity Law of 2025 and Decree 333/2026 carry that duty forward; whether they apply to a university project is to be confirmed (Section 4.1.4) [159][160][211][212]. The system of record runs on university infrastructure for the Stage 1 pilot and on a cloud provider in Vietnam from Stage 2 [161]; an international region such as Singapore would make every account a cross-border transfer [99]. Only de-identified text leaves the country, through the model gateway, and it is still treated as a cross-border transfer (Section 5.3.10). International providers adding capacity in Vietnam, such as the AWS Hanoi Local Zone, whose parent region in Singapore handles some control-plane operations [162], are reassessed with the legal office before Stage 2.
 
-**Decision: PostgreSQL, accessed through Prisma ORM 7.10.** Foreign keys, check constraints, partial unique indexes, and transactions enforce the cross-record rules in the database itself — "one active scenario per task" is a single partial index [151]. A transition and its log entry share one transaction, and a trigger refuses updates to published releases. Content is stored in *jsonb* columns [152], validated by *game-core*'s schemas on write and read. Thresholded statistics are SQL grouping, window functions, and materialised views. PostgreSQL is open source, offered by every cloud provider, and the most used database, at 55.6% [134]. Prisma generates a typed client from the schema and, from version 7, runs over the standard *pg* driver [153]; partial indexes, checks, and triggers, which Prisma does not express, live in SQL migrations and are tested against the database.
-
-Job queue and messaging. Model work must survive failures, be retried, and be listed for re-run when it fails (NFR-04, FR-43); it must respect each provider's rate limits and serve live play first — narration and follow-ups for an explorer in a scenario before background scoring, and both before authoring work (NFR-01, NFR-11); results must reach the API replica holding the explorer's stream (NFR-02); and each session's model cost must be counted atomically (NFR-11).
-
-| Criterion | Redis with BullMQ (selected) | RabbitMQ [184] | pg-boss on PostgreSQL [185] |
-|---|---|---|---|
-| Retries with backoff, priorities, failed jobs listed (NFR-04, FR-43) | ● built in [154] | ◐ priorities and dead-letter queues built in; delayed retries configured by hand | ● retries with backoff, priority and dead-letter queues |
-| Rate limits per provider (NFR-11) | ● per-queue limiter | ◐ written by hand | ● queue policies |
-| Results to every API replica (NFR-02) | ● publish–subscribe | ● exchanges | ◐ publish–subscribe through the database |
-| Atomic cost counter per session (NFR-11) | ● atomic counters | ○ needs a separate store | ● transactional update |
-| Load on the system of record at Stage 4 | ● none; Redis holds nothing that cannot be rebuilt | ● none | ◐ about one hundred jobs per second written to PostgreSQL |
-| TC8 Services to operate | ◐ one more service | ◐ one more service, plus a store for counters | ● none added |
-| TC9 Feasibility | ● first-party NestJS integration [149]; declared in the prototype | ◐ new | ◐ new |
-
-: Comparison of job queues.
-
-**Decision: Redis with BullMQ 6.3.** BullMQ provides persisted jobs, retries with exponential backoff, job priorities, per-queue rate limiting, and a set of failed jobs for re-run [154]; Redis's publish–subscribe carries results to every API replica, and its atomic counters meter the session budget. Redis holds nothing that cannot be rebuilt from PostgreSQL, and a scheduled reconciliation re-queues any stored answer without a result, so losing Redis loses no answer. pg-boss is the closest alternative and would avoid running Redis during the pilots; BullMQ is chosen to keep queue traffic off the system of record at national scale and for its first-party NestJS integration.
-
-Authentication. The platform must register, sign in, recover, and delete accounts (FR-01, FR-02); hash passwords, protect sessions, and end idle ones (NFR-17); scope roles to occupations (FR-41); and keep identity data in Vietnam (DC-03).
-
-| Criterion | The platform's own module (selected) | Keycloak, self-hosted [186] | Managed service, such as Firebase Authentication [187] |
-|---|---|---|---|
-| TC3 Identity data in Vietnam | ● in the platform's database in Vietnam | ● hosted in Vietnam | ○ held by the provider abroad |
-| Roles scoped to occupations (FR-41) | ● in the application | ◐ roles in Keycloak; occupation scope still checked in the application | ◐ same |
-| Security baseline (NFR-17) | ◐ to be completed to ASVS level 2 [157]: reset, idle expiry, second factor for staff | ● reset, sessions, second factor built in | ● built in |
-| TC8 Operation | ● no extra service | ○ a separate identity server to run, upgrade, and secure | ◐ no server; one vendor for every account |
-| TC9 Feasibility | ● registration, Google sign-in, rotating refresh tokens exist in the prototype | ◐ migration | ◐ migration |
-
-: Comparison of authentication solutions.
-
-**Decision: the platform's own module — argon2id, JWT bearer access and refresh tokens, and optional Google sign-in.** Passwords are hashed with argon2id [155]; a fifteen-minute access token and a rotating refresh token with reuse detection [156] are sent as bearer tokens, the short-lived access token being held in memory by the application; Google ID tokens are verified with google-auth-library. Accounts stay in the platform's database in Vietnam, which an external identity service would hold abroad, and occupation-scoped authorisation must live in the application whichever service is used. The module is completed against ASVS 5.0 level 2 [157]: single-use, short-lived reset tokens; an inactivity limit; account status checked on every refresh and staff request; rate limiting of sign-in; and a second factor for staff. The remaining risk is the security work that Keycloak would supply ready-made, which is why the module is held to ASVS level 2 and tested against it.
-
-Validation and code organisation. Every input and every model output must be checked against a schema (NFR-17, FR-11), and one copy of the rules and contracts must serve both applications, the API, and the worker (FR-15).
-
-| Criterion | Zod 4 (selected) | class-validator [188] | JSON Schema with Ajv [189] |
-|---|---|---|---|
-| TC6 One schema for browser, API, and worker | ● plain TypeScript that runs anywhere | ◐ decorated classes, suited to the server | ● language-neutral |
-| Schemas for model output (FR-11) | ● exported as JSON Schema for providers' structured output [190] | ◐ needs another library to export | ● native |
-| Types in the code | ● inferred from the schema | ◐ classes double as types | ◐ types generated separately |
-| Read by the offline Python harness | ● through the JSON Schema export | ○ | ● |
-| TC9 Feasibility | ● the prototype validates game data with Zod | ◐ | ◐ |
-
-: Comparison of validation libraries.
-
-| Criterion | Nx monorepo (selected) | Separate repositories, shared package published | pnpm workspaces alone |
-|---|---|---|---|
-| TC6 One copy of game-core and the schemas | ● | ◐ versions published and kept in step | ● |
-| TC4 Staff code kept out of the explorer's download | ● module-boundary rules enforced [158] | ● separated by construction | ◐ not enforced |
-| Only what changed is built and tested | ● affected tasks and caching [158] | ◐ per repository | ◐ by hand |
-| TC9 Feasibility | ● the prototype is an Nx workspace | ○ repository split | ◐ Nx already runs on pnpm workspaces |
-
-: Comparison of code organisation.
-
-**Decision: Zod 4.6 schemas in an Nx 23.1 monorepo.** Zod schemas, shared by API, clients, and the rule checks, validate requests, content documents, and model output — scores within rubric anchors, quotations verbatim. Nx keeps *game-core* and the schemas in one repository, enforces module boundaries so staff code never enters the explorer's bundle (NFR-13), and builds and tests only what a change affects [158].
-
-Packaging and hosting. Personal data must be stored in Vietnam (DC-03, NFR-05) — Decree 53/2022 further requires domestic online-service enterprises to store users' data in Vietnam, applicability to be confirmed (Section 4.1.4) [159][160] — and the platform must stay available (NFR-18) while growing from a university pilot to a national service.
-
-| Criterion | Containers hosted in Vietnam (selected) | Cloud region abroad, such as Singapore | Serverless functions |
-|---|---|---|---|
-| TC3 Data in Vietnam | ● system of record in Vietnam; only de-identified text leaves | ○ every account becomes a cross-border transfer [99] | ◐ only where the platform has a region in Vietnam |
-| TC1 Request path | ● long-running processes | ● long-running processes | ◐ cold starts on the request path (Section 5.3.1) |
-| Open streams and queue workers | ● | ● | ○ short-lived functions; streams and workers need other services |
-| TC8 Operation | ◐ the team runs containers; a university server at Stage 1 | ◐ same | ● scaling managed by the platform |
-| Moving host | ● portable services only | ● | ○ tied to one platform's interfaces |
-
-: Comparison of hosting options.
-
-**Decision: Docker containers, hosted in Vietnam.** One image runs as API or worker, with rolling deployment and health checks, and the platform depends only on portable services — PostgreSQL, Redis, and S3-compatible storage — so moving host is a change of configuration. The system of record runs on university infrastructure for the Stage 1 pilot and on a cloud provider in Vietnam from Stage 2 [161]; an international region such as Singapore would make every account a cross-border transfer [99]. Only de-identified text leaves the country, through the model gateway. International providers adding capacity in Vietnam, such as the AWS Hanoi Local Zone, whose control plane remains in Singapore [162], are reassessed with the legal office before Stage 2.
+Security of the authentication module. Passwords are hashed with argon2id [155], the refresh token is opaque and rotates on use [156], and the module targets ASVS 5.0 level 2 [157], the security work that Keycloak would otherwise supply ready-made. What is implemented and what is required before Stage 1 is listed in Appendix 3.
 
 ### 5.2.3 AI algorithms, technologies, and models
 
 The project does not design, train, or fine-tune a model. It composes existing language models, under rules and expert oversight, so that the problem of Section 4.2.2 is solved: occupational scenarios that stay faithful to expert content (RP-1) and free-text answers scored in agreement with experts (RP-2). The choices that shape that composition are compared here; how the selected parts work together is designed in Section 5.3.6, and how well they work is evaluated in Section 7.3.
 
-Where AI works. AI is used at five steps, three while content is authored and two during play. AI drafts, connects, scores, and filters; domain experts decide occupational content, scoring keys, and publication; deterministic rules, not models, check what models produce while an explorer is waiting.
+Where AI works. AI is used at five steps, three while content is authored and two during play, and at each a person or a rule holds the decision. AI-1 interviews the domain expert to collect what a scenario seed needs, and the expert confirms the record. AI-2 turns that input into a structured game seed with the content administrator; the expert sets every scoring key and rubric anchor and approves the seed. AI-3 runs test playthroughs and picks the cases the expert must see; the expert rules on them and approves publication. AI-4 writes the lines of non-player characters during play within the turn the engine assigns; nobody decides at run time, because the engine decides who speaks and when, and rules check every line before it is shown. AI-5 grades each closed segment of a shift through yes-or-no questions answered with quotations, against the checklist the expert set, and the expert reviews flagged cases. The scoring model is never the narrating model (DC-01), and the five components are described in Appendix 3. A further use, the checker, answers yes-or-no questions about the explorer's words so that the engine can set narrative flags, such as whether the explorer promised a deadline (D-129); it uses the judges' mechanism and is designed with them in Section 5.3.6.
 
-| Step | What AI does | What a person decides |
-|---|---|---|
-| AI-1 | Interviews the domain expert to collect what a scenario seed needs | The expert confirms the record |
-| AI-2 | Turns the expert's input into a structured game seed, with the content administrator | The expert sets every scoring key and rubric anchor, and approves the seed |
-| AI-3 | Runs test playthroughs and picks the cases the expert must see | The expert rules on them and approves publication |
-| AI-4 | Writes connecting narration, follow-up questions, and feedback notes during play | Nobody at run time; the engine and rules constrain it, and the expert writes the default follow-up |
-| AI-5 | Grades each answer against the rubric | The expert reviews flagged cases |
-
-: The five AI components and the human decision attached to each.
-
-The five components are described in Appendix 3: what each does, the material it receives, the checks on its output, and where a person decides. In short, AI-1 interviews the domain expert, AI-2 drafts the seed from the answers, AI-3 helps the expert test before publishing, AI-4 narrates during play without changing canon, and AI-5 grades each answer; the scoring model is never the narrating model (DC-01).
-
-Holding generation to expert content. The narrator (AI-4) must not invent occupational facts (RP-1, NFR-15), must change when an expert revises a seed (BR-14), and must not tie the platform to one provider (TC7).
-
-| Criterion | Whole seed in the prompt, structured output, rule checks (selected) | Retrieval over the expert material | Fine-tuning a model on expert scenarios |
+| Need | Selected | Alternatives considered | What decided |
 |---|---|---|---|
-| Fidelity to expert content (RP-1, NFR-15) | ● the whole seed in context; canon shown verbatim; names and numbers checked [120][121] | ◐ retrieval can miss a required fact | ○ facts held in weights; required facts not guaranteed |
-| Data needed in this phase | ● one approved seed | ● the same material, indexed | ○ many expert-written scenarios, which do not yet exist (Section 4.2.1) |
-| Seed revised by an expert (BR-14) | ● takes effect at once | ● re-indexed | ○ model retrained |
-| TC7 Provider replaceable | ● any model with a long enough context | ● | ○ tied to the tuned model |
-| TC8 Cost per call | ◐ long prompts, reduced by prompt caching | ◐ shorter prompts, plus an index to run | ◐ cheaper calls, plus training |
+| Holding generation to expert content: the narrator invents no occupational fact (RP-1, NFR-15), follows a revised seed at once (BR-14), and ties the platform to no provider (SC7) | A filtered view of the scene in the prompt, with structured output and rule checks | Retrieval over the expert material; fine-tuning a model on expert scenarios | Retrieval can miss a required fact; fine-tuning holds facts in weights without guaranteeing them, needs many expert-written scenarios that do not yet exist, and must be retrained whenever a seed changes [120][121] |
+| Scoring written work: agreement with experts without reference answers (RP-2, NFR-14); independence from the narrator (DC-01); a signal of which cases experts review (AI-3) | A panel of three judges from three model families, combined by the median | One strong judge; a fine-tuned scoring model [125] | One judge leaves its family's biases unchecked [128], and its confidence separates right from wrong only weakly [117]; a fine-tuned scorer needs large expert-scored sets that do not exist. The panel's disagreements flag cases for review, at the cost of three calls in parallel |
+| Checking text while the explorer waits: every line checked before display (NFR-15), within the five seconds of NFR-01 | Deterministic rules at run time; a model of another family reviews the logs afterwards | A guard model on every turn [199]; prompt instructions only | Rules catch invented names and numbers, the failures that matter most to fidelity, in milliseconds and with one rule set in *game-core*; tone and plausibility, which rules cannot judge, go to a review that does not delay the explorer. A text that fails is regenerated a bounded number of times and then handled as a model failure (Section 5.3.6) |
+| Well-formed output: a judgment answers each question with evidence, and a narration carries its lines with speaker and expression | The provider's schema-constrained mode where it exists, strict on the judges' providers and on Qwen outside its Singapore region [200], JSON mode elsewhere [201]; every output validated against the same schema, retried within its policy, then failed over | Repair by a second model; tool (function) calling | A repairing model can change a judgment's level, the very error the evaluation must not hide, so a failed output is discarded, never edited |
+| Reaching providers: replaced by configuration (DC-02, NFR-12), judge families kept apart (DC-01), personal data on no path it does not need (SC3) | The project's own adapter layer with the OpenAI-compatible format; the judges through OpenRouter [192], restricted to endpoints with zero data retention (D-131) | Each provider's SDK in domain code; a LiteLLM proxy [191]; a chain-composition framework such as LangChain [197] | Most candidates accept the common format, so a provider changes by configuration, and the registry in the gateway keeps families apart; LangChain hides the per-call token counts and steps that the cost ledger and the evaluation depend on |
+| Offline evaluation: repeated runs, ordinal agreement, every judgment reviewable (Section 7.3) | The project's batch regrading command for the pilots; Inspect AI [129] proposed for the evaluation with independent labels | promptfoo [198]; scripts written from scratch | The batch command replays recorded shifts through the product's own judge module and exports every judgment; Inspect AI adds repeated runs, several graders, a median reducer, and a log viewer. The cited science is in the method, rubric-based scoring with reasoning before the score [58] and panels of judges [74] |
 
-: Comparison of ways to hold generation to expert content.
+: AI choices, with the alternatives considered and what decided.
 
-**Decision: the whole seed in the prompt, with structured output and rule checks.** A seed fits in the context of every candidate model, so retrieval adds a way to miss a fact without saving anything that matters, and fine-tuning needs expert-scored data the project does not have. When the source fits in the prompt, long-context prompting outperformed retrieval on average [121]; holding authored structure outside free generation is the established approach in interactive narrative [120].
-
-Checking generated text while the explorer waits. Every narration and follow-up must be checked before it is shown (NFR-15), within the five seconds of NFR-01.
-
-| Criterion | Deterministic rules at run time, log review by another family afterwards (selected) | A guard model on every turn [199] | Prompt instructions only |
-|---|---|---|---|
-| NFR-01 Time added while waiting | ● milliseconds | ○ a second model call on every turn | ● none |
-| NFR-15 Invented names and numbers | ● every name and number must occur in the seed or the explorer's text | ◐ judged by a model, with its own errors | ○ not checked |
-| Follow-up limits and leaked rubric text | ● counted and matched by the engine | ◐ | ○ |
-| Tone, plausibility, subtle drift | ◐ caught afterwards by the log review | ● caught before display | ○ |
-| TC6 One rule set | ● the same checks in *game-core*, client and server | ○ a separate model to configure | ○ |
-
-: Comparison of ways to check generated text at run time.
-
-**Decision: deterministic rules at run time, and a model of another family reviewing the logs afterwards.** The rules catch exactly the failures that matter most to fidelity, invented names and numbers, and they cost no waiting time; what rules cannot judge, tone and plausibility, is left to a review that does not delay the explorer. A text that fails the rules is regenerated a bounded number of times and then handled as a model failure (Section 5.3.6).
-
-Scoring free-text answers. The scorer (AI-5) must agree with experts (RP-2, NFR-14) without reference answers, be independent of the narrator (DC-01), and tell the expert which cases to review (AI-3).
-
-| Criterion | Panel of three judges from three families, median (selected) | One strong judge | Fine-tuned scoring model |
-|---|---|---|---|
-| Agreement with experts | ◐ reaches the best single judge's level without choosing it in advance [123]; to be measured | ◐ depends on choosing the right model | ● highest on essay benchmarks [125], after training on large human-scored sets |
-| Data needed in this phase | ● rubric only | ● rubric only | ○ large expert-scored sets, not available |
-| Self-preference and single-model bias (DC-01) | ● three families, none the generator's [128] | ◐ one family; its biases unchecked | ◐ biases of its training data |
-| Signal for expert review (AI-3) | ● disagreement between judges flags a case | ○ confidence separates right from wrong only weakly [117] | ○ same |
-| TC2 One provider down | ● the other tier of the same family | ◐ switching family changes the judge | ○ the self-hosted model must stay up |
-| TC8, NFR-02 Cost and time | ◐ three calls in parallel; time of the slowest | ● one call | ● cheap calls after training |
-
-: Comparison of scoring designs.
+**Decision: a filtered view of the scene in the prompt, with structured output and rule checks.** For each turn the engine builds the view the narrator needs: the situation, the cards of the characters present, filtered to what each of them knows, the recent turns, and the hook it assigns. Rubric, checklist, keys, and events not yet reached are left out (D-130), so the narrator cannot reveal them. The view fits in the context of every candidate model, so retrieval adds a way to miss a fact without saving anything that matters, and fine-tuning needs expert-scored data the project does not have. When the source fits in the prompt, long-context prompting outperformed retrieval on average [121]; holding authored structure outside free generation is the established approach in interactive narrative [120].
 
 **Decision: a panel of three judges from three model families, scored by the median.** The panel costs three calls, but it removes the need to know the best judge in advance, keeps the generator's family out of scoring, and its disagreements tell the expert which cases to review. The median is used rather than the mean or a majority vote because levels are ordinal: the median of three levels is always a level of the scale, it is unaffected by one outlying judge, and it is defined when all three judges differ, where a majority vote is not. A five-judge vote matched the best single judge, with a Pearson correlation with humans of 0.627 against 0.623 [123]; the design therefore does not claim that a panel is more accurate than the best judge, only that it reaches that judge's level without knowing in advance which judge it is.
 
-Obtaining well-formed output. Every model output is data that the platform acts on: a judgment must carry a quote, a rationale, and a level, in that order, for each criterion (Section 5.3.6), and a narration must carry its text and any follow-up separately.
-
-| Criterion | Schema-constrained output where the provider offers it, validation, one retry (selected) | Prompted format, then repair by a second model | Tool (function) calling |
-|---|---|---|---|
-| Output always parses (DC-02) | ● guaranteed by the provider, or checked and retried | ◐ repaired after the fact | ◐ arguments may still fail the schema |
-| Judgment unchanged by the fix | ● a failed output is discarded, never edited | ○ the repairing model can alter the level | ● |
-| Every candidate model | ◐ strict schemas on the judges' providers; Qwen 3.8 Flash outside its Singapore region [200]; JSON only on DeepSeek [201] | ● | ◐ |
-| NFR-01, NFR-02 Time | ● no extra call when valid | ○ a second call on failure | ● |
-
-: Comparison of ways to obtain well-formed model output.
-
-**Decision: the provider's schema-constrained mode where it exists, JSON mode elsewhere, and validation of every output against the same schema.** An output that fails validation is retried once and then treated as a failed call, which triggers failover. A repairing model is not used, because a model that rewrites a judgment can change its level, and a changed level is exactly the error the evaluation must not hide.
-
-Reaching model providers. Providers must be replaceable by configuration (DC-02, NFR-12), judge families kept apart (DC-01), and personal data kept off any path it does not need (TC3).
-
-| Criterion | Own adapter layer, OpenAI-compatible format (selected) | Each provider's SDK in domain code | LiteLLM proxy [191] | OpenRouter, hosted router [192] |
-|---|---|---|---|---|
-| TC7 Provider replaced by configuration (DC-02, NFR-12) | ● | ○ code changed per provider | ● | ● |
-| TC7 Judge families kept apart (DC-01) | ● registry in the gateway | ◐ checks scattered | ◐ still written in the application | ◐ still written in the application |
-| TC3 Path of the data | ● direct to each provider | ● direct | ● through a self-hosted proxy | ○ through an added intermediary abroad |
-| Structured output from every provider | ◐ native adapters where compatibility is limited: Anthropic's layer is not meant for production and ignores strict schemas [195]; Google's ignores unsupported parameters [196] | ● full native features | ◐ depends on the proxy's mapping | ◐ depends on the router's mapping |
-| Local model as a fallback (idea only, Section 5.3.6) | ● Ollama and vLLM serve the same API [193][194] | ◐ another SDK | ● | ○ cannot reach a local model |
-| TC8 Operation | ● a library inside the API and worker | ● | ◐ an extra Python service to run | ◐ no service, but a paid intermediary |
-
-: Comparison of ways to reach model providers.
-
-**Decision: an adapter layer written by the project, with the OpenAI-compatible API as the common format and native adapters where needed.** Most candidates accept the common format, so a provider changes by configuration; the Anthropic judge uses a native adapter, because its compatibility layer does not guarantee schema-conforming output. A chain-composition framework such as LangChain [197] is not used: its abstractions hide the per-call token counts and steps that the cost ledger and the evaluation depend on.
-
 Models. Four model families are needed: one for the narrator and three for the judging panel, each different from the others (DC-01). The criteria are Vietnamese capability (NFR-08), price (NFR-11), schema-constrained output, knowledge of IT work, and response time from Vietnam; the last two have no public benchmark for the pilot roles and are measured in Section 7.3. The table gives Vietnamese scores from the SEA-HELM leaderboard as updated on 24 November 2026 [132] and list prices read on 8 and 9 October 2026 for the narrator candidates and on 3 December 2026 for the judge candidates [133]; where a candidate is not on the leaderboard, the score shown is that of the closest listed model of the same family, under that model's name.
-
-The candidate models, with list prices, Vietnamese benchmark scores, and structured-output support, are tabulated below.
 
 | Role | Candidates (USD per million tokens, input / output) | SEA-HELM Vietnamese | Schema-constrained output |
 |---|---|---|---|
-| Judge, Anthropic | claude-haiku-5.5 (0.10 / 0.50); claude-sonnet-5.5 (2 / 10); claude-opus-5.5 (4 / 20) | Haiku 4.5: 62.9; Sonnet 5: 76.8; Opus 4.8: 78.8 (earlier models) | Native adapter [195] |
+| Judge, Anthropic | claude-haiku-5.5 (0.10 / 0.50); claude-sonnet-5.5 (2 / 10); claude-opus-5.5 (4 / 20) | Haiku 4.5: 62.9; Sonnet 5: 76.8; Opus 4.8: 78.8 (earlier models) | Adapted JSON schema [195], through OpenRouter |
 | Judge, OpenAI | gpt-6-luna (0.10 / 0.50); gpt-6.2-sol (2 / 10); gpt-6.2-astra (8 / 40) | GPT 5.6 Luna: 76.1; GPT 6.1 Sol: 80.2; GPT 6 Astra: 80.7 (earlier models) | Strict schema |
-| Judge, Google | gemini-3.5-flash-lite (0.30 / 2.50); gemini-4-carbon (4 / 20); gemini-4-neon (3 / 15) | Gemini 3.1 Flash Lite: 77.3; gemini-3.8-flash: 80.7 (replaced by gemini-4-carbon, which has no score yet) | Response schema; unsupported parameters ignored [196] |
+| Judge, Google | gemini-3.5-flash-lite (0.30 / 2.50); gemini-4-neon (3 / 15); gemini-4-carbon (4 / 20) | Gemini 3.1 Flash Lite: 77.3; gemini-3.8-flash: 80.7 (replaced by gemini-4-carbon, which has no score yet) | Response schema; unsupported parameters ignored [196] |
 | Narrator | qwen3.8-flash (0.15 / 0.47); deepseek-flash (0.30 / 1.20) | Qwen 3.8 Flash Next: 77.8; DeepSeek V4 Flash: 73.2 | Qwen: strict schema except in the Singapore region [200]; DeepSeek: valid JSON only, occasionally empty [201] |
 
 : Candidate models, with list prices, Vietnamese benchmark scores, and structured-output support. The three judge models of each family are its cheaper, middle, and stronger tiers (Section 7.3.2).
 
-| Criterion | qwen3.8-flash (provisional narrator) | deepseek-flash |
+**Decision: judges from the Anthropic, OpenAI, and Google families; qwen3.8-flash as the provisional narrator.** Scoring is the role whose accuracy the project must demonstrate (RP-2), so the three families with the highest Vietnamese scores judge; the narrator writes short lines held by the rules above, so it comes from a fourth, cheaper family; qwen3.8-flash is preferred to deepseek-flash for its higher Vietnamese score (77.8 against 73.2), its lower price, and its strict schema output. Within each judge family, the tier is chosen by the test of Section 7.3: the cheapest configuration that passes the primary measures is kept, and the adjacent tier of the same family is its failover. The narrator is called directly and, as its first failover, through OpenRouter; deepseek-flash is configured as a further failover but admitted only when explicitly permitted, because its provider's terms do not state that API data is not used for training. The cost of these choices, and the AI budget of a shift, are given in Section 5.3.6. The data terms of every provider, no training on submitted data and limited retention (NFR-05), are confirmed in writing before any explorer's text is sent.
+
+Routing service for the judges. The project first rejected a routing service because it adds a party that handles the data abroad (D-100). Zero retention at both the router and the endpoint, with data collection refused and fallback to other endpoints disabled, is the condition on which it was accepted for the judges (D-131): one key then serves all three families, and Claude receives a schema adapted to Anthropic's constraints [195], whose compatibility layer is not meant for production; Google's layer ignores unsupported parameters [196]. The call is still treated as a cross-border transfer (Section 5.3.10). The narrator calls its provider directly where it can. A local model served through Ollama or vLLM would speak the same interface [193][194]; it remains an idea (Section 5.3.6).
+
+Whether a language-model judge is reliable enough has only a conditional answer in the published evidence, none of which concerns Vietnamese or role-play; this is why each family is tested at three tiers and agreement with experts is measured (Section 7.3). The evidence, and the design items that await the game design, are in Appendix 3.
+
+AI-native character. The definition adopted is that a system is AI-native when AI is constitutive of its core loop, so that removing the AI makes the central activity collapse or change fundamentally [130], and when AI is a natural part of design, deployment, operation, and maintenance rather than a component added to a system built without it [131]. The test is therefore applied to JobQuest's core loop, the cycle an explorer repeats at every node of a shift.
+
+| Step of the core loop | What does it | If no model is available |
 |---|---|---|
-| NFR-08 Vietnamese | ● 77.8, the higher of the two | ◐ 73.2 |
-| NFR-11 Price | ● 0.15 / 0.47 | ◐ 0.30 / 1.20 |
-| Well-formed output | ● strict schema, outside the Singapore region | ◐ JSON mode; empty replies retried |
-| DC-01 Family apart from every judge | ● | ● |
-| Knowledge of IT work; time from Vietnam | measured in Section 7.3 | measured in Section 7.3 |
+| 1. The situation is presented: the node, the clock, and the tools | Engine; canon content shown verbatim | Unchanged |
+| 2. The explorer acts: writes, chooses, or works in a tool | Explorer | Unchanged |
+| 3. The work answers back: colleagues reply to what the explorer actually did, raise a question only when a character has a natural reason to ask it, and the story follows the flags the checker reads from the explorer's words | AI-4 and the checker, held by rules | The step cannot take place, and no pre-written text stands in for it: the run pauses at this turn with every turn kept, and resumes when a model returns (D-92) |
+| 4. The behaviour in each segment is assessed against the expert's checklist | AI-5 panel; closed choices by the expert's option profile | Closed choices are still scored from the expert's profile; written work is stored and waits ungraded until a judge is available. Keyword matching is not used in its place (Section 7.3.3) |
+| 5. The summary names the behaviours observed, with quotations, and credit moves the explorer on | Built from AI-5's output; credit by *game-core* | The summary shows grading as pending; feedback and credit follow when the grades of step 4 arrive |
 
-: Comparison of narrator candidates.
+: The core loop of a shift, and what happens at each step when no model is available.
 
-**Decision: judges from the Anthropic, OpenAI, and Google families; qwen3.8-flash as the provisional narrator, with deepseek-flash as its failover.** Scoring is the role whose accuracy the project must demonstrate (RP-2), so the three families with the highest Vietnamese scores judge; the narrator writes short connecting text held by the rules above, so it comes from a fourth, cheaper family. Within each judge family, the tier is chosen by the test of Section 7.3: the cheapest configuration that passes the primary measures is kept, and the adjacent tier of the same family is its failover. With the token counts assumed in Section 5.3.6, one playthrough costs about USD 0.010 with small-tier judges and USD 0.054 with mid-tier judges, narrator included. The data terms of every provider, no training on submitted data and limited retention (NFR-05), are confirmed in writing before any explorer's text is sent.
-
-Testing the composition offline. The test harness must run every judge repeatedly, compute ordinal agreement, and keep every judgment reviewable (Section 7.3).
-
-| Criterion | Inspect AI (selected) [129] | promptfoo [198] | Scripts written by the project |
-|---|---|---|---|
-| Repeated runs, several graders, median | ● built in | ◐ repeats and model-graded rubrics; aggregation by hand | ○ written by hand |
-| Ordinal agreement statistics | ◐ Krippendorff's alpha built in; quadratic weighted kappa added as a metric | ○ computed outside the tool | ◐ written with standard libraries |
-| Custom scorer for the project's rubric | ● scorer interface | ● custom assertions | ● |
-| Logs for reviewing each judgment | ● log viewer | ● web viewer | ◐ |
-| Shares prompts and rubrics with the TypeScript product | ◐ Python, reading the shared data files | ● Node.js with YAML configuration | ● |
-
-: Comparison of offline evaluation harnesses.
-
-**Decision: Inspect AI.** It has the repeated runs, multiple graders, and median reducer the panel needs, and its logs make each judgment reviewable; prompts and rubrics stay in data files that both the harness and the product read. In the product, the judge is the project's own TypeScript module with schema-validated output. These tools have no peer-reviewed papers; the cited science is in the method, rubric-based scoring with reasoning before the score [58] and panels of judges [74].
-
-The judge does not need to be stronger than the generator, because it scores text written by a person, but it needs enough capacity, and published evidence supports a conditional answer on the reliability of a language-model judge, not reliability by default; none of it concerns Vietnamese or role-play. Each judge family is therefore tested at three tiers, the cheapest configuration that passes the primary measures is kept, and agreement with experts is measured by the method of Section 7.3. The evidence, and the design items that await the game design, are in Appendix 3.
-
-AI-native character. The definition adopted is that a system is AI-native when AI is constitutive of its core loop, so that removing the AI makes the central activity collapse or change fundamentally [130], and when AI is a natural part of design, deployment, operation, and maintenance rather than a component added to a system built without it [131]. The test is therefore applied to JobQuest's core loop, the cycle an explorer repeats in every situation of a scenario.
-
-| Step of the core loop | What does it | Without AI |
-|---|---|---|
-| 1. The situation is presented | Engine; canon content shown verbatim | Unchanged |
-| 2. The explorer acts, in free text or by a choice | Explorer | Unchanged |
-| 3. The work answers back: narration that connects the explorer's own action to what happens next, and a follow-up on what the answer left out | AI-4, held by rules | A fixed script that ignores what was written; the scenario becomes a branching questionnaire |
-| 4. The action is assessed against the expert's rubric | AI-5 panel; choices by the expert's key | Keyword matching, which rewards keyword stuffing and penalises paraphrase (Section 7.3.3) |
-| 5. Feedback names the behaviours observed, with quotes, and credit moves the explorer on | Written from AI-5's output; credit by *game-core* | Generic feedback, and credit from an unreliable score |
-
-: The core loop of a situation, and what remains of it without AI.
-
-Removing AI leaves steps 1 and 2, the parts any quiz has; steps 3 to 5, which make the scenario a performed task rather than a questionnaire, either disappear or change fundamentally, so JobQuest meets the first part of the definition. It meets the second because AI also works outside the loop: it collects expert knowledge and drafts seeds (AI-1, AI-2), finds the cases an expert must see (AI-3), and reviews logs in operation. For the same reason there is no path without AI: when a model fails, the system switches to another model in the same role that meets the same constraints, which is still AI (DC-02); if no model is available, the session pauses with answers and progress saved, and resumes when a model returns (NFR-04, Section 5.3.6).
-
-Summary. The table summarises the selected stack and the requirements each choice serves.
-
-| Component | Technology | Requirements served |
-|---|---|---|
-| Frontend framework | React 19 + Vite 8, single-page application | Game interface (FR-05, FR-07, FR-10); rules in the browser (FR-15); light first load (NFR-13); no indexing needed (FR-01) |
-| Occupation map | three.js + @react-three/fiber, with an SVG view | Galaxy Map (FR-05, FR-07); accessibility (NFR-19); low-end devices (NFR-13) |
-| Styling, state, routing | Tailwind CSS 4, zustand 5, React Router 7 | No style runtime, unsent turns kept, routes on demand (NFR-13, NFR-03, FR-41) |
-| Result delivery | Server-sent events | Results pushed when ready (NFR-02, FR-14); automatic reconnection (NFR-13) |
-| Staff application | TanStack Query, React Aria | Queues and statistics (FR-21 to FR-43); accessibility (NFR-19) |
-| Backend framework | NestJS 11 on Node.js | Waiting without blocking (NFR-01, NFR-02); modules and role guards (FR-41); queue and SSE integration |
-| Database | PostgreSQL + Prisma 7 | Cross-record rules (FR-25, FR-33, FR-40); atomic, immutable publication (NFR-16); thresholded statistics (NFR-06) |
-| Job queue, messaging | Redis + BullMQ | Durable, retried, prioritised, rate-limited model work (NFR-04, NFR-11, FR-43) |
-| Authentication | argon2id, JWT bearer tokens, Google sign-in | NFR-17, FR-01, FR-41; identity data in Vietnam (DC-03) |
-| Validation, code organisation | Zod 4, Nx monorepo | One copy of rules and schemas (FR-15, NFR-17) |
-| Packaging, hosting | Docker, host in Vietnam | DC-03, NFR-05; portable scaling and availability (NFR-18) |
-| Model access | Own adapter layer, OpenAI-compatible format, native adapters where needed | Provider replaceable (DC-02, NFR-12); judge families kept apart (DC-01) |
-| Generation | Whole seed in the prompt; schema-constrained output; rule checks at run time | Fidelity to expert content (RP-1, NFR-15); waiting time (NFR-01) |
-| Scoring | Panel of three judge families, median; quote, rationale, level per criterion | Agreement with experts (RP-2, NFR-14); cases for expert review (FR-28) |
-| Models | Judges: Anthropic, OpenAI, Google, middle tier until the test chooses; narrator: qwen3.8-flash, failover deepseek-flash | Vietnamese (NFR-08); cost (NFR-11); failover (NFR-04) |
-| Offline evaluation | Inspect AI | RP-1, RP-2; regression after a provider change (NFR-12) |
-
-: Selected technology stack.
+Removing AI leaves steps 1 and 2, the parts any quiz has; steps 3 to 5, which make the shift a performed task rather than a questionnaire, stop, so JobQuest meets the first part of the definition. A version without AI could be built, with a fixed script for step 3 and keyword matching for step 4, but it would turn the shift into a branching questionnaire and reward keyword stuffing rather than behaviour (Section 7.3.3); JobQuest does not provide it. It meets the second because AI also works outside the loop: it collects expert knowledge and drafts seeds (AI-1, AI-2), finds the cases an expert must see (AI-3), and reviews logs in operation. For the same reason there is no path without AI: a failed model is replaced by another model of the same role (DC-02), and when none is available the run pauses as in step 3 (NFR-04).
 
 ## 5.3 Design
 
 ### 5.3.1 System Architecture
 
-The architecture is derived from the requirements, not from the prototype. The prototype shows that the technologies of Section 5.2 work for this system and contributes several mechanisms; where it falls short, the gap is listed at the end of this section. The section presents the drivers and the architectural decision they lead to; the actors and external systems; the components and their interfaces; how the system runs; how it is deployed and scaled; and evidence that it meets the use cases and non-functional requirements.
+The architecture is derived from the requirements, not from the prototype. The prototype shows that the technologies of Section 5.2 work for this system and contributes several mechanisms; where it falls short, the gap is listed at the end of this section. The section presents the drivers and the architectural decision they lead to; the actors and external systems; the components and their interfaces; how the system runs, through the turn of a shift; how it is deployed and scaled; and evidence that it meets the use cases and non-functional requirements.
 
-Architectural drivers. Eight properties of the requirements determine the structure.
+Architectural drivers. Eight properties of the requirements determine the structure. They are numbered AR-1 to AR-8, to keep them apart from the data requirements DR-01 to DR-19.
 
 | ID | Driver | Source | Architectural consequence |
 |---|---|---|---|
-| DR-1 | Model calls lie on the explorer's critical path, take seconds, and fail independently of the platform | NFR-01, NFR-02, NFR-04; Perform scenario, flows 4b and 4c | No model is called inside the request that submits an answer. The answer is stored first; model work runs as a queued job whose result is pushed to the client |
-| DR-2 | Scores have consequences: credit unlocks levels and occupations | BR-02, BR-03, BR-11; FR-08, FR-15 | The server is the authority over every score; the client computes only provisional feedback, with the same rules |
-| DR-3 | Every judgment must be reconstructable, for the explorer, the expert, and the research | FR-28, NFR-14, NFR-16; DR-05, DR-07 | A run is an append-only sequence of events; model outputs enter it as recorded events with provenance and are never recomputed |
-| DR-4 | Content is governed data with a lifecycle | NFR-10, NFR-15, NFR-16; BR-05, BR-13 to BR-16; FR-21 to FR-38 | Content lives in versioned releases written by one lifecycle module; a published release is immutable; code interprets content but never contains it |
-| DR-5 | Personal data has a legal boundary | NFR-05, NFR-17, DC-03 | The system of record is hosted in Vietnam; one path leads to model providers, through de-identification |
-| DR-6 | Models are replaceable, separated by role, and cost-bounded | DC-01, DC-02, NFR-11, NFR-12 | Domain code depends on a model port; providers are adapters chosen by configuration; a ledger meters every call against a per-session ceiling |
-| DR-7 | Two client populations differ in device, network, and privilege | NFR-08, NFR-13, NFR-19; FR-21 to FR-43 | Two frontend applications on one origin: a light explorer application and a staff application downloaded only by staff |
-| DR-8 | Growth from pilot to national resource on grant funding | Section 4.1.5; NFR-11, NFR-18 | One deployable codebase at first; model-facing work scales separately; no stage requires re-architecture |
+| AR-1 | Model calls lie on the explorer's critical path, take seconds, and fail independently of the platform | NFR-01, NFR-02, NFR-04; Perform scenario (UC-E11), exceptions at steps 5 and 10 | No model is called inside the request that submits a turn. The turn is stored first; model work runs as a queued job whose result is pushed to the client |
+| AR-2 | Scores have consequences: credit unlocks levels and occupations | BR-02, BR-03, BR-11; FR-08, FR-15 | The server is the authority over every score; the client computes only provisional feedback, with the same rules |
+| AR-3 | Every judgment must be reconstructable, for the explorer, the expert, and the research | FR-28, NFR-14, NFR-16; DR-05, DR-07 | A run is an append-only sequence of events; model outputs enter it as recorded events with provenance and are never recomputed |
+| AR-4 | Content is governed data with a lifecycle | NFR-10, NFR-15, NFR-16; BR-05, BR-13 to BR-16; FR-21 to FR-38 | Content lives in versioned releases written by one lifecycle module; a published release is immutable; code interprets content but never contains it |
+| AR-5 | Personal data has a legal boundary | NFR-05, NFR-17, DC-03 | The system of record is hosted in Vietnam; one path leads to model providers, through de-identification |
+| AR-6 | Models are replaceable, separated by role, and cost-bounded | DC-01, DC-02, NFR-11, NFR-12 | Domain code depends on a model port; providers are adapters chosen by configuration; a ledger meters every call against a per-session ceiling |
+| AR-7 | Two client populations differ in device, network, and privilege | NFR-08, NFR-13, NFR-19; FR-21 to FR-43 | Two frontend applications on one origin: a light explorer application and a staff application downloaded only by staff |
+| AR-8 | Growth from pilot to national resource on grant funding | Section 4.1.5; NFR-11, NFR-18 | One deployable codebase at first; model-facing work scales separately; no stage requires re-architecture |
 
 : Architectural drivers and their consequences.
 
@@ -1061,124 +908,69 @@ Architectural style. The drivers call for a design in which nothing slow or fall
 
 | Alternative | Requirement it fails | Why |
 |---|---|---|
-| Scoring in the browser, as in the prototype | BR-02, FR-11, NFR-05, DC-01 | A model cannot be called from the browser without exposing provider credentials, and the answer would bypass de-identification; a browser-computed score can be altered, voiding competence-gated unlocking |
+| Scoring in the browser | BR-02, FR-11, NFR-05, DC-01 | A model cannot be called from the browser without exposing provider credentials, and the answer would bypass de-identification; a browser-computed score can be altered, voiding competence-gated unlocking |
 | Calling the model inside the submitting request | NFR-03, NFR-04, NFR-13 | A provider failure mid-request loses an unstored answer, and a request held open for eight seconds is the first to break on a weak mobile connection |
 | Microservices | NFR-03, NFR-16 | A turn with its consequences, or a release with its log, would span services and need distributed transactions; three people would operate several deployables for no requirement |
 | Serverless functions on the request path | NFR-01 | Cold starts add latency to the step whose 95th percentile NFR-01 bounds |
 
 : Architectural alternatives and the requirements they fail.
 
-Actors and external environment. Four actors use the system, each through a browser (Section 4.2.1). Explorers — students and career changers — play scenarios on phones or laptops. Domain experts author, review, and revalidate the content of an occupation and rate responses blind. Content administrators manage an occupation in the catalogue, assign reviews, design presentation, and publish. System administrators manage accounts, model configuration, cost, failed jobs, and app feedback. Four external services sit outside the system boundary: model providers abroad — a narrator of one family, judges of three other families, and an image model; Google, as an optional identity provider; an email delivery service; and the occupational data sources O\*NET and ESCO, imported periodically.
+Actors and external environment. The four actors of Section 4.2.1 use the system through a browser. Four external services sit outside the system boundary: model providers abroad (a narrator of one family, judges of three other families, and an image model); Google, as an optional identity provider; an email delivery service; and the occupational data sources O\*NET and ESCO, imported periodically.
 
 Component view. The figure below shows the components and the interfaces between them in UML notation: a ball is an interface a component provides, a socket one it requires. The API and Worker subsystems are the same codebase running different processes; they never call each other directly but communicate through the job queue and publish–subscribe channel in Redis. The dashed component, a local language model server behind the same adapter interface as the providers, is an idea only: it would serve as a fallback inside Vietnam when every provider fails (Section 5.3.6), it is not implemented, and building it is outside the scope of the project.
 
-![Component diagram of JobQuest. Each line joins the component that requires an interface (socket) to the component that provides it (ball). Dashed: an idea that is not implemented.](latex/figures/jobquest_component_diagram.png)
+![Component diagram of JobQuest. Each line joins the component that requires an interface (socket) to the component that provides it (ball). Dashed: an idea that is not implemented.](latex/figures/jobquest_component_diagram.png){width=0.82}
 
-Each module is described below with its responsibility and its state in the prototype.
+Each component is described in Appendix 3: its responsibility, the requirements it serves, its state in the prototype, and the NestJS modules of Section 5.3.4 that realise it. Appendix 2 also gives an overview of the whole system as deployed, with the numbered path of one written answer across the boundary of DC-03.
 
-Each component is described in Appendix 3: its responsibility, the requirements it serves, and its state in the prototype. The table below gives the NestJS modules of each component.
+The turn of a shift. A turn in Perform scenario tests the architecture hardest, because it involves the explorer, the authority over scores, the models, and the failure of any of them. In a shift the engine decides what happens: whose turn it is, which node falls due, and whether a character may ask a question. AI writes the characters' lines and answers yes-or-no questions about what the explorer did, and the judges grade each segment after it closes. The figure below shows the sequence (SD-10); the activity flow of the earlier prototype, in which each free-text answer was graded and then followed up, is kept as SD-01 in Appendix 2 for reference.
+
+![Sequence of one turn of a shift (SD-10): idempotent submission, asynchronous narration and judgement, and segment grading.](latex/figures/SD-10_Explorer_ShiftTurn.png){width=0.8}
+
+1. Submission: the explorer application sends the turn with an identifier it generates. Play locks the run and appends the turn to its event log in one transaction; a turn whose identifier is already recorded returns the recorded acknowledgement or result and appends nothing (NFR-03, NFR-13). A turn the engine resolves alone is answered at once; otherwise a turn job is queued after the commit and the reply says the turn is saved, with progress shown at once and a status line after two seconds (NFR-01).
+2. Narration and checks: a worker folds the run's events through *game-core* to find what the engine is waiting for. For a pending yes-or-no question, the checker answers on de-identified text, quoting the explorer, and the engine sets the narrative flag, which only switches on (D-129). For lines, the narrator receives a filtered view of the scene, never the checklist or the scoring keys, and returns the beats for the turn the engine assigned (D-130). Each output passes rule checks and is stored as an event with its model, prompt version, cost, and latency, then reaches the explorer through Redis and the event stream.
+3. Segment grading: a node's segment closes with the node, and the segments of the free phase and of the review close with the shift. The grading job is written in the same transaction as the closing event. Three judges of three families answer the yes-or-no questions of the segment's checklist, each yes backed by a quotation of the explorer or the identifier of an action (AI-5); a yes whose evidence cannot be verified counts as no, code computes the level of each sub-item, and the three judges are combined (FR-11, NFR-17). Grading runs behind the play and never blocks a turn (NFR-02); each judge's answers, the combined levels, the flags, and the cost are stored (DR-07).
+4. Summary: after the closing node, or after "Looking back on the shift" when questions were left for it, the summary opens at once and shows grading as pending until every segment is settled, then the result, the quoted evidence with feedback, and the guidance as separate parts (FR-14). A segment that could not be graded is shown as not available, never as zero.
+5. Failure: a narration that fails the rules is regenerated up to twice and then requested from another model of the role; a malformed answer of the checker is asked for once more and then requested from the next model (D-108). There is no default text (D-92): if no model passes, the run records a pause with every turn kept, the explorer is told within ten seconds (NFR-04), and play resumes once a model is available; pages that do not use AI stay available. Grading fails separately and never pauses play: a judge fails over to the other tier of its family, so that the panel keeps three families (DC-01); from the third attempt two judges are combined by the lower level (D-132), and with fewer than two the segment stays pending until its attempts are used.
+6. Recovery: a turn is committed before any job is queued, so a lost job never loses a turn, though it can leave the run waiting. A transactional outbox, in which a relay publishes every recorded job [165], and a reconciler that re-queues work left without a result after the loss of Redis close that gap. Resuming after an interruption folds the stored events and returns the state at the last recorded position on any device.
 
 
-Modules of the code. The components above are realised by the 19 NestJS modules of Section 5.3.4, and the table gives which modules form each component. A scheduled job lives in the module that owns its data; for example, `ReleaseScheduler` publishes due releases from the publishing module.
+Latency budget. Under the Lighthouse mobile profile [137], the platform's own share of a turn that needs AI is about 0.4 s: the round trips to submit the turn and push the result, the transaction, the queue, and the checks. That leaves about 4.6 s of NFR-01's five seconds for the model that writes the lines, or for the checker followed by the narrator when a turn needs both; this is the budget against which Section 7.3 measures candidate models. Grading is not on the explorer's path: NFR-02 allows eight seconds from the close of a segment to its judgement, about 7.6 s of it for the slowest judge of the panel. Trial calls to the narrator took 1.2 to 4.3 s, and the first call writing four beats exceeded its limit of 4.5 s, so the margin is narrow. Generated text is not streamed token by token, because it must pass the rule checks before display.
 
-| Component | NestJS modules |
-|---|---|
-| Game core | `GameCoreModule`, with the *game-core* package |
-| Identity and access | `AuthModule`, `UserModule` |
-| Exploration | `CareerModule`, `LifeModule`, `PlayModule` |
-| Assessment | `AssessmentModule`, `QualityModule` |
-| Content lifecycle | `CatalogueModule`, `ScenarioModule`, `LifecycleModule`, `ReviewModule`, `PublishingModule` |
-| Reference-data import | `ImportModule` |
-| AI orchestration and model gateway | `AiModule` |
-| Analytics and operations | `QualityModule`, `FeedbackModule`, `MonitoringModule`, `CoreModule` |
-| Notification and scheduler | `NotificationModule`, with the scheduled jobs of the modules above |
-
-: Components of Section 5.3.1 and the NestJS modules that realise them.
-
-System overview. The figure below shows the whole system as deployed: the two browser applications, the content delivery network, the reverse proxy, the API and worker processes with the modules inside them, the three data stores, and the external services. The dashed border is the boundary of DC-03; only de-identified text crosses it, through the model gateway. The numbered arrows follow one written answer from submission to what the explorer sees, the path detailed below.
-
-![System overview of JobQuest: components, technologies, and hosting, with the numbered path of one written answer. Blue arrows are the request path; orange arrows the background AI path; the dashed border is the hosting boundary of DC-03.](latex/figures/jobquest_arch_overview.png)
-
-Deployment. The deployment diagram below follows UML notation: devices and nodes are drawn as three-dimensional boxes, the artifacts deployed on them as documents inside, and each communication path is labelled with its protocol; the components of Section 5.3.1 appear inside the artifact that manifests them. Both applications are static bundles, served to browsers by a content delivery network that holds no personal data. Inside one cloud region in Vietnam, a web application firewall and load balancer terminate TLS and spread requests over the API pods of two zones. API and worker pods run the same Docker image, started in two roles; both are stateless, so capacity grows by adding pods: API pods on CPU and open streams, worker pods on queue length. PostgreSQL runs as a primary with a synchronous standby in the other zone and a read replica for analytics; Redis runs as a primary with a replica. The model gateway reaches the providers abroad only through an egress proxy that admits allowlisted endpoints, and backups are copied to a second region in Vietnam. An observability node inside the region receives metrics, logs, and traces from the API and worker pods over OpenTelemetry (OTLP), collects metrics from Redis, PostgreSQL, and object storage and logs from the egress proxy, and scrapes the load balancer, so that queue length, latency per provider, and cost per session are watched in one place. At Stage 1 the same nodes run on one university server under Docker Compose, with one API and one worker. The dashed node, a local language model server inside the region, is an idea only: the worker would call it over an OpenAI-compatible API when every provider fails, so that explorer text stays in Vietnam; it is not implemented and is outside the scope of the project.
+Deployment. The deployment diagram below follows UML notation: nodes are three-dimensional boxes, the artifacts deployed on them are documents inside, and each communication path is labelled with its protocol. Both applications are static bundles served by a content delivery network that holds no personal data. Inside one cloud region in Vietnam, a web application firewall and load balancer terminate TLS and spread requests over API pods in two zones. API and worker pods run the same container image in two roles; both are stateless, so capacity grows by adding pods, API pods on CPU and open streams and worker pods on queue length. PostgreSQL runs as a primary with a synchronous standby in the other zone and a read replica for analytics; Redis runs as a primary with a replica. The model gateway reaches the providers abroad only through an egress proxy that admits allowlisted endpoints; backups are copied to a second region in Vietnam; and an observability node receives metrics, logs, and traces over OpenTelemetry (OTLP), so that queue length, latency per provider, and cost per session are watched in one place. This is the target deployment. At Stage 1 the same nodes run on one university server under Docker Compose, with one API and one worker; the prototype runs on one machine, without the egress proxy or the observability node. The dashed node, a local language model server inside the region that the worker would call when every provider fails, is an idea only and outside the scope of the project.
 
 ![UML deployment diagram of JobQuest at Stages 3 and 4: devices, nodes, and execution environments, the artifacts deployed on each, and the protocol of each communication path. Dashed: an idea that is not implemented.](latex/figures/jobquest_deployment.png){landscape}
 
-The assessed turn. A free-text answer in Perform scenario tests the architecture hardest, because it involves the explorer, the authority over scores, the models, and the failure of any of them. The answer is graded first, by the three judges (AI-5); only then does the narrator decide whether to ask a follow-up (AI-4), and each follow-up answer goes through the same loop. The figure below shows the sequence for one activity.
+Infrastructure and scalability. JobQuest's binding constraint is the model tier, not the web or database tier. A scenario is designed to last ten to fifteen minutes of real time, and an active explorer sends a request every five to ten seconds. The model-tier estimate of Appendix 3 was made for the activity flow, at about thirteen model calls per scenario; grading the sample shift alone takes fifteen, five segments by three judges, before any narration or check, so those figures are a lower bound until the pilot measures the calls of a shift. For Stage 4 the reference is the 1.12 million students enrolled in grade 12 who registered for the 2025 graduation examination [167]: if a fifth of a cohort plays half an hour a week over a ten-week guidance season, concentrated in about twenty peak hours, peak concurrency is about five thousand. Appendix 3 gives the assumed users, request rates, topology, and load of each stage, the sizing arithmetic, and the targets for reliability and operations. In short: the tiers that process requests are stateless, fast and slow work are separated by a queue, the model tier is isolated and limited on its own, and availability of 99.5% to 99.9% a month is proposed (NFR-18).
 
-![Sequence of one activity (SD-01): the answer stored before any model call, grading by three judges in parallel, the follow-up decided after the grade, the activity result pushed to the explorer, and the hidden feedback note drafted and checked.](latex/figures/SD-01_Explorer_AnswerActivity.png)
+Realisation of the use cases and of the non-functional requirements. Appendix 3 maps each group of use cases of Section 5.1.2 to the components that realise it and the mechanism it relies on. It also gives, for each non-functional requirement and design constraint, the mechanism that realises it, the components involved, and whether the prototype already has it; that table underlies the verifications listed in Section 4.4.2.
 
-1. Submission: the explorer application keeps a local copy of the answer and sends it with the run's next sequence number and an idempotency key, so a retry cannot record it twice (NFR-03, NFR-13). Exploration checks it with *game-core*, and Assessment stores it with an assessment request in one transaction and enqueues the job directly after commit — a transactional outbox [165] guarantees a job for every stored answer — before replying that the answer is saved. Progress shows at once, and a status line after two seconds (NFR-01).
-2. Grading: a worker removes identifying details and sends the answer, as delimited data the models are instructed never to obey, to three judges of three families in parallel, at most three criteria per call. Each judge returns, per criterion, a verbatim quotation, a rationale, and a level; a judgment is kept only if the quotation occurs in what the player typed (FR-11, NFR-17). The judges' scores are combined into one grade, judges more than one level apart flag the case for the expert (AI-3), and each judge's score, the grade, and the cost are stored (DR-07).
-3. Follow-up: with the grade known, the narrator is sent the graded exchange and the seed, without the rubric or scoring keys, and returns a follow-up or none. A follow-up is shown only if it passes the rule checks — numbers and names from the seed or the player's text, follow-ups within the count the engine allows — and otherwise, or on a provider error, the expert's default follow-up is shown (FR-12, NFR-15). It reaches the explorer through Redis and the event stream, and its answer returns to step 1.
-4. Result: once no further follow-up is asked, *game-core* applies the hint cap and the credit within the cap of BR-11; the activity result is stored as an event with its provenance, and Redis carries it to the API replica holding the explorer's stream, which shows the NPC's closing line. Each event carries its sequence number, so a reconnecting stream replays whatever it missed from the database.
-5. Feedback note: a further job asks the narrator for a hidden feedback note built from the rubric anchors, checks it, and redrafts it until it passes; the note is stored with its check result (FR-14, DR-07). At the end of the scenario the notes are combined, and result, feedback, and guidance appear as separate parts on the summary screen.
-6. Failure: the gateway retries, then switches to another model in the same role: another narrator model for narration, and for a judge another tier of the same family, so that the panel keeps three families (DC-01); this is still AI (DC-02). If every judge fails, the job is marked as failed and the explorer receives a delay notice within ten seconds (NFR-04); the session pauses with every answer and all progress saved, play resumes when a model is available again, and pages that do not use AI, such as sign-in, the map, and the record, stay available. The scheduler re-queues any request left without a result, so not even loss of Redis loses an answer.
-
-A closed-format answer skips steps 2 and 3: the client shows *game-core*'s score at once, the server recomputes it from the stored event, and the feedback note is still drafted for the activity. Resuming after an interruption (flow 7c) folds the stored events and returns the state at the last recorded position on any device.
-
-Content path. The figure below shows the path a scenario takes from opening to play, and the two ways it returns to review.
-
-![Content lifecycle of a scenario, by actor: the expert's knowledge collected by AI-1 and drafted into a seed with AI-2, review by another expert, presentation, test playthroughs ranked by AI-3, and publication as an immutable release; revalidation and explorers' flags return it to review while the published version stays playable.](latex/figures/jobquest_content_lifecycle.png)
-
-Latency budget. Under the Lighthouse mobile profile [137], the platform's own share of each model step is about 0.4 s: a 150 ms round trip to submit, 20 ms for the transaction, 10 ms to enqueue, 50 ms of preparation and checks, 20 ms to store the result, and half a round trip to push it. That leaves about 7.6 s of NFR-02's eight seconds for the judging panel, and about 4.6 s of NFR-01's five seconds for the narrator to write a follow-up, the budgets against which Section 7.3 measures candidate models; because the panel waits for all three judges, its time is that of the slowest. Since a follow-up is decided only after the answer is graded, the explorer's wait for a follow-up after a free-text answer includes both steps; whether NFR-01 counts from the submission or from the grade is to be settled with those measurements. Generated text is not streamed token by token, because it must pass the rule checks before display.
-
-Realisation of the use cases. The table traces each group of use cases in Section 5.1.2 to the components that realise it.
-
-Appendix 3 maps each group of use cases to the components that realise it and to the mechanism it relies on.
-
-Realisation of the non-functional requirements and design constraints. The table gives, for each, the mechanism, the components, and whether the prototype has it; it underlies the verifications listed in Section 4.3.3.
-
-Appendix 3 gives, for each non-functional requirement and design constraint, the mechanism that meets it, the components involved, and whether the prototype already has it.
-
-Infrastructure and scalability. JobQuest's load is not where web systems usually feel it: the binding constraint is the model tier, not the web or database tier. The estimate below states its assumptions so pilots can revise them. A scenario lasts ten to fifteen minutes (Section 4.1.2) and is assumed to hold three situations, each scored by three judges, plus about four narration and follow-up calls: about thirteen model calls per scenario, or one per minute of play. An active explorer sends a request every five to ten seconds. For Stage 4 the reference is the 1.12 million grade-12 candidates of 2025 [167]: if a fifth of a cohort plays half an hour a week over a ten-week guidance season, concentrated in about twenty peak hours, peak concurrency is about five thousand.
-
-Appendix 3 gives the assumed users, request rates, and topology of each stage.
-
-Each tier scales by its own mechanism, summarised below for Stage 4.
-
-Appendix 3 gives, for each tier, the load at Stage 4 and how the tier scales.
-
-The sizing arithmetic (Little's law), the seven reasons the architecture scales, and the reliability and operations targets (availability, recovery point and time, deployment, monitoring) are in Appendix 3. In short: the tiers that process requests are stateless, fast and slow work are separated by a queue, the model tier is isolated and limited on its own, and availability of 99.5% to 99.9% a month is proposed (NFR-18).
-
-From the prototype to the target. Four prototype mechanisms are kept: rules in a framework-free *game-core* shared by client and server; the server as score authority; content in versioned, immutable releases pinned to each run; and bearer-token sessions with rotating refresh tokens. Six changes reach the target: free-text assessment becomes an asynchronous job whose result enters the run as an event; runs are submitted turn by turn (NFR-03); content is written through the lifecycle module instead of a seed script; three roles become four occupation-scoped actors; the staff application, AI orchestration, gateway, queue, workers, and scheduler are added; and the accessible 2D map is added. Each change extends a prototype component along a boundary it already has; none discards one.
+From the prototype to the target. The prototype already has the core of the architecture: rules in a framework-free *game-core* shared by client and server; the server as score authority; runs as event logs; turn-by-turn submission with idempotent turn identifiers in the shift flow; a worker process with queues, an event stream, and a model gateway with a cost ledger; four roles, with staff scoped by occupation; and a staff application that covers authoring and review up to the assembled draft. What remains falls into five changes. Content is still loaded by a seed script for explorers, and play-test, publication, import, and monitoring are to be built in the staff application. The two earlier play flows, one submitting a whole run at the end and one submitting answer by answer, are to be retired in favour of the shift flow. The transactional outbox, the reconciler, and an atomic cost reservation are to be added. The 3D view of the Galaxy Map is to be built beside the present 2D view. The deployment of Stages 3 and 4 is to replace the single machine. Smaller differences of the prototype within the turn of a shift are listed in Appendix 3. Each change extends a prototype component along a boundary it already has; none discards one.
 
 ### 5.3.2 Sitemap Design
 
 The two applications of Section 5.3.1 have one sitemap each. A box is a screen and lists its main elements; a solid arrow is navigation the user chooses, and a dashed arrow, labelled with its condition, is a screen the system leads to after an action.
 
-Explorer application. A visitor reaches sign-in from the landing page, which also carries the AI disclosure and the language switch, and after signing in arrives at the Galaxy Map, the home screen. From there the explorer can take the Get-to-know-me quiz or skip it, the result showing the RIASEC profile, social index, portrait, and five suggested occupations (FR-03, FR-04); open an occupation profile with its downsides, salary, career path, and ratings (FR-05, FR-17); open their profile, with the private record (FR-18) and account settings (FR-02); or send app feedback (FR-20). An occupation leads to level selection and enrolment (FR-06 to FR-08), then to the Island Map of the level with its main quests, side quests, and suggested tasks. A main quest passes through the scenario introduction (FR-09) to the scenario player, with the activity, answer form, hint, random event, follow-up question, and the flag for wrong content (FR-10 to FR-13), and ends on the scenario summary with result, feedback, and guidance (FR-14). Rating an occupation opens only once all its levels are completed (FR-19).
+Explorer application. A visitor reaches sign-in from the landing page, which also carries the AI disclosure; the interface is in Vietnamese only (D-96). After signing in, the visitor arrives at the Galaxy Map, the home screen. From there the explorer can take the Get-to-know-me quiz or skip it, the result showing the RIASEC profile and where to start exploring (FR-03, FR-04); open an occupation profile with its downsides, salary, career path, and ratings (FR-05, FR-17); open their profile, with the private record (FR-18) and account settings (FR-02); or send app feedback (FR-20). An occupation leads to level selection and enrolment (FR-06 to FR-08), then to the Island Map of the level with its main quests, side quests, and suggested tasks. A main quest passes through the introduction of the shift (FR-09) to the shift player, with the workspace and clock, the simulated tools, conversations with characters, hints, and the flag for wrong content (FR-10 to FR-13); it continues to "Looking back on the shift" and ends on the shift summary with result, quoted evidence, and guidance (FR-14). Rating an occupation opens only once all its levels are completed (FR-19).
 
 ![Sitemap of the explorer application (SITE-01).](latex/figures/SITE-01_ExplorerApp.png){width=0.78}
 
-Staff application. One sign-in screen leads to three portals, one per staff actor, each limited to the occupations its user is assigned to (FR-40). The content administrator's portal reaches scenario slots, where a scenario is opened, assigned to a domain expert with a review deadline, reassigned when overdue, or deleted (FR-33, FR-34, FR-38); the occupation catalogue and reference-data import (FR-30, FR-31); review criteria (FR-32); the occupation monitor (FR-39); the gamify workspace and asset library (FR-35, FR-36); and publication (FR-37). The domain expert's portal reaches scenario authoring (FR-22 to FR-24), review (FR-25), play-test (FR-26), revalidation (FR-27), the occupation profile manager (FR-21), and grading reliability, with blind rating and the disagreement report (FR-28, FR-29). The system administrator's portal reaches accounts (FR-41), occupation staffing (FR-40), AI model settings (FR-42), the operations monitor (FR-43), and the app feedback inbox (FR-20). The dashed arrows trace a scenario between portals along SM-01: an approved review leads to the gamify workspace, a built draft game to the play-test, and the play-test returns display findings to the workspace, content findings to authoring, and a passed play-test to publication; a review requesting changes also returns to authoring, and the occupation monitor can request revalidation. The sitemap of the staff application (SITE-02) is in Appendix 2.
+Staff application. One sign-in screen leads to three portals, one per staff actor; the content administrator and the domain expert work only on the occupations they are assigned to (FR-40). The content administrator's portal covers scenario slots and assignment, the catalogue and reference-data import, review criteria, the occupation monitor, presentation and assets, and publication (FR-30 to FR-39); the domain expert's covers authoring, review, play-test, revalidation, the occupation profile, and grading reliability (FR-21 to FR-29); and the system administrator's covers accounts, staffing, AI model settings, the operations monitor, and app feedback (FR-20, FR-40 to FR-43). Dashed arrows trace a scenario between the portals along SM-01. The sitemaps of the staff application (SITE-02 to SITE-04) are in Appendix 2, with a description of each portal.
 
 ### 5.3.3 Sequence Diagrams
 
-The sequence diagrams below show how the components of Section 5.3.1 cooperate in the main flows of each actor; the assessed turn (SD-01) is shown in Section 5.3.1. Lifelines are the actors, the two applications, the modules, the data stores, and the external services; a solid arrow is a call and a dashed arrow a reply or a pushed event. All diagrams follow the conventions of SD-01: a request is stored in PostgreSQL before slow work is queued in Redis, so the reply comes at once; AI orchestration takes model work from the queue and reaches the providers only through the model gateway; results reach the open application through Redis and the result stream rather than by polling; and each state change of a scenario is written with its log entry, following SM-01. Of the twelve diagrams, SD-01 (Section 5.3.1) and SD-10 are shown here, because they carry the central mechanisms: the assessed turn and the shift turn. The other ten (SD-02 to SD-09, SD-11, SD-12) are in Appendix 2; the description of each follows below, and the figure of each is in the appendix.
+The sequence diagrams SD-01 to SD-12 show how the components of Section 5.3.1 cooperate in the main flow of each actor. Lifelines are the actors, the two applications, the modules, the data stores, and the external services; a solid arrow is a call and a dashed arrow a reply or a pushed event. All diagrams follow the conventions of SD-10, the turn of a shift, printed in Section 5.3.1: a request is stored in PostgreSQL before slow work is queued in Redis, so the reply comes at once; AI orchestration takes model work from the queue and reaches the providers only through the model gateway; results are pushed to the open application through Redis and the result stream, with periodic re-reading only as a safeguard; and each state change of a scenario is written with its log entry, following SM-01. The other eleven diagrams are in Appendix 2, each preceded by its full description; what each establishes is summarised below. SD-01 and SD-02 describe the activity flow of the earlier prototype and are kept as its history; SD-03 and SD-05 predate later decisions and wait for redrawing (open issue A28).
 
-Access the platform. The explorer application is a static bundle served by the content delivery network. Sign-in takes one of three paths: a password, checked against the stored hash; Google, for which Identity and access exchanges the authorization code for an ID token and verifies it before finding or creating the account; or registration. Wrong details or a disabled account end the flow with an error (FR-01, FR-41). Otherwise a session is started and the sign-in logged, and the reply says whether the Get-to-know-me quiz is done, which decides between the quiz and the Galaxy Map.
-
-Get-to-know-me quiz. The questions are loaded once and the answers kept by the application until submitted. Exploration computes the RIASEC profile and social index, picks the five occupations whose interest codes are closest and the portrait of the top type, and labels the result as self-reported; no model is called (FR-03, FR-04). The explorer then opens a suggested occupation or browses the Galaxy Map.
-
-Finish a scenario. If the hidden feedback notes of the last activities are still being written, the explorer sees progress, and the summary is requested again when AI orchestration announces the notes ready. Exploration then totals the activity scores, picks the ending, combines the notes, and caps the competency points (FR-15); with enough credit it unlocks the next level, otherwise it picks practice tasks (FR-08). Progress, history, and badges are stored before the ending, feedback, and guidance are shown (FR-14), and the explorer returns to the Island Map or opens the profile.
-
-Generate scenario content. The flow has three parts. The content administrator opens a scenario for a task; Content lifecycle refuses if the task already has an active scenario (FR-33), and otherwise creates an empty one, to which the administrator assigns an author and a reviewer with a review deadline (FR-34); the author is emailed through a queued notification. The author chooses situation options and writes the context; the generation job is stored and queued, and AI orchestration calls the model through the gateway, checks the output, stores the generation record, and pushes the content to the staff application (FR-23). Each revision the author requests of a part follows the same path and is kept in the generation history. The author then sets task types and option scores, checks the rubric anchors, adds sample answers, and writes hints and events (FR-22, FR-24); the automatic content checks must pass before the scenario can be submitted, which sets it submitted and emails the reviewer.
-
-Review a scenario. Identity and access refuses a reviewer who is the scenario's author or is not assigned to it. Opening the scenario sets it in review. The reviewer answers each review criterion and then rejects, requests changes, or approves; a decision with a criterion unanswered is refused (FR-25, FR-32). Rejection retires the scenario, a request for changes returns it to draft with the comments, and approval sets it approved. The outcome is pushed to the author's open staff application and emailed to the author and the content administrator.
-
-Gamify and play-test. The content administrator asks for presentation ideas; AI orchestration sends the approved content and the allowed task types to a model and returns suggested task types, characters, and backgrounds, storing their cost. The administrator's choice of task types is checked against the set the author allowed (FR-35). A missing asset is generated by the image model, checked for bias, stored in object storage, and added to the asset library (FR-36). Confirming the presentation builds the draft game and invites the author to play it; the staff application runs *game-core* locally, and each answer follows SD-01 in a session flagged as a play-test, so it is excluded from statistics. The author's findings are pushed to the administrator: a display issue returns the scenario to presentation, a content issue returns it to drafting, and confirmation that the content is final sets it ready (FR-26).
-
-Publish a scenario. Content lifecycle refuses to publish a scenario that is not ready. Otherwise it compares the release with the approved content, stores the release by version in object storage and the locked release in PostgreSQL, and sets it published at once or keeps it ready until the scheduler publishes it on the effective date (FR-37). When an explorer then starts the main quest, Exploration checks the status and loads any saved position; an unavailable scenario returns the explorer to the Island Map. The explorer application fetches the release by its version through the content delivery network, which reads object storage only when the file is not cached, and shows the scenario introduction with its optional context (FR-09).
-
-Import reference data. The uploaded O\*NET and ESCO files are stored in object storage and an import job is queued. The importer reads the files, looks up the source identifiers in O\*NET and ESCO, matches the records, stores matched and unmatched records, and pushes the result; the content administrator fixes or skips each unmatched record (FR-31) and then adapts the data to Vietnamese practice. The adapted data is stored with its log entry, and the occupation's domain experts are emailed.
-
-Play one turn of a shift. The explorer acts, says something, chooses, asks for a hint, or lets time run out; the application computes the provisional state with the shared rules and submits the turn with a client-generated identifier. The play module locks the run, appends the turn to the event log in one transaction, and enqueues a job, or returns the earlier result if the identifier was already recorded; the response is "accepted" and the screen shows "saved, assessing". AI orchestration takes the job, folds the events through the shared rules to find what the engine is waiting for, asks the model gateway for a narrated beat or a yes-or-no judgement on de-identified text, appends the results with their provenance, and publishes them on the event stream. When a segment of the shift closes, the segment is graded against its checklist by the judge seats; with too few judges the answer is kept pending and a provider-delay event tells the screen to show a wait message (NFR-04, D-108).
-
-![Sequence of one turn of a shift (SD-10): idempotent submission, asynchronous narration and judgement, and segment grading.](latex/figures/SD-10_Explorer_ShiftTurn.png)
-
-Rate an occupation and send app feedback. The rating form opens only after the level is fully completed (FR-19); one rating is kept per explorer and occupation, and an aggregate is shown only when enough explorers have rated, and otherwise withheld with the reason (NFR-06). App feedback is stored with its time and the application version, and the system administrator reads it in the review list (FR-20).
-
-Monitor operation and re-run a failed job. The system administrator opens the monitoring screen; the monitoring module summarises usage, cost per session, and failed AI jobs from PostgreSQL and raises an alert when cost is above the threshold. For each failed job the administrator reads the cause and asks for a re-run; the job is reset to queued with the administrator recorded, enqueued, and taken by AI orchestration, which stores the result or the new failure (FR-43, NFR-04, NFR-11). Choosing the models is not an operation of this diagram: models come from the deployment configuration and the set active at start-up is recorded (Section 5.3.7).
+- Access the platform (SD-04): sign-in with a password, with Google, whose token the server verifies, or by registration; wrong details or a disabled account end the flow, and the reply decides between the quiz and the Galaxy Map (FR-01, FR-41).
+- Get-to-know-me quiz (SD-03): the RIASEC profile and where to start are computed without any model call (FR-03, FR-04).
+- Finish a scenario (SD-02, activity flow): scores are totalled and credit capped, and the next level is unlocked or practice suggested, before the summary is shown (FR-08, FR-14, FR-15).
+- Generate scenario content (SD-05): the content administrator opens a scenario and assigns its author and reviewer; generation runs as a queued job through the gateway, every revision is kept, and the scenario can be submitted only after the automatic checks pass (FR-22 to FR-24, FR-33, FR-34).
+- Review a scenario (SD-06): only the assigned reviewer, never the author, decides, and only after answering every criterion; the decision changes the state along SM-01 and is sent to the author (FR-25, FR-32).
+- Gamify and play-test (SD-07): AI suggests a presentation within the task types the author allowed, missing assets are generated and checked, and the author play-tests the draft game in a session excluded from statistics (FR-26, FR-35, FR-36).
+- Publish a scenario (SD-08): only a ready scenario is published, as an immutable, versioned release that explorers load through the content delivery network (FR-09, FR-37).
+- Import reference data (SD-09): uploaded O\*NET and ESCO files are matched in a queued job, and the content administrator fixes or skips each unmatched record before adapting the data (FR-31).
+- Rate an occupation and send app feedback (SD-11): rating opens only once every level is completed, and an aggregate is withheld while too few explorers have rated (FR-19, FR-20, NFR-06).
+- Monitor operation and re-run a failed job (SD-12, designed and not built): usage, cost per session, and failed AI jobs are summarised, and a failed job is re-queued with the administrator recorded (FR-43, NFR-04, NFR-11).
 
 ### 5.3.4 Class Diagrams
 
@@ -1188,32 +980,22 @@ Module structure. The platform has 19 NestJS modules. The figure shows which mod
 
 ![Module map (CL-00): the 19 NestJS modules, the processes that run them, and their imports.](latex/figures/CL-00_ModuleMap.png)
 
-Each module is the only writer of the tables it owns, and each table has exactly one owner. The table gives the owners, the processes, and the number of routes of each module.
+Each module is the only writer of the tables it owns. The table in Appendix 3 gives, for each of the 19 modules, the processes that run it, the tables it writes, and the number of its routes. Each table has exactly one owning module.
 
-The table in Appendix 3 gives, for each of the 19 modules, the processes that run it, the tables it writes, and the number of its routes. Each table has exactly one owning module.
+Eight module diagrams, CL-01 to CL-08, show the classes inside the modules: CL-01 identity and users, CL-02 catalogue and import, CL-03 scenario authoring and lifecycle, CL-04 review and publishing, CL-05 career and life, CL-06 play, assessment, and quality, CL-07 AI, feedback, and monitoring, and CL-08 the shared platform modules. Only the module map is printed here. The eight module diagrams are in Appendix 2, and the PlantUML sources are in the report's `plantuml/class` folder and their generators in `design/compact`. In the module diagrams an association is constructor injection, a dashed arrow labelled «write» marks a table the module owns, a dashed arrow with a hollow head is a realization (a model port, a guard), and a dashed arrow from a controller to data transfer objects shows the types of its routes. The generator refuses a design in which two routes share a method and path, a type in a route signature is undefined, a dependency is not provided, an import is unused or circular, an entity has no owner, or a module writes a table it does not own.
 
-Eight module diagrams, CL-01 to CL-08, show the classes inside the modules: CL-01 identity and users, CL-02 catalogue and import, CL-03 scenario authoring and lifecycle, CL-04 review and publishing, CL-05 career and life, CL-06 play, assessment, and quality, CL-07 AI, feedback, and monitoring, and CL-08 the shared platform modules. Only the module map is printed here. The eight module diagrams are in Appendix 2, and the PlantUML sources and generators are in the report's `plantuml/class` folder. In the module diagrams an association is constructor injection, a dashed arrow labelled «write» marks a table the module owns, a dashed arrow with a hollow head is a realization (a model port, a guard), and a dashed arrow from a controller to data transfer objects shows the types of its routes. The generator refuses a design in which two routes share a method and path, a type in a route signature is undefined, a dependency is not provided, an import is unused or circular, an entity has no owner, or a module writes a table it does not own.
+Correspondence with the sequence diagrams. Appendix 3 gives the entry method and the main chain of methods behind each sequence diagram; messages that have no method yet are listed under the open points below.
 
-Correspondence with the sequence diagrams. Every message of the sequence diagrams SD-01 to SD-12 is matched to a method, except the few messages listed under the open points below; the entry method and the chain of methods behind each diagram are given in Appendix 3.
-
-Design points still open. Drawing the module classes and the entity–relationship diagram from the game design research exposed places where the requirements of Chapter 4 and the diagrams of Section 5.3.3 still describe the earlier design. This report does not change them; each waits for a decision of the team and is recorded in the project's list of open issues (items A28 and A29).
-
-- Requirements: FR-03 (five suggested occupations from the quiz; the research gives two or three regions to try), FR-22 and FR-35 (the expert chooses answer formats and the engine derives hints and outfits), FR-33 (one scenario per task; the research allows several scenarios for one task), DR-03 (a fixed adjacency table; the research computes it per player), and DR-12 (a portrait text per RIASEC type, which the research dropped).
-- Sequence diagrams: three messages have no method because the design behind them changed — "Pick ending by score" in SD-02, "Pick portrait for top type" in SD-03, and "Get situation options" in SD-05, replaced by the expert interview — and "Use default follow-up" in SD-01 contradicts the rule that no step is replaced by a non-AI path (D-92); the resumption of a paused run takes its place. In SD-11 the eligibility shown when the rating form opens has no method of its own and is checked only when the rating is sent, and in SD-12 "Re-run failed job" and "Cost alert" have no route or method yet.
-- SD-01 and SD-10: both enter through `ShiftRunController.takeTurn`, because the module design keeps one play route in which one scene is one shift. SD-01 describes the earlier activity flow, with its follow-up question, and SD-10 the shift flow. Whether SD-01 is kept as a separate diagram or replaced by SD-10 waits for the team.
-- Naming: the AI classes follow the design (`ModelGatewayService`, `ModelProvider`) and differ from the prototype code (`ModelGateway`, `ProviderAdapter`).
-- Lifecycle log: `LIFECYCLE_LOG` is written for scenarios, level packs, occupations, and NPC chapters, but SM-01 defines transitions only for scenarios.
+Design points still open. Drawing the module classes and the entity–relationship diagram from the game design research exposed places where the requirements of Chapter 4 and the sequence diagrams of Section 5.3.3 still describe the earlier design: among them FR-22, FR-33, FR-35, DR-04, and DR-12, and messages of SD-01, SD-02, SD-03, SD-05, SD-11, and SD-12 that have no method. This report does not change them; they are listed in Appendix 3 and wait for a decision of the team (open issues A28 and A29).
 
 ### 5.3.5 Database Design
 
-The operational database is PostgreSQL, the system of record of Section 5.3.1. Redis and the object store hold nothing that cannot be rebuilt from it. The data model is one entity–relationship model, kept as a single source file and printed as six groups of views, ERD-01 to ERD-06, each split into two to five small diagrams (twenty-four in all), drawn from the data requirements of Section 4.3.4 and the game design research. It has 113 entities, 236 relationships, and 27 derived attributes, in twelve groups, A to L. Scenario content is modelled at authoring time as entities (group E: facts, nodes, options, reference answers), and publication copies the approved content into one immutable entity, `SCENARIO_RELEASE`, whose `content` attribute is what explorers play. A weak entity is drawn with its owner, so a run event, which has meaning only inside its run, is identified by the run and its sequence number.
+The operational database is PostgreSQL, the system of record of Section 5.3.1. Redis and the object store hold nothing that cannot be rebuilt from it. The data model is one entity–relationship model, kept as a single source file and printed as six groups of views, ERD-01 to ERD-06, each split into two to five small diagrams (twenty-four in all), drawn from the data requirements of Section 4.4.3 and the game design research. It has 113 entities, 236 relationships, and 27 derived attributes, in twelve groups, A to L. Scenario content is modelled at authoring time as entities (group E: facts, nodes, options, reference answers), and publication copies the approved content into one immutable entity, `SCENARIO_RELEASE`, whose `content` attribute is what explorers play. A weak entity is drawn with its owner, so a run event, which has meaning only inside its run, is identified by the run and its sequence number.
 
-The full model is too large to read on one page, so it is split into six views by group, and each view into diagrams of at most eight entities, named ERD-01a, ERD-01b, and so on (the letter follows the order of the diagrams in the group). Each entity is drawn with all its attributes in one view only; in the others it appears as a stub with its key attributes. Each relationship is drawn once, in the view of the group that declares it. The views are generated from the single source file of the model by `design/compact/gen_erd.py`, and that file stays the source of truth. ERD-03a, with the scenario, and ERD-06c, with the runs, are printed here; the other twenty-two diagrams are in Appendix 2.
+The full model is too large to read on one page, so it is split into six views by group, and each view into diagrams of at most eight entities, named ERD-01a, ERD-01b, and so on (the letter follows the order of the diagrams in the group). Each entity is drawn with all its attributes in one view only; in the others it appears as a stub with its key attributes. Each relationship is drawn once, in the view of the group that declares it. The views are generated from the single source file of the model by `design/compact/gen_erd.py`, and that file stays the source of truth. ERD-06c, with the runs on which the shift is played and graded, is printed here; the other twenty-three diagrams, ERD-03a with the scenario among them, are in Appendix 2.
 
-![Entity–relationship diagram ERD-03a: Scenario.](latex/figures/ERD-03a_Scenario.png)
 
-![Entity–relationship diagram ERD-06c: Runs.](latex/figures/ERD-06c_Runs.png)
-
+![Entity–relationship diagram ERD-06c: Runs.](latex/figures/ERD-06c_Runs.png){width=0.8}
 
 
 The table below gives each group and the view that shows it.
@@ -1235,9 +1017,9 @@ The table below gives each group and the view that shows it.
 
 : Groups of the entity–relationship diagram, their entities, and the data requirements they serve.
 
-Group K has no functional requirement in Section 4.3.2; it follows decision D-133 and the economy and health research, and its tests are traced to them (Section 5.3.9). DR-03 asks for adjacency between occupations; the model keeps only the similarity of each pair of occupations (`SIMILAR_TO`), and the decision whether an explorer may enter a neighbouring occupation is computed per explorer from the keywords and soft-skill tiers they have reached (D-122, D-124), so no fixed adjacency table is drawn (open issue A27).
+Group K has no functional requirement in Section 4.4.1; it follows decision D-133 and the later decisions on pay, health, buffs, and replay, and its tests are traced to them (Section 5.3.9). Its entity `LIFE_MILESTONE` predates D-136, which turned life milestones into achievements, and is among the entries awaiting a decision (A28). DR-03 asks for adjacency between occupations; the model keeps only the similarity of each pair of occupations (`SIMILAR_TO`), and the decision whether an explorer may enter a neighbouring occupation is computed per explorer from the keywords and soft-skill tiers they have reached (D-122, D-124), so no fixed adjacency table is drawn (open issue A27).
 
-Every entity, attribute, and relationship is explained in the data dictionary kept beside the source file (`plantuml/erd/DATA_DICTIONARY.md`), which also gives the meaning of the derived attributes and the entries still waiting for a decision.
+Every entity, attribute, and relationship is explained in the data dictionary kept beside the source file (`plantuml/erd/DATA_DICTIONARY.md`), which also gives the meaning of the derived attributes and the entries still waiting for a decision. The three measures behind the occupation suggestions of the profile (D-111, D-112), which are computed rather than stored, are explained in Appendix 3.
 
 Properties the schema must keep. Most are enforced by constraints and transactions rather than by the diagram, and each has a test in Section 5.3.9.
 
@@ -1255,23 +1037,59 @@ Some entities are drawn from research that is still marked as a draft or as to b
 
 ### 5.3.6 AI Model Design
 
-JobQuest does not design, train, or fine-tune a model (Section 5.2.3). This section designs how existing language models are composed with rules, data, and expert oversight into the AI components of the platform. Only its structure is fixed here: each part is written once its content has been verified, and the parts that depend on the game design stay parameterised until the game design is fixed. The parts fall into four groups: the overview (parts 1 and 2), the components and their data (parts 3 to 6), scoring and model calls (parts 7 to 10), and operation (parts 11 to 15).
+JobQuest does not design, train, or fine-tune a model (Section 5.2.3); it reuses existing language models, which are named here and not redesigned. This section therefore presents the AI from the system's point of view first, showing where the models sit in the processing of the system with their inputs and outputs, and then the details of each component: the principles, the contracts, scoring and edge cases, call configuration and prompts, failure, cost, and time, privacy and safety, and the feedback loop with the functions deferred. Each part states what is implemented, what is designed, and what is an estimate still to be measured in Section 7.3.
 
-1. Design principles: the principles that decide which decisions a model takes and which a rule takes.
-2. End-to-end flow: one figure of the authoring, play, and review loops, and of the model gateway that every call passes through.
-3. The AI components: the contract of each of AI-1 to AI-5, namely when it runs, what it receives and returns, how its output is checked, and what happens on failure.
-4. Feedback writer: how the result of a judgment becomes feedback the explorer can use.
-5. Other free text: how every other free-text answer in the game reaches the same grader.
-6. Data contracts: the seed that experts author and the judgment that the graders return, with what is stored and versioned.
-7. Scoring and aggregation: how the levels given by the judges are combined into a grade and a competency score, with the parameters left open until the game design is fixed.
-8. Edge cases: invalid output, an empty answer, hints, and a missing judge.
-9. Model call configuration and prompts: the parameters of each kind of call, their translation to the API of each provider, the system prompt, and prompt caching.
-10. Run-time rules of AI-4: the checks applied to the narrator's text before the explorer sees it.
-11. Privacy and safety: de-identification and the defence against prompt injection; the policy on third parties is in Section 5.3.10.
-12. Failure behaviour: the sequence of fallbacks when a call fails, and the idea of a local model as the last fallback, which is not implemented and is to be shown in the component and deployment diagrams.
-13. Cost and time: the cost of a playthrough and the time budget of each call.
-14. Feedback loop and versions: how expert rulings improve the rubrics and the calibration examples, and how versions of models, prompts, and rubrics are tracked.
-15. Deferred AI functions: the AI functions left for a later phase and where they attach to the design.
+Where AI sits in the system. Figure AI-00 is the flowchart of JobQuest from the system's point of view, with every AI component in its place. It has three parts. In authoring, the input is a scenario opened for a task together with the expert's knowledge, and the output is a published release: AI-1 interviews the expert, AI-2 turns the confirmed record into a draft seed, and AI-3 plays the draft game so that the expert rules on the cases it finds, while every key, review, and publication is decided by a person. In play, the input is a turn of the explorer and the output is the new scene and the characters' lines: the engine, *game-core*, makes every decision, and calls the checker, which answers a yes-or-no question about the explorer's words, or the narrator (AI-4), which writes the lines of the turn the engine assigns. In grading, the input is a closed segment and the output is the result with its evidence and credit: the three judges (AI-5) answer the questions of the checklist, and code computes the levels. Language models, drawn in orange, are called at these points only. Every output is checked by code before it is used, and a failure leads to another model of the role, to a pause, or to a pending grade, never to pre-written text.
+
+![Flowchart of JobQuest from the system's point of view (AI-00): authoring, play, and grading, with their inputs and outputs, the decisions taken by people, the engine, and code, and the points at which the five AI components and the checker call a language model.](latex/figures/AI-00_SystemFlowchart.png){landscape}
+
+Models used. Each role uses an existing model reached through the model gateway: the narrator is qwen3.8-flash, with failover through OpenRouter; the checker uses the judges' mechanism; and the judges come from the Anthropic, OpenAI, and Google families, at the tier chosen by the test of Section 7.3. They were selected in Section 5.2.3 and are used through prompts, output schemas, and rules; since none is built or trained, no internal design of a model is given. The authoring components AI-1 to AI-3 reach models through the same gateway; Figure AI-01 below shows how the four loops of authoring, testing, play, and review feed one another.
+
+Design principles. Seven principles decide which decisions a model takes and which a rule takes.
+
+1. The model writes; the engine decides. The order of events, who speaks, whether a question may be asked, and every unlock are decided by *game-core*; a model only writes the text of the turn it is given (D-89, D-130).
+2. What the model does not see, it cannot reveal. The narrator receives a filtered view of the scene and never the checklist, the scoring keys, or events not yet reached (D-130).
+3. A judge answers questions; code gives the level. Judges answer yes-or-no questions about observable behaviour, and the level of each sub-item is computed from the answers by code (D-116).
+4. Every yes needs evidence that code can verify: a quotation of the explorer's own words, or the identifier of an action the explorer took (D-145).
+5. Rules check output while the explorer waits; models review it afterwards. A second model on the explorer's path would cost a call the time budget does not have (Section 5.2.3).
+6. Nothing pre-written replaces model output. Canon and the reactions written by the expert are part of normal play, but when a step needs AI and every model of the role has failed, the run pauses with its progress kept (D-92, D-108).
+7. Calls are recorded with their model, prompt version, tokens, cost, and latency, and during play accepted output enters the run as an event that is never recomputed (AR-3).
+
+End-to-end flow. The figure shows the target flow, four loops in which AI works, and who decides at each step; what the prototype has of it is stated after the contracts. In the authoring loop, the domain expert supplies knowledge, through the AI interview or by editing the draft directly, and AI drafts the seed; the expert sets every key and checklist and another expert reviews (D-99). In the test loop, AI plays the assembled scenario so that the expert sees the cases that need a ruling before the administrator publishes. In the play loop, the engine folds the run's events and decides each turn; the checker, the narrator, and the judges are called only for the work the engine assigns, and every output is checked and recorded. In the review loop, experts rate a sample of segments blind and rule on flagged cases, which feeds revisions of checklists, seeds, and calibration examples. In the design every call passes through the model gateway and its cost ledger.
+
+![End-to-end flow of the AI components (AI-01): the authoring, test, play, and review loops, the decision held by the expert or the engine at each step, and the record of every call.](latex/figures/AI-01_AiLoops.png){width=0.68}
+
+Contracts. The table gives the contract of each component: when it runs, what it receives, what it returns and how that is checked, and what happens on failure.
+
+| Component and when it runs | Receives | Returns, and how it is checked | On failure |
+|---|---|---|---|
+| AI-1 Interviewer: the expert starts to author a scenario | A topic guide, the seed fields still missing, and the expert's answers | A record of incidents, responses, and facts, which the expert confirms | The expert edits the draft directly, the second door of D-99 |
+| AI-2 Drafter: after the interview, and at each revision the expert asks for | The expert's material and the seed schema | A draft, validated against the schema and kept with its generation record; the expert sets every key | The next model of the role; when none is left the generation is reported as failed, with no substitute content |
+| AI-3 Test player: before publication | The assembled scenario and the personas that play it | Recorded runs, and the cases the expert must rule on | The scenario is not published without the expert's ruling |
+| AI-4 Narrator: the engine assigns a reply, a bridge, a reaction, or a probe | The kind of turn, the speaker, the hook, the cards of the characters present, filtered to what each knows, the scene, the narrative flags, and the last eight turns | Beats, each with speaker, text, and expression, and the character awaiting an answer; checked by rules R1 to R4 | Regenerated up to twice, then the next model of the role, then a pause |
+| Checker: a conversation closes, an artefact is saved, a node ends, or an approval needs an immediate answer | The seed's yes-or-no questions and the de-identified turns they concern | Yes, no, or unclear for each question; a yes whose quotation is not found becomes unclear, which counts as no | Asked again once on malformed output, then the next judge seat, then a pause |
+| AI-5 Judges: a segment closes | The de-identified segment, the facts revealed, the rules the explorer was told, and the checklist of each observed sub-item | For each observed sub-item, yes or no to each question, or the whole sub-item not assessed; each yes with a quotation or an action; code verifies the evidence and computes the levels | The job is retried; a missing judge follows D-132; with fewer than two the segment stays pending, then fails |
+
+: Contract of each AI component.
+
+State in the prototype. AI-4, the checker, and AI-5 are connected to the shift. AI-4 has been called on the real narrator model with sample scenes, and the checklist prompt of AI-5 has been run with the real panel, at three model tiers, on three scripted playthroughs of the sample seed (Section 7.3.4); its agreement with experts is unmeasured. AI-2 drafts scenarios of the earlier activity format; for AI-3, personas play in the project's laboratory tool; AI-1 is designed only.
+
+The four rules of AI-4 run in *game-core* in a few milliseconds. R1: recognised numbers and name-like words must come from what was sent, the cards, the company, the scene, or the explorer's words, or from a short list of common technical abbreviations. R2: at most one question, in the last beat, asked by the assigned character, and none when the engine allows none. R3: no five-syllable run of selected hidden content, and no phrase of praise or blame from a short list. R4: valid structure, at most 120 characters a beat and no more beats than assigned (at most five), speakers present in the scene; an invalid expression is reset to neutral rather than regenerated. The rules catch surface errors, not paraphrases or wrong ideas built from permitted words, which are left to the log review. In the first calls to the real narrator, R1 caught an invented figure, and a regeneration passed. In the shift, the engine does not yet pass its permission to ask, so that part of R2 is not connected; the engine alone still decides when to wait for an answer.
+
+Scoring and edge cases. A shift is divided into segments: each node, the free phase of the shift (conversations, channel messages, the action log, and the text of an artefact submitted in it), and "Looking back on the shift" (D-144). The seed declares which of the 43 soft-skill sub-items each segment observes (D-143). Each sub-item is asked as a small set of yes-or-no questions: the first asks whether the behaviour occurred and the others whether it was done well, and code maps the answers to a level: in the prototype, 0 without the behaviour, 1 with it, and 2 when it was also done well in at least one respect, a mapping that the game design has not yet confirmed (open issue A30); a sub-item that a segment gives no occasion for is not assessed and is left out of every average (D-116). A yes counts only with evidence: a quotation of at least three syllables from the explorer's turn, unless it quotes the whole turn, or the identifier of an action; a yes whose quotation is not found counts as no, without calling the model again. A judge with at least two such rejected answers, making up at least a third of its yes answers, is marked unreliable for the segment, without changing its levels (D-145). The three judges are combined by the median of their levels; when one judge has failed at both tiers, grading waits, and from the third attempt the two remaining judges are combined by the lower level (D-132). Provisional rules of the present code that wait for the team are listed in Appendix 3. The score of a soft-skill group in a shift is designed as cap × (mean level ÷ 2 − penalty × number of flags), with a penalty of 0.25 at levels L1 and L2, 0.35 at L3 to L5, and 0.5 from L6 (D-116); the code has this function but does not call it, because the caps per shift are not yet set (open issue A30). Edge cases follow the same rules: a timed node left unanswered is level 0 with no flag and is not sent to the judges (D-86); a hint lowers the weight of the response as evidence, by a factor still to be set; a node never reached has no segment and is not assessed; and a closed choice is to be scored by the option profile the expert sets, not by the judges. In the prototype, choices change the story but are not scored, hints are recorded but not weighted, and a finished shift does not yet grant credit.
+
+Call configuration and prompts. Each kind of call has a fixed call profile (D-109): an output limit, a time per attempt, a number of attempts, and a temperature, given in Appendix 3 for the three kinds used in a shift. Domain code asks for a role, and the adapter translates the profile into the parameters of the provider. The values are initial and are revised after the measurements of Section 7.3; the judges run at the provider's default temperature, because the routed endpoints refuse the parameter, so their stability is measured rather than assumed.
+
+
+Every call has a system prompt with the role, the rules, and the output schema. Static context, the system prompt and the content of the scene, comes first so that providers can cache it for every explorer at the same point; the explorer's text comes last, inside delimiters the explorer cannot close, and is marked as data. No call gives a model a tool. Each call resends the context it needs rather than relying on a conversation stored at the provider, so that a failover model can take over mid-run. The token counts used for cost estimates are assumptions until the cost ledger replaces them: 5,000 tokens in and 250 out for narration, 2,000 in and 300 out for an activity judgment, and 1,500 in and 300 out for feedback (D-108). A judgment of a shift segment is larger: the prompts for the five segments of the sample shift are 12,500 to 16,000 characters each (D-153).
+
+Failure, cost, and time. The order of retries and failover is that of Section 5.3.1. A provider that fails repeatedly is skipped for a while by a circuit breaker, for narration, checks, and drafting; the judges, which share one routing service, have their own retries instead. Each role also has a limit for the whole chain: nine seconds for a narration and twenty for a check, so the notice within ten seconds of NFR-04 is not yet guaranteed for checks. Because one attempt of the narrator nearly fills the 4.6 s left by the platform (Section 5.3.1), NFR-01 is met only if most turns pass the rules at the first attempt; the first-pass rate is therefore a measure of both time and cost in Section 7.3. The AI budget of a shift is USD 0.35 (D-153), checked before each AI step against the costs already recorded in the run. The check is a best effort: failed attempts may not be counted, and workers running in parallel can each spend the same remainder; an atomic reservation is part of the target design. With the assumptions above, an activity-style playthrough costs about USD 0.010 with small-tier judges, 0.054 with middle-tier judges, and 0.17 with top-tier judges, and grading the sample shift is estimated at about USD 0.2 with middle-tier judges.
+
+Privacy and safety. Before text written by the explorer is sent, the worker replaces the explorer's known identifiers and patterns of contact and identity details with placeholders, as specified in Section 5.3.10. Pattern matching can miss identifying details written freely, such as the name of a third person, so de-identification lowers the risk but does not by itself make the text anonymous. Four safeguards reduce the risk of injected instructions: the explorer's text is delimited and marked as data; no model has a tool; the checklist and the keys are not in the narrator's prompt; and every output must pass its schema and rules (NFR-17). TC-J-EG-02 tests these layers with injected instructions.
+
+Feedback loop and versions. Four signals show where AI goes wrong. Two exist in part: rule failures are detected on every narration, though the shift does not yet store them, and explorers can flag wrong content (UC-E16), which is kept in the log of the run without a queue for the expert. Two are designed: a daily review of a sample of logs by a model of another family than the narrator, for what rules cannot catch, such as tone or an invented idea built from real words; and the test runs of AI-3. For grading, experts rate a sample of segments blind and the agreement is computed (FR-28, FR-29, NFR-14). A missing fact is fixed by the expert in the seed, a vague hook by rewriting the hook, and a failure across seeds by changing the prompt or the model. Every change of prompt or model must pass a regression suite of four layers (on the script, off the script, attacks, and probing for hidden content) without more violations than the version in use (NFR-12). In the design each run keeps the versions of content, prompts, and model settings with which it started; the prototype pins the content only. Lines already shown are never regenerated, so an explorer's history stays as they saw it.
+
+Deferred functions. Three functions are left for a later phase. A local language model inside Vietnam, as the last failover, is an idea of the advisor that is not implemented (D-98; dashed in the figures of Section 5.3.1). A guard model reading each line before display was rejected for the time it costs and would be reconsidered if the log review shows the rules missing many errors. Generation of images for the asset library is designed (FR-36) but not built.
 
 ### 5.3.7 API Design
 
@@ -1285,180 +1103,162 @@ Conventions. They follow from the architecture of Section 5.3.1.
 | Authentication | A bearer access token from `/auth/*`; a refresh token rotates on use; sign-out revokes the session | NFR-17 |
 | Authorization | Each operation lists its roles in `x-roles`; staff routes also check that the caller is assigned to the occupation concerned | FR-40 |
 | Errors | Problem Details (RFC 9457) with a stable `code` such as `NOT_ASSIGNED`; `401`, `403`, and `422` are declared on every operation that can return them | NFR-17 |
-| Slow work | Work that calls a model (grading, follow-ups, generation, suggestions, assets) returns `202 Accepted` with a job identifier; the result arrives on the event stream `GET /stream` (Server-Sent Events), which accepts `Last-Event-ID` so a reconnecting client replays what it missed | NFR-01, NFR-02, NFR-04 |
+| Slow work | Work that calls a model (narration, checks, grading, generation, suggestions, assets) returns `202 Accepted` with a job identifier; the result arrives on the event stream `GET /stream` (Server-Sent Events), which accepts `Last-Event-ID` so a reconnecting client replays what it missed, within the last 500 events of the user | NFR-01, NFR-02, NFR-04 |
 | Idempotent turns | A turn carries a client-generated `turnId`; a retry with the same identifier records nothing twice | NFR-03, NFR-13 |
 | State changes | A scenario changes state only through action endpoints that follow SM-01; an action not allowed in the current state returns `409 INVALID_TRANSITION` | NFR-16 |
-| Scoring | Rubric levels are 0, 1, and 2 (D-116); the server alone decides a score | Driver DR-2 of Section 5.3.1 |
+| Scoring | Rubric levels are 0, 1, and 2 (D-116); the server alone decides a score | Driver AR-2 of Section 5.3.1 |
 | Configuration | Models and platform settings come from the deployment, not from this interface; the set of models active at start-up is recorded | FR-42 |
 
 : Conventions of the interface.
 
-Operations. The contract has 109 operations in 15 modules; four modules (lifecycle, assessment, core, and game core) have none. Each operation carries `x-status`: `approved` if it is in the contract of 11 November, `proposed` if it is new. The table gives the resources of each module and the count of each kind.
+Operations. The contract has 109 operations in 15 modules; four modules (lifecycle, assessment, core, and game core) have none. Each operation carries `x-status`: `approved` if it is in the contract of 11 November, `proposed` if it is new; 50 are approved and 59 proposed. Appendix 3 gives the resources of each module and the roles that use them.
 
-| Module | Resources | Roles | Operations | Approved | Proposed |
-|---|---|---|---|---|---|
-| Auth | `/auth` (register, sign in, Google, refresh, sign out, password reset) | Public, all signed-in | 7 | 7 | 0 |
-| User | `/me`, `/admin/users`, `/admin/occupations` (staffing) | All, system administrator | 10 | 10 | 0 |
-| Catalogue | `/occupations`, `/levels`; staff profile and level package | Explorer, content administrator, domain expert | 6 | 4 | 2 |
-| Import | `/staff/imports` | Content administrator | 4 | 2 | 2 |
-| Scenario | `/staff/scenarios` (open, assign, seed, generation, reference answers), `/staff/interviews`, `/staff/levels/{id}/pack` | Content administrator, domain expert | 16 | 9 | 7 |
-| Review | `/staff/reviews`, review criteria, revalidation, review assignment | Content administrator, domain expert, system administrator | 10 | 3 | 7 |
-| Publishing | Presentation, assets, builds, play-test, release | Content administrator, domain expert | 12 | 8 | 4 |
-| Career | `/profile`, `/get-to-know-me`, `/career` | Explorer | 9 | 0 | 9 |
-| Life | `/shop`, `/inventory`, `/npcs` | Explorer | 6 | 0 | 6 |
-| Play | `/shift-runs` | Explorer, domain expert (play-test) | 11 | 0 | 11 |
-| Quality | `/staff/flags`, blind ratings, regrading | Domain expert, content administrator | 6 | 4 | 2 |
-| Ai | `/staff/prompts` | Content administrator, domain expert | 2 | 0 | 2 |
-| Feedback | Occupation ratings, `/feedback`, `/admin/feedback` | Explorer, system administrator | 4 | 0 | 4 |
-| Monitoring | Statistics, `/admin/ai-calls`, `/admin/metrics` | Content administrator, system administrator | 3 | 2 | 1 |
-| Notification | `/stream`, `/notifications` | All signed-in | 3 | 1 | 2 |
-| Total | | | 109 | 50 | 59 |
 
-: Operations of the interface by module, and how many are in the contract of 11 November.
+Most proposed operations belong to the explorer modules, because the contract of 11 November describes the earlier play flow under `/runs`, while the shift flow (`/shift-runs`) was proposed outside it; fifty-eight operations of that contract have no counterpart in this design. The proposed operations for staff come from the sequence diagrams SD-05 to SD-09 and group F of the data model, among them expert interviews, review criteria and assignment, revalidation (FR-27), presentation and assets, and play-test findings. They are not in force until the team approves them.
 
-Most proposed operations belong to the explorer modules, because the contract of 11 November describes the earlier play flow under `/runs`, and the shift flow of the game design (`/shift-runs`) was proposed outside it in `docs/plans/2026-11-11_de-xuat-api-choi-ca-lam.md`. Fifty-eight operations of that contract have no counterpart in this design. The proposed operations for staff come from the sequence diagrams SD-05 to SD-09 and group F of the data model: interviews and generation of drafts, the level pack, review criteria and assignment, revalidation of a published scenario (FR-27), presentation and assets, and triage of play-test findings. They are not in force until the team approves them.
+One turn. The turn of SD-10 is a single operation, `POST /shift-runs/{runId}/turns`, with a body of `turnId`, `kind` (such as `action`, `say`, `choose`, `save_artefact`, `hint`, or `timeout`), and the fields that kind needs, such as `text` for something said or written. The server validates the turn with *game-core* and stores it in PostgreSQL. A turn the engine resolves alone returns `200` with its lines and the new scene. A turn that needs AI returns `202` with `jobId`, `turnId`, and any lines already available; further lines arrive as `turn.lines`, and `turn.done` carries the resulting scene; the stream event types of a shift are `turn.lines`, `turn.done`, `judgement.ready`, `summary.ready`, `provider.delay`, and `run.paused`, and a general `notification` event is designed for staff. A turn sent while another is being processed, or to a run that has ended or paused, returns `409` with the code `TURN_IN_PROGRESS`, `RUN_ENDED`, or `RUN_PAUSED`; a turn the engine does not accept returns `422 TURN_INVALID`, and a malformed body `400`. `POST /shift-runs/{runId}/resume` restarts a paused run and returns `409 NOT_PAUSED` for one that is not, and `GET /shift-runs/{runId}/summary` returns the result with its grading, or `404 SUMMARY_NOT_READY` while the shift is still running.
 
-One turn. The turn of SD-01 is a single operation, `POST /shift-runs/{runId}/turns`, with a body of `turnId`, `kind` (one of `action`, `say`, `choose`, `hint`, `timeout`, `overtime`, and the other kinds the engine accepts), and the fields that kind needs, such as `text` for a spoken or written answer. The server validates the turn with *game-core*, stores it in PostgreSQL, and enqueues the job. A closed answer returns `200` with the result at once. A free-text answer returns `202` with `jobId`, `turnId`, and the `streamEvent` on which the lines of the narrator and the judged result will arrive; the stream event types are `turn.lines`, `turn.done`, `judgement.ready`, `summary.ready`, `provider.delay`, `run.paused`, and `notification`. `POST /shift-runs/{runId}/resume` restarts a run that paused because no model was available, and `POST /shift-runs/{runId}/finish` returns the summary or `202` while feedback notes are still being written.
+Contract and prototype. The prototype implements ten of the eleven play operations: starting a run, the list of tasks, the run, the scene, the transcript, turns, resuming, notes, flags, and the summary. The contract's `POST /shift-runs/{runId}/finish` is not implemented, because the prototype ends a shift with a final turn of the engine; app feedback is served at `/app-feedback` rather than the contract's `/feedback`; and the monitoring re-run of SD-12 has no operation in either. These differences wait for the team (open issue A30). "Replay" names two different things in this interface: the stream resending events after `Last-Event-ID`, and the server rebuilding a run by folding its events.
 
 ### 5.3.8 UI/UX Design
 
-The interface is designed from the sitemaps of Section 5.3.2 and the requirements of Section 4.3, and it is shared by two applications: the explorer application (`apps/web`) and the staff application (`apps/staff`) for content administrators and domain experts. Both are built on one design system, `packages/ui`, so that a control, a colour, or a chart means the same thing on every screen. This section states the principles that follow from the requirements, the design system, the screens of each application, and the flow of the core journey. The screens are implemented (Chapter 6); no separate wireframes were drawn before them, so the implemented screens are the visual specification, and the design-system showcase route (`/design`) shows each component in isolation.
+The interface is designed from the sitemaps of Section 5.3.2 and the requirements of Sections 4.3 and 4.4, and it is shared by two applications: the explorer application (`apps/web`) and the staff application (`apps/staff`) for content administrators and domain experts. Both are built on one design system, `packages/ui`, so that a control, a colour, or a chart means the same thing on every screen. This section states the principles that follow from the requirements, the design system, the screens of each application, and the flow of the core journey. The screens are implemented (Chapter 6); no separate wireframes were drawn before them, so the implemented screens are the visual specification, and the design-system showcase route (`/design`) shows each component in isolation.
 
-Design principles. Each principle comes from a requirement and fixes a decision that every screen follows.
+Design principles. Each principle comes from a requirement and fixes a decision that every screen follows; the principles, with the source and the consequence of each, are tabulated in Appendix 3. A further set of rules for the drawing itself (three line weights by layer, one role for each colour, one shape for each kind of control, and a symbol before each label) was written on 25 November and is a proposal awaiting the team; it is shown live on the `/design` route.
 
-The design principles of the interface, with the source and the consequence of each, are tabulated in Appendix 3.
+Design system. Two visual languages sit in the one package, because explorers and staff need different things from a screen. *Celestial Night* is used for the staff application and is the base of the shared tokens; its tokens are a night-blue scale with a gold accent that also draws the keyboard focus ring. The *game kit*, "Cartoon viền đen" (black-outline cartoon, `packages/ui/src/game/`), is used inside a shift (island, onboarding, play, reflection, summary) and, in a night variant, on the explorer's other screens, including the map and the occupation pages: a stage with characters and scenes, emotes, a clock, controls, and a like scale, drawn from the team's concept art. Occupation themes are CSS variables supplied by content data, so a new occupation needs no code (NFR-10). Components, charts, and the SVG art are exported from one entry point, and the package has its own component tests (Section 6.2).
 
-Design system. Two visual languages sit in the one package, because the two parts of the explorer experience ask for different feelings. *Celestial Night* is used for the Galaxy Map, the occupation pages, the profile, and the whole staff application; its tokens (`packages/ui/src/styles/tokens.css`) are a night-blue scale from Deep Space (`#0a1026`) through Midnight Blue (`#142b52`) and Constellation Blue (`#254a7a`) to Mist (`#c7d2e0`), with a gold accent that also draws the keyboard focus ring. The *game kit*, "Cartoon viền đen" (black-outline cartoon, `packages/ui/src/game/`), is used inside a shift (island, onboarding, play, reflection, summary): a stage with characters and scenes, emotes, a clock, controls, and a like scale, drawn from the team's concept art. Occupation themes are CSS variables supplied by content data, so a new occupation needs no code (NFR-10). Components, charts, and the SVG art are exported from one entry point, and the package has its own component tests (Section 6.2).
+Explorer screens. The screens of the explorer application, with their routes and the requirements they serve, are tabulated in Appendix 3, and the figure shows the flow of the core journey from the welcome screen through the shift to the summary.
 
-Explorer screens. Table of the routes of `apps/web` and the requirements each serves.
-
-The screens of the explorer application, with their routes and the requirements they serve, are tabulated in Appendix 3.
-
-![Explorer app: screen flow of the core journey (UI-01).](latex/figures/UI-01_ExplorerScreenFlow.png){width=0.9}
+![Explorer app: screen flow of the core journey (UI-01).](latex/figures/UI-01_ExplorerScreenFlow.png){width=0.5}
 
 Main screens. Figures UI-02 to UI-04 show the three screens that carry the core journey: choosing an occupation, doing its work, and reading the result. They were captured from the implemented explorer application in its demonstration mode, so their data are sample data and the characters are voiced by a scripted stand-in for the model. The interface is in Vietnamese (NFR-08). The other screens of both applications are shown in Appendix 7.
 
-![Explorer app: the Galaxy Map, where occupations are grouped by area and searched (UI-02).](latex/figures/UI-02_GalaxyMap.png){width=0.9}
+![Explorer app: the Galaxy Map, where occupations are grouped by area and searched (UI-02).](latex/figures/UI-02_GalaxyMap.png){width=0.62}
 
-![Explorer app: the play screen of a shift: the scene with the date and the clock, and the work panel with the chat, the goal, and the answer box (UI-03).](latex/figures/UI-03_PlayScreen.png){width=0.9}
+![Explorer app: the play screen of a shift: the scene with the date and the clock, and the work panel with the chat, the goal, and the answer box (UI-03).](latex/figures/UI-03_PlayScreen.png){width=0.62}
 
-![Explorer app: the report at the end of a shift, with the outcome, the feedback, and the skills (UI-04).](latex/figures/UI-04_ShiftSummary.png){width=0.9}
+![Explorer app: the report at the end of a shift, with the outcome, the feedback, and the skills (UI-04).](latex/figures/UI-04_ShiftSummary.png){width=0.62}
 
-Staff screens. The staff application is served under `/staff/` and has one home per role (`ca`, `de`) and the screens below, which follow the activities AD-02 and AD-03 and the sitemaps SITE-02 to SITE-04.
+Staff screens. The staff application is served under `/staff/` and has one home per role (`ca`, `de`); its screens follow the activities AD-02 and AD-03 and the sitemaps SITE-02 to SITE-04, and are tabulated in Appendix 3 with their routes and the requirements they serve. Which screens of both applications work against the API and which show sample data is recorded in Section 6.1.3.
 
-The screens of the staff application, with their routes and the requirements they serve, are tabulated in Appendix 3.
+Interaction rules of the play screen. Four rules come from the architecture rather than from taste. The server's result always replaces any provisional state computed with *game-core*, which the design allows and the prototype does not yet show (Section 5.3.1). A turn carries a client-generated identifier, so a double press or a retry records one turn (Section 5.3.7). Closing the browser mid-shift loses no recorded turn, and the shift resumes on any device (NFR-03); a turn that never reached the server must be entered again. The event stream reconnects with `Last-Event-ID`, and the screen also re-reads the scene and the transcript every eight seconds, so a missed event never leaves it behind.
 
-Which of these screens work against the API and which show sample data is recorded in Section 6.1.3; a route that appears here is a designed screen, not a claim that its function is complete.
-
-Interaction rules of the play screen. The play screen follows four rules that come from the architecture rather than from taste. The answer is applied to the screen at once with the provisional state of `game-core`, and the server's result replaces it when it arrives (Section 5.3.1, scoring). A turn carries a client-generated identifier, so pressing a button twice or retrying after a lost connection records one turn (Section 5.3.7). The unsent turns are kept in the browser and sent again on reconnection, so closing the browser mid-scenario loses nothing (NFR-03). The event stream reconnects with `Last-Event-ID`, so a reload shows the scene where the explorer left it.
+Waiting states. Because AI work is asynchronous, the explorer meets three waiting states, each named the same way on every screen. While a turn that needs AI is processed, the screen shows that the characters are replying, and a delay message when the server reports one; the progress line after two seconds of NFR-01 is still to be added. When no model is available, the shift shows that it is paused, that progress is kept, and a button to try to continue (NFR-04). On the summary, grading that is still running is shown as pending, and grading that failed as not available, never as a zero.
 
 ### 5.3.9 Test Case Design
 
-The test plan covers the whole data model of Section 5.3.5, including parts that have no code yet. It tests against the design, not against the prototype, whose database does not follow the data model. The plan is a separate document, `docs/plans/2026-11-20_testing-plan.md`, with twelve files of test cases, one per group of the data model; this section gives its strategy, coverage, levels, and the cases still blocked, and Appendix 5 gives all 187 cases as test scenarios with step-by-step tables. It is a proposal that waits for the team's approval.
+The test plan covers the whole data model of Section 5.3.5, including parts that have no code yet. It tests against the design, not against the prototype, whose database does not follow the data model. The plan is a separate document, `docs/plans/2026-11-20_testing-plan.md`, with twelve files of test cases, one per group of the data model; this section gives its strategy, coverage, levels, and the cases still blocked, and Appendix 5 gives all 187 cases, grouped into test scenarios, with a step table for each runnable case. It is a proposal that waits for the team's approval. The cases of group K, economy and health, and the side-quest and replay cases of groups G and I follow the later decisions on pay, buffs, health, and replay (D-135 to D-142, D-146, D-147, and D-152); where a number such as a price is still being balanced, the case checks the rule with a provisional fixture.
 
 Principles. Four rules shape every test case.
 
 - Each case has one of four states. *Runnable*: the code already follows the design. *Awaiting implementation*: the design is fixed but the code is missing or differs, so the case is written first as an acceptance criterion. *Blocked, awaiting decision*: it rests on an entry of the data model or the research still marked as to be decided, so only the aim and the reason are recorded. *Blocked, contradiction*: two sources disagree and the research has not ruled; none remains after 20 November.
-- Where a number is not yet fixed (shop prices, health recovery, the cost of replaying a scenario, the factor by which a hint lowers a score), the test checks the relation (a ceiling, never negative, never falling), not the value.
+- Where a number is not yet fixed (shop prices, most health recovery amounts, the factor by which a hint lowers a score), the test checks the relation (a ceiling, never negative, never falling), not the value.
 - There is no test path without AI (D-92). The fake model (`AI_MODE=fake`) checks the flow only: queue, events, failover, provenance. The quality of grading is measured by the method of Section 7.3 and is not repeated here.
 - Where research and an older requirement disagree, cases follow the research and say so. Twelve such readings (for example that side quests are not graded, and that several scenarios may share a task) are listed in the plan; they are a way of reading for writing tests, not decisions of the team.
 
-Coverage by group. The plan has 187 test cases and 38 white-box targets, shown below by group of the data model.
+Coverage by group. The plan has 187 test cases and 38 white-box targets across the twelve groups of the data model, from 8 cases for the level pack (D) to 22 each for scenario content (E) and for runs and grading (J). The cases are arranged in 50 test scenarios numbered by group (A1, A2, and so on), each one function or rule of the system. Each functional requirement is traced to a group, from FR-01, FR-02, FR-40, and FR-41 in group A to FR-19, FR-20, FR-28, FR-29, FR-39, FR-42, and FR-43 in group L; group K follows D-133 and the research, since no requirement covers it. Eleven cases are blocked by a decision of the team and record only their aim and what blocks them. Appendix 5 gives the counts and main techniques of each group and every case in its own table, one row per step; the assignment of use cases to groups is in the plan.
 
-| Group | Subject | Test cases | White-box targets | Main techniques |
-|---|---|---|---|---|
-| A | Identity, assignment | 14 | 3 | EP, BVA, DT, ST, GB |
-| B | Catalogue, occupation profile | 14 | 1 | EP, BVA, DT, GB |
-| C | Reference data, soft skills, keywords | 15 | 2 | EP, BVA, DT, GB, EG |
-| D | Level pack | 8 | 1 | EP, BVA, DT |
-| E | Scenario content | 22 | 4 | EP, BVA, DT, UC, GB |
-| F | Authoring, review, publishing | 15 | 6 | ST, DT, UC, GB |
-| G | NPCs, side quests, assets | 15 | 2 | ST, checklist, BVA |
-| H | Explorer profile | 16 | 3 | EP, BVA, DT, UC |
-| I | Progression | 10 | 2 | BVA, DT, ST, UC |
-| J | Runs and grading | 22 | 8 | ST, GB, UC, BVA |
-| K | Economy and health | 17 | 1 | BVA, DT, property-based |
-| L | Grading quality, feedback, AI operations | 19 | 5 | ST, GB, fault injection |
+Representative cases. The table shows how the cases tie the central mechanisms of this chapter to a verdict that a tester can check.
 
-: Test cases and white-box targets by group of the data model.
+| Test case | What it checks | Design it rests on | Expected result |
+|---|---|---|---|
+| TC-J-EG-03 | The same turn sent twice, in sequence and at once | Idempotent turns (SD-10, Section 5.3.7) | One recorded turn and one job; the second request returns the first result |
+| TC-J-ST-02 | Run states: in progress, paused, finished, abandoned | Pause instead of a non-AI path (D-92, NFR-04) | No recorded turn lost; the screen receives `run.paused`; an ended run refuses turns |
+| TC-J-ST-01, TC-J-ST-03 | Judge seats failing, and the states of an assessment | D-132; Section 5.3.6 | Median of three; the lower of two from the third attempt; a segment that cannot be graded is failed, never zero |
+| TC-J-EG-02 | Instructions injected into the explorer's text | NFR-17; four layers of Section 5.3.6 | Instructions are carried as data; no level or hidden content changes |
+| TC-J-GB-05 | A play-test run never reaches explorer data | DR-11; play-test of AD-04 | The run appears in no statistic, progress, or rating |
+| TC-F-ST-02 | Every transition not in SM-01 is refused | SM-01; NFR-16 | State unchanged and no log row |
 
-Each functional requirement is traced to a group, from FR-01, FR-02, FR-40, and FR-41 in group A to FR-19, FR-20, FR-28, FR-29, FR-39, FR-42, and FR-43 in group L; group K follows D-133 and the research, since no requirement covers it.
+: Representative test cases and the design each one checks.
 
-The test cases are arranged in 50 test scenarios, numbered by group (A1, A2, and so on); each scenario is one function or rule of the system. The scenarios and their cases are listed in Appendix 5, with each case in its own table, one row per step.
+One case is missing from the plan and is proposed here: a failure after a turn is committed and before its job is queued. Its expected result is that the turn is kept and its job is queued again without action by the explorer. The prototype would fail it today, because only the outbox and the reconciler of Section 5.3.1 provide that recovery.
 
-Levels and tools. Each case names its level in the plan: unit (pure functions and services, Vitest and Jest), integration (API with PostgreSQL, Redis, and the worker, using the fake model), system and end-to-end (flows in a browser, accessibility and performance audits; the browser test tool is not chosen yet), and acceptance (review by experts and users, manual). The table of levels, the assignment of use cases to groups, the 38 white-box targets, and the eleven cases blocked by a decision of the team are in Appendix 5.
-
-Coverage criteria, proposed. No project sets a coverage threshold yet and the continuous integration does not measure it. The plan proposes branch coverage of at least 85% for the pure functions of *game-core* and 75% for the multi-branch services of the API, 90% for the model gateway and the judges, MC/DC for the guards of SM-01 and the rules of unlocking, overtime, and buffs, and one def–use case for each of the 27 derived attributes. Mutation testing is optional.
-
-Entry and exit, and defects. A round of testing starts when the design of the part is fixed or its cases are marked blocked, the environment is ready, and the fixtures exist. It ends when every high-priority case of the group has run and passed, no high-severity defect is open, and coverage meets the threshold for the part that has code; cases still awaiting implementation are listed and do not count as passed. A defect is recorded with the case, the group, a severity (high when progress is lost, a score is wrong, personal data leaks, or an invariant is broken), the steps, and the design source it breaks. A defect that shows a missing or wrong design is not mended by changing the design to fit; it goes to the list of open issues.
-
-Environment and priority. Tests of the database run on a local PostgreSQL, never on the shared database of the project. The plan proposes a PostgreSQL and Redis service in the continuous integration, a browser test tool (a new dependency), data factories for the entities, and coverage in the build; each needs the team's agreement. Cases are written and run in this order: groups F, J, and E first, since they have code and carry the highest risk; then A and L (access, cost, failover); then H, I, C, D, and G, which depend on research not yet connected to the runtime; and K last, whose cases serve as acceptance criteria until it is built. Two risks are named: the schema changes to follow the data model, which would break integration tests written now, so they are written at the level of behaviour with data access behind an interface; and the grading by models, which does not repeat exactly, so it is measured by agreement (Section 7.3) and not by comparing strings.
+Levels and tools. Each case names its level in the plan: unit (pure functions and services, Vitest and Jest), integration (API with PostgreSQL, Redis, and the worker, using the fake model), system and end-to-end (flows in a browser, accessibility and performance audits; the browser test tool is not chosen yet), and acceptance (review by experts and users, manual). The table of levels, the 38 white-box targets, the eleven blocked cases, and the proposed coverage criteria, entry and exit criteria, handling of defects, environment, and order of work are in Appendix 5.
 
 ### 5.3.10 Policies for the Processing of the Proposed System and Third Parties
 
-This section sets the rules under which JobQuest processes personal data and shares any data with third parties, completing the policies of Section 4.1.4. Its central problem is a conflict between two parts of the design. The system of record must be in Vietnam (DC-03), as Vietnam's Law on Personal Data Protection and its implementing decree require [99][100]; but scoring and narration depend on language models whose providers all process requests outside Vietnam. Under the law, using a platform abroad to process data collected in Vietnam is a transfer of personal data abroad, whichever region the provider is asked to use. The policies below decide what may cross that border, under what conditions, and what the platform owes its users when it does.
+This section sets the rules under which JobQuest processes personal data and shares any data with third parties, completing the principles of Section 4.1.4 with the architecture, the data flows, and who is responsible for what. It is written as design controls and as conditions to be met before a pilot with real participants. It does not claim that the platform already complies: no pilot with real participants has been run, and the legal assessment that a pilot needs has not been made.
 
-Third parties and what they receive. The table lists every third party the platform deals with, what it receives, and where.
+From organisational policy to processing policy. Each organisational policy of Section 4.1.4 says how the organisation deals with its users; the system carries it out through one or more processing policies, rules on how data is collected, processed, and passed to third parties. The table gives the correspondence; the rest of this section details the processing policies that concern model providers, which OP-4 requires.
 
-The third parties, their purpose, the data each receives, where it is processed, and whether it is personal data, are tabulated in Appendix 3.
+| Organisational policy (Section 4.1.4) | Processing policy in the system | Where it is enforced |
+|---|---|---|
+| OP-1 Data minimisation | Forms ask only for what the functions need: an e-mail with a password or Google sign-in, a display name, and the date of birth from which the sun sign is derived (D-113); the explorer's profile adds only how characters address the explorer and their stage of study or work. No form asks for a real name, school, phone number, or identity number, and a request to a model carries only what its task needs | Account and profile forms (FR-01, FR-02); request builders of the worker; DR-16 |
+| OP-2 Aggregate-only publication | Statistics are computed by grouping queries that suppress any group below the minimum population | NFR-06; FR-19, FR-39 |
+| OP-3 Formative use | An explorer's results are shown to that explorer only; experts see responses de-identified, for rating and review; no interface or export passes results to an employer or other third party; play-tests are kept out of statistics | NFR-05; FR-29; DR-11 |
+| OP-4 Controlled sharing abroad | Text is de-identified before every model call; only registered providers that meet the conditions below are called; requests leave only for allowlisted endpoints; every call is recorded | Worker, model gateway, egress proxy; DC-03 |
+| OP-5 Provenance disclosure | AI is disclosed on the landing page and in the shift, and narration and grading are marked as AI output | NFR-07 |
+| OP-6 Expert accountability | Every review decision and publication is logged with the identity of the expert or administrator who made it | NFR-16; DR-13 |
+| OP-7 Partner governance | Access is limited by role and occupation, and a partner's further requirements are added when an agreement is made | FR-40, FR-41 |
 
-Options for using foreign models. Four ways to reconcile scoring by language models with data kept in Vietnam were compared.
+: Organisational policies and the processing policies that carry them out.
+
+The central problem. The design keeps the system of record in Vietnam (DC-03); but narration, checks, and grading depend on language models whose providers process requests abroad. Under Vietnam's Law on Personal Data Protection, a cross-border transfer includes moving data stored in Vietnam to storage abroad, sending it to a recipient abroad, and using a platform outside Vietnam to process personal data collected in Vietnam (Art. 20) [99]. Keeping the database in Vietnam therefore does not by itself avoid a transfer: every model call that carries an explorer's text is one. The law places data that can no longer identify, or help identify, a person outside its definition of personal data (Art. 2) [99], but a free-text answer can name a colleague, a company, or a place, and the platform cannot prove that de-identification catches every such detail. The design therefore reduces what is sent and treats what is sent as a transfer regardless.
 
 | Criterion | De-identify, then send to providers abroad, treated as a transfer (selected) | Send answers abroad as they are, under consent | Open-weight models served in Vietnam | No language model on explorer text |
 |---|---|---|---|---|
 | DC-03, NFR-05 Personal data in Vietnam | ◐ identifiers removed before sending; residual risk in free text | ○ every answer leaves with its author's identity | ● nothing leaves | ● nothing leaves |
 | RP-2, NFR-14 Scoring quality | ● the strongest Vietnamese-capable models (Section 5.2.3) | ● | ◐ smaller models; quality to be shown | ○ keyword scoring fails (Section 7.3.3) |
-| TC8, TC9 Cost and feasibility now | ● pay per call; no hardware | ● | ○ GPU hosting beyond the project's means | ● |
+| SC8, SC9 Cost and feasibility now | ● pay per call; no hardware | ● | ○ GPU hosting beyond the project's means | ● |
 | Legal obligations | ◐ transfer impact assessment and notice | ○ the same, for identified personal data, at scale | ● none for transfer | ● none for transfer |
 
 : Comparison of ways to use language models on explorer text.
 
-**Decision: de-identify before any model call, send only what the task needs, and treat what is sent as a transfer of personal data regardless.** Removing identifiers is what makes the transfer small; treating it as a transfer anyway is what makes the design safe if de-identification of free text misses something. The law treats data that no longer identifies a person as outside its scope, but a free-text answer can name a colleague, a company, or a place, and the platform cannot prove that every such detail is caught, so it does not rely on that exemption. Models served in Vietnam would remove the transfer altogether; they are recorded as later work, starting from the local fallback of Section 5.3.6, once their scoring quality can be measured against the same thresholds.
+**Decision: de-identify before any model call, send only what the task needs, and treat every call abroad as a transfer of personal data.** Four ways of reconciling AI with data kept in Vietnam are compared in the table above. Models served inside Vietnam would remove the transfer, but hosting them is beyond the project's means and their grading quality is unmeasured; they remain later work, starting from the local fallback idea of Section 5.3.6.
 
-What may leave the country. The egress proxy admits a request only to an allowlisted model endpoint, and the request may contain only three things: the seed and rubric of the scenario, which are expert content and contain no personal data; the explorer's answer text after de-identification; and an opaque run identifier that maps to the explorer only inside the platform. Names, usernames, e-mail addresses, dates of birth, account identifiers, and profiles never leave. De-identification removes the explorer's own name, username, and e-mail address, which the platform knows, and any text that matches patterns for e-mail addresses, Vietnamese phone and identity-card numbers, and links. Scenarios address the explorer by role and give every other character a name, which reduces the reasons to write a real person's name; the remaining risk is stated in the privacy notice. The proxy logs every request's time, endpoint, size, and run identifier, but not its content, so that what left the country can be accounted for without keeping a second copy of it.
+Third parties. Appendix 3 lists every third party, its purpose, what it receives, where it processes, and whether that is personal data. Two of them carry explorer text. Alibaba Cloud, which serves the narrator, is called directly. OpenRouter, a routing service, forwards the calls of the checker and the judges to one named endpoint of each family, and is the narrator's first failover. The other parties receive no explorer text: Google, only when the user chooses Google sign-in; the e-mail service, an address and a message; and the content delivery network, static files with no personal data.
 
-Conditions on model providers. A provider is admitted to the model registry only when four conditions are confirmed in writing, in its terms or a data-processing agreement: submitted data is not used to train or improve models; retention is the shortest the provider offers, with zero retention where it is offered; data is processed only to answer the request; and the provider notifies a change of these terms. Provider-side features that store requests for evaluation or fine-tuning are switched off. A provider whose terms stop meeting the conditions is removed from the registry, and because every provider sits behind the model port (DC-02), removal is a change of configuration, not of code.
+What may leave the country. A request to a model may contain only what its task needs: for the narrator, the filtered view of the scene; for the checker and the judges, the questions and the segment of the run they concern; and in every case the explorer's text after de-identification. Names, usernames, e-mail addresses, account identifiers, and profiles are not sent. De-identification replaces the explorer's own display name, username, and e-mail address, which the platform knows, and any text matching patterns of e-mail addresses, links, Vietnamese phone numbers, and citizen identity numbers. Scenarios address the explorer by role and give every other character a name, which reduces the reasons to write a real person's name. The worker applies this to the explorer's text in narration, checks, and grading, and to the author's text in drafting. In the target deployment, an egress proxy admits a request only to an allowlisted model endpoint and logs its time, endpoint, size, and run identifier, but not its content (Section 5.3.1); the prototype has no such proxy.
 
-Obligations to users and to the authority. The platform treats the calls to providers abroad as a transfer of personal data and meets the law's conditions for one [99][100]. Before an explorer's first scenario, the privacy notice names the providers, the countries, the data sent, and the purpose, and the explorer consents to it; an explorer who declines can still use the parts of the platform that make no model call, such as the occupation map and occupational profiles. A transfer impact assessment is prepared and filed with the competent authority of the Ministry of Public Security within the period the law sets after the first transfer, and updated when a provider is added or removed; a data protection impact assessment covers the processing as a whole. Account deletion removes the explorer's records from the platform; copies held by providers end with their retention period, which is why the shortest retention is a condition of admission.
+Conditions on model providers. In a pilot, a provider is admitted to the model registry only when four conditions are confirmed in its terms or in a data-processing agreement: submitted data is not used to train or improve models; retention is the shortest the provider offers, with zero retention where it is offered; data is processed only to answer the request; and changes to these terms are notified. Alibaba Cloud states that its model service never uses customers' data for training, but the team has not found the same statement for the subscription plan used in the trial calls; DeepSeek makes no such statement for its API. In the prototype the gateway checks the first condition only: it excludes a provider without a confirmed commitment not to train unless the operator explicitly permits it, and that permission is not to be given in a pilot. For the judges and the checker, each request asks OpenRouter for zero-retention endpoints, refuses data collection, and disables fallback to other endpoints (D-131). These settings do not by themselves guarantee zero retention: OpenRouter's documentation states three limits, detailed in Appendix 3, namely safety retention at some endpoints, metadata kept by the router, and exceptions for flagged content [207]. Before any pilot, the operator verifies the account's zero-retention-only setting, the retention terms of each permitted endpoint, and that optional logging of content is disabled; the privacy notice then describes the metadata kept and the declared exceptions.
 
-Other third parties. Google sign-in is optional and receives nothing beyond what the user approves at Google; an account can be used with a password only. The e-mail provider receives only the address and the message. The content delivery network serves files that contain no personal data, so its edge locations abroad raise no transfer.
+Obligations to users and to the authority. The following are conditions to be met before the pilot of Stage 1, not obligations already discharged.
 
-Open questions for the legal office. Three points are to be confirmed with the university's legal office before the first real users, in Stage 1: whether a university project counts as a controller under the law, or the university does; whether logs of play behaviour fall within the decree's sensitive categories, which would add obligations; and whether de-identified answer text, as specified above, is still personal data in the authority's reading. None of the answers changes the architecture: the egress path, the de-identification, and the registry of providers are the same either way, and only the paperwork differs.
+| Obligation | Basis | What the design provides | Condition before the pilot |
+|---|---|---|---|
+| Obtain informed consent for each purpose | Law 91/2025, Art. 9 [99] | The privacy notice names the data, purposes, controller, providers, and countries; an explorer who declines can still use the parts without model calls | Notice and consent text approved; consent recorded in a verifiable form |
+| Assess the transfer abroad | Law 91/2025, Art. 20 and 22; Decree 356/2025, Art. 17 to 20 [99][100] | The registry of providers and the egress log give what the assessment needs | Assessment prepared, to be filed with the competent authority within 60 days of the first transfer and updated when providers change |
+| Assess the processing | Law 91/2025, Art. 21 and 22 [99] | Data minimisation; aggregate-only statistics (NFR-06) | Assessment prepared, to be filed within 60 days of the first processing |
+| Protect sensitive data | Decree 356/2025, Art. 4 [100] | Access limited by role and occupation (FR-40); logs kept in Vietnam | Determine whether play logs are data on behaviour in using an online service, which the decree lists as sensitive, and apply its safeguards if so |
+| Disclose AI to users | Law 134/2025/QH15 on Artificial Intelligence, Art. 11; Decree 142/2026, Art. 16 [208][209] | AI disclosure on the landing page and in the shift; narration and grading identified as AI output (NFR-07) | Wording reviewed against the decree, including the purpose and limits of grading |
+| Classify the risk of the AI system | Law 91/2025, Art. 30; Decision 33/2026, Annex I [99][210] | Grading is formative and is not an official basis for evaluating learners (BR-06) | Classification recorded; reassessed if a school proposes to use results to evaluate or rank learners |
+| Store listed data in Vietnam | Cybersecurity Law 116/2025/QH15, Art. 25; Decree 333/2026, Art. 19 and 20; earlier Decree 53/2022 [159][211][212] | The system of record and backups in Vietnam (DC-03) | Confirm whether a university project falls within these provisions |
 
-Flow of personal data. Figure DF-01 summarises where personal data lives and what leaves the country: identity and answers stay in PostgreSQL in Vietnam; the worker removes identifiers before any model call; the egress proxy lets through only allowlisted model endpoints; and Google receives data only when the explorer chooses Google sign-in.
+: Obligations on processing and transfer, the design controls, and the conditions before a pilot.
 
-![Flow of personal data and of text sent to model providers (DF-01).](latex/figures/DF-01_PersonalDataFlow.png){width=0.8}
+Account deletion removes the explorer's records from the database; the pilot must also settle how long events in Redis and backups are kept. Copies held by providers end with their retention period, which is why the shortest retention is a condition of admission. Three questions are to be answered by the university's legal office before Stage 1: whether the university or the project is the controller; whether play logs are sensitive data; and whether de-identified text, as specified above, is still personal data in the authority's reading. None of the answers changes the architecture, since the egress path, the de-identification, and the registry of providers are the same either way; only the paperwork and the consent differ.
 
-Security controls and threat model. The policies above govern personal data; this part gathers the controls that defend the whole platform, which the design states in several places (Sections 5.3.1, 5.3.7, and the requirements NFR-04, NFR-05, NFR-11, NFR-16, and NFR-17). The table lists the threats considered, the control that answers each, and whether the control exists in the prototype or only in the design.
+Flow of personal data. Figure DF-01 shows where personal data lives and what leaves the country in the target deployment: identity and turns stay in PostgreSQL in Vietnam; the worker removes identifiers before any model call; the egress proxy lets through only allowlisted model endpoints; and Google receives data only when the explorer chooses Google sign-in.
 
-The threats, the control for each, the requirement it serves, and its status in the prototype are tabulated in Appendix 3; the main threats are the injection of instructions into an answer, the leak of personal data to a provider, the loss of a session token, and the alteration of published content.
+![Flow of personal data and of text sent to model providers in the target deployment (DF-01).](latex/figures/DF-01_PersonalDataFlow.png){width=0.65}
 
-A formal penetration test and an independent review of the prompts have not been carried out; Section 8.2 lists them as future work.
+Security controls and threat model. The policies above govern personal data; the controls that defend the whole platform are stated in several places (Sections 5.3.1 and 5.3.7, and NFR-04, NFR-05, NFR-11, NFR-16, and NFR-17). Appendix 3 gathers the threats considered, the control for each, the requirement it serves, and whether the control exists in the prototype; the main threats are instructions injected into the explorer's text, a leak of personal data to a provider, the loss of a session token, and the alteration of published content. A penetration test and an independent review of the prompts have not been carried out; Section 8.2 lists them as future work.
 
 ## 5.4 Summary
 
-This chapter turned the requirements of Chapter 4 into a design. The analysis (Section 5.1) modelled the business processes as activity diagrams and the system as use cases for the 43 functional requirements, with tabular descriptions of the key ones, and the lifecycle of a scenario as a state machine. The technology solution (Section 5.2) chose each technology against criteria and compared it with the alternatives, for the frontend, the backend, and the AI models. The design (Section 5.3) followed the order of the template: the architecture, from drivers to components and deployment (5.3.1); the sitemaps (5.3.2); the sequence diagrams, now twelve (5.3.3); the class diagrams of the nineteen modules (5.3.4); the database as an entity–relationship model of twelve groups (5.3.5); the AI model design (5.3.6); the interface, 109 operations in fifteen modules (5.3.7); the screens and the design system (5.3.8); a test plan of 187 cases (5.3.9); and the policies and security controls for data and third parties (5.3.10).
+This chapter turned the requirements of Chapter 4 into a design centred on the shift. The analysis (Section 5.1) modelled the business processes as activity diagrams, with the shift (AD-01i) as the core flow; the system as 53 use cases realising the 43 functional requirements, with Perform scenario, Author scenario, and Review scenario described in full; and the lifecycles of a scenario and of a run as state machines. The technology solution (Section 5.2) chose each technology against criteria and compared it with the alternatives, for the frontend, the backend, and the AI models. The design (Section 5.3) followed the order of the template: the architecture, from drivers to the turn of a shift, its recovery, and deployment (5.3.1); the sitemaps (5.3.2); twelve sequence diagrams, of which SD-01 and SD-02 are kept as history of the activity flow (5.3.3); the class diagrams of the nineteen modules (5.3.4); the database as an entity–relationship model of 113 entities in twelve groups (5.3.5); the AI design, from principles and contracts to scoring, cost, and the feedback loop (5.3.6); the interface, 109 operations in fifteen modules, with the differences of the prototype (5.3.7); the screens, the design system, and the waiting states (5.3.8); a test plan of 187 cases in 50 scenarios (5.3.9); and the policies for data and third parties as design controls and conditions before a pilot (5.3.10).
 
 The table shows where each aspect of a software system is treated, so that a reader can see what the design covers.
 
 | Aspect of the system | Where it is designed | Main diagrams |
 |---|---|---|
-| Business context, processes, rules | 4.1, 5.1.1 | AD-01 to AD-05 |
+| Business context, processes, rules | 4.1, 5.1.1 | AD-01a to AD-01i, AD-02a to AD-02f, AD-03a to AD-03d, AD-04, AD-05a to AD-05e |
 | Functional behaviour | 5.1.2, 5.3.3 | UC-00, SD-01 to SD-12 |
 | Behaviour over time | 5.1.3, 5.3.3 | SM-01, SM-02 |
-| Structure and deployment | 5.3.1 | Component, deployment, PK-01 |
+| Structure and deployment | 5.3.1 | Component, deployment, PK-01 (Appendix 2) |
 | Static structure of the code | 5.3.4 | CL-00 to CL-08 |
 | Data | 5.3.5, 5.3.10 | ERD-01a to ERD-06d, DF-01 |
 | Interfaces | 5.3.7 | OpenAPI contract |
 | User interface | 5.3.2, 5.3.8 | SITE-01 to SITE-04, UI-01 |
-| AI | 5.2.3, 5.3.6 | Judge panel and narrator designs |
+| AI | 5.2.3, 5.3.6 | AI-00, AI-01, SD-10 |
 | Quality: testing | 5.3.9, Chapter 7 | Test plan |
 | Security and privacy | 5.3.1, 5.3.10 | DF-01, threat table |
 | Traceability | Appendix 4 | Matrix from requirement to design and status |
 
 : Coverage of the aspects of a software system.
 
-What the design does not yet fix is stated where it arises: the entries of the data model still waiting for a decision (Section 5.3.5), the rules marked as proposals in the interface (Section 5.3.7), and the legal questions for the university (Section 5.3.10). The design is complete enough to implement; Chapter 6 reports how much of it has been implemented.
+What the design does not yet fix is stated where it arises: the entries of the data model still waiting for a decision (Section 5.3.5), the provisional scoring rules and the caps of soft-skill groups (Section 5.3.6), the operations marked as proposals and the differences of the prototype (Section 5.3.7), and the conditions and legal questions before a pilot (Section 5.3.10). Where the prototype falls short of the design, the gap is named: the outbox and reconciler, the atomic cost reservation, the egress proxy, and the 3D map. Chapter 6 reports how much of the design has been implemented, Chapter 7 how it will be measured, and Chapter 8 what remains.
 
 ---
 
@@ -1524,9 +1324,9 @@ Table of the design mechanisms of Section 5.3.1 that exist in code.
 
 | Mechanism | Design | Implementation |
 |---|---|---|
-| No model call inside a request | 5.3.1, DR-1 | An answer is stored with its job in one transaction and the request returns 202; a worker takes the job from a BullMQ queue (`grading`, `shift-turn`, generation) |
+| No model call inside a request | 5.3.1, AR-1 | An answer is stored with its job in one transaction and the request returns 202; a worker takes the job from a BullMQ queue (`grading`, `shift-turn`, generation) |
 | Result by server-sent events | 5.3.7 | `GET /api/v1/stream` through Redis; reconnection with `Last-Event-ID` |
-| Run as append-only events | 5.3.1, DR-2 | Table `run_event`; state is a fold of the events through `game-core` (`foldPlay`, and the shift engine in `game-core/src/shift`); model output enters as events with model, prompt version, cost, and latency |
+| Run as append-only events | 5.3.1, AR-3 | Table `run_event`; state is a fold of the events through `game-core` (`foldPlay`, and the shift engine in `game-core/src/shift`); model output enters as events with model, prompt version, cost, and latency |
 | Two roles from one build | 5.3.1 | `main.js` starts the API, or the worker with `--worker`; they share only the queue and Redis |
 | Model gateway as port and adapter | DC-02, NFR-12 | Adapters per provider, a registry of models, failover to a model of the same role, circuit breaker, cost ledger, call budget |
 | Judges from different families | DC-01 | Three judge seats from three providers; the panel refuses to start, with the reason logged, if the families would coincide with the narrator's |
@@ -1610,13 +1410,13 @@ The detailed matrix from each requirement to its design elements is Appendix 4.
 
 # Chapter 7 — System Evaluation
 
-This chapter evaluates what exists in the present phase against the requirements of Section 4.3.3 and the sizing assumptions of Section 5.3. What exists is the prototype: the explorer application, the API with its database, two hand-written scenarios scored by keyword matching in the older play flow, and, in the shift flow, the AI tier (the narrator and the judge panel), the staff application up to a draft game, and the queue and workers (Section 6.1). The chapter therefore separates two kinds of result. Measurements are reported for what can be measured on the prototype: the frontend (Section 7.1), the API under load (Section 7.2), the keyword grader that the AI judge is to replace (Section 7.3.3), and a pilot of the judge panel at three model tiers and of the narrator, on one seed (Section 7.3.4). For the AI tier, the measures and thresholds of Section 7.3.2 are read against the two pilots; there is no evaluation with independent labels yet. Every measurement names the build, the machine, and the tool version, and states which requirement it bears on and what it cannot establish.
+This chapter evaluates what exists in the present phase against the requirements of Section 4.4.2 and the sizing assumptions of Section 5.3. What exists is the prototype: the explorer application, the API with its database, two hand-written scenarios scored by keyword matching in the older play flow, and, in the shift flow, the AI tier (the narrator and the judge panel), the staff application up to a draft game, and the queue and workers (Section 6.1). The chapter therefore separates two kinds of result. Measurements are reported for what can be measured on the prototype: the frontend (Section 7.1), the API under load (Section 7.2), the keyword grader that the AI judge is to replace (Section 7.3.3), and a pilot of the judge panel at three model tiers and of the narrator, on one seed (Section 7.3.4). For the AI tier, the measures and thresholds of Section 7.3.2 are read against the two pilots; there is no evaluation with independent labels yet. Every measurement names the build, the machine, and the tool version, and states which requirement it bears on and what it cannot establish.
 
 All measurements were taken on 20 October 2026 on the prototype at commit `9effe15`, built in production mode, on one development machine: Apple M1 Pro with eight cores and 16 GB of memory, macOS 27.0.1, Node.js 20.19, and PostgreSQL 17 on the same machine. The API ran as a single Node.js process against a separate database seeded with the release content and 500 synthetic explorer accounts. Scripts, raw summaries, and the probe set are kept with the report in the `evaluation` folder.
 
 ## 7.1 Frontend Evaluation
 
-The frontend is evaluated against two requirements: NFR-13, that the explorer application works in a mobile browser on a slow connection, verified on a throttled network profile agreed for testing; and NFR-19, that explorer screens meet WCAG 2.1 level AA, verified by automated and manual audit (Section 4.3.3). The agreed profile is Lighthouse's mobile profile, already used for the latency budget of Section 5.3.1 [137].
+The frontend is evaluated against two requirements: NFR-13, that the explorer application works in a mobile browser on a slow connection, verified on a throttled network profile agreed for testing; and NFR-19, that explorer screens meet WCAG 2.1 level AA, verified by automated and manual audit (Section 4.4.2). The agreed profile is Lighthouse's mobile profile, already used for the latency budget of Section 5.3.1 [137].
 
 ### 7.1.1 Method
 
@@ -1959,7 +1759,7 @@ The table records, for each requirement that this chapter bears on, what was mea
 
 Three findings call for changes before the next iteration: the first-visit weight of the explorer application (fonts, the sign-in script, the landing video, unused script), the uncompressed content responses of the API, and the failures of the automated accessibility audit. None of them requires a change of design; each is a configuration or an asset that the design already anticipates.
 
-The chapter also shows the limits of the present evidence. Every measurement was taken on one development machine, so the backend figures bound what one process can do rather than predict a deployed service, and the frontend figures stand for a first visit on the reference profile rather than for explorers' own phones. The AI tier, which is the binding constraint of the target system (Section 5.3.1) and the subject of both research problems, has been measured only in pilots, on one seed and without independent labels; agreement with experts has not been measured.
+The chapter also shows the limits of the present evidence. Every measurement was taken on one development machine, so the backend figures bound what one process can do rather than predict a deployed service, and the frontend figures stand for a first visit on the reference profile rather than for explorers' own phones. The AI tier, which is the binding constraint of the target system (Section 5.3.1) and the subject of RP-1 and RP-2, has been measured only in pilots, on one seed and without independent labels; agreement with experts has not been measured.
 
 ---
 
@@ -1978,7 +1778,7 @@ This phase set out to specify and design a complete platform and to build a prot
 
 : Specific objectives and the state of each at the end of the phase.
 
-The deliverables of the phase are: a requirements specification of 43 functional and 19 non-functional requirements with design constraints and data requirements (Chapter 4); an analysis with 24 activity diagrams, a use-case model, and the state machines SM-01 and SM-02 (Section 5.1); a justified technology stack for frontend, backend, and AI (Section 5.2); a design set of an architecture with component and deployment views, twelve sequence diagrams, nine module class diagrams, a data model of twelve groups drawn in six diagrams, an interface of 109 operations, the screens and design system, and a test plan of 187 cases (Section 5.3); a prototype of about 80,500 lines that passes 1,095 of 1,096 automated tests (Chapter 6); and measurements of the prototype's frontend, backend, and AI baseline against the requirements (Chapter 7). Chapter 7 also shows what the phase did not achieve: the mobile performance target (NFR-13) is not met, the keyword baseline fails, and the AI measures were taken only in pilots on one seed, without independent labels.
+The deliverables of the phase are: a requirements specification of 43 functional and 19 non-functional requirements with design constraints and data requirements (Chapter 4); an analysis with 25 activity diagrams, a use-case model, and the state machines SM-01 and SM-02 (Section 5.1); a justified technology stack for frontend, backend, and AI (Section 5.2); a design set of an architecture with component and deployment views, twelve sequence diagrams, nine module class diagrams, a data model of twelve groups drawn in six diagrams, an interface of 109 operations, the screens and design system, and a test plan of 187 cases (Section 5.3); a prototype of about 80,500 lines that passes 1,095 of 1,096 automated tests (Chapter 6); and measurements of the prototype's frontend, backend, and AI baseline against the requirements (Chapter 7). Chapter 7 also shows what the phase did not achieve: the mobile performance target (NFR-13) is not met, the keyword baseline fails, and the AI measures were taken only in pilots on one seed, without independent labels.
 
 ## 8.2 Future Works
 
@@ -2234,7 +2034,7 @@ Dependencies outside the team's control are the availability of domain experts f
 
 [96] "Tiếp tục đẩy mạnh hướng nghiệp, phân luồng trong giáo dục theo hướng lấy học sinh làm trung tâm," *Tạp chí Giáo dục*, 2025. [Grey literature.]
 
-[97] Ho Chi Minh City Department of Education and Training, Official Letter No. 5829/SGDĐT-GDTXNNĐH on career guidance and streaming after upper secondary school, school year 2025–2026, Dec. 2025. [Government document.]
+[97] Ho Chi Minh City People's Council, Resolution No. 489/NQ-HĐND on the socio-economic development plan for 2026–2030, 10 Dec. 2025, Art. 1, target (14). Available: https://hdnd.hochiminhcity.gov.vn/nghi-quyet/ (accessed 10 Dec. 2026). [Government document.]
 
 [98] S. J. Hamstra, R. Brydges, R. Hatala, B. Zendejas, and D. A. Cook, "Reconsidering fidelity in simulation-based training," *Academic Medicine*, vol. 89, no. 3, pp. 387-392, 2014, doi: 10.1097/ACM.0000000000000130.
 
@@ -2374,7 +2174,7 @@ Dependencies outside the team's control are the availability of domain experts f
 
 [166] OWASP Foundation, "OWASP Top 10 for LLM Applications 2025," LLM01:2025 Prompt Injection. Available: https://genai.owasp.org/llm-top-10/ (accessed 8 Oct. 2026).
 
-[167] "Trên 1,1 triệu thí sinh trên cả nước làm thủ tục dự thi tốt nghiệp THPT 2025," *Báo Lào Cai*, 25 Jun. 2025, citing Ministry of Education and Training statistics of 1,122,507 grade-12 registrants. [Grey literature.]
+[167] "Hơn 1,16 triệu thí sinh đăng ký dự thi tốt nghiệp THPT năm 2025," Government of Vietnam portal, 28 Apr. 2025: 1,122,507 students enrolled in grade 12 among 1,165,289 registrations. Available: https://media.chinhphu.vn/hon-116-trieu-thi-sinh-dang-ky-du-thi-tot-nghiep-thpt-nam-2025-102250428183313319.htm (accessed 10 Dec. 2026).
 
 [168] Microsoft, "Queue-Based Load Leveling pattern," Azure Architecture Center. Available: https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling (accessed 8 Oct. 2026).
 
@@ -2452,19 +2252,33 @@ Dependencies outside the team's control are the availability of domain experts f
 
 [205] C. A. Field and A. H. Welsh, "Bootstrapping clustered data," *Journal of the Royal Statistical Society: Series B (Statistical Methodology)*, vol. 69, no. 3, pp. 369-390, 2007, doi: 10.1111/j.1467-9868.2007.00593.x.
 
-[206] OpenRouter, "List endpoints with zero data retention," API reference, `GET /api/v1/endpoints/zdr`; list prices of the models of Section 7.3.2 read on 12 and 19 Nov. and 4 Dec. 2026.
+[206] Ministry of Education and Training of Vietnam, Circular No. 16/2026/TT-BGDĐT on career guidance and student streaming in education, 24 Mar. 2026, in force from 24 Mar. 2026. Available: https://vanban.chinhphu.vn/?pageid=27160&docid=217321 (accessed 10 Dec. 2026). [Legislation.]
 
-[207] Anthropic, "Models overview," Claude Platform Docs. Available: https://platform.claude.com/docs/en/models/overview (accessed 11 Dec. 2026).
+[207] OpenRouter, "Zero data retention," "Data collection," and "Provider routing," OpenRouter documentation; and "Privacy policy," updated 2 Dec. 2026. Available: https://openrouter.ai/docs/guides/features/zdr, https://openrouter.ai/docs/guides/privacy/data-collection, https://openrouter.ai/docs/guides/routing/provider-selection, https://openrouter.ai/privacy (accessed 10 Dec. 2026).
 
-[208] OpenAI, "Models," OpenAI API documentation. Available: https://developers.openai.com/api/docs/models (accessed 11 Dec. 2026).
+[208] National Assembly of Vietnam, Law No. 134/2025/QH15 on Artificial Intelligence, 10 Dec. 2025, in force from 1 Mar. 2026, Art. 11. Available: https://vanban.chinhphu.vn/?pageid=27160&docid=216334 (accessed 10 Dec. 2026). [Legislation.]
 
-[209] Google, "Models," Gemini API documentation. Available: https://aistudio.google.com/docs/models (accessed 11 Dec. 2026).
+[209] Government of Vietnam, Decree No. 142/2026/NĐ-CP, 30 Apr. 2026, in force from 1 May 2026, Art. 16 to 18 (information on AI systems; marking and labelling of AI output). [Legislation.]
 
-[210] I. Ong et al., "RouteLLM: Learning to route LLMs with preference data," in *Proc. Int. Conf. Learning Representations (ICLR)*, 2025, arXiv:2406.18665.
+[210] Prime Minister of Vietnam, Decision No. 33/2026/QĐ-TTg, 30 Jun. 2026, in force from 15 Aug. 2026, Annex I, item 2 (automated assessment in the national education system). [Legislation.]
+
+[211] National Assembly of Vietnam, Law No. 116/2025/QH15 on Cybersecurity, 10 Dec. 2025, in force from 1 Jul. 2026, Art. 25. Available: https://congbao.chinhphu.vn/van-ban/luat-so-116-2025-qh15-468678/61574.htm (accessed 10 Dec. 2026). [Legislation.]
+
+[212] Government of Vietnam, Decree No. 333/2026/NĐ-CP, 19 Aug. 2026, in force from 19 Aug. 2026, Art. 19 and 20 (data to be stored in Vietnam). [Legislation.]
+
+[213] OpenRouter, "List endpoints with zero data retention," API reference, `GET /api/v1/endpoints/zdr`; list prices of the models of Section 7.3.2 read on 12 and 19 Nov. and 4 Dec. 2026.
+
+[214] Anthropic, "Models overview," Claude Platform Docs. Available: https://platform.claude.com/docs/en/models/overview (accessed 11 Dec. 2026).
+
+[215] OpenAI, "Models," OpenAI API documentation. Available: https://developers.openai.com/api/docs/models (accessed 11 Dec. 2026).
+
+[216] Google, "Models," Gemini API documentation. Available: https://aistudio.google.com/docs/models (accessed 11 Dec. 2026).
+
+[217] I. Ong et al., "RouteLLM: Learning to route LLMs with preference data," in *Proc. Int. Conf. Learning Representations (ICLR)*, 2025, arXiv:2406.18665.
 
 # Appendix 1 — Use case descriptions {++}
 
-The use cases of the model of Section 5.1.2, described in full for those associated directly with an actor or involving the AI model, and in abbreviated form for the included and extending ones. They are grouped by actor.
+The use cases of the model of Section 5.1.2, described in full for those associated directly with an actor or involving the AI model, and in abbreviated form for the included and extending ones. They are grouped by actor. Perform scenario (UC-E11), the key use case, is described in Section 5.1.2 and is not repeated here.
 
 Explorer use cases.
 
@@ -2524,24 +2338,23 @@ Explorer use cases.
   \ucitem{NFR-05 \textit{Minimal, encrypted, deletable personal data}}
   \ucitem{DR-12 \textit{Quiz answers, RIASEC profile, and fixed portrait texts}}
   \ucitem{Includes UC-E04 \textit{Build user portrait}}}
-\ucrow{Description}{The system shall behave as described in the following use case when \textit{an explorer takes the optional RIASEC quiz to receive occupation suggestions}.}
+\ucrow{Description}{The system shall behave as described in the following use case when \textit{an explorer takes the optional RIASEC quiz to find where to start}.}
 \ucrow{Precondition}{\textit{The explorer is signed in.}}
 \ucsteps{Ordinary Sequence}
 \ucstep{1}{Actor \textit{explorer opens the Get-to-know-me quiz and chooses to take it now}.}
 \ucstep{2}{The system \textit{shows the quiz questions}.}
 \ucstep{3}{Actor \textit{explorer answers every question and submits the answers}.}
 \ucstep{4}{The system \textit{calculates the RIASEC profile}.}
-\ucstep{5}{The system \textit{matches the profile with the O*NET interest code of each occupation and picks the five closest occupations}.}
+\ucstep{5}{The system \textit{picks two or three occupation regions to try first from the region cards} (D-125).}
 \ucstep{6}{The system \textit{picks the portrait for the highest-scoring RIASEC type} (UC-E04).}
 \ucstep{7}{The system \textit{saves the profile, replacing any earlier result}.}
-\ucstep{8}{Actor \textit{explorer views the self-reported portrait, the social index, and the five suggested occupations}.}
-\ucstep{9}{Actor \textit{explorer picks an occupation}, and the system \textit{opens it}.}
-\ucrow{Postcondition}{\textit{The RIASEC profile, the portrait, and the suggestions are stored.}}
+\ucstep{8}{Actor \textit{explorer views the self-reported portrait, the social index, and the regions to try first}.}
+\ucstep{9}{Actor \textit{explorer goes on to the Galaxy Map}, and the system \textit{opens it}.}
+\ucrow{Postcondition}{\textit{The RIASEC profile, the portrait, and the regions to try are stored.}}
 \ucsteps{Exceptions}
 \ucstep{1}{If \textit{the explorer skips the quiz}, the system \textit{opens the Galaxy Map}, then this use case \textit{is cancelled}.}
 \ucstep{3}{If \textit{some answers are missing}, the system \textit{highlights them}, then step 3 \textit{repeats}.}
-\ucstep{9}{If \textit{the explorer chooses to browse all occupations}, the system \textit{opens the Galaxy Map}.}
-\ucrow{Comments}{\textit{The quiz follows Holland's RIASEC model \cite{r41}. No AI is used in the quiz: the suggestions are computed and the portrait is selected by the system. The number of suggestions, five, is project-defined (FR-03).}}
+\ucrow{Comments}{\textit{The quiz follows Holland's RIASEC model \cite{r41}. No AI is used in the quiz: the regions are computed and the portrait is selected by the system. Two or three regions are shown, out of six that group all 221 occupations (D-125).}}
 \end{usecase}
 
 \begin{usecase}{UC-E04}{Build user portrait}
@@ -2595,7 +2408,7 @@ Explorer use cases.
 \ucsteps{Ordinary Sequence}
 \ucstep{1}{The system \textit{compares the explorer's competencies with the adjacency data of the occupation}.}
 \ucstep{2}{The system \textit{unlocks a higher starting level if the overlap conditions are met}.}
-\ucstep{3}{The system \textit{keeps the entry level open}.}
+\ucstep{3}{The system \textit{keeps the entry level open, except in the twelve occupations covered by the exception of BR-01, whose own condition is checked}.}
 \ucrow{Postcondition}{\textit{The explorer can start at the entry level or at the unlocked level.}}
 \end{usecase}
 
@@ -2632,53 +2445,53 @@ Explorer use cases.
 \end{usecase}
 
 \begin{usecase}{UC-E10}{Complete side quest}
-\ucrow{Description}{The system shall behave as described in the following use case when \textit{an explorer answers a side quest on the Island Map}.}
+\ucrow{Description}{The system shall behave as described in the following use case when \textit{an explorer does a side quest of the level}.}
 \ucrow{Precondition}{\textit{The explorer is enrolled in the level and is on the Island Map.}}
 \ucsteps{Ordinary Sequence}
 \ucstep{1}{Actor \textit{explorer chooses a side quest}.}
-\ucstep{2}{Actor \textit{explorer answers the quick question}.}
-\ucstep{3}{The system \textit{adds bonus points, recorded separately from competence credit}.}
-\ucrow{Postcondition}{\textit{The bonus points are recorded.}}
+\ucstep{2}{Actor \textit{explorer completes the side quest in a free slot of the week}.}
+\ucstep{3}{The system \textit{deducts the health the quest costs and adds its fixed reward, without grading by AI} (D-135).}
+\ucrow{Postcondition}{\textit{The reward and the health cost are recorded.}}
 \end{usecase}
+
+Perform scenario (UC-E11) is described in Section 5.1.2.
 
 \begin{usecase}{UC-E11}{Perform scenario}
 \ucrow{Dependencies}{%
   \ucitem{FR-09 \textit{Offer role, team, and context before each scenario}}
-  \ucitem{FR-10, FR-11 \textit{Answer forms and anchored scoring by three judges}}
-  \ucitem{FR-13, FR-14, FR-15 \textit{Hints, checked feedback notes, and recorded competencies}}
-  \ucitem{NFR-03, NFR-04 \textit{Progress survives interruption and provider failure}}
-  \ucitem{NFR-05, NFR-07 \textit{De-identified data; AI disclosure}}
+  \ucitem{FR-10, FR-12 \textit{Actions in a shift; characters' replies and follow-up questions}}
+  \ucitem{FR-11, FR-14, FR-15 \textit{Segment grading; result, evidence, and guidance; recorded competencies}}
+  \ucitem{NFR-01 to NFR-04 \textit{Narration and grading time; progress survives interruption and provider failure}}
+  \ucitem{NFR-05, NFR-07, NFR-15 \textit{De-identified data; AI disclosure; narration within expert limits}}
   \ucitem{DR-06, DR-07 \textit{User progress; assessment records}}
   \ucitem{Includes UC-E13; extended by UC-E12, UC-E14, UC-E15, UC-E16; extends UC-E08}}
-\ucrow{Description}{The system shall behave as described in the following use case when \textit{an explorer plays a published scenario of a level they are enrolled in}.}
+\ucrow{Description}{The system shall behave as described in the following use case when \textit{an explorer plays a shift of a published scenario in a level they are enrolled in}.}
 \ucrow{Precondition}{\textit{The explorer is signed in, is enrolled in the level, and has chosen a main quest (UC-E08).}}
 \ucsteps{Ordinary Sequence}
-\ucstep{1}{The system \textit{checks that the scenario is available, loads it at the saved position, and shows the scenario intro}.}
-\ucstep{2}{Actor \textit{explorer reads the intro and may open the scenario context} (UC-E12).}
-\ucstep{3}{The system \textit{opens the activity and shows the NPC line}.}
-\ucstep{4}{Actor \textit{explorer submits an answer}.}
-\ucstep{5}{The system \textit{resolves the activity} (UC-E13).}
-\ucstep{6}{The system \textit{requests a feedback note for the activity}.}
-\ucstep{7}{The AI model \textit{drafts the hidden feedback note from the rubric anchors}.}
-\ucstep{8}{The system \textit{checks the feedback note}.}
-\ucstep{9}{The system \textit{records the competencies, saves progress, and shows the NPC closing line}.}
-\ucstep{10}{Steps 3--9 \textit{repeat for each remaining activity}.}
-\ucstep{11}{The system \textit{totals the activity scores and picks the ending that matches the total}.}
-\ucstep{12}{The system \textit{combines the feedback notes into the end-of-scenario feedback}.}
-\ucstep{13}{The system \textit{updates the progress bars, saves the play history and badges, and unlocks the next level if the credit reaches the threshold}.}
-\ucstep{14}{Actor \textit{explorer views the ending, the feedback, and the guidance, then returns to the Island Map}.}
-\ucrow{Postcondition}{\textit{The evidence, feedback notes, progress, and play history are stored, and the explorer has received the ending, feedback, and guidance.}}
+\ucstep{1}{The system \textit{checks that the scenario is available, rebuilds the run from its recorded events, and, for a new run, shows the introduction slides}.}
+\ucstep{2}{Actor \textit{explorer reads the company, the role, the colleagues, and the team rules, and may open the scenario context} (UC-E12).}
+\ucstep{3}{The system \textit{shows the workspace, the clock with its time budget, and the goal of the shift}.}
+\ucstep{4}{Actor \textit{explorer chooses an action (opening a tool, talking to a character, working on an artefact, or answering a node) and submits it as a turn}.}
+\ucstep{5}{The system \textit{resolves the turn} (UC-E13): \textit{it appends the turn to the run log, advances the clock, and fires any node that falls due}.}
+\ucstep{6}{The system \textit{shows the characters' lines and the result of the action}.}
+\ucstep{7}{Steps 4--6 \textit{repeat until the time budget is spent or the last node closes}.}
+\ucstep{8}{The system \textit{shows ``Looking back on the shift'' with the moments the narrative left open}.}
+\ucstep{9}{Actor \textit{explorer answers the review prompts}.}
+\ucstep{10}{The system \textit{opens the summary, shows grading as pending until every segment is settled, then shows the result, the quoted evidence, and the guidance}.}
+\ucstep{11}{The system \textit{updates progress and play history, and unlocks the next level if the required tiers and keywords are reached}.}
+\ucstep{12}{Actor \textit{explorer views the result, the evidence, and the guidance, then returns to the map}.}
+\ucrow{Postcondition}{\textit{The run log, the graded segments with their evidence, the progress, and the play history are stored, and the explorer has received the result, the evidence, and the guidance.}}
 \ucsteps{Exceptions}
-\ucstep{1}{If \textit{the scenario is not available}, the system \textit{shows a notice}, and actor \textit{explorer returns to the Island Map}, then this use case \textit{is cancelled}.}
-\ucstep{3}{If \textit{a random event is triggered}, the system \textit{shows it}, actor \textit{explorer responds}, and the AI model \textit{grades the response as bonus soft-skill evidence}. The sequence \textit{continues at step 4}.}
-\ucstep{4}{Actor \textit{explorer may open a hint} (UC-E15). The +2 mark of the activity \textit{is then lowered to 0}.}
-\ucstep{5}{If \textit{the free-text answer needs a follow-up and the limit has not been reached}, UC-E14 \textit{Answer follow-up question} runs.}
-\ucstep{8}{If \textit{the feedback note fails the check}, the AI model \textit{redrafts the note}, then step 8 \textit{repeats}.}
-\ucstep{9}{If \textit{the content seems wrong}, actor \textit{explorer flags it} (UC-E16).}
-\ucstep{9}{If \textit{the explorer leaves the scenario}, the system \textit{has saved progress and returns to the Island Map}. The scenario \textit{later resumes at the saved position}.}
-\ucstep{13}{If \textit{the credit is not enough}, the system \textit{suggests tasks to practise}.}
-\ucstep{14}{Actor \textit{explorer may open the profile instead}.}
-\ucrow{Comments}{\textit{AI-written follow-ups must pass the output check, otherwise the expert's default follow-up is shown (FR-12). Feedback notes must pass the output check, otherwise they are redrafted; there is no expert default for feedback (FR-14). Credit is capped per skill per scenario, so replaying never inflates it (FR-15). Random-event answers add bonus soft-skill evidence only and never lower the main score (FR-15, FR-22).}}
+\ucstep{1}{If \textit{the scenario is not available}, the system \textit{shows a notice}, and actor \textit{explorer returns to the map}, then this use case \textit{is cancelled}.}
+\ucstep{4}{Actor \textit{explorer may open a hint} (UC-E15); \textit{its use is recorded and lowers the weight of the response as evidence}.}
+\ucstep{4}{If \textit{time runs out on a timed node}, the system \textit{records the node as unanswered, with no separate penalty}.}
+\ucstep{5}{If \textit{a character asks the explorer a question}, UC-E14 \textit{Answer follow-up question} runs.}
+\ucstep{5}{If \textit{no model can produce acceptable output}, the system \textit{pauses the run, keeps its progress, and notifies the explorer within 10\,s}; actor \textit{explorer resumes later} (NFR-04).}
+\ucstep{6}{If \textit{the content seems wrong}, actor \textit{explorer flags it} (UC-E16).}
+\ucstep{6}{If \textit{the explorer leaves}, the system \textit{keeps every recorded turn}; \textit{the run later resumes from its events}.}
+\ucstep{10}{If \textit{a segment cannot be graded}, the system \textit{shows it as not available, never as zero}.}
+\ucstep{11}{If \textit{the credit is not enough}, \textit{the explorer may replay the scenarios of the level; the attempt with the highest total counts for each} (BR-11).}
+\ucrow{Comments}{\textit{The engine decides who speaks and whether a question may be asked; AI writes the lines only, and no pre-written text replaces model output (D-92). Grading runs in the background as each segment closes and never blocks play (NFR-02). Credit is capped per soft-skill group per shift (FR-15).}}
 \end{usecase}
 
 \begin{usecase}{UC-E12}{View scenario context}
@@ -2694,54 +2507,52 @@ Explorer use cases.
 
 \begin{usecase}{UC-E13}{Resolve activity}
 \ucrow{Dependencies}{%
-  \ucitem{FR-10 \textit{Choice, ordering, prioritising, and free-text answers}}
-  \ucitem{FR-11 \textit{Anchored scoring by three judges, backed by quotations}}
-  \ucitem{FR-12 \textit{Follow-up decided after grading}}
-  \ucitem{FR-13, FR-15 \textit{Hint penalty; capped competencies}}
-  \ucitem{NFR-02, NFR-04, NFR-05, NFR-14, NFR-17}
-  \ucitem{DR-07 \textit{Assessment records, including each judge's score and the combined grade}}
+  \ucitem{FR-10 \textit{Actions in a shift}}
+  \ucitem{FR-11 \textit{Segment grading by three judges, backed by quotations}}
+  \ucitem{FR-12 \textit{Characters' lines written within the turn the engine assigns}}
+  \ucitem{FR-13, FR-15 \textit{Hint weighting; capped competencies}}
+  \ucitem{NFR-02, NFR-03, NFR-04, NFR-05, NFR-14, NFR-17}
+  \ucitem{DR-07 \textit{Assessment records, including each judge's answers and the combined levels}}
   \ucitem{Included by UC-E11 and UC-E14}}
-\ucrow{Description}{The system shall behave as described in the following use case when \textit{an answer submitted by the explorer has to be scored}.}
-\ucrow{Precondition}{\textit{The explorer has submitted an answer to an activity.}}
+\ucrow{Description}{The system shall behave as described in the following use case when \textit{a turn submitted by the explorer has to be resolved and, when it closes a segment, graded}. \textit{In a shift, an activity is a node or an action of the explorer.}}
+\ucrow{Precondition}{\textit{The explorer has submitted a turn with its turn identifier.}}
 \ucsteps{Ordinary Sequence}
-\ucstep{1}{The system \textit{checks the answer type}.}
-\ucstep{2}{The system \textit{de-identifies the free-text answer}.}
-\ucstep{3}{The system \textit{sends the answer to three AI judges in parallel as separated data, together with the rubric anchors}.}
-\ucstep{4}{Each AI judge \textit{grades the answer against the anchors, quoting the explorer's words}.}
-\ucstep{5}{The system \textit{checks that every quotation appears verbatim in the answer and that every score is a rubric anchor}.}
-\ucstep{6}{The system \textit{combines the three judges' scores into one grade and keeps the evidence with the exact quotations}.}
-\ucstep{7}{The AI model \textit{decides, from the graded answer, whether a follow-up is needed}.}
-\ucstep{8}{The system \textit{shows the NPC response}.}
-\ucrow{Postcondition}{\textit{Each judge's score, the combined grade, and the evidence are stored with their quotations.}}
+\ucstep{1}{The system \textit{checks whether the turn identifier is already recorded}.}
+\ucstep{2}{The system \textit{appends the turn to the run log and lets the engine apply it to the state}.}
+\ucstep{3}{The system \textit{resolves the turn with the engine alone and returns the result}.}
+\ucstep{4}{If \textit{the turn closes a segment}, the system \textit{records a grading job in the same transaction and queues it}.}
+\ucstep{5}{The system \textit{de-identifies the segment and sends it to three AI judges in parallel, as separated data, with the checklist of the segment}.}
+\ucstep{6}{Each AI judge \textit{answers every yes-or-no question of the checklist, quoting the explorer's words or citing an action}.}
+\ucstep{7}{The system \textit{checks every quotation, computes the level of each sub-item from the answers, and combines the three judges}.}
+\ucstep{8}{The system \textit{stores each judge's answers, the combined levels, the flags, and the provenance of every call, and notifies the explorer's screen}.}
+\ucrow{Postcondition}{\textit{The turn is recorded once; when a segment closed, its levels, flags, and evidence are stored with their quotations.}}
 \ucsteps{Exceptions}
-\ucstep{1}{If \textit{the answer is a choice, ordering, or prioritising answer}, the system \textit{scores it with the expert's scores}, then the sequence \textit{continues at step 8}.}
-\ucstep{4}{If \textit{a judge model fails}, the system \textit{switches to another available model of the same family}. If \textit{no model is available}, the system \textit{keeps the progress and notifies the explorer within 10\,s} (NFR-04).}
-\ucstep{5}{If \textit{a quotation is not found or a score is outside the anchors}, the system \textit{rejects that judge's result}.}
-\ucstep{7}{If \textit{a follow-up is needed and the limit has not been reached}, UC-E14 \textit{Answer follow-up question} runs.}
-\ucstep{8}{If \textit{a hint was used in this activity}, the system \textit{lowers +2 to 0}.}
-\ucrow{Comments}{\textit{Every answer, follow-up answers included, is graded as soon as it is submitted and before any follow-up is decided (FR-11, FR-12). Free-text assessment finishes within 8\,s at the 95th percentile (NFR-02). Instructions written inside an answer are ignored (NFR-17). Agreement with experts is checked under NFR-14.}}
+\ucstep{1}{If \textit{the identifier is already recorded}, the system \textit{returns the recorded result}, then this use case \textit{ends}.}
+\ucstep{3}{If \textit{the engine needs AI}, the system \textit{acknowledges the turn at once}, and a worker \textit{obtains the checker's answer or the characters' lines}. \textit{Output that fails the rule checks is regenerated up to twice and then requested from another model of the role}; if \textit{no model passes}, the system \textit{pauses the run with its progress kept} (NFR-04).}
+\ucstep{6}{If \textit{a judge fails at both tiers}, \textit{grading waits; from the third attempt the two remaining judges are combined by the lower level; with fewer than two judges grading stays pending until the attempts are used, after which the segment is marked failed and its turns are kept}.}
+\ucstep{7}{If \textit{a quotation is not found}, \textit{that yes counts as no}.}
+\ucrow{Comments}{\textit{Levels are computed by code and never set by a judge. Grading runs in the background and never blocks play (NFR-02). Instructions written inside the explorer's text are ignored (NFR-17). Agreement with experts is checked under NFR-14.}}
 \end{usecase}
 
 \begin{usecase}{UC-E14}{Answer follow-up question}
 \ucrow{Dependencies}{%
-  \ucitem{FR-12 \textit{AI-generated follow-up questions}}
-  \ucitem{NFR-01 \textit{Follow-up generation time}}
+  \ucitem{FR-12 \textit{Characters' follow-up questions written by AI}}
+  \ucitem{NFR-01 \textit{Narration time}}
   \ucitem{NFR-15 \textit{AI content stays within expert-set limits}}
   \ucitem{Extends UC-E11; includes UC-E13}}
-\ucrow{Description}{The system shall behave as described in the following use case when \textit{the AI model probes a free-text answer further}.}
-\ucrow{Precondition}{\textit{A free-text answer has been graded by the three judges (UC-E13), a follow-up is needed, and the follow-up limit of the activity has not been reached.}}
+\ucrow{Description}{The system shall behave as described in the following use case when \textit{a character asks the explorer a question about what they did}.}
+\ucrow{Precondition}{\textit{The engine has chosen the character and the hook of the question, and the explorer has not already answered that hook.}}
 \ucsteps{Ordinary Sequence}
-\ucstep{1}{The AI model \textit{generates a follow-up question within the expert's follow-up goal}.}
-\ucstep{2}{The system \textit{runs the output check}.}
-\ucstep{3}{The system \textit{shows the follow-up question}.}
-\ucstep{4}{Actor \textit{explorer answers the follow-up question}.}
-\ucstep{5}{The system \textit{has the three judges grade the follow-up answer} (UC-E13).}
-\ucstep{6}{Steps 1--5 \textit{repeat while the graded answer calls for a follow-up and the limit has not been reached}.}
-\ucrow{Postcondition}{\textit{The follow-up answers are stored with each judge's score, the combined grade, and their evidence.}}
+\ucstep{1}{The AI model \textit{writes the character's question for the hook, within the turn the engine assigns}.}
+\ucstep{2}{The system \textit{runs the rule checks on the question}.}
+\ucstep{3}{The system \textit{shows the question as the character's line}.}
+\ucstep{4}{Actor \textit{explorer answers the question}.}
+\ucstep{5}{The system \textit{resolves the answer as a turn} (UC-E13); \textit{the character may reply in one or two lines without judging it}.}
+\ucrow{Postcondition}{\textit{The question and the answer are stored in the run log, and the answer belongs to the segment graded under UC-E13.}}
 \ucsteps{Exceptions}
-\ucstep{1}{If \textit{generation takes longer than 2\,s}, the system \textit{shows progress} (NFR-01).}
-\ucstep{2}{If \textit{the output check fails or the provider returns an error}, the system \textit{shows the expert's default follow-up instead}.}
-\ucrow{Comments}{\textit{Follow-ups are generated within 5\,s at the 95th percentile (NFR-01), and only for free-text answers.}}
+\ucstep{1}{If \textit{narration takes longer than 2\,s}, the system \textit{shows progress} (NFR-01).}
+\ucstep{2}{If \textit{the question fails the rule checks}, \textit{it is regenerated up to twice and then written by another model of the role}; if \textit{no model passes}, the system \textit{pauses the run with its progress kept}.}
+\ucrow{Comments}{\textit{Only the engine decides whether a question may be asked, and a hook that nobody raises naturally moves to ``Looking back on the shift''. Narration is generated within 5\,s at the 95th percentile (NFR-01).}}
 \end{usecase}
 
 \begin{usecase}{UC-E15}{Get hint}
@@ -2750,7 +2561,7 @@ Explorer use cases.
 \ucsteps{Ordinary Sequence}
 \ucstep{1}{Actor \textit{explorer opens the hint}.}
 \ucstep{2}{The system \textit{shows the hint as an NPC line}.}
-\ucstep{3}{The system \textit{records the hint use and removes the +2 mark for this activity}.}
+\ucstep{3}{The system \textit{records the hint use, which lowers the weight of the response as evidence without blocking progress}.}
 \ucrow{Postcondition}{\textit{The hint use is recorded and shown in the summary.}}
 \end{usecase}
 
@@ -2841,27 +2652,26 @@ Domain expert use cases.
   \ucitem{DR-04 \textit{Scenario content}}
   \ucitem{DR-13 \textit{Scenario lifecycle record}}
   \ucitem{Includes UC-D02, UC-D03}}
-\ucrow{Description}{The system shall behave as described in the following use case when \textit{the domain expert chosen as author prepares the content of a scenario for a task}.}
+\ucrow{Description}{The system shall behave as described in the following use case when \textit{the domain expert chosen as author prepares the seed of a scenario for a task}.}
 \ucrow{Precondition}{\textit{The content administrator has opened the scenario for the task (UC-C04), and the domain expert is its author.}}
 \ucsteps{Ordinary Sequence}
 \ucstep{1}{Actor \textit{domain expert opens the empty scenario}.}
-\ucstep{2}{The system \textit{offers the situation types and company types}.}
-\ucstep{3}{Actor \textit{domain expert chooses a situation type and a company type}.}
-\ucstep{4}{Actor \textit{domain expert writes the scenario context}.}
-\ucstep{5}{The system \textit{generates the scenario content} (UC-D02).}
-\ucstep{6}{Actor \textit{domain expert reads the generated activities, rubric, and endings}.}
-\ucstep{7}{Actor \textit{domain expert sets the allowed task types of each activity within the level limits and scores each option}.}
-\ucstep{8}{Actor \textit{domain expert checks that every rubric anchor describes observable behaviour}.}
-\ucstep{9}{Actor \textit{domain expert adds sample answers} (UC-D03).}
-\ucstep{10}{Actor \textit{domain expert writes the hints, random events, and side quests}.}
-\ucstep{11}{The system \textit{runs the automatic checks}.}
-\ucstep{12}{Actor \textit{domain expert submits the scenario for review}.}
-\ucstep{13}{The system \textit{moves the scenario to Submitted}.}
+\ucstep{2}{The system \textit{offers two ways to supply the occupational knowledge: the AI interview or a direct draft} (D-99).}
+\ucstep{3}{Actor \textit{domain expert answers the interview and confirms its record, or writes the scenario context directly}.}
+\ucstep{4}{The system \textit{drafts the seed} (UC-D02).}
+\ucstep{5}{Actor \textit{domain expert reads the draft seed: the company, the characters, the canon nodes with their options, and the sub-items each segment observes}.}
+\ucstep{6}{Actor \textit{domain expert sets the key of every option and the check questions of every observed sub-item}.}
+\ucstep{7}{Actor \textit{domain expert checks that every check question describes observable behaviour}.}
+\ucstep{8}{Actor \textit{domain expert adds sample answers} (UC-D03).}
+\ucstep{9}{Actor \textit{domain expert writes the hooks of the questions characters may ask, the random events, and the side quests}.}
+\ucstep{10}{The system \textit{runs the automatic checks}.}
+\ucstep{11}{Actor \textit{domain expert submits the scenario for review}.}
+\ucstep{12}{The system \textit{moves the scenario to Submitted}.}
 \ucrow{Postcondition}{\textit{The scenario is Submitted, and the authorship of every part is recorded.}}
 \ucsteps{Exceptions}
-\ucstep{6}{If \textit{a part needs changes}, actor \textit{domain expert asks the AI model to revise that part}, the AI model \textit{revises it}, and the system \textit{saves a generation record}. Step 6 \textit{repeats}.}
-\ucstep{11}{If \textit{a check fails}, the system \textit{shows the failed part}, actor \textit{domain expert fixes it}, then step 11 \textit{repeats}.}
-\ucrow{Comments}{\textit{Steps 7--10 can be done in any order. Every free-text activity needs a follow-up goal and a default follow-up (FR-22). Only domain experts assigned to the occupation can author its scenarios (FR-22).}}
+\ucstep{5}{If \textit{a part needs changes}, actor \textit{domain expert asks the AI model to revise that part}, the AI model \textit{revises it}, and the system \textit{saves a generation record}. Step 5 \textit{repeats}.}
+\ucstep{10}{If \textit{a check fails}, the system \textit{shows the failed part}, actor \textit{domain expert fixes it}, then step 10 \textit{repeats}.}
+\ucrow{Comments}{\textit{Steps 6--9 can be done in any order. The expert, not a model, sets every key and anchor (D-99). Every hook states why the character would ask the question (FR-22, D-128); no default text is written to replace model output. Whether hints are written by the expert or derived by the engine is still open (A28). The prototype's drafting still produces the earlier activity format (Section 5.3.6). Only domain experts assigned to the occupation can author its scenarios (FR-22).}}
 \end{usecase}
 
 \begin{usecase}{UC-D02}{Generate scenario content}
@@ -2870,20 +2680,20 @@ Domain expert use cases.
   \ucitem{FR-42 \textit{Generation model and three judge models configured separately}}
   \ucitem{DR-05 \textit{Generated scenarios with provenance}}
   \ucitem{Included by UC-D01}}
-\ucrow{Description}{The system shall behave as described in the following use case when \textit{the AI model generates scenario content from the author's context}.}
-\ucrow{Precondition}{\textit{The author has chosen the situation and company type and written the scenario context.}}
+\ucrow{Description}{The system shall behave as described in the following use case when \textit{the AI model drafts a seed from the author's material}.}
+\ucrow{Precondition}{\textit{The author has confirmed the interview record or written the scenario context.}}
 \ucsteps{Ordinary Sequence}
-\ucstep{1}{Actor \textit{domain expert submits the context for generation}.}
-\ucstep{2}{The system \textit{sends the context, the task and skills of the level, and the generation rules of the occupation to the AI model}.}
-\ucstep{3}{The AI model \textit{generates the activities, the rubric, and the endings}.}
-\ucstep{4}{The system \textit{runs the automated validator on the output}.}
-\ucstep{5}{The system \textit{saves a generation record with the context, model, cost, and check result}.}
-\ucstep{6}{The system \textit{shows the generated content to the author}.}
-\ucrow{Postcondition}{\textit{The generated content and its generation record are stored.}}
+\ucstep{1}{Actor \textit{domain expert submits the material for drafting}.}
+\ucstep{2}{The system \textit{sends the de-identified material, the task and soft skills of the level, the seed schema, and the generation rules of the occupation to the AI model}.}
+\ucstep{3}{The AI model \textit{drafts the seed}.}
+\ucstep{4}{The system \textit{validates the draft against the seed schema and the content checks}.}
+\ucstep{5}{The system \textit{saves a generation record with the material, model, cost, and check result}.}
+\ucstep{6}{The system \textit{shows the draft to the author}.}
+\ucrow{Postcondition}{\textit{The draft seed and its generation record are stored.}}
 \ucsteps{Exceptions}
 \ucstep{3}{If \textit{the AI model fails}, the system \textit{switches to another available model}. If \textit{no model is available}, the system \textit{lists the run as failed with its cause} (UC-S08), then this use case \textit{is cancelled}.}
 \ucstep{4}{If \textit{the validator fails}, the system \textit{shows the failed checks with the content}. The scenario \textit{cannot be submitted until they pass}.}
-\ucrow{Comments}{\textit{The generation model always comes from a model family other than those of the three judges (FR-42). Every run can be traced back to its context and model (DR-05).}}
+\ucrow{Comments}{\textit{The generation model always comes from a model family other than those of the three judges (FR-42). The model sets no key or anchor. Every run can be traced back to its material and model (DR-05).}}
 \end{usecase}
 
 \begin{usecase}{UC-D03}{Build reference set}
@@ -3343,7 +3153,7 @@ System administrator use cases.
 \begin{usecase}{UC-S06}{Configure AI models}
 \ucrow{Dependencies}{%
   \ucitem{FR-42 \textit{Configure the generation model and the three judge models separately}}
-  \ucitem{NFR-05 \textit{No training on submitted data, no retention}}
+  \ucitem{NFR-05 \textit{Only de-identified text sent, under the provider conditions of Section 5.3.10}}
   \ucitem{NFR-12, NFR-14 \textit{Replaceable provider; grading validated against experts}}
   \ucitem{DC-01 \textit{Four different model families}}
   \ucitem{DR-17 \textit{Platform settings}}}
@@ -3356,10 +3166,10 @@ System administrator use cases.
 \ucstep{4}{The system \textit{checks that the four models come from four different model families}.}
 \ucstep{5}{The system \textit{saves the settings as a new version and logs the actor and time}.}
 \ucstep{6}{Actor \textit{system administrator views the saved settings}.}
-\ucrow{Postcondition}{\textit{The new models are used from the next AI request.}}
+\ucrow{Postcondition}{\textit{The new models are used by runs started afterwards.}}
 \ucsteps{Exceptions}
 \ucstep{4}{If \textit{two of the models share a model family}, the system \textit{rejects the settings and shows why}, then step 2 \textit{repeats}.}
-\ucrow{Comments}{\textit{Changing a provider needs no change to authored content (NFR-12). When a judge model changes, expert agreement is recomputed (NFR-14). Providers are set to keep no submitted data and not to train on it (NFR-05).}}
+\ucrow{Comments}{\textit{Changing a provider needs no change to authored content (NFR-12). When a judge model changes, expert agreement is recomputed (NFR-14). Every provider must meet the conditions of Section 5.3.10 (NFR-05). This use case is a target: at present the models come from the deployment configuration (Section 5.3.7).}}
 \end{usecase}
 
 \begin{usecase}{UC-S07}{Monitor operation cost}
@@ -3409,7 +3219,7 @@ System administrator use cases.
 
 # Appendix 2 — Additional diagrams {++}
 
-The diagrams that Chapter 5 refers to but does not print: the activity diagrams of Section 5.1.1, the sitemap of the staff application, the sequence diagrams of Section 5.3.3 (their descriptions stay in that section), the module classes of Section 5.3.4 and the entity–relationship views of Section 5.3.5, and the package diagram of Chapter 6.
+The diagrams that Chapter 5 refers to but does not print: the activity diagrams of Section 5.1.1, among them AD-01d, the activity flow of the earlier prototype; the sitemap of the staff application with a description of each portal; the system overview and the content path of Section 5.3.1; the sequence diagrams of Section 5.3.3 with their descriptions, among them SD-01 and SD-02 of the activity flow; the module classes of Section 5.3.4 and the entity–relationship views of Section 5.3.5; and the package diagram of Chapter 6.
 
 Activity diagrams of the explorer.
 
@@ -3418,6 +3228,8 @@ Activity diagrams of the explorer.
 ![Explorer: complete the Get-to-know-me quiz (AD-01b).](latex/figures/AD-01b_Explorer_GetToKnowMeQuiz.png){width=0.53}
 
 ![Explorer: choose level and quest (AD-01c).](latex/figures/AD-01c_Explorer_ChooseLevelAndQuest.png){width=0.43}
+
+![Explorer: perform scenario in the activity flow of the earlier prototype (AD-01d, prototype history; superseded by AD-01i).](latex/figures/AD-01d_Explorer_PerformScenario.png){width=0.6}
 
 ![Explorer: rate occupation (AD-01e).](latex/figures/AD-01e_Explorer_RateOccupation.png){width=0.47}
 
@@ -3463,7 +3275,9 @@ Activity diagrams of the system administrator.
 
 ![System administrator: review app feedback (AD-05e).](latex/figures/AD-05e_SystemAdmin_ReviewFeedback.png){width=0.4}
 
-Sitemap of the staff application.
+Sitemap of the staff application (Section 5.3.2).
+
+Staff application. One sign-in screen leads to three portals, one per staff actor; the content administrator and the domain expert work only on the occupations they are assigned to (FR-40), while the system administrator works on the whole platform. The content administrator's portal reaches scenario slots, where a scenario is opened, assigned to a domain expert with a review deadline, reassigned when overdue, or deleted (FR-33, FR-34, FR-38); the occupation catalogue and reference-data import (FR-30, FR-31); review criteria (FR-32); the occupation monitor (FR-39); the gamify workspace and asset library (FR-35, FR-36); and publication (FR-37). The domain expert's portal reaches scenario authoring (FR-22 to FR-24), review (FR-25), play-test (FR-26), revalidation (FR-27), the occupation profile manager (FR-21), and grading reliability, with blind rating and the disagreement report (FR-28, FR-29). The system administrator's portal reaches accounts (FR-41), occupation staffing (FR-40), AI model settings (FR-42), the operations monitor (FR-43), and the app feedback inbox (FR-20). The dashed arrows trace a scenario between portals along SM-01: an approved review leads to the gamify workspace, a built draft game to the play-test, and the play-test returns display findings to the workspace, content findings to authoring, and a passed play-test to publication; a review requesting changes also returns to authoring, and the occupation monitor can request revalidation.
 
 ![Sitemap of the staff application (SITE-02): three portals behind one sign-in, with dashed arrows for the path a scenario takes between them.](latex/figures/SITE-02_StaffApp.png){landscape}
 
@@ -3473,25 +3287,51 @@ Sitemap of the staff application.
 
 ![Sitemap of the system administrator portal (SITE-04).](latex/figures/SITE-04_StaffApp_SystemAdmin.png){width=0.8}
 
-Sequence diagrams.
+Architecture (Section 5.3.1).
 
-![Sequence of finishing a scenario (SD-02): waiting for pending feedback notes, scoring, credit and unlocking, and the summary.](latex/figures/SD-02_Explorer_FinishScenario.png){width=0.92}
+![System overview of JobQuest: components, technologies, and hosting, with the numbered path of one written answer. Blue arrows are the request path; orange arrows the background AI path; the dashed border is the hosting boundary of DC-03.](latex/figures/jobquest_arch_overview.png)
+
+Sequence diagrams (Section 5.3.3). Each diagram except SD-01 is preceded by its description.
+
+![Sequence of one activity in the activity flow of the earlier prototype (SD-01, prototype history; superseded by SD-10): the answer stored before any model call, grading by three judges in parallel, and the follow-up decided after the grade.](latex/figures/SD-01_Explorer_AnswerActivity.png)
+
+Finish a scenario (SD-02, activity flow). If the hidden feedback notes of the last activities are still being written, the explorer sees progress, and the summary is requested again when AI orchestration announces the notes ready. Exploration then totals the activity scores, picks the ending, combines the notes, and caps the competency points (FR-15); with enough credit it unlocks the next level, otherwise it picks practice tasks (FR-08). Progress, history, and badges are stored before the ending, feedback, and guidance are shown (FR-14), and the explorer returns to the Island Map or opens the profile.
+
+![Sequence of finishing a scenario in the activity flow (SD-02, prototype history): waiting for pending feedback notes, scoring, credit and unlocking, and the summary.](latex/figures/SD-02_Explorer_FinishScenario.png){width=0.92}
+
+Get-to-know-me quiz (SD-03). The cards are loaded once and the answers kept by the application until submitted. Exploration computes a RIASEC profile, labels it as self-reported, and suggests where to start; no model is called (FR-03, FR-04). The diagram shows the earlier result, five occupations and a fixed portrait; FR-03 now gives two or three regions of occupations to try first (D-125), and the explorer then browses the Galaxy Map.
 
 ![Sequence of the Get-to-know-me quiz (SD-03): profile, suggestions, and portrait computed without AI.](latex/figures/SD-03_Explorer_GetToKnowMeQuiz.png){width=0.64}
 
+Access the platform (SD-04). The explorer application is a static bundle served by the content delivery network. Sign-in takes one of three paths: a password, checked against the stored hash; Google, for which Identity and access exchanges the authorization code for an ID token and verifies it before finding or creating the account (in the prototype the browser supplies the ID token directly); or registration. Wrong details or a disabled account end the flow with an error (FR-01, FR-41). Otherwise a session is started and the sign-in logged, and the reply says whether the Get-to-know-me quiz is done, which decides between the quiz and the Galaxy Map.
+
 ![Sequence of access to the platform (SD-04): sign-in with a password or Google, or registration, then the quiz or the Galaxy Map.](latex/figures/SD-04_Explorer_AccessPlatform.png){width=0.7}
+
+Review a scenario (SD-06). Identity and access refuses a reviewer who is the scenario's author or is not assigned to it. Opening the scenario sets it in review. The reviewer answers each review criterion and then rejects, requests changes, or approves; a decision with a criterion unanswered is refused (FR-25, FR-32). Rejection retires the scenario, a request for changes returns it to draft with the comments, and approval sets it approved. The outcome is pushed to the author's open staff application and emailed to the author and the content administrator.
 
 ![Sequence of reviewing a scenario (SD-06): access check, answers to the review criteria, and the decision with its state change.](latex/figures/SD-06_DomainExpert_ReviewScenario.png)
 
+Gamify and play-test (SD-07). The content administrator asks for presentation ideas; AI orchestration sends the approved content and the allowed task types to a model and returns suggested task types, characters, and backgrounds, storing their cost. The administrator's choice of task types is checked against the set the author allowed (FR-35). A missing asset is generated by the image model, checked for bias, stored in object storage, and added to the asset library (FR-36). Confirming the presentation builds the draft game and invites the author to play it; the staff application runs *game-core* locally, and each turn follows SD-10 in a session flagged as a play-test, so it is excluded from statistics. The author's findings are pushed to the administrator: a display issue returns the scenario to presentation, a content issue returns it to drafting, and confirmation that the content is final sets it ready (FR-26).
+
 ![Sequence of gamifying and play-testing a scenario (SD-07): presentation suggested with AI, missing assets generated and checked, and the draft game play-tested by its author.](latex/figures/SD-07_ContentAdmin_GamifyAndPlaytest.png)
+
+Publish a scenario (SD-08). Content lifecycle refuses to publish a scenario that is not ready. Otherwise it compares the release with the approved content, stores the release by version in object storage and the locked release in PostgreSQL, and sets it published at once or keeps it ready until the scheduler publishes it on the effective date (FR-37). When an explorer then starts the main quest, Exploration checks the status and loads any saved position; an unavailable scenario returns the explorer to the Island Map. The explorer application fetches the release by its version through the content delivery network, which reads object storage only when the file is not cached, and shows the scenario introduction with its optional context (FR-09).
 
 ![Sequence of publishing a scenario (SD-08): checks and the immutable release, publication on the effective date, and the explorer loading the release through the content delivery network.](latex/figures/SD-08_ContentAdmin_PublishScenario.png)
 
+Import reference data (SD-09). The uploaded O\*NET and ESCO files are stored in object storage and an import job is queued. The importer reads the files, looks up the source identifiers in O\*NET and ESCO, matches the records, stores matched and unmatched records, and pushes the result; the content administrator fixes or skips each unmatched record (FR-31) and then adapts the data to Vietnamese practice. The adapted data is stored with its log entry, and the occupation's domain experts are emailed.
+
 ![Sequence of importing reference data (SD-09): upload, matching against O\*NET and ESCO, resolution of unmatched records, and adaptation.](latex/figures/SD-09_ContentAdmin_ImportReferenceData.png)
+
+Rate an occupation and send app feedback (SD-11). The rating form opens only once every level of the occupation is completed (FR-19, BR-04); one rating is kept per explorer and occupation, and an aggregate is shown only when enough explorers have rated, and otherwise withheld with the reason (NFR-06). App feedback is stored with its time and the application version, and the system administrator reads it in the review list (FR-20).
 
 ![Sequence of rating an occupation and sending app feedback (SD-11), with the administrator's review.](latex/figures/SD-11_Explorer_RateAndFeedback.png)
 
+Monitor operation and re-run a failed job (SD-12). This flow is designed and not built. The system administrator opens the monitoring screen; the monitoring module summarises usage, cost per session, and failed AI jobs from PostgreSQL and raises an alert when cost is above the threshold. For each failed job the administrator reads the cause and asks for a re-run; the job is reset to queued with the administrator recorded, enqueued, and taken by AI orchestration, which stores the result or the new failure (FR-43, NFR-04, NFR-11). Choosing the models is not an operation of this diagram: models come from the deployment configuration and the set active at start-up is recorded (Section 5.3.7).
+
 ![Sequence of monitoring operation and re-running a failed job (SD-12).](latex/figures/SD-12_SystemAdmin_MonitorAndRerun.png)
+
+Generate scenario content (SD-05). The flow has three parts. The content administrator opens a scenario for a task; Content lifecycle refuses if the task already has an active scenario (FR-33), and otherwise creates an empty one, to which the administrator assigns an author and a reviewer with a review deadline (FR-34); the author is emailed through a queued notification. The author supplies the knowledge, in the design through the AI interview or by editing the draft directly (D-99); the diagram still shows the earlier step of choosing situation options and writing a context, which is also what the prototype does. The generation job is stored and queued, and AI orchestration calls the model through the gateway, stores the generation record with the result of the checks, and pushes the content to the staff application (FR-23). Each revision the author requests of a part follows the same path and is kept in the generation history. The author then sets task types and option scores, checks the rubric anchors, adds sample answers, and writes hints and events (FR-22, FR-24); the automatic content checks must pass before the scenario can be submitted, which sets it submitted and emails the reviewer.
 
 ![Sequence of generating scenario content (SD-05): opening and assignment, generation and revision with AI, and completion and submission.](latex/figures/SD-05_DomainExpert_GenerateScenario.png)
 
@@ -3530,6 +3370,8 @@ Entity–relationship views.
 ![Entity–relationship diagram ERD-02d: Reference data and keywords.](latex/figures/ERD-02d_ReferenceAndKeywords.png){landscape}
 
 ![Entity–relationship diagram ERD-02e: Soft skills.](latex/figures/ERD-02e_SoftSkills.png){landscape}
+
+![Entity–relationship diagram ERD-03a: Scenario.](latex/figures/ERD-03a_Scenario.png)
 
 ![Entity–relationship diagram ERD-03b: Level pack and scenario slots.](latex/figures/ERD-03b_PackAndSlots.png)
 
@@ -3638,6 +3480,16 @@ User requirements — system administrator:
 
 : User requirements of system administrators.
 
+User groups (Section 4.2.1).
+
+The explorer is the primary user: a student choosing a field of study, a graduate entering the labour market, or a worker considering transition. The explorer performs tasks, receives assessment and guidance, accumulates competence credit, and navigates among occupations. All other groups exist to make this possible.
+
+The content administrator manages the occupation catalogue and is responsible for how expert-authored content reaches explorers: arranging its layout and presentation in gameplay; creating, reviewing, and publishing occupations; and operating the content lifecycle, including monitoring coverage and currency across occupations and arranging revalidation. The content administrator does not author or alter occupational content, which belongs to the domain experts.
+
+The system administrator operates the platform: configuring and monitoring the generation and assessment models, managing capacity and cost, administering accounts and access, and overseeing data protection controls.
+
+Domain experts are senior or lead practitioners, typically with around five or more years in the role and experience supervising junior staff, who therefore know what entry-level work demands and where newcomers fail. They author and own the occupational content of scenarios (the required facts, target competencies, response options and their effectiveness keys, and rubrics) and review the scenarios the system generates and the cases in which automated judgment departs from their own. Each role is served by three to four experts, three being the accepted minimum for content validation [69], drawn from at least two types of organisation, because the same job title involves different work in different organisations; no expert reviews scenarios generated from a seed they helped prepare. The first panel is recruited through the advisor's and the university's alumni networks and contributes voluntarily; across the approximately twenty-two IT roles in scope, the full network is some sixty-six to eighty-eight experts, reached progressively and engaged part-time, most heavily when an occupation's seeds are first prepared. In the present phase the project team prepares provisional seeds from authoritative public sources under the advisor's guidance, and these are not presented as expert-validated. This group is the guarantor of the system's central claim, that its representations correspond to real work.
+
 Business model and organisation.
 
 | Stage | Indicative period | Activities | Resources and funding | Gate to next stage |
@@ -3660,6 +3512,40 @@ Business model and organisation.
 
 : Proposed organisational structure for sustained operation.
 
+Organisational structure. The organisation is staged. During the present phase and the capstone phase, the three-member project team holds every operating role, one member holding several where necessary; domain experts join from the capstone phase; and the project advisor provides academic oversight. For sustained operation after the capstone phase, the proposed structure places a steering committee — with representatives of the Ministry, the host university, funding organisations, and the project lead — above five operating units, advised by an expert board of senior domain and assessment specialists. The units, their positions, and their responsibilities are set out in the table above. The indicative core is about eleven full-time positions, with domain leads part-time and contributing experts engaged per occupation, a size chosen to remain sustainable on grant funding. The numbers of positions are indicative and the structure is not rigid: in the early stages one person may hold more than one position.
+
+Occupational domains are the unit of content governance: each has a domain lead accountable for its accuracy. Within the information technology field covered in the present phase, the proposed domains are software engineering; data and artificial intelligence; network and systems infrastructure; information security; and IT product and business analysis. Each further field is added as a new domain with its own lead, which is how coverage expands without restructuring the organisation.
+
+The project remains university-hosted during Stages 0 and 1, which gives it institutional standing without a separate legal entity. The operating organisation formed in Stage 2 is to take a non-commercial form consistent with free access, such as a social enterprise or a university-affiliated centre, to be settled with legal advice at that stage.
+
+Sponsorship and content integrity. A model in which employers paid to shape how occupations are portrayed would reward favourable portrayal, in direct conflict with the realistic job preview evidence (Section 2.1) and with BR-07. Sponsorship is therefore admitted only as acknowledgement. Sponsoring companies are named, with their logos, under a plain "Supported by" heading; the acknowledgement carries no slogans, product claims, or links to product pages, and it never appears within scenarios, assessments, or rankings. Sponsors do not author, approve, or rank content, and every sponsorship is disclosed. Whether such an acknowledgement falls within the advertising regulations is subject to legal review, to be settled with the university's legal or partnership office before any logo is displayed.
+
+Perception of a free service. A service offered without charge can be taken to be of low quality. The platform answers this with signals of credibility rather than with a price. Sponsor acknowledgements and the donation box are present from the outset. A badge marks scenarios validated by domain experts; it is shown only on scenarios that experts have actually approved, and therefore from Stage 1. Evaluation results are published with what they establish stated, since the pilots do not establish agreement with experts. Endorsement by the Ministry or by partner institutions is deferred to Stage 3. No paid tier is introduced.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Architecture.
 
 | Use cases | Components | Mechanism |
@@ -3667,8 +3553,8 @@ Architecture.
 | Register account; Manage account | Explorer application; Identity and access; Notification | Own authentication module; single-use reset links by email |
 | Complete Get-to-know-me quiz; Build user portrait | Explorer application; Exploration | RIASEC matching in *game-core* without AI; fixed portrait text for the highest-scoring type loaded from the database and labelled as self-reported (FR-04, DR-12) |
 | Explore occupations; View occupation profile; View level description; View career path; Enter adjacent occupation | Explorer application; Exploration; Analytics; Game core | Map model from the published release; 3D or accessible 2D rendering; adjacency offers computed by *game-core* from DR-02 and DR-03; ratings with suppression |
-| Choose scenario; Complete side quest | Exploration; Game core | Enrolment and credit in the database; thresholds and caps evaluated by *game-core* on the server; adjacency precomputed from imported data |
-| Perform scenario; View scenario context; Get hint; Resolve activity; Answer follow-up question; Flag wrong content | Explorer application; Exploration; Assessment; AI orchestration; Model gateway | The assessed turn above; flags routed to the occupation's domain experts |
+| Choose scenario; Complete side quest | Exploration; Game core | Enrolment and credit in the database; thresholds and caps evaluated by *game-core* on the server; similarity of occupations precomputed from imported data, adjacency computed for each explorer |
+| Perform scenario; View scenario context; Get hint; Resolve activity; Answer follow-up question; Flag wrong content | Explorer application; Exploration; Assessment; AI orchestration; Model gateway | The turn of a shift (SD-10, Section 5.3.1); flags routed to the occupation's domain experts |
 | Rate occupation; View personal record; Send app feedback | Exploration; Analytics; Operations | Ratings only after completion, aggregated on write; records rebuilt from events; feedback stored with app version |
 | Manage occupation profile; Author scenario; Generate scenario content; Build reference set | Staff application; Content lifecycle; AI orchestration | Drafts with authorship; generation jobs with history and automatic validation; reference answers validated on entry |
 | Review scenario; Apply review criteria; Revalidate scenario; Review flagged content; Play-test draft game | Staff application; Content lifecycle; Exploration; Notification; Scheduler | State machine with reviewer-is-not-author constraint; criteria versioned per review; play-test runs excluded from aggregates |
@@ -3677,33 +3563,33 @@ Architecture.
 | Design scenario presentation; Generate missing asset; Publish scenario; Remove scenario | Staff application; Content lifecycle; AI orchestration; Object store | Content text read-only during presentation; task types limited to the domain expert's allowed set; assets checked before entering the library; publication creates an immutable release; deletion retires and keeps history |
 | Monitor occupation statistics; View coverage report; Request revalidation | Staff application; Analytics; Content lifecycle | Aggregates above threshold; revalidation sends a published scenario back to review while it stays playable |
 | Manage user accounts; Assign occupation staff; Disable account; Delete account; View activity log | Staff application; Identity and access | Occupation-scoped roles; status checked on refresh and on every staff request; deletion keeps staff-authored records |
-| Configure AI models; Monitor operation cost; Re-run failed job; Review app feedback | Staff application; Operations; Model gateway | Registry rejects a provider or family shared by the narrator and a judge or by two judges; cost ledger and alerts; failed-job re-run |
+| Configure AI models; Monitor operation cost; Re-run failed job; Review app feedback | Staff application; Operations; Model gateway | Registry rejects a model family shared by the narrator and a judge or by two judges; cost ledger and alerts; failed-job re-run |
 
 : Realisation of use cases by architectural components.
 
 | ID | Mechanism | Components | In prototype |
 |---|---|---|---|
-| NFR-01 | Answer stored before any model call; narration and follow-up generated by a worker and pushed through the event stream; progress at once, status line after two seconds; interactive jobs before batch generation; bounded output length | Explorer application; Exploration; AI orchestration; Model gateway | No; follow-ups are pre-written |
-| NFR-02 | Assessment job queued as soon as each answer is stored; judges in parallel, so latency is the slowest judge's, not the sum; per-call timeouts; workers scaled on queue depth | AI orchestration; Model gateway; workers | No |
-| NFR-03 | Each turn stored as an event with an idempotent sequence number; local queue of unsent turns; resumption by folding stored events | Explorer application; Exploration; Game core | Partly; runs pinned to a content version, but actions sent only at the end |
-| NFR-04 | Transactional outbox; retries with backoff, circuit breaker, failover within the role; notice within ten seconds; reconciliation | Exploration; AI orchestration; Model gateway; Scheduler | No |
-| NFR-05 | Data inventory per data requirement; encryption in transit and at rest, including backups; de-identification before any model call; opaque job identifiers; providers set to no training and no retention; deletion by cascade | Identity and access; AI orchestration; Operations; database | Partly; deletion by cascade |
-| NFR-06 | Aggregates only from Analytics, above a population threshold; play-tests excluded; no endpoint returns another person's record | Analytics | No |
-| NFR-07 | Every model output carries provenance — model, family, prompt version — from which the interface renders an AI label | AI orchestration; Explorer application | No |
-| NFR-08 | Typed interface strings with a completeness test; content fields carry a locale, so a language is added as data; Vietnamese only in this phase | Both applications; Content lifecycle | Partly; interface strings typed |
+| NFR-01 | Turn stored before any model call; narration written by a worker and pushed through the event stream; progress at once, status line after two seconds; interactive jobs before batch generation; bounded output length | Explorer application; Exploration; AI orchestration; Model gateway | Partly; turns stored first and narration pushed in the shift flow; no status line after two seconds; the 95th percentile not yet measured |
+| NFR-02 | Grading job recorded in the same transaction as the turn that closes a segment; judges in parallel, so latency is the slowest judge's, not the sum; per-call timeouts; workers scaled on queue depth | AI orchestration; Model gateway; workers | Yes in the shift flow, except scaling on queue depth; latency not yet measured |
+| NFR-03 | Each turn stored as an event under a client turn identifier, so a resubmission appends nothing; local queue of unsent turns; resumption by folding stored events | Explorer application; Exploration; Game core | Partly; turn identifiers and resumption in the shift flow; no queue of unsent turns across browser sessions |
+| NFR-04 | Transactional outbox; retries with backoff, circuit breaker, failover within the role; pause with progress kept, then resume; notice within ten seconds; reconciliation | Exploration; AI orchestration; Model gateway; Scheduler | Partly; retries, failover, pause, and resume exist; no outbox relay or reconciler; a circuit breaker for narration, checks, and drafting; the notice within ten seconds not guaranteed |
+| NFR-05 | Data inventory per data requirement; encryption in transit and at rest, including backups; de-identification before any model call; opaque job identifiers; providers admitted under the conditions of Section 5.3.10; deletion by cascade | Identity and access; AI orchestration; Operations; database | Partly; de-identification of known identifiers and common patterns, zero-retention routing requested for the judges, deletion by cascade |
+| NFR-06 | Aggregates only from Analytics, above a population threshold; play-tests excluded; no endpoint returns another person's record | Analytics | Partly; averages of occupation ratings withheld below a threshold |
+| NFR-07 | Every model output carries provenance — model, family, prompt version — from which the interface renders an AI label | AI orchestration; Explorer application | Partly; provenance recorded with accepted output; AI labels on the play and summary screens are fixed text |
+| NFR-08 | Vietnamese interface strings and content; locale-aware formatting of dates and numbers; a typed message catalogue is a later option | Both applications; Content lifecycle | Yes |
 | NFR-09 | Validator refuses a scenario whose context lacks an explicit objective | Content lifecycle; Game core | No |
 | NFR-10 | Content as data in releases, created through the staff application; *game-core* interprets generic formats; map positions computed from data | Content lifecycle; Game core; Explorer application | Partly; content in the database, written by script |
-| NFR-11 | Per-session cost ledger: estimate before, actual after each call; ceiling from settings; threshold alerts; a session that reaches the ceiling makes no further model calls and pauses as on provider failure | AI orchestration; Operations; queue store | No |
-| NFR-12 | Model port with provider adapters; provider-neutral prompts and output schemas; a provider change re-runs the batch regrading command as a regression suite | Model gateway; AI orchestration | No |
-| NFR-13 | Explorer bundle under a performance budget; on-demand 3D chunk and 2D fallback; turn payloads of a few kilobytes; event stream with polling fallback; releases cached by version at the edge; on-device timing | Explorer application; content delivery network | Partly; 3D map loaded on demand |
-| NFR-14 | Every judgment records its judges; a change of any judge model recomputes agreement by stratum against the reference set | Analytics; AI orchestration; Operations | No |
-| NFR-15 | Publication copies the approved version into a hashed release, compared with what is served; canon content served verbatim; run-time narration shown only after the rule checks, with the expert's default follow-up when a follow-up fails them; feedback notes redrafted until they pass; a model of another family reviews the logs | Content lifecycle; AI orchestration; Game core | Partly; releases immutable |
-| NFR-16 | Lifecycle module as sole writer; transition and log in one transaction; a trigger refuses updates to published releases | Content lifecycle; database | No |
-| NFR-17 | Argon2id; HTTPS with strict transport security; short-lived bearer access tokens held in memory, rotating refresh tokens, idle expiry; answers passed to models as delimited data, outputs schema-validated; prompt-injection tests in the regression suite, against the leading OWASP risk for language-model applications [166] | Identity and access; AI orchestration; reverse proxy | Partly; hashing, bearer tokens, rotation |
+| NFR-11 | Per-session cost ledger: estimate before, actual after each call; ceiling from settings; threshold alerts; a session that reaches the ceiling makes no further model calls and pauses as on provider failure | AI orchestration; Operations; queue store | Partly; a USD 0.35 budget per shift computed from recorded costs, without atomic reservation across workers |
+| NFR-12 | Model port with provider adapters; provider-neutral prompts and output schemas; a provider change re-runs the batch regrading command as a regression suite | Model gateway; AI orchestration | Partly; model port and adapters |
+| NFR-13 | Explorer bundle under a performance budget; on-demand 3D chunk and 2D fallback; turn payloads of a few kilobytes; event stream with polling fallback; releases cached by version at the edge; on-device timing | Explorer application; content delivery network | Partly; routes loaded on demand and a 2D map; no budget check in continuous integration |
+| NFR-14 | Every judgment records its judges; a change of any judge model recomputes agreement by stratum against the reference set | Analytics; AI orchestration; Operations | Partly; each graded segment records its judges; agreement not computed |
+| NFR-15 | Publication copies the approved version into a hashed release, compared with what is served; canon content served verbatim; run-time narration shown only after the rule checks, regenerated or written by another model of the role when it fails them, and the run paused when none passes; a model of another family reviews the logs | Content lifecycle; AI orchestration; Game core | Partly; narration checked by rules R1 to R4; publication not built |
+| NFR-16 | Lifecycle module as sole writer; transition and log in one transaction; a trigger refuses updates to published releases | Content lifecycle; database | Partly; transitions up to the assembled draft logged in one transaction; publication not built |
+| NFR-17 | Argon2id; HTTPS with strict transport security; short-lived bearer access tokens held in memory, rotating refresh tokens, idle expiry; answers passed to models as delimited data, outputs schema-validated; prompt-injection tests in the regression suite, against the leading OWASP risk for language-model applications [166] | Identity and access; AI orchestration; reverse proxy | Partly; hashing, bearer tokens, rotation, idle expiry, delimited text, and validated output |
 | NFR-18 | Stateless API replicas with health checks and rolling deployment; backups with point-in-time recovery; uptime monitoring; announced maintenance | All tiers | No |
-| NFR-19 | Document-based interfaces; accessible 2D map; accessible primitives in the staff application; automated and manual audits | Both applications | No |
-| DC-01 | Registry records each model's provider and family; configuration rejects either shared by the narrator and a judge, or by two judges; panel rechecked at job time | Model gateway; Operations; AI orchestration | No |
-| DC-02 | Domain code depends only on the model port; providers are adapters selected per role | Model gateway | No |
+| NFR-19 | Document-based interfaces; accessible 2D map; accessible primitives in the staff application; automated and manual audits | Both applications | Partly; a 2D map with a list view; conformance not established |
+| DC-01 | Registry records each model's family; configuration rejects a family shared by the narrator and a judge, or by two judges; the judges may share a routing service | Model gateway; Operations; AI orchestration | Yes; the worker disables the judge panel when the configuration breaks the constraint |
+| DC-02 | Domain code depends only on the model port; providers are adapters selected per role | Model gateway | Yes |
 | DC-03 | System of record in Vietnam; one egress path, through de-identification | Hosting; AI orchestration; Identity and access; Operations | No |
 | DC-05 | Browser applications, no installation; static delivery; tolerant of short disconnections | Both applications | Yes |
 
@@ -3723,7 +3609,7 @@ Architecture.
 | Content delivery network | All static files and published releases | Cache by version with long lifetimes | Releases are immutable, so caches never need purging and content reads never reach the database |
 | API | 500 to 1,000 requests per second; about 5,000 open result streams | Replicas behind the load balancer, scaled on CPU and open connections; at least two per zone | Stateless: sessions travel in bearer tokens and results arrive through Redis publish–subscribe, so any replica can serve any explorer |
 | Workers | 80 to 90 model calls per second; 250 to 700 in flight | Scaled on queue length; each worker runs many I/O-bound jobs concurrently; in-flight calls capped per provider | Jobs are independent and idempotent; the queue absorbs bursts [168] |
-| Model providers | About 5,100 requests per minute; 7 to 8 million tokens per minute at about 1,500 tokens per call | Several providers per role within DC-01, so quotas add up; priorities: live grading and narration first, feedback notes next, authoring work last | The binding constraint is isolated in its own tier and limited without slowing the rest |
+| Model providers | At least 5,100 requests per minute, estimated from the activity flow (Section 5.3.1); 7 to 8 million tokens per minute at about 1,500 tokens per call | Several providers per role within DC-01, so quotas add up; priorities: narration and checks first, grading next, authoring work last | The binding constraint is isolated in its own tier and limited without slowing the rest |
 | PostgreSQL | Under 500 writes per second; about 0.3 TB of run data per season at about 60 KB per run | Vertical growth behind a connection pooler; read replica for analytics; run events partitioned by month | All transactions stay within one primary; heavy reads move to the replica; old partitions are compressed or archived |
 | Redis | About 100 jobs per second, plus publish–subscribe messages | One primary and one replica | Holds nothing that cannot be rebuilt from PostgreSQL |
 
@@ -3731,7 +3617,7 @@ Architecture.
 
 Correspondence of sequence diagrams with methods.
 
-Correspondence with the sequence diagrams. Every message of the sequence diagrams SD-01 to SD-12 is matched to a method, except the few listed under the open points below. The table gives the main entry and the chain behind it for each diagram.
+Correspondence with the sequence diagrams. The table gives the main entry and the chain of methods behind it for each diagram, in the design of the modules. Messages without a method are listed in Section 5.3.4. For SD-01 and SD-02, which describe the earlier activity flow, it gives the counterparts in that design.
 
 | Diagram | Entry | Chain of methods |
 |---|---|---|
@@ -3751,58 +3637,94 @@ Correspondence with the sequence diagrams. Every message of the sequence diagram
 : Entry method and chain of methods for each sequence diagram.
 
 
+Operations of the interface (Section 5.3.7).
+
+| Module | Resources | Roles |
+|---|---|---|
+| Auth | `/auth` (register, sign in, Google, refresh, sign out, password reset) | Public, all signed-in |
+| User | `/me`, `/admin/users`, `/admin/occupations` (staffing) | All, system administrator |
+| Catalogue | `/occupations`, `/levels`; staff profile and level package | Explorer, content administrator, domain expert |
+| Import | `/staff/imports` | Content administrator |
+| Scenario | `/staff/scenarios` (open, assign, seed, generation, reference answers), `/staff/interviews`, `/staff/levels/{id}/pack` | Content administrator, domain expert |
+| Review | `/staff/reviews`, review criteria, revalidation, review assignment | Content administrator, domain expert, system administrator |
+| Publishing | Presentation, assets, builds, play-test, release | Content administrator, domain expert |
+| Career | `/profile`, `/get-to-know-me`, `/career` | Explorer |
+| Life | `/shop`, `/inventory`, `/npcs` | Explorer |
+| Play | `/shift-runs` | Explorer, domain expert (play-test) |
+| Quality | `/staff/flags`, blind ratings, regrading | Domain expert, content administrator |
+| Ai | `/staff/prompts` | Content administrator, domain expert |
+| Feedback | Occupation ratings, `/feedback`, `/admin/feedback` | Explorer, system administrator |
+| Monitoring | Statistics, `/admin/ai-calls`, `/admin/metrics` | Content administrator, system administrator |
+| Notification | `/stream`, `/notifications` | All signed-in |
+
+: Resources of the interface by module, and the roles that use them.
+
+Call profiles (Section 5.3.6).
+
+| Call | Output limit | Time per attempt | Attempts | Temperature | Prompt |
+|---|---|---|---|---|---|
+| Narrator (AI-4) | 600 tokens | 4.5 s, within 9 s for the request | First call and up to two regenerations, then the next model | 0.7 for Qwen; 1.0 for the DeepSeek failover | `narrator-v3` |
+| Checker | 800 tokens | 8 s, within 20 s for the request | One retry on malformed output, then the next model, small tier first | Provider default | `shift-checker.v1-draft` |
+| Judge (AI-5) | 4,000 tokens | 30 s | Up to two retries on each tier, within five attempts of the grading job, with back-off from 15 s | Provider default: the routed endpoints refuse the parameter, so stability is measured, not assumed | `judge-v2` |
+
+: Call profile of each kind of model call in a shift.
+
 Description of the five AI components (Section 5.2.3).
 
 AI-1, interviewing the domain expert. A language model asks and probes to collect what a seed needs: incidents, what a good and a poor response look like, and the facts of the situation. Each expert is interviewed separately, and the merged content marks where experts agree and where they differ. The interview is constrained by a human-written topic guide based on the critical incident technique [26] and on development practice for situational judgment tests [27]; the model probes inside each topic only. A tracker lists the seed fields still missing, the expert is shown a summary and confirms it, and every turn is stored verbatim so that each seed field links to the turn it came from. That a language model can hold an interview to a guide is supported by 766 AI-led interviews in which 94.8% to 99.8% of questions were open-ended, 95.7% to 99.6% neutral, and 0.1% to 0.4% hallucinated [114].
 
-AI-2, drafting the game seed. The model helps the content administrator turn the experts' answers into a structured seed: context, characters, situations, canon events, and the scoring frame. Drafts are written from the expert's own words, the domain expert sets every scoring key and every rubric anchor, and a seed passes automatic structure checks and then the expert's approval before any player sees it. Experts own keys and rubrics because, when GPT-4 drafted 210 examination questions, specialists required revision of 15% and judged 0.5% false [115]. The seed follows evidence-centered design: what is measured, which behaviour is evidence for it, and which situation elicits that behaviour [20][116]. This is the first of four checkpoints for generated content: structure is checked by machine and content is approved by the expert.
+AI-2, drafting the game seed. The model turns the author's material, the confirmed record of the AI interview or the author's own draft (D-99), into a structured seed: context, characters, situations, canon events, and the scoring frame. Drafts are written from the expert's own words, the domain expert sets every scoring key and every rubric anchor, and a seed passes automatic structure checks and then the expert's approval before any player sees it. Experts own keys and rubrics because, when GPT-4 drafted 210 examination questions, specialists required revision of 15% and judged 0.5% false [115]. The seed follows evidence-centered design: what is measured, which behaviour is evidence for it, and which situation elicits that behaviour [20][116]. This is the first of four checkpoints for generated content: structure is checked by machine and content is approved by the expert.
 
 AI-3, helping the expert test before publishing. A volunteer expert with about seven hours cannot read every free-text answer. AI-3 runs AI-4 and AI-5 on test playthroughs, from experts, testers, and simulated answers, and ranks the cases that need the expert: cases where the three judges differ by more than one level, generated turns that broke a run-time rule, and a blind random sample of cases that were not flagged. The expert decides, and can refine a rubric anchor during review, so rubrics are versioned. The random sample is required because confidence signals from a language-model grader separate right from wrong grades only weakly, with an area under the curve of 0.57 to 0.64 [117], so flagged cases alone can hide errors; if n audited cases show no error, the error rate is at most about 3/n at 95% confidence [118]. Simulated players find relative problems only: persona-prompted models answered with near-perfect, uniform accuracy, unlike 2,359 real students [119], so real test plays are needed as well. The run-time checks of AI-4 are to be tested on scripted player turns in four classes (on-script, off-script, adversarial, and rubric-fishing), reporting the violation rate per class; this test set is not yet built. This is the second checkpoint, and the expert-scored test plays are also the validation data for the judge. In the present phase there are no experts or real players: the team stands in for both and the advisor checks a sample, so results show that the machinery works, not agreement with experts.
 
-AI-4, narrating during play. The game engine, not the model, controls the order of canon events. Canon content is shown verbatim from the seed; a situation may have several approved canon variants chosen at random, and the log records which variant was served. The model writes only the connecting narration, the follow-up questions that fit the player's free-text answer, and a hidden feedback note after each activity. A follow-up is decided only after the answer it follows has been graded (AI-5); a follow-up that fails the run-time checks is replaced by the expert's default follow-up, and a feedback note that fails them is redrafted, since feedback has no expert default. The whole seed is placed in the prompt, without retrieval or fine-tuning, and the rubric and scoring keys are not in the prompt. Run-time checks are rules, not another model call, so checking adds no waiting time: numbers and names must come from the seed or from the player's own text, and the engine counts follow-ups. A model from a different family reviews the logs afterwards. Holding authored structure outside free generation is the established approach in interactive narrative [120], and when the source fits in the prompt, long-context prompting outperformed retrieval on average [121]. These are the third checkpoint (rules at run time) and the fourth (log review afterwards).
+AI-4, narrating during play. The game engine, not the model, controls the order of canon events, who speaks, and whether a question may be asked; canon content is shown verbatim from the seed. The model writes only the characters' beats for the turn the engine assigns: a reply to what the explorer said or did, a bridge into the next node, a reaction to a choice or a saved artefact, or a probe, one question asked for the reason the engine's hook gives (D-130). It receives a filtered view of the scene, with the cards of the characters present filtered to what each of them knows, and never the checklist, the scoring keys, or events not yet reached. Run-time checks are rules, not another model call, so checking adds no waiting time: names and numbers must come from what was sent, at most one question in the last beat by the assigned character, no phrase of hidden content and no praise or blame, and a valid structure within the beat limits. Output that fails is regenerated up to twice and then requested from another model of the role; there is no expert default to fall back on (D-92). A model from a different family reviews a sample of logs afterwards. Holding authored structure outside free generation is the established approach in interactive narrative [120], and when the source fits in the prompt, long-context prompting outperformed retrieval on average [121]. These are the third checkpoint (rules at run time) and the fourth (log review afterwards).
 
-AI-5, grading each answer. The scoring model is separate from the narrating model (DC-01). There is no reference answer: answers are free text, and the judge scores each rubric criterion by how far the answer meets the behaviour described for each level. Each judge is called once per answer, follow-up answers included, with at most three criteria in a call; the call is made as soon as the answer is submitted, and the follow-up is decided only once the grade is known (FR-11, FR-12). For each criterion the judge returns a verbatim quote from the player, then the rationale, then the level, and the quote must be a substring of what the player typed. A panel of three judges from three model families grades each answer and the median is the score; cases where judges differ by more than one level go to the expert through AI-3, and if a judge is unavailable, the system switches to another tier of the same family, so that the panel keeps three families (DC-01); if neither tier is available, the system reports an error and keeps the answers (NFR-04). One call for all criteria was not chosen because batching several rubric checks into one call trades accuracy for cost, with a large loss when the evidence is spread over a long trajectory [122]. A panel was chosen because a five-judge vote matched the best single judge, with a Pearson correlation with humans of 0.627 against 0.623 [123], so a panel reaches the best judge's level without knowing in advance which judge that is. The design does not claim that a panel is more accurate than a single judge.
+AI-5, grading each segment. The scoring model is separate from the narrating model (DC-01). There is no reference answer: each closed segment of a shift is graded against the checklist of the soft-skill sub-items it observes, as yes-or-no questions about observable behaviour; each yes must quote the explorer's own words or cite an action, and code computes the level of each sub-item from the answers (D-116, D-145). Each segment creates one grading job with three judge seats as soon as it closes; a seat starts with one request to its primary model and may make further requests for retries or failover within its family, and grading never blocks play. A panel of three judges from three model families grades each segment and the median is the level; if a judge fails at both tiers, grading waits, and from the third attempt the two remaining judges are combined by the lower level (D-132); with fewer than two the segment stays pending and then fails, and the summary shows it as not available (NFR-04). Rubric checks batched into one call for a whole run were not chosen because batching trades accuracy for cost, with a large loss when the evidence is spread over a long trajectory [122]; a segment is the unit that keeps each call short. A panel was chosen because a five-judge vote matched the best single judge, with a Pearson correlation with humans of 0.627 against 0.623 [123], so a panel may come close to the best judge without knowing in advance which judge that is; whether JobQuest's panel does so on shift segments is measured in Section 7.3. The design does not claim that a panel is more accurate than a single judge.
 
 Candidate models.
+
+
+Security of the authentication module (Section 5.2.2). Passwords are hashed with argon2id [155]. The refresh token is opaque and rotates on use, a replaced token being rejected [156]; the access token is held in memory by the application, and Google ID tokens are verified with google-auth-library. The module targets ASVS 5.0 level 2 [157]. An inactivity limit and a check of account status, both enforced when the refresh token is used, and hashed, short-lived reset tokens are implemented; account status checked on every staff request, rate limiting of sign-in, detection of refresh-token reuse, and a second factor for staff are required before Stage 1, when the module is verified against level 2. That security work is what Keycloak would supply ready-made, which is why the module is held to level 2 and tested against it.
 
 Threats and controls (Section 5.3.10).
 
 | Threat | Control | Requirement | Prototype status |
 |---|---|---|---|
-| Stolen or guessed credentials | Passwords hashed; short-lived bearer access token, refresh token rotated on use; sign-out revokes the session; idle sessions expire | NFR-17 | Password hashing, token service, and bearer authentication exist; idle expiry not verified |
+| Stolen or guessed credentials | Passwords hashed; short-lived bearer access token, refresh token rotated on use; sign-out revokes the session; idle sessions expire | NFR-17 | Password hashing, bearer authentication, and refresh rotation exist; idle sessions expire after 120 minutes, checked at refresh; reuse detection, sign-in rate limiting, and multi-factor sign-in are not built |
 | A user acting beyond their role | Roles on every operation (`x-roles`); a second check that a staff member is assigned to the occupation concerned; guards run authentication first, then role | FR-40, FR-41 | Global authentication and role guards exist; the assignment check exists for the staff routes that are built |
-| Prompt injection through player text (instructions hidden in an answer, requests to see the answer key, off-topic pressure) | The model receives the explorer's text as data inside a fixed prompt; the judge panel returns marks that must quote the answer verbatim, and a mark whose quotation is not in the answer is rejected | NFR-17, NFR-15 | Quotation check exists in the judge output parser; a scripted "lost and attacking" playthrough exists in the AI lab |
-| Personal data leaving the country | De-identification before every model call; only seed, rubric, and de-identified text sent; allowlisted egress | DC-03, NFR-05 | De-identification exists in the narrator path; egress proxy is design only |
+| Prompt injection through player text (instructions hidden in an answer, requests to see the answer key, off-topic pressure) | The model receives the explorer's text as data inside delimiters, with no tools; the narrator holds nothing hidden; a yes of the checker or a judge must quote the explorer, and a yes whose quotation is not found counts as no | NFR-17, NFR-15 | Delimiters, rule checks, and the quotation check exist; a scripted "lost and attacking" playthrough exists in the AI lab |
+| Personal data leaving the country | De-identification before every model call; only what the task needs is sent; allowlisted egress; zero-retention routing for the judges | DC-03, NFR-05 | De-identification exists in the worker for the text fields connected to it; zero-retention routing is requested; the egress proxy is design only |
 | Content altered after approval | Published releases immutable and versioned; every state change logged in the same transaction | NFR-16 | Lifecycle log exists; release publishing is not built (Section 6.1.3) |
 | A model fails or is slow | Failover to a model of the same role; circuit breaker per provider; when none is left the run pauses and keeps its progress | NFR-04, D-92 | Gateway with failover and circuit breaker exists; a pause with "no model" was observed in tests |
-| Runaway cost | Every call goes through the gateway into the cost ledger; ceiling per session; a budget of calls per grading | NFR-11 | Cost ledger and call budget exist; the per-session ceiling is not verified |
+| Runaway cost | Every call goes through the gateway into the cost ledger; a ceiling per shift; a budget of calls per grading | NFR-11 | A budget of USD 0.35 per shift, checked from recorded costs; failed attempts may not be counted, and parallel workers can overspend it |
 | Duplicate or replayed submissions | Client-generated turn identifier; one transaction per turn | NFR-03 | Idempotent answer and turn submission exist |
 | Flood of requests | Web application firewall and load balancer in front; stateless pods scale out | NFR-18 | Design only; load measured on one process (Section 7.2) |
 | Secrets in source or logs | Secrets from a secret manager or environment, never in the repository; errors as Problem Details without stack traces | NFR-17 | Environment validated at start-up; `.env` is not committed |
 
 : Threats, controls, and their status.
 
-Requirement verification (Section 4.3).
 
-The functional, non-functional, and data requirements of Section 4.3, with the business and technical verification of each.
+Requirement verification (Section 4.4).
+
+The functional, non-functional, and data requirements of Section 4.4, with the business and technical verification of each.
 
 | ID | Functional requirement | Group | Business verification | Technical verification |
 |---|---|---|---|---|
 | FR-01 | Register, sign in with a password or Google, and recover the account | Explorer | Acceptance test: a user registers, signs in with a password and with Google, resets a forgotten password, and reaches their own progress | Authentication tests; unauthenticated requests for progress are refused; reset links expire after one use; Google sign-in verifies the ID token and finds or creates the linked account |
 | FR-02 | Edit, sign out of, and delete the account | Explorer | Walkthrough of each account action | Account deletion removes personal data as defined in NFR-05 |
-| FR-03 | Run an optional, retakable RIASEC orientation quiz suggesting occupations [41] | Explorer | Pilot users complete the quiz and find the suggested occupations meaningful | Quiz yields a RIASEC profile; the five suggested occupations (project-defined) come from matching it with each occupation's O\*NET interest code, without AI; skipping leads to the Galaxy Map; retaking replaces the earlier result |
+| FR-03 | Run an optional, retakable RIASEC orientation quiz suggesting two or three occupation regions to try first [41] | Explorer | Pilot users complete the quiz and find the suggested regions meaningful | Quiz yields a RIASEC profile from the interest cards and two or three regions to try first from the region cards (D-125), without AI; skipping leads to the Galaxy Map; retaking replaces the earlier result |
 | FR-04 | Show the explorer's portrait for their RIASEC profile, including the social index | Explorer | Pilot users judge the description relevant and not misleading | No AI is used in the quiz; the portrait is the fixed text written in advance for the explorer's highest-scoring RIASEC type, one text per type (six types [41]); the social index is the profile's Social score; the portrait is labelled as self-reported and not validated |
 | FR-05 | Browse occupations on the Galaxy Map and show each profile with its downsides and level descriptions | Explorer | Explorers find an occupation on the map and can state its main downsides and what each level involves | Every published occupation appears on the map with all profile fields and a description for every level; ratings follow FR-19 suppression |
-| FR-06 | Open the entry level of every published occupation to every explorer | Explorer | Acceptance test: a new explorer opens the entry level of any published occupation | Entry level reachable with zero credit and without any adjacency check |
-| FR-07 | Let explorers start an adjacent occupation at a higher level when overlap conditions are met | Explorer | Domain experts judge the offered starting levels as plausible for seeded profiles | Overlap only unlocks higher starting levels and never blocks an entry level; no offer is made where adjacency data is missing |
+| FR-06 | Open the entry level of every published occupation to every explorer, except the twelve occupations covered by the exception of BR-01 | Explorer | Acceptance test: a new explorer opens the entry level of any published occupation outside the exception | Entry level reachable with zero credit and without any adjacency check; each of the twelve exception occupations stays closed until its preceding level is completed |
+| FR-07 | Let explorers start an adjacent occupation at a higher level when overlap conditions are met (implementation deferred) | Explorer | Domain experts judge the offered starting levels as plausible for seeded profiles | Overlap only unlocks higher starting levels and never blocks an entry level; no offer is made where adjacency data is missing |
 | FR-08 | Enrol in levels, choose scenarios, award credit, and unlock the next level | Explorer | Acceptance test: an explorer enrols, chooses scenarios, and progresses through levels as expected | Threshold boundary tests unlock at and only at the specified credit; below the threshold, tasks for the missing competencies are suggested |
 | FR-09 | Offer the role, team, and context before each scenario | Explorer | Explorer walkthrough: explorers can open the context before a scenario and understand it | End-to-end test: an intro screen precedes every scenario and lets the explorer open the full context or skip it; an unavailable scenario shows a notice and returns the explorer to the Island Map |
-| FR-10 | Support choice, ordering, prioritising, and free-text answers | Explorer | Explorers complete each response form without help | Known-input tests return the expected scores for each closed form |
-| FR-11 | Score each free-text answer, including every follow-up answer, with anchor points backed by quotations | Explorer | Domain experts judge a sample of scored responses as fair and well-evidenced | Each answer is graded as soon as it is submitted, before any follow-up is decided, by a panel of three AI judges (project-defined) running in parallel, and their scores are combined into one; every quotation is found verbatim in the response; scores outside the rubric anchors are rejected; agreement with experts is checked under NFR-14 |
-| FR-12 | Answer follow-up questions generated by AI on free-text answers | Explorer | Explorers judge the follow-up questions relevant to what they wrote | A follow-up is decided only after the previous answer is graded; follow-ups stay within the expert's follow-up goal and the activity's limit; each follow-up passes the output check before display, otherwise the expert's default follow-up is shown; each follow-up answer is graded under FR-11 |
-| FR-13 | Offer hints when the explorer is stuck | Explorer | Explorers continue after a hint and still find the task meaningful | Using a hint removes the +2 option for that activity; hint use is recorded and shown in the summary; hints do not reveal grading criteria |
-| FR-14 | Return result, feedback, and guidance separately | Explorer | Usability test: explorers identify the result, the feedback, and the guidance separately | All three present and distinguishable for every assessed scenario; AI-written feedback notes are built from the rubric anchors and must pass the output check (on topic, no grading criteria, correct language); a note that fails is redrafted, with no expert default; explorers can flag wrong content to the domain expert |
-| FR-15 | Record evidenced expertise and soft-skill competencies, capped per skill per scenario | Explorer | Domain experts spot-check sampled sessions: recorded competencies match the observed behaviour | Records correspond to rubric criteria and are split into expertise and soft skills; random-event answers add bonus soft-skill evidence only; replay test confirms accumulation never exceeds the cap |
+| FR-10 | Let the explorer act in a shift through keyed options, including ordering and prioritising, through free text in conversations and work artefacts, and through actions in simulated work tools | Explorer | Explorers complete each kind of action without help | Known-input tests return the expected flags and levels for each closed node; every tool action is written to the action log of the run |
+| FR-11 | Grade each closed segment of a shift against its checklist of soft-skill sub-items, at levels 0, 1, or 2 with separate counterproductive flags, every positive finding backed by a quotation of the explorer's own words or by an action they took | Explorer | Domain experts judge a sample of graded segments as fair and well evidenced | Each segment is graded when it closes by a panel of three AI judges running in parallel; every yes carries a quotation found verbatim in the explorer's turn or an action that exists, otherwise it counts as no; levels are computed by code from the yes-or-no answers, never set by a judge; the panel combines by the median of three, or the lower of two from the third attempt; agreement with experts is checked under NFR-14 |
+| FR-12 | Let non-player characters reply and ask follow-up questions in their own voice, written by AI within the turn the engine assigns, and let the explorer answer them | Explorer | Explorers judge the characters' replies and questions relevant to what they did | The engine decides who speaks, whether a question may be asked, and how many lines are written; every reply passes rules R1 to R4 before display, otherwise it is regenerated up to twice and then written by another model of the same role, and the run pauses if none passes; the explorer's answer belongs to the segment graded under FR-11 |
+| FR-13 | Offer hints when the explorer is stuck; record hint use and weight the response lower as evidence | Explorer | Explorers continue after a hint and still find the task meaningful | Hint use is recorded and lowers the weight of the response as evidence without blocking progress (D-86); hints do not reveal grading criteria |
+| FR-14 | Return the result, the quoted evidence with feedback, and guidance separately at the end of each shift | Explorer | Usability test: explorers identify the result, the feedback, and the guidance separately | All three present and distinguishable for every graded shift; feedback is built from the judges' quotations and the checklist; a segment whose grading failed is shown as not available, never as zero; explorers can flag wrong content to the domain expert |
+| FR-15 | Record evidenced soft-skill levels and occupational keywords, with credit capped per soft-skill group per shift | Explorer | Domain experts spot-check sampled sessions: recorded competencies match the observed behaviour | Levels recorded per sub-item and segment and keywords per level; replay keeps the best complete run (BR-11); a test confirms that credit never exceeds the cap per group per shift |
 | FR-16 | Offer optional side quests for bonus points | Explorer | Explorers find side quests short and optional | Side quests are authored by the domain expert (FR-22); side-quest points are recorded separately from main-quest competence credit |
 | FR-17 | Show the career path of each occupation level | Explorer | Explorers can describe the role held at each level of an occupation | Career path lists every level of the occupation with its role and description, as written by the domain expert |
 | FR-18 | Show a private record of attempts, expertise and soft-skill points, awards, and past scenario feedback | Explorer | Explorers confirm their record is accurate and complete | Record reconstructs from session history for a seeded account; both point types shown in the top bar, summary, and profile; past feedback is the end-of-scenario feedback of each attempt; not accessible to other users |
@@ -3836,8 +3758,8 @@ The functional, non-functional, and data requirements of Section 4.3, with the b
 
 | ID | Non-functional requirement | Category | Business verification | Technical verification |
 |---|---|---|---|---|
-| NFR-01 | Follow-up generation within 5 s (95th percentile); progress shown after 2 s | Performance | Usability session: explorers find the wait for follow-up questions acceptable and see progress feedback | Latency distribution measured over at least 200 sampled follow-ups |
-| NFR-02 | Free-text assessment within 8 s (95th percentile) | Performance | Usability session: explorers find the wait for feedback acceptable | Latency distribution measured over at least 200 sampled assessments |
+| NFR-01 | Narration of a turn that needs AI within 5 s (95th percentile), from submission to the narrated lines; progress shown after 2 s | Performance | Usability session: explorers find the wait for characters' replies acceptable and see progress feedback | Latency from turn submission to narrated lines measured over at least 200 sampled turns that need AI |
+| NFR-02 | Grading of a closed segment within 8 s (95th percentile), from segment close to its judgement; grading never blocks play | Performance | Usability session: explorers find the wait for the shift summary acceptable | Latency from segment close to judgement measured over at least 200 sampled segments |
 | NFR-03 | Progress survives interruption | Reliability | Acceptance test: an explorer closes the browser mid-scenario, returns, and continues | Forced-interruption tests resume at the recorded position |
 | NFR-04 | Failover to another model when a model fails; no progress lost and user notified within 10 s when no model is available | Reliability | Explorers receive a clear message and find their progress intact | Fault injection against the provider interface: a failed model is replaced by another available model in the same role, and zero progress-record loss across injected failures |
 | NFR-05 | Minimal, encrypted, deletable personal data; only de-identified answers sent to AI providers | Security and privacy | Data-protection review against applicable regulation; walkthrough of an account deletion | Data inventory review; encryption check; account deletion removes records; AI requests contain no name, e-mail, or account ID; providers are configured with no training on submitted data and no retention |
@@ -3862,11 +3784,11 @@ The functional, non-functional, and data requirements of Section 4.3, with the b
 |---|---|---|---|---|
 | DR-01 | Occupational reference data (occupations, tasks, skills) | O\*NET and ESCO, imported by the content administrator and adapted for Vietnamese practice by domain experts | Domain experts review the adaptation for Vietnamese practice | Imported records resolve against source identifiers |
 | DR-02 | Competency taxonomy with observable indicators | Derived from DR-01 under expert adaptation | Domain experts review definitions and indicators | Every rubric criterion resolves to a taxonomy entry |
-| DR-03 | Occupational adjacency with overlap measures | Computed from DR-01/DR-02 | Domain experts review computed adjacency for plausibility | Overlap values are reproducible from DR-01/DR-02 |
+| DR-03 | Similarity between pairs of occupations, from which each explorer's adjacency is computed | Computed from DR-01/DR-02 | Domain experts review computed similarity for plausibility | Similarity values are reproducible from DR-01/DR-02, and an explorer's adjacency is recomputed from the keywords they hold |
 | DR-04 | Scenario content: context, activities, option scores, rubric, hints, random events, side quests | Author domain expert with AI assistance | Reviewer sign-off recorded before presentation | Context schema validation; automatic checks pass before submission |
 | DR-05 | Generated scenarios with provenance | System | A content administrator traces any served scenario back to its context and model | Every served scenario carries resolvable provenance |
 | DR-06 | User progress: enrolled levels, competence credit capped per scenario, side-quest points, play history, end-of-scenario feedback, awards | System | Explorers confirm their progress and awards are shown correctly | Progress reconstructs from stored records; replaying a scenario never adds credit beyond the cap |
-| DR-07 | Assessment records, including each judge's score and the combined grade per answer, hidden feedback notes, hint use, and explorer flags | System and AI judges, with flags from explorers | Domain experts audit a sample of assessment records and review flagged content | Records complete for every assessed response, follow-up answers included; every feedback note stores its output-check result; every flag reaches a domain expert of that occupation |
+| DR-07 | Assessment records: each judge's answers with quotations, the combined level per sub-item and segment, counterproductive flags, the provenance of every model call, hint use, and explorer content flags | System and AI judges, with flags from explorers | Domain experts audit a sample of assessment records and review flagged content | Records complete for every graded segment; every combined level traces to the judges' answers and quotations; every model call stores its provenance; every flag reaches a domain expert of that occupation |
 | DR-08 | Five-attribute occupation ratings (project-defined) | Explorers | Acceptance test of the rating flow after full completion | Ratings exist only for fully completed occupations |
 | DR-09 | Expert reference set stratified by difficulty | Domain experts | Inter-expert agreement recorded for the reference set | Set covers the defined difficulty strata; every item passed validation |
 | DR-10 | Operational telemetry | System | A system administrator answers cost and error questions from the telemetry | Telemetry present and queryable |
@@ -3882,6 +3804,27 @@ The functional, non-functional, and data requirements of Section 4.3, with the b
 
 : Data requirements with source, business verification, and technical verification.
 
+Scenario lifecycle transitions (Section 5.1.3).
+
+| From | To | Trigger and actor | Requirement |
+|---|---|---|---|
+| (start) | Draft | Open scenario: the content administrator opens a scenario for a task, and the author is notified. A second active scenario for the same task is refused. | FR-33 |
+| Draft | Draft | Generate content, edit content, or submit with failing checks: the author writes the context and generates scenario content with AI, each run kept with its context, model, cost, and check result; a submission that fails the automatic checks leaves the scenario in Draft. | FR-22, FR-23 |
+| Draft | Submitted | Submit: the author submits the scenario after the automatic checks pass; the reviewer assigned with a deadline when the scenario was opened is notified. | FR-23, FR-34 |
+| Submitted | In Review | Reviewer opens scenario: the assigned reviewer, a domain expert other than the author, opens the scenario from the review queue. | FR-25, FR-34 |
+| In Review | Draft | Request changes: the reviewer returns the scenario to its author. | FR-25 |
+| In Review | Approved | Approve: the reviewer approves after answering every review criterion. | FR-25, FR-32 |
+| In Review | Retired | Reject: the reviewer rejects the scenario, which is retired and cannot be reopened. | FR-25 |
+| Approved | In Playtest | Build draft game: the content administrator designs the presentation without changing the content, the draft game is built, and the author is invited to play-test it. | FR-26, FR-35 |
+| In Playtest | Approved | Report display issue: the author finds a presentation problem, and the scenario returns to presentation. | FR-26 |
+| In Playtest | Draft | Report content issue: the author finds a content problem, and the scenario returns to its author and then to review. | FR-26 |
+| In Playtest | Ready | Pass play-test: the author confirms the draft game. Play-test sessions are excluded from explorer data. | FR-26, DR-11 |
+| Ready | Published | Publish: the content administrator publishes the scenario with an effective date and a release note. Publishing is disabled in every other state. | FR-37 |
+| Published | Published | Revalidate, still accurate: a domain expert checks the scenario, on the content administrator's request or after flagged content; it stays published and playable meanwhile, and the result is recorded. | FR-27 |
+| Published | Retired | Delete: the content administrator deletes the scenario, which is retired whether or not explorers have played it; its play history is kept and the task's scenario slot is freed. | FR-38 |
+
+: Transitions of the scenario lifecycle (SM-01).
+
 Architecture details (Section 5.3.1).
 
 The in-flight figure follows from Little's law: 85 calls per second, each lasting three to eight seconds. Two sizing assumptions remain to be measured by the load tests of Chapter 7: if one single-vCPU API replica serves about 300 light requests per second, Stage 4 needs four replicas, six with headroom across two zones; if one worker holds 50 calls in flight, it needs six to fourteen workers.
@@ -3889,6 +3832,8 @@ The in-flight figure follows from Little's law: 85 calls per second, each lastin
 The architecture scales for seven reasons. Processing tiers are stateless, so capacity grows by adding replicas. Fast and slow work are separated: a request stores and acknowledges in about 0.2 s, and slow work waits in a queue, so a class of forty starting together lengthens the queue rather than overloading the API. The binding constraint, the model tier, is isolated and limited on its own. Published content is immutable and therefore almost entirely served from cache. Reads for statistics are separated from writes by a replica. Load is shed by priority rather than by failure: under pressure, live grading and narration go first, feedback notes wait a little longer for the summary screen, and authoring work waits for quiet hours. And no transaction spans services, so growth never requires distributed coordination. Canon content is approved once and served verbatim from releases, so run-time model calls are limited to narration, follow-ups, feedback notes, and grading; the cost per playthrough is estimated in Section 5.2.3.
 
 Reliability and operations. Availability of 99.5% a month is proposed for Stages 1 and 2 and 99.9% once two zones run (NFR-18). The write-ahead log is archived continuously and backups taken nightly, both copied to a second region in Vietnam, for a proposed recovery point of five minutes and recovery time of one hour. Deployments roll replica by replica behind health checks, with backward-compatible migrations so old and new versions run side by side. Monitoring tracks queue length, 95th-percentile latency per provider, cost per session, and error rates, alerting at the thresholds of NFR-01, NFR-02, and NFR-11. A web application firewall and TLS guard the entry, secrets are held in a secret manager, and the egress proxy admits only allowlisted model endpoints.
+
+Prototype and the turn of a shift. Within the turn of a shift, the prototype differs from the steps of Section 5.3.1: it waits for the server's reply instead of showing a provisional state; it stores each judge's levels and the flags with their quotations, but not every answer; it marks the whole grading block as not available when any segment fails, although its interface returns the state of each segment; it sends a delay notice after four seconds of work on an AI step instead of a status line at two, and the checker's limit of twenty seconds can exceed the ten seconds of NFR-04; and a turn job lost before a worker takes it is not recovered, since resending the turn returns the same acknowledgement and the resume request accepts only a paused run.
 
 Modules and tables (Section 5.3.4).
 
@@ -3905,7 +3850,7 @@ Modules and tables (Section 5.3.4).
 | CareerModule | API | Groups H and I | 9 |
 | LifeModule | API | Group K and side quests | 6 |
 | PlayModule | Worker, API | Runs and run events (group J) | 11 |
-| AssessmentModule | Worker | Assessments, judge results, feedback notes | 0 |
+| AssessmentModule | Worker | Assessments, judge results, and the feedback notes of the data model | 0 |
 | QualityModule | Worker, API | Content flags, blind ratings, regrading | 6 |
 | AiModule | API | Prompts, models, jobs, model calls (group L) | 2 |
 | FeedbackModule | API | Occupation ratings, app feedback | 4 |
@@ -3916,9 +3861,23 @@ Modules and tables (Section 5.3.4).
 
 : NestJS modules, the processes that run them, the tables they write, and their routes.
 
+Design points still open (Section 5.3.4).
+
+Drawing the module classes and the entity–relationship diagram from the game design research exposed places where the requirements of Chapter 4 and the diagrams of Section 5.3.3 still describe the earlier design. This report does not change them; each waits for a decision of the team and is recorded in the project's list of open issues (items A28 and A29).
+
+- Requirements: FR-22 and FR-35 (the expert chooses answer formats and the engine derives hints and outfits), DR-04 (scenario content still described as activities rather than the nodes of a shift), FR-33 (one scenario per task; the research allows several scenarios for one task), and DR-12 (a portrait text per RIASEC type, which the research dropped).
+- Sequence diagrams: three messages have no method because the design behind them changed — "Pick ending by score" in SD-02, "Pick portrait for top type" in SD-03, and "Get situation options" in SD-05, replaced by the expert interview — and "Use default follow-up" in SD-01 contradicts the rule that no step is replaced by a non-AI path (D-92); in SD-10 the resumption of a paused run takes its place. In SD-11 the eligibility shown when the rating form opens has no method of its own and is checked only when the rating is sent, and in SD-12 "Re-run failed job" and "Cost alert" have no route or method yet, so the re-run it shows is a design without an interface.
+- SD-01 and SD-10: both enter through `ShiftRunController.takeTurn`, because the module design keeps one play route in which one scene is one shift. SD-10, the shift flow, is the design; SD-01, the earlier activity flow with its follow-up question, is kept in Appendix 2 as history, together with SD-02.
+- Naming: the AI classes follow the design (`ModelGatewayService`, `ModelProvider`) and differ from the prototype code (`ModelGateway`, `ProviderAdapter`).
+- Lifecycle log: `LIFECYCLE_LOG` is written for scenarios, level packs, occupations, and NPC chapters, but SM-01 defines transitions only for scenarios.
+
 Entries awaiting a decision (Section 5.3.5).
 
 Entries still waiting for a decision. Some entities are drawn from research that is still marked as a draft or as to be decided: `DEPARTMENT`, the outfit entities, `CHECK_QUESTION`, `CONDUCT_FLAG`, `SKILL_TIER` and its tier names, `ACHIEVEMENT`, `DISTRESS_TERM`, `CAREER_HABIT`, `LIFE_MILESTONE`, and `SCENARIO.outcomes`. Prices of shop items, the amount of health recovered, and the cost of replaying a scenario have no figure yet, so tests check the relations between them, not their values. The turn identifier with which the explorer application makes a repeated submission safe (SD-10) has no attribute of `RUN_EVENT` yet; the prototype keeps it in the player-input event. Two readings of the diagram also need confirming: the `(min,max)` labels count the partners of the neighbouring entity in 13 relationships and the entity itself in the rest, and some lookup tables are drawn as having at least one row on the other side. They are items A28 and A29 of the open issues. The prototype's database does not follow this diagram yet, so migrating from it is part of the implementation (Chapter 6).
+
+Occupation suggestions (Section 5.3.5).
+
+Occupation suggestions in the profile use three measures, none shown to the explorer as a number (D-111, D-112). Similarity between occupations, Sim, is a weighted mean of normalised O\*NET similarities in interests, knowledge, skills, and work styles, weighted 2:2:1:1; against O\*NET's own list of related occupations, 43.9% of its ten nearest occupations are listed there, against 1.3% at random, which checks the measure on occupations, not on any explorer. The correlation r between the explorer's RIASEC profile and an occupation's selects occupations the explorer may like; the correlation S between the soft skills the explorer has shown and those an occupation requires, read from the buffed ledger (D-141), selects occupations the explorer does well at. Each of three boxes shows up to three occupations with a one-line reason drawn from that evidence.
 
 Judge strength and reliability (Section 5.2.3).
 
@@ -3926,35 +3885,52 @@ Strength of the judge relative to the generator. The judge does not need to be s
 
 Reliability of a language-model judge. Published evidence supports a conditional answer, not reliability by default, and none of it concerns Vietnamese or role-play. A synthesis of 65 studies of essay scoring found agreement between language models and human raters to vary widely and to depend on context [101]. Untrained general models fall well short of dedicated scorers: on the ASAP essays, ChatGPT and Llama reached an average quadratic weighted kappa of 0.313 and 0.297, against 0.817 for a supervised system [125]. Agreement comes close to human level only under conditions: GPT-4 given a few scored examples reached a kappa of 0.70 on short answers in school subjects, against 0.75 between humans [102], and approached dedicated scoring systems on CEFR essays once calibration examples were supplied [103]. Three weaknesses recur. Scorers handle fully correct and fully incorrect answers well and degrade on partially correct ones, where human agreement stays stable [126]. Without a reference answer, judges agree with experts mainly on questions they can answer themselves [127], and a model's accuracy as a judge closely follows its accuracy at solving the same problems [60]; JobQuest has no reference answers, so the judge must know IT work, and the level descriptions of the rubric must carry the domain knowledge. And consistency is not validity: GPT-4's repeated ratings agreed with each other at an intraclass correlation of 0.94 to 0.99 [105], which says nothing about agreement with people. The design answers each weakness: a strong model and an explicit rubric from the start, scored examples later from expert rulings, a panel whose disagreements send partially correct cases to the expert, and level descriptions written by the expert. The project then measures reliability on its own task instead of assuming it (RP-2), against the criteria of Williamson, Xi and Breyer [71]: quadratic weighted kappa of at least 0.70, a standardised mean difference of at most 0.15, and agreement at most 0.10 below that between experts. The data, raters, measures, and thresholds are fixed in Section 7.3.
 
-Items awaiting game design. Several items cannot be settled before the game design is fixed: the scoring scale, where −1 / 0 / +1 / +2 is planned and not final and the current sample scenarios describe three levels only; the competency scoring table for a playthrough and the specific criteria given to the judge; the list of required facts in a seed, needed to measure fact preservation (NFR-15); and how evidence from the play process, such as hints, time, and follow-ups, counts and how scores combine into a competency. The AI design does not depend on them: the judge scores any criterion that comes with level descriptions, on any ordinal scale (Section 5.3.6), and agreement with experts can be computed on any such scale.
+Items awaiting game design. The scale is fixed: each sub-item is at level 0, 1, or 2, computed by code from the judges' answers, with counterproductive flags recorded separately and sub-items without an occasion left out (D-116). Four items are still open: the cap of each soft-skill group in a scenario, without which no score is computed (A30); the factor by which a hint lowers the weight of a response; the option profiles by which closed choices are scored; and the list of required facts in a seed, needed to measure fact preservation (NFR-15). Agreement with experts can be computed on the levels without them.
+
+Provisional grading rules in the code (Section 5.3.6). The present code also applies provisional rules that wait for the team: a sub-item is not assessed when at least half of the judges say so; a counterproductive flag is kept when a majority of judges raise it; and four heavy flags, when the panel raises them, force to level 0 the sub-items of the segment to which they apply.
 
 Components (Section 5.3.1).
 
-Explorer application. The occupation map, levels, the scenario player for the four response forms of FR-10, hints, follow-ups, results, the personal record, ratings, and feedback (FR-03 to FR-20). It runs *game-core* for instant provisional feedback on closed formats, queues unsent turns locally, and receives narration, follow-ups, and assessment results through a server-sent event stream. Prototype: screens, the 3D map, and the four forms exist; the turn queue, event stream, and 2D map do not.
+| Component | NestJS modules |
+|---|---|
+| Game core | `GameCoreModule`, with the *game-core* package |
+| Identity and access | `AuthModule`, `UserModule` |
+| Exploration | `CareerModule`, `LifeModule`, `PlayModule` |
+| Assessment | `AssessmentModule`, `QualityModule` |
+| Content lifecycle | `CatalogueModule`, `ScenarioModule`, `LifecycleModule`, `ReviewModule`, `PublishingModule` |
+| Reference-data import | `ImportModule` |
+| AI orchestration and model gateway | `AiModule` |
+| Analytics and operations | `QualityModule`, `FeedbackModule`, `MonitoringModule`, `CoreModule` |
+| Notification and scheduler | `NotificationModule`, with the scheduled jobs of the modules above |
 
-Staff application. The thirty-three staff use cases: the AI-1 interview through which a domain expert gives the knowledge a seed needs, review, test playthroughs, reliability, and blind rating for domain experts; seed drafting with AI-2, catalogue, presentation, publication, and statistics for content administrators; accounts, model configuration, monitoring, and feedback for system administrators. It shares the sign-in screen and origin with the explorer application (FR-41) but is a separate download. Prototype: absent.
+: Components of Section 5.3.1 and the NestJS modules that realise them.
 
-Game core. A library with no framework, network, or storage dependency: the reducer folding run events into state, scoring of closed formats against expert keys, credit with the per-scenario cap, unlocking and adjacency offers, content schemas, and the rule checks on model output of Section 5.2.3 — numbers and names in narration found in the seed or the player's text, the follow-up count, each judge's quotation found verbatim in the answer, levels within the scale. It runs unchanged in browser and server. Prototype: present; its free-text grader is a synchronous keyword matcher inside the reducer, which must become an asynchronous assessment entering the run as an event.
 
-Identity and access. Accounts, sign-in and recovery, sessions, occupation-scoped roles, disabling, deletion, and the activity log (FR-01, FR-02, FR-40, FR-41); every module asks it whether an actor may act on an occupation. Prototype: registration, email and Google sign-in, rotating sessions, and deletion exist; reset, idle expiry, scoped roles, disabling, and the log do not, and the three prototype roles must become the four actors of Section 4.2.1.
+Explorer application. The occupation map, levels, the shift player with its workspace, tools, conversations, and hints, the review and summary of a shift, the personal record, ratings, and feedback (FR-03 to FR-20). It can run *game-core* for the provisional state of a turn, which the prototype uses only in its demonstration mode, and receives narration and grading results through a server-sent event stream. Prototype: the screens, the 2D map, the shift player, and the event stream exist; the 3D map does not, and a turn that never reached the server is not kept in the browser.
 
-Exploration. Everything outside the assessment itself: orientation, catalogue and profiles, enrolment, runs and their events, credit, unlocking, adjacency offers, side quests, ratings, records, and feedback (FR-03 to FR-09, FR-15 to FR-20). It validates turn events with *game-core* and stores them; each free-text answer is handed to Assessment, which stores it with an assessment request in the same transaction. Prototype: present, but runs are submitted as one batch at the end.
+Staff application. The thirty-three staff use cases: the AI-1 interview through which a domain expert gives the knowledge a seed needs, review, test playthroughs, reliability, and blind rating for domain experts; seed drafting with AI-2, catalogue, presentation, publication, and statistics for content administrators; accounts, model configuration, monitoring, and feedback for system administrators. It shares the sign-in screen and origin with the explorer application (FR-41) but is a separate download. Prototype: the content administrator's and domain expert's screens up to the assembled draft exist; play-test, publication, import, monitoring, and the system administrator's screens do not.
 
-Assessment. Turns answers into results, feedback, and guidance (FR-10 to FR-14). Closed formats are scored synchronously by *game-core*; each free-text answer, follow-up answers included, is graded by the judge panel as soon as it is submitted (AI-5), and only then is a follow-up decided (FR-12). The grade and each activity's checked feedback note are written back as events, and at the end of the scenario the notes are combined into the feedback shown on the summary screen in the three separate parts of FR-14. It also routes explorers' flags of wrong content to the occupation's domain experts. Prototype: closed formats scored by replaying the run; free text matched by keyword.
+Game core. A library with no framework, network, or storage dependency: the engine folding run events into state, the clock and nodes of a shift, scoring of closed choices against expert keys, credit with its cap, unlocking and adjacency offers, content schemas, and the rule checks on model output of Section 5.3.6, from the narrator's rules R1 to R4 to the verification of quotations and the computation of levels from yes-or-no answers. It runs unchanged in browser and server. Prototype: present, with the shift engine; the keyword grader of the earlier activity flow remains only on that flow's path.
 
-Content lifecycle. Occupations, knowledge, scenarios and drafts, generation history, review criteria, assignments and decisions, presentation, assets, and publication (FR-21 to FR-38). It is the only writer of content, implements the state machine SM-01, writes each transition with its log entry in one transaction, and publishes immutable, versioned releases. It uses AI orchestration for generation, validation, presentation, and missing assets; the scheduler for deadlines and annual revalidation; and the importer for O\*NET and ESCO, whose interest codes also drive orientation matching (FR-03). A domain expert or content administrator can send a published scenario back for revalidation while it stays playable (FR-27). Prototype: versioned immutable documents, written only by a seed script.
+Identity and access. Accounts, sign-in and recovery, sessions, occupation-scoped roles, disabling, deletion, and the activity log (FR-01, FR-02, FR-40, FR-41); every module asks it whether an actor may act on an occupation. Prototype: registration, sign-in by password and Google, password reset, rotating refresh tokens with an idle limit of 120 minutes, four roles, and occupation assignment for staff exist; refresh-token reuse detection, sign-in rate limiting, and multi-factor sign-in do not.
 
-AI orchestration. Runs every model use of the five AI components of Section 5.2.3 as a job: the expert interview (AI-1) and seed drafting (AI-2) at authoring time, with presentation design and missing assets (FR-35, FR-36); test playthroughs (AI-3); narration, follow-ups, and feedback notes during play (AI-4, FR-12, FR-14); and grading of each answer by a panel of three judges (AI-5, FR-11). The Get-to-know-me quiz uses no AI (FR-04). Per job it loads the pinned content version, removes identifying details from explorer text, checks the session budget, calls the model port, applies *game-core*'s rule checks, and records model, prompt version, cost, and latency. There is no scripted substitute for a model's output: a job that cannot complete is retried or waits, and a session pauses until it can. It rechecks at job time that no judge shares the narrator's family or another judge's. Prototype: absent; queue and model-client libraries are declared but unused.
+Exploration. Everything outside the assessment itself: orientation, catalogue and profiles, enrolment, runs and their events, credit, unlocking, adjacency offers, side quests, ratings, records, and feedback (FR-03 to FR-09, FR-15 to FR-20). It validates turns with *game-core* and appends them to the run's event log; a turn that closes a segment records its grading request in the same transaction. Prototype: present; shift runs are submitted turn by turn, while the earlier activity flow still submits a run at the end.
 
-Model gateway. One adapter per provider and a registry recording each model's role — text generation, assessment, image generation (FR-36) — with its provider and family; configuration is refused when the narrator and a judge, or two judges, share either (FR-42, DC-01). It applies per-provider concurrency limits, timeouts, retries, and a circuit breaker. Adapters are written by the project over the OpenAI-compatible format, with native adapters where that format falls short (Section 5.2.3). Prototype: absent.
+Assessment. Turns the segments of a shift into levels, flags, quoted evidence, and guidance (FR-11, FR-14). Closed choices are scored by *game-core* from the expert's keys; each segment is graded by the judge panel as soon as it closes (AI-5), and the result is written back as an event; at the end of the shift the summary shows result, evidence, and guidance as the three separate parts of FR-14. It also routes explorers' flags of wrong content to the occupation's domain experts. Prototype: segment grading by three judges runs in the worker and the summary shows levels and flags; scores of soft-skill groups are not computed, because the caps per shift are not set (A30).
 
-Analytics. Everything shown only in aggregate: ratings and statistics above the population threshold, play-tests excluded (FR-19, FR-39, NFR-06, DR-11); coverage; agreement by difficulty stratum and the disagreement list (FR-28, NFR-14); and blind ratings (FR-29). Occupation ratings are re-aggregated in the transaction that stores each rating (FR-19); heavier statistics refresh periodically, later from a replica. It never returns an individual's record. Prototype: personal summaries only.
+Content lifecycle. Occupations, knowledge, scenarios and drafts, generation history, review criteria, assignments and decisions, presentation, assets, and publication (FR-21 to FR-38). It is the only writer of content, implements the state machine SM-01, writes each transition with its log entry in one transaction, and publishes immutable, versioned releases. It uses AI orchestration for generation, validation, presentation, and missing assets; the scheduler for deadlines and annual revalidation; and the importer for O\*NET and ESCO, whose interest codes also drive orientation matching (FR-03). A domain expert or content administrator can send a published scenario back for revalidation while it stays playable (FR-27). Prototype: the lifecycle module with the transitions of SM-01 and their log, review, generation, and the building of drafts exist; publication does not, and explorers' content is still loaded by a seed script.
 
-Operations. Telemetry of usage, cost, latency, and errors (DR-10); failed jobs and re-runs (FR-43); versioned settings, including the cost ceiling (DR-17); and feedback review (FR-20). Prototype: absent.
+AI orchestration. Runs every model use of the five AI components of Section 5.2.3 as a job: the expert interview (AI-1) and seed drafting (AI-2) at authoring time, with presentation design and missing assets (FR-35, FR-36); test playthroughs (AI-3); narration and the checker's answers during play (AI-4, FR-12); and grading of each segment by a panel of three judges (AI-5, FR-11). The Get-to-know-me quiz uses no AI (FR-04). Per job it loads the pinned content version, removes identifying details from explorer text, checks the budget of the shift, calls the model port, applies *game-core*'s rule checks, and records model, prompt version, cost, and latency. There is no scripted substitute for a model's output: a job that cannot complete is retried or waits, and a session pauses until it can. It checks at start-up that no judge shares the narrator's family or another judge's, and disables the panel otherwise. Prototype: a worker process with the queues for shift turns, grading, generation, and email; the narrator, the checker, and the judges are connected.
 
-Notification, scheduler, and import. Notification sends email and in-app notices: reset links, review assignments, reminders, play-test invitations. The scheduler runs recurring jobs: review reminders and overdue notices (FR-34), annual revalidation (BR-15), retention, refreshing statistics, and the reconciliation that re-queues any narration or scoring request left without a result. The importer loads O\*NET and ESCO and lists unresolved records (FR-31). Prototype: absent.
+Model gateway. One adapter per provider and a registry recording each model's role — text generation, assessment, image generation (FR-36) — with its family; configuration is refused when the narrator and a judge, or two judges, share a family (FR-42, DC-01). It applies timeouts, retries, and a circuit breaker, and in the design per-provider concurrency limits. Adapters are written by the project over the OpenAI-compatible format, with native adapters where that format falls short (Section 5.2.3). Prototype: adapters for the narrator's provider, its failover, and OpenRouter, with failover, a circuit breaker, and a record of costs.
 
-Data stores. The operational database is the system of record: relational tables for accounts, assignments, runs, events, evidence, reviews, ratings, and logs, and documents for content. The queue store holds jobs, rate limits, budget counters, and the publish–subscribe channel feeding event streams — nothing that cannot be rebuilt from the database. The object store holds assets and exports. Prototype: the database, with 19 tables.
+Analytics. Everything shown only in aggregate: ratings and statistics above the population threshold, play-tests excluded (FR-19, FR-39, NFR-06, DR-11); coverage; agreement by difficulty stratum and the disagreement list (FR-28, NFR-14); and blind ratings (FR-29). Occupation ratings are re-aggregated in the transaction that stores each rating (FR-19); heavier statistics refresh periodically, later from a replica. It never returns an individual's record. Prototype: occupation ratings, with averages withheld below a threshold, and personal summaries.
+
+Operations. Telemetry of usage, cost, latency, and errors (DR-10); failed jobs and re-runs (FR-43); versioned settings, including the cost ceiling (DR-17); and feedback review (FR-20). Prototype: the cost ledger and the record of every AI call exist; the monitoring screens do not.
+
+Notification, scheduler, and import. Notification sends email and in-app notices: reset links, review assignments, reminders, play-test invitations. The scheduler runs recurring jobs: review reminders and overdue notices (FR-34), annual revalidation (BR-15), retention, refreshing statistics, and the reconciliation that re-queues any narration or scoring request left without a result. The importer loads O\*NET and ESCO and lists unresolved records (FR-31). Prototype: the email queue, the event stream, and reminder jobs exist; the reconciliation and the importer do not.
+
+Data stores. The operational database is the system of record: relational tables for accounts, assignments, runs, events, evidence, reviews, ratings, and logs, and documents for content. The queue store holds jobs, rate limits, budget counters, and the publish–subscribe channel feeding event streams — nothing that cannot be rebuilt from the database. The object store holds assets and exports. Prototype: the database, with 72 tables in the Prisma schema, which does not yet follow the data model of Section 5.3.5; Redis; and S3-compatible storage.
 
 Interface principles and screens (Section 5.3.8).
 
@@ -3967,13 +3943,13 @@ Interface principles and screens (Section 5.3.8).
 | Waiting is never silent | NFR-01, NFR-02, NFR-04 | The answer screen shows "saved, assessing" at once, then progress after two seconds; when no model is available it says so and keeps the run |
 | Machine-produced content is labelled | NFR-07 | A disclosure appears at the point of use wherever a narration, a follow-up, or an assessment is shown |
 | Small populations are not shown | NFR-06 | Aggregated ratings show the reason they are withheld instead of a figure |
-| Content shown is content the expert approved | NFR-15, SM-01 | The play screens show only text of a published release or of a play-test draft; there is no free-text field through which the explorer can change a scenario |
+| Content shown is content the expert approved | NFR-15, SM-01 | The play screens show canon verbatim from the approved content, and characters' lines only after the rule checks; there is no free-text field through which the explorer can change a scenario |
 
 : Design principles of the interface and their sources.
 
 | Screen | Route | Requirements |
 |---|---|---|
-| Welcome, sign in, register, forgot and reset password | `/welcome`, `/login`, `/register`, `/forgot-password`, `/reset-password` | FR-01 |
+| Welcome, sign in, register, forgot and reset password | `/welcome`, `/sign-in`, `/register`, `/forgot-password`, `/reset-password` | FR-01 |
 | Galaxy Map (home) | `/galaxy`, `/home` | FR-05 |
 | Get-to-know-me quiz and its result | `/quiz`, `/quiz/result` | FR-03, FR-04 |
 | Occupation profile and level selection | `/occupations/:code`, `/occupations/:code/levels` | FR-05, FR-06, FR-08, FR-17 |
@@ -4009,11 +3985,14 @@ Third parties (Section 5.3.10).
 | Content delivery network | Serve both applications and published releases | Static bundles and releases | Edge locations, including abroad | None |
 | Google Identity | Optional sign-in | An identity token, only when the user chooses Google | Abroad | Yes, by the user's choice |
 | E-mail provider | Password resets and notices | Address and message | To be chosen with a host in Vietnam | Yes |
-| Model providers | Narration, scoring, feedback, authoring help | Seed content and de-identified answer text, under an opaque run identifier | Abroad | Not by design; residual risk below |
+| Narrator provider (Alibaba Cloud), called directly | Narration and drafting of seeds | The filtered view of the scene and de-identified explorer text; for drafting, de-identified excerpts of the author's input | Abroad | Not by design; residual risk in free text; treated as a transfer |
+| OpenRouter, routing to one endpoint per judge family (Anthropic, OpenAI, Google) with zero retention requested, and to Alibaba Cloud as the narrator's first failover | Checks and grading; narration on failover | The questions and the segment of the run, or the filtered view of the scene, with de-identified explorer text | Abroad | Not by design; residual risk in free text; treated as a transfer; metadata kept by OpenRouter |
 | O\*NET, ESCO | Reference data, imported | Nothing; data flows in only | — | None |
 | Second region of the cloud provider | Backups and recovery | Encrypted copies of the database and logs | Vietnam | Yes, encrypted |
 
 : Third parties and the data they receive.
+
+Limits of zero retention through OpenRouter (Section 5.3.10). These settings do not by themselves guarantee zero retention, for three reasons stated in OpenRouter's documentation [207]. First, the routing flag filters endpoints according to the account's privacy settings, which may admit endpoints with safety retention; for Google models on Vertex, a prompt flagged by the safety system may be kept for up to 90 days, though not used for training. Second, OpenRouter itself records metadata such as token counts and latency. Third, it declares exceptions for screening and legal preservation of flagged content.
 
 Frameworks of career guidance (Section 2.4).
 
@@ -4103,10 +4082,10 @@ Traceability to design and implementation.
 | FR-05, FR-17 | AD-01c | — | Catalogue, Career | B | Catalogue, Career | Partly |
 | FR-06, FR-08 | AD-01c | SD-02 | Career | D, I | Catalogue, Career | Designed; shown on sample data |
 | FR-07 | AD-01c | — | Career | I | Career | Deferred, waiting for the team's decision |
-| FR-09, FR-10 | AD-01d | SD-01, SD-10 | Play | E, J | Play | Implemented |
-| FR-11, FR-12 | AD-01d | SD-01, SD-10 | Assessment, Ai | J, L | Play | Implemented |
+| FR-09, FR-10 | AD-01i | SD-10 | Play | E, J | Play | Implemented |
+| FR-11, FR-12 | AD-01i | SD-10 | Assessment, Ai | J, L | Play | Implemented |
 | FR-13 | AD-01h | SD-10 | Play | J | Play | Implemented in the shift flow |
-| FR-14, FR-15 | AD-01d | SD-02 | Play, Career | I, J | Play | Partly; no numeric score in the shift flow |
+| FR-14, FR-15 | AD-01i | SD-10 | Play, Career | I, J | Play | Partly; no numeric score in the shift flow |
 | FR-16 | AD-01c | — | Life | G | Life | Designed only |
 | FR-18 | AD-01f | — | Career | H, I | Career | Screens on sample data |
 | FR-19 | AD-01e | SD-11 | Feedback | L | Feedback | Implemented |
@@ -4132,7 +4111,7 @@ Traceability to design and implementation.
 | NFR | Design element | Evidence |
 |---|---|---|
 | NFR-01, NFR-02 | Asynchronous grading and event stream (5.3.1) | Pilot cost and latency (7.3.4); single manual runs (6.1.4) |
-| NFR-03 | Event log, turn identifier, browser store (5.3.8) | Prototype sends a run at the end, so not met (7.4); the shift flow resumes (6.1.4) |
+| NFR-03 | Event log, turn identifier (5.3.1, 5.3.8) | Partly: the shift flow resumes from recorded turns (6.1.4); the earlier flow evaluated in 7.4 sends a run at the end |
 | NFR-04 | Failover, circuit breaker, pause (5.3.1) | Unit tests of the gateway (6.2.1); not measured on live outage |
 | NFR-05, NFR-06 | De-identification, DF-01, suppression (5.3.10) | De-identification implemented in the narrator path; policies designed |
 | NFR-07 | Disclosure at the point of use (5.3.8) | Design |
@@ -4142,7 +4121,8 @@ Traceability to design and implementation.
 | NFR-11 | Cost ledger and ceiling (5.3.1) | Ledger implemented; one observed cost (6.1.4) |
 | NFR-12 | Gateway port and adapter | Implemented; no substitution test yet |
 | NFR-13 | Budget and lazy loading (5.2.1) | Not met (7.1) |
-| NFR-14, NFR-15 | Judge panel (7.3) | Keyword baseline fails (7.3.3); panel piloted on one seed without independent labels (7.3.4) |
+| NFR-14 | Judge panel (7.3) | Keyword baseline fails (7.3.3); panel piloted on one seed without independent labels (7.3.4) |
+| NFR-15 | Rule checks R1 to R4 (5.3.6); approved content copied into a release (5.3.1) | Rule checks implemented; release not built |
 | NFR-16 | Lifecycle log, immutable release (SM-01) | Log implemented; release not built |
 | NFR-17 | Security controls (5.3.10) | Partly (threat table) |
 | NFR-18 | Two zones, monitoring (5.3.1) | Design; one-process capacity measured (7.2) |
@@ -4153,6 +4133,12 @@ Traceability to design and implementation.
 # Appendix 5 — Test plan details and test cases {++}
 
 The details of the plan of Section 5.3.9 and its 187 test cases, by group of the data model and by test scenario. Each case gives its precondition, its test data, and, for each step, the expected result. A case marked as blocked records only its aim.
+
+Coverage criteria, proposed. Continuous integration does not yet measure coverage or enforce a threshold. The plan proposes branch coverage of at least 85% for the pure functions of *game-core* and 75% for the multi-branch services of the API, 90% for the model gateway and the judges, MC/DC for the guards of SM-01 and the rules of unlocking, overtime, and buffs, and one def–use case for each of the 27 derived attributes. Mutation testing is optional.
+
+Entry and exit, and defects. A round of testing starts when the design of the part is fixed or its cases are marked blocked, the environment is ready, and the fixtures exist. It ends when every high-priority case of the group has run and passed, no high-severity defect is open, and coverage meets the threshold for the part that has code; cases still awaiting implementation are listed and do not count as passed. A defect is recorded with the case, the group, a severity (high when progress is lost, a score is wrong, personal data leaks, or an invariant is broken), the steps, and the design source it breaks. A defect that shows a missing or wrong design is not mended by changing the design to fit; it goes to the list of open issues.
+
+Environment and priority. Tests of the database run on a local PostgreSQL, never on the shared database of the project. The plan proposes a PostgreSQL and Redis service in the continuous integration, a browser test tool (a new dependency), data factories for the entities, and coverage in the build; each needs the team's agreement. Cases are written and run in this order: groups F, J, and E first, since they have code and carry the highest risk; then A and L (access, cost, failover); then H, I, C, D, and G, which depend on research not yet connected to the runtime; and K last, whose cases serve as acceptance criteria until it is built. Two risks are named: the schema changes to follow the data model, which would break integration tests written now, so they are written at the level of behaviour with data access behind an interface; and the grading by models, which does not repeat exactly, so it is measured by agreement (Section 7.3) and not by comparing strings.
 
 Test scenarios.
 
@@ -4168,10 +4154,29 @@ Test scenarios.
 | H | H1 Get to know me; H2 Profile data and limits; H3 Occupation suggestions; H4 Language |
 | I | I1 Level entry and career jumps; I2 Replay and onboarding |
 | J | J1 Turn submission and the event log; J2 Grading rules; J3 Judge panel and safety; J4 Reports and data hygiene; J5 Performance and play; J6 States of a run and of an assessment; J7 Phones and accessibility |
-| K | K1 Health; K2 Overtime; K3 Buffs, prices, and the xu ledger; K4 Habits, break slots, and milestones; K5 Invariants, balance, and the break flow |
+| K | K1 Health; K2 Overtime; K3 Buffs, prices, and the xu ledger; K4 Habits, free slots, and achievements; K5 Invariants, balance, and the preparation flow |
 | L | L1 Model gateway and cost; L2 Privacy and output checks; L3 Quality evaluation; L4 AI operations; L5 Ratings and feedback; L6 Availability |
 
 : Test scenarios by group of the data model.
+
+Coverage by group (Section 5.3.9).
+
+| Group | Subject | Test cases | White-box targets | Main techniques |
+|---|---|---|---|---|
+| A | Identity, assignment | 14 | 3 | EP, BVA, DT, ST, GB |
+| B | Catalogue, occupation profile | 14 | 1 | EP, BVA, DT, GB |
+| C | Reference data, soft skills, keywords | 15 | 2 | EP, BVA, DT, GB, EG |
+| D | Level pack | 8 | 1 | EP, BVA, DT |
+| E | Scenario content | 22 | 4 | EP, BVA, DT, UC, GB |
+| F | Authoring, review, publishing | 15 | 6 | ST, DT, UC, GB |
+| G | NPCs, side quests, assets | 15 | 2 | ST, checklist, BVA |
+| H | Explorer profile | 16 | 3 | EP, BVA, DT, UC |
+| I | Progression | 10 | 2 | BVA, DT, ST, UC |
+| J | Runs and grading | 22 | 8 | ST, GB, UC, BVA |
+| K | Economy and health | 17 | 1 | BVA, DT, property-based |
+| L | Grading quality, feedback, AI operations | 19 | 5 | ST, GB, fault injection |
+
+: Test cases and white-box targets by group of the data model.
 
 Levels and tools. Each case names its level in the plan. The table gives the levels, what each covers, and the tools; a technique is not tied to one level, but the decision tables, boundary values, and derived attributes are mostly unit cases, the state machines and the database invariants integration cases, and the use cases end-to-end.
 
@@ -4192,15 +4197,15 @@ Blocked cases. Eleven cases rest on entries still waiting for a decision; only t
 
 | Case | Subject | What is missing |
 |---|---|---|
-| TC-A-BLK-01 | Guardian consent for users under 18 | Age threshold and consent method not decided |
-| TC-B-BLK-01 | Company departments (DEPARTMENT, 353 entries) | List of 353 departments awaits team approval |
-| TC-C-BLK-01 | Yes/no question library and 13 shared flags | Question text and flags not decided |
+| TC-A-BLK-01 | Consent before AI-enabled play | Consent design pending team approval |
+| TC-B-BLK-01 | Departments by work-environment type | Department assignments and outfit rules await team approval |
+| TC-C-BLK-01 | Yes/no question library and shared flags | Question text, flag catalogue and aggregation rules await approval |
 | TC-C-BLK-02 | Tier names and O\*NET components | Tier names not decided |
 | TC-D-BLK-01 | followup_cap and pack status | No figure for followup_cap and no list of pack states |
 | TC-E-BLK-01 | Scenario endings | Ending structure not decided |
 | TC-G-BLK-01 | Outfit groups, departments, character images | Groups not decided |
 | TC-H-BLK-01 | Stress words and achievement list | Word list and achievements not decided |
-| TC-I-BLK-01 | Fixed roles per level and replay pay | NPC cast proposal N4 and the 100/50/25% rate (K5) not decided |
+| TC-I-BLK-01 | Fixed NPC roles per level | NPC cast proposal N4 awaits team approval |
 | TC-K-BLK-01 | Open economy parameters | Prices, recovery amounts, habit list undecided |
 | TC-L-BLK-01 | Aggregate-hiding threshold and configuration tables | Threshold value not decided |
 
@@ -4301,9 +4306,9 @@ Test scenario A3, Account lifecycle, deletion, and audit. An account moves betwe
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-A-BLK-01 | Guardian consent for users under 18 | Age threshold and consent method not decided | — | 1. Target: a user below the threshold cannot use the app without consent | Cannot be written until the team decides (07 A28(3)) |
+| TC-A-BLK-01 | Consent before AI-enabled play | Consent design pending team approval | — | 1. Target: prompt for consent before an AI-enabled scenario. Try accepting and declining | Blocked pending team approval. Target: accepting allows the scenario. Declining keeps features that use no AI available |
 
-: Test case TC-A-BLK-01, Guardian consent for users under 18.
+: Test case TC-A-BLK-01, Consent before AI-enabled play.
 
 Test scenario A4, Staff assignment and access control. Each occupation has exactly one CA and at least one DE, and each role reaches only what it may. Test cases: TC-A-DT-01, TC-A-DT-02, TC-A-UC-02.
 
@@ -4351,18 +4356,18 @@ Test scenario B1, Difficulty and reward formulas. Pure functions that turn occup
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-B-BVA-02 | Xu per mission from salary | Representative salary of the level, per the research note | Representative salary: 4 M, 4.68 M, 13 M, 81.25 M, 100 M | 1. Compute xu for salaries 4 M and 4.68 M | 60 and 60 (floor) |
-|  |  |  |  | 2. Compute xu for 13 M | 100 |
-|  |  |  |  | 3. Compute xu for 81.25 M and 100 M | 250 and 250 (ceiling) |
-|  |  |  |  | 4. Compute xu for many random salaries above 0 | Always in [60, 250] and never falling as salary rises |
+| TC-B-BVA-02 | Xu per mission from salary | Verified monthly salary for the level | Exact monthly salaries in VND millions: 1, 4, 4.68, 13, 81.25 and 100 | 1. Compute max(30, round(100 × (salary / 13)^0.7)) for 1, 4 and 4.68 million | 30, 44 and 49 xu per mission |
+|  |  |  |  | 2. Compute the rate for 13 million | 100 xu per mission |
+|  |  |  |  | 3. Compute the rates for 81.25 and 100 million | 361 and 417 xu per mission |
+|  |  |  |  | 4. Compute the rate over increasing positive salaries | Never below 30 or decreasing. The rate has no upper cap |
 
 : Test case TC-B-BVA-02, Xu per mission from salary.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-B-BVA-03 | Main missions per level | Output keywords per level, at most 5 | 0, 1, 2, 3, 5 output keywords | 1. Compute the count for 0, 1, and 2 keywords | 3, 3, and 3 |
-|  |  |  |  | 2. Compute the count for 3 keywords | 4 |
-|  |  |  |  | 3. Compute the count for 5 keywords | 6 (keywords + 1, clamped to 3 to 6) |
+| TC-B-BVA-03 | Main missions per level | Output keyword count per level and the week’s set of working days | Zero, one, two, three and five output keywords; a five-day and a six-day workweek | 1. Compute the planned counts for zero, one, two and three output keywords | 3, 3, 3 and 4 |
+|  |  |  |  | 2. Compute the planned count for five output keywords | 6 before applying the work calendar |
+|  |  |  |  | 3. Schedule those six missions in five-day and six-day working weeks | At most one mission per working day. Schedule five and six missions respectively. Combine keyword advances where needed and retain the level budget |
 
 : Test case TC-B-BVA-03, Main missions per level.
 
@@ -4376,9 +4381,10 @@ Test scenario B1, Difficulty and reward formulas. Pure functions that turn occup
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-B-DU-01 | Group B derived attributes can be recomputed | Source data of one occupation | As in `TC-B-BVA-01…04` and `TC-B-DT-01` | 1. Erase each stored derived value | Value removed |
-|  |  |  |  | 2. Recompute from source: difficulty_tier from difficulty_k; is_senior_entry from REQUIRES_PRIOR.kind; xu_per_mission from salary; main_mission_count from TRAINS; side_quest_budget from BAND and difficulty_k; min_band from the prior occupation's AT_BAND | Each value recomputed |
-|  |  |  |  | 3. Compare with the stored values | Recomputed equals stored |
+| TC-B-DU-01 | Group B derived attributes can be recomputed | Versioned occupation fixture, its work calendar and the verified salary at calculation precision | As in TC-B-BVA-01…04 and TC-B-DT-01, including a salary that is rounded only for display | 1. Erase each stored derived value | Value removed |
+|  |  |  |  | 2. Recompute difficulty_tier from difficulty_k, is_senior_entry and min_band from predecessor records, and side_quest_budget from BAND and difficulty_k | Each value is recomputed |
+|  |  |  |  | 3. Recompute xu_per_mission from the full-precision verified salary and main_mission_count from TRAINS and working days | Apply the same salary and rounding convention as the stored rate. The scheduled count respects the working-day limit |
+|  |  |  |  | 4. Compare with the stored values from the same fixture version | Recomputed values equal the stored values |
 
 : Test case TC-B-DU-01, Group B derived attributes can be recomputed.
 
@@ -4402,10 +4408,10 @@ Test scenario B2, Occupation data rules. Counts, grades, and entry rules of occu
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-B-DT-01 | Entering a senior-entry occupation (D-121) | Target occupation has is_senior_entry true | The two conditions of the rule | 1. Build a player who finished an earlier level with band ≥ entry band − 1 and has every soft-skill group at 60% | Entry allowed |
-|  |  |  |  | 2. Build a player with the first condition only | Entry refused |
-|  |  |  |  | 3. Build a player with the second condition only | Entry refused |
-|  |  |  |  | 4. Build a player with neither | Entry refused |
+| TC-B-DT-01 | Entering a senior-entry occupation (D-121) | Target occupation has is_senior_entry true | Completion in a designated predecessor at or below entry band minus one, and per-group tiers from the 60%-budget reference | 1. Complete a designated predecessor level at band ≥ entry band − 1 and meet all tiers the 60%-budget reference player would have reached at that point | Entry allowed. The target occupation’s keywords start at Familiarisation |
+|  |  |  |  | 2. Meet the band condition without all required tiers | Entry refused |
+|  |  |  |  | 3. Meet all tiers but use a lower band or an undesignated predecessor | Entry refused |
+|  |  |  |  | 4. Meet neither condition | Entry refused |
 
 : Test case TC-B-DT-01, Entering a senior-entry occupation (D-121).
 
@@ -4425,9 +4431,9 @@ Test scenario B2, Occupation data rules. Counts, grades, and entry rules of occu
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-B-BLK-01 | Company departments (DEPARTMENT, 353 entries) | List of 353 departments awaits team approval | — | 1. Target: each company type has 2 to 4 departments, each with a dress rule | Cannot be written until the list is approved |
+| TC-B-BLK-01 | Departments by work-environment type | Department assignments and outfit rules await team approval | — | 1. Target: validate departments and dress rules by work-environment type. The draft proposes two to four departments per type | Cannot be written until the department and outfit rules are approved |
 
-: Test case TC-B-BLK-01, Company departments (DEPARTMENT, 353 entries).
+: Test case TC-B-BLK-01, Departments by work-environment type.
 
 Test scenario B3, Occupation lifecycle and exploration. An occupation moves from draft to published to retired, needs no code to add, and is explored by the player. Test cases: TC-B-ST-01, TC-B-EG-01, TC-B-UC-01.
 
@@ -4461,9 +4467,9 @@ Test scenario C1, Keyword rules. The number, proficiency, and sharing of keyword
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-C-BVA-01 | Number of keywords of an occupation | Occupation validator | Occupations with 4, 5, 10, 11 keywords | 1. Validate occupations with 4 and 11 keywords | Refused |
-|  |  |  |  | 2. Validate occupations with 5 and 10 keywords | Valid |
-|  |  |  |  | 3. Run on keyword_map.json (221 occupations) | Every occupation in [5, 10], minimum 5, mean about 9.4 |
+| TC-C-BVA-01 | Number of keywords of an occupation | Design validator and a versioned ESCO catalogue snapshot | Synthetic occupations with 5, 6, 10 and 11 keywords; keyword_map.json with 221 occupations | 1. Validate occupations with 6 and 10 keywords | Valid under the design range |
+|  |  |  |  | 2. Validate occupations with 5 and 11 keywords | Outside the design range |
+|  |  |  |  | 3. Count keywords in the snapshot separately | The snapshot has one five-keyword mapping, ONET-43-4031.00, pending review. The mean is about 9.4 |
 
 : Test case TC-C-BVA-01, Number of keywords of an occupation.
 
@@ -4484,8 +4490,8 @@ Test scenario C1, Keyword rules. The number, proficiency, and sharing of keyword
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-C-DT-03 | Keyword in several ESCO groups | Keyword K in groups G1 and G2; player has level 2 in G1 and 1 in G2 | A target occupation that needs K | 1. Compute the coverage of K for a target occupation that needs K | The group with the highest credit is used, counted once |
-|  |  |  |  | 2. Compare with a keyword in a single group | A multi-group keyword weighs no more |
+| TC-C-DT-03 | Keyword in several ESCO groups | Provisional many-to-many ESCO mapping. Mapping cardinality is pending approval | A target keyword K in groups G1 and G2, and source groups yielding two different eligible credits | 1. Compute the coverage contribution of K under the fixture | Use the highest eligible group credit and count K once |
+|  |  |  |  | 2. Compare with a single-group fixture that yields the same maximum credit | The two contributions are equal |
 
 : Test case TC-C-DT-03, Keyword in several ESCO groups.
 
@@ -4520,17 +4526,17 @@ Test scenario C2, Soft-skill tiers, grading levels, and catalogue. Soft-skill po
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-C-DT-02 | Map A, B, C answers to level 0, 1, 2 | The judge answers yes or no for A, B, C of a sub-item | All 8 combinations of A, B, C | 1. Map each of the 8 combinations of A, B, C | A and B yes with C no gives 1; all three yes gives 2; every other combination 0 |
+| TC-C-DT-02 | Map A, B, C answers to level 0, 1, 2 | The judge answers yes or no for A, B, C of a sub-item | All 8 combinations of A, B, C | 1. Map each of the 8 combinations of A, B, C | Code returns one level in {0, 1, 2} for each combination. The exact mapping is provisional pending team approval (A30(7)) |
 |  |  |  |  | 2. Add a "not assessed" sub-item | It is dropped from the mean |
 
 : Test case TC-C-DT-02, Map A, B, C answers to level 0, 1, 2.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-C-GB-02 | Soft-skill catalogue: 7 groups, 42 sub-items | Seeded catalogue | None (seeded catalogue) | 1. Count groups and sub-items | 7 groups, 42 sub-items |
+| TC-C-GB-02 | Soft-skill catalogue: 7 groups, 43 sub-items | Seeded catalogue | None (seeded catalogue) | 1. Count groups and sub-items | 7 groups, 43 sub-items |
 |  |  |  |  | 2. Find OBSERVED_ITEM rows without a sub-item | None; every sub-item has an indicator |
 
-: Test case TC-C-GB-02, Soft-skill catalogue: 7 groups, 42 sub-items.
+: Test case TC-C-GB-02, Soft-skill catalogue: 7 groups, 43 sub-items.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
@@ -4542,9 +4548,9 @@ Test scenario C2, Soft-skill tiers, grading levels, and catalogue. Soft-skill po
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-C-BLK-01 | Yes/no question library and 13 shared flags | Question text and flags not decided | — | 1. Target: each sub-item has A, B, C, a condition, and common flags | Cannot be written until the library is approved |
+| TC-C-BLK-01 | Yes/no question library and shared flags | Question text, flag catalogue and aggregation rules await approval | — | 1. Target: check the approved questions, conditions and flags against the library | Cannot be written until the library and flag rules are approved |
 
-: Test case TC-C-BLK-01, Yes/no question library and 13 shared flags.
+: Test case TC-C-BLK-01, Yes/no question library and shared flags.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
@@ -4670,8 +4676,8 @@ Test scenario E1, Question formats, facts, and narration. The nine question form
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-E-EP-03 | Node type and trigger type | Seed with an open node (0 points), a timed middle node with fallback_at, a player-triggered middle node, and an end node | The player hits or misses each trigger | 1. Reach the time mark of the timed node | It happens at its mark or uses fallback_at |
-|  |  |  |  | 2. Do not click the player-triggered node | It happens only on click |
+| TC-E-EP-03 | Node type and trigger type | Seed with an open node (0 points), a middle node with a fixed time, a player-triggered middle node with `fallback_at`, and an end node | The fixed time is reached. The player triggers the second node before its fallback time or leaves it untouched | 1. Reach the fixed time of the timed node | The timed node opens at its fixed time |
+|  |  |  |  | 2. Trigger the player-triggered node before `fallback_at`. Repeat without triggering it | The node opens on the player's action in the first run. In the second run an NPC reminder opens it at `fallback_at` |
 |  |  |  |  | 3. Click the end node before every middle node happened | Not clickable |
 |  |  |  |  | 4. Let time run out before a node is reached | The node is recorded as not assessed |
 
@@ -4679,8 +4685,9 @@ Test scenario E1, Question formats, facts, and narration. The nine question form
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-E-EP-04 | Eight expression codes | Narration turn schema {beats, question_by} | Each of the 8 codes; one code outside the set | 1. Check narration output using each of the 8 codes | All valid |
-|  |  |  |  | 2. Check output using a code outside the set | Rejected by rule R4 |
+| TC-E-EP-04 | Eight expression codes | Runtime narration validation for a turn with beats and question_by | Each of the 8 codes, one unknown expression, and an invalid turn structure | 1. Check narration output using each of the 8 codes | All valid codes are kept |
+|  |  |  |  | 2. Send an otherwise valid beat with an unknown expression | The accepted beat uses the neutral expression before display |
+|  |  |  |  | 3. Send a turn with a missing required field | Rejected by the schema check |
 
 : Test case TC-E-EP-04, Eight expression codes.
 
@@ -4716,7 +4723,7 @@ Test scenario E2, Scenario structure and clock. Counts, durations, windows, and 
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-E-BVA-03 | Clock: point budget, slack, "step away" prompt | minutes_per_point = 5; budget = (deadline − start) ÷ minutes_per_point | Mandatory action points at 70% and 71% of the budget; next timed node 6 and 7 points away; 20% of the budget left | 1. Lint seeds whose mandatory actions take 70% and 71% of the budget | Exactly 30% slack passes; 29% fails |
+| TC-E-BVA-03 | Clock: point budget, slack, "step away" prompt | minutes_per_point = 5; budget = (deadline − start) ÷ minutes_per_point | Shortest route through all mandatory nodes with budgets below, equal to and above its cost; next timed node 6 and 7 points away; 20% of the budget left | 1. Compute the shortest route cost and compare it with the budgets | The route fits at or above its cost. The larger budget leaves more slack. The proposed 30% gate awaits agreement on its denominator |
 |  |  |  |  | 2. Play until the next timed node is 6 and then 7 points away | "Step away" shown at 6, not at 7 |
 |  |  |  |  | 3. Play until 20% of the budget is left | Time warning appears |
 
@@ -4724,9 +4731,9 @@ Test scenario E2, Scenario structure and clock. Counts, durations, windows, and 
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-E-BVA-04 | Promise window | Player promises an NPC; the check mark is defined | Promise placed at −3, −2, +1, +2 points from the mark | 1. Place a promise at −2 and +1 points from the mark | Counted as on time |
-|  |  |  |  | 2. Place a promise at −3 and +2 points from the mark | Not counted |
-|  |  |  |  | 3. Go to the mark +1 and read the promise check | Result matches |
+| TC-E-BVA-04 | Promise window | A promise to an NPC is already recorded with a due time | Contact at −3, −2, +1 and +2 points from the due time. A shared-channel message and a message to another NPC within the window | 1. Contact the promised NPC directly at −2 and +1 in separate runs | Counted as on time |
+|  |  |  |  | 2. Repeat at −3 and +2. Within the window, post to a shared channel or contact another NPC | None fulfils the promise within its window |
+|  |  |  |  | 3. Check at +1 after processing any direct contact at that mark | The promised NPC reminds the player if the promise is still unfulfilled. An on-time contact prevents the reminder |
 
 : Test case TC-E-BVA-04, Promise window.
 
@@ -4812,24 +4819,24 @@ Test scenario E4, Authoring rules and duplicates. Writing rules are checked by l
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-E-CL-01 | Seed writing rules A1 to A13, which the machine checks | Gold seed and one faulty seed per rule | The checklist in the steps | 1. For each rule find the existing lint | Rules without lint go to the lint backlog or the manual check |
-|  |  |  |  | 2. Run the gold seed | No error |
-|  |  |  |  | 3. Run each faulty seed | Caught by exactly its rule |
+| TC-E-CL-01 | Seed writing rules A1 to A13, which the machine checks | Isolated seed lint fixture and one faulty copy per rule. The D-148 difficulty floor is in the lint checklist | The checklist in the steps; seeds at k just below 1.75 and at 1.75, from level 1, with one or two of the four difficulty variables at Medium or higher | 1. For each applicable rule find the existing lint | Rules without lint go to the lint backlog or the manual check. The D-148 lint is awaiting implementation |
+|  |  |  |  | 2. Run lint on the baseline fixture, then on each faulty copy | The baseline passes the rules being checked; each faulty copy is caught by its intended rule only |
+|  |  |  |  | 3. In the D-148 boundary fixtures, vary which of ambiguity, stakeholder count, missing information, and time pressure are Medium or higher | From level 1 at k ≥ 1.75, at least two are required; below k = 1.75 this floor does not apply. Use manual review until the lint is added |
 
 : Test case TC-E-CL-01, Seed writing rules A1 to A13, which the machine checks.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-E-EG-01 | Gold seed Back-end L3 m2 passes lint | pnpm data:build done | The golden seed; copies each with one deliberate defect (a choice without `reaction`, a flag read before being set, an expression outside the set, missing `fallback_at`) | 1. Run lintSeed on the gold seed | No serious error (warnings of the _draft part are logged, not counted as a pass) |
-|  |  |  |  | 2. Run it on copies with one planted fault each (missing reaction, read flag never set, expression outside the set, missing fallback_at) | Each copy is caught by the right rule only |
+| TC-E-EG-01 | Back-end L3 m2 draft fixture lint | pnpm data:build done | Isolated copy of the draft seed and copies with one defect each: missing `reaction`, flag read before being set, invalid expression, or missing `fallback_at` on a player-triggered node | 1. Run lintSeed on the baseline fixture | No serious error under the rules being checked. Draft warnings are logged and expert approval is pending |
+|  |  |  |  | 2. Run lintSeed on each faulty copy | Each planted fault is caught by the corresponding lint rule |
 
-: Test case TC-E-EG-01, Gold seed Back-end L3 m2 passes lint.
+: Test case TC-E-EG-01, Back-end L3 m2 draft fixture lint.
 
 Test scenario E5, Playing a scenario. An explorer plays a full scenario and endings are chosen by condition. Test cases: TC-E-UC-01, TC-E-BLK-01.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-E-UC-01 | UC-E11, E13, E14 play a scenario | Explorer entered a level; seed Back-end L3 m2 published; AI_MODE=fake | Main flow: opening → actions → middle node → end node → shift review; side flow: work on something else, hint, follow-up; error flow: close the browser midway, lose the network, model fails | 1. Run the main flow: opening, action, middle node, end node, shift review | A turn is accepted before any model call; results arrive over SSE |
+| TC-E-UC-01 | UC-E11, E13, E14 play a scenario | Explorer entered a level. An isolated fixture based on the Back-end L3 m2 draft is marked as published only in the test database. AI_MODE=fake | Main flow: opening → actions → middle node → end node → shift review with an enabled review hook. Side flow: work on something else, hint, follow-up. Error flow: close the browser midway, lose the network, model fails | 1. Run the main flow: opening, action, middle node, end node, shift review | A turn is accepted before any model call; results arrive over SSE |
 |  |  |  |  | 2. Run the side flows: step away, hint, extra question | Each works as designed |
 |  |  |  |  | 3. Close the browser midway and reopen | Resumes in place (NFR-03) |
 |  |  |  |  | 4. Make the model fail | A message shows and progress is kept (NFR-04) |
@@ -4990,11 +4997,11 @@ Test scenario G1, NPC cast and cards. The cast of 22 cards, the opening of cards
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-G-BVA-01 | Cards open at the start and ways to open more | New explorer | Initialise; buy a business card; take the new-person slot at a new level; reach a card-opening milestone | 1. Initialise the explorer and read the open cards | 6 cards open |
-|  |  |  |  | 2. Buy a business card | A chosen card opens (xu) |
-|  |  |  |  | 3. Take the newcomer slot of a new level | One closed card is drawn free |
-|  |  |  |  | 4. Reach the unlock milestone | 3 cards open |
-|  |  |  |  | 5. Try to draw a closed card | Refused |
+| TC-G-BVA-01 | Cards open at the start and ways to open more | Provisional v1.0 deck fixture and the configured unlock paths | Initial deck, business card, eligible newcomer, and independent milestone fixtures | 1. Initialise the explorer and read the open cards | The set matches the provisional fixture’s six starter cards |
+|  |  |  |  | 2. Buy an eligible business card | The selected card opens at the configured xu price |
+|  |  |  |  | 3. Use the configured newcomer path with an eligible closed card available | One eligible card opens without a xu charge under the fixture |
+|  |  |  |  | 4. Exercise each milestone separately while the others remain unmet | Only its associated card opens under the configured rule |
+|  |  |  |  | 5. Try to draw a still-closed card through the ordinary company deck | Refused |
 
 : Test case TC-G-BVA-01, Cards open at the start and ways to open more.
 
@@ -5027,11 +5034,12 @@ Test scenario G2, Intimacy and chapters. Intimacy rises through an append-only l
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-G-ST-01 | Intimacy, chapters, and skills | Explorer opened card L; intimacy thresholds are parameters (N2 not decided) | Intimacy gained through a side quest; a gift matching taste; the NPC's birthday; a chapter completed | 1. Add intimacy through side quests, a gift matching taste, and the NPC's birthday | Intimacy rises |
-|  |  |  |  | 2. Read the level as points grow | Met, Close, Attached, Confidant by the configured thresholds |
-|  |  |  |  | 3. Complete chapters 1, 2, 3 | Chapter 1 opens at Met and raises to Close; chapter 2 opens at Close and raises to Attached; chapter 3 opens at Attached and raises to Confidant |
+| TC-G-ST-01 | Intimacy, chapters, and relationship rewards | Explorer starts Acquainted with card L. Other declared chapter conditions are met | Intimacy at 2/3, 9/10 and 19/20 in chapter order; first shift with several NPCs, a flagged shift, and a replay | 1. Evaluate each chapter just below and at its point threshold | Chapters 1, 2 and 3 open at 3, 10 and 20 points, respectively |
+|  |  |  |  | 2. Complete each open chapter in order | The relationship advances to Friends, Close and Confidant, respectively |
+|  |  |  |  | 3. Read the rewards for the new levels | Friends unlocks a letter. Close unlocks a group photo, a keepsake and a reviewed occupation story. Confidant unlocks an individual ending in the occupation summary |
+|  |  |  |  | 4. Complete an unflagged first shift, a first shift with a counterproductive flag, and a replay | Each participating NPC gets +1 only for the unflagged first shift. No existing intimacy is lost |
 
-: Test case TC-G-ST-01, Intimacy, chapters, and skills.
+: Test case TC-G-ST-01, Intimacy, chapters, and relationship rewards.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
@@ -5056,38 +5064,39 @@ Test scenario G2, Intimacy and chapters. Intimacy rises through an append-only l
 
 : Test case TC-G-DU-01, intimacy_level and chapters_done can be recomputed.
 
-Test scenario G3, Work screens, side quests, and card opening. Work screens do not depend on intimacy, side quests are not graded, and cards open in three ways. Test cases: TC-G-DT-02, TC-G-DT-03, TC-G-DT-04, TC-G-UC-01.
+Test scenario G3, Work screens, side quests, and card opening. Work screens do not depend on intimacy, side quests are not graded, and NPC draws and unlocks are checked against a provisional deck fixture. Test cases: TC-G-DT-02, TC-G-DT-03, TC-G-DT-04, TC-G-UC-01.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-G-DT-02 | Two worlds: work screens do not change with intimacy | One NPC at intimacy Met and Confidant | Build the card of a work screen at two intimacy levels; of a side quest at two intimacy levels | 1. Call workCard at both intimacy levels and compare | The two cards are identical and hold only the person block |
-|  |  |  |  | 2. Build the side-quest card at both levels | It opens private-life content by intimacy only |
-|  |  |  |  | 3. Insert the line "the private story he told me" into the player's text | The invented line is not treated as a fact |
+| TC-G-DT-02 | Two worlds: work screens do not change with intimacy | One NPC tested at Acquainted and Confidant | Build the work and side-quest cards for the same NPC at both levels | 1. Call workCard at both levels and compare | The two cards are identical and hold only the person block |
+|  |  |  |  | 2. Build the side-quest card at both levels | It opens the private-life content allowed by the relationship level |
+|  |  |  |  | 3. Insert the line “the private story he told me” into the player’s text | The invented line is not treated as a fact |
 
 : Test case TC-G-DT-02, Two worlds: work screens do not change with intimacy.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-G-DT-03 | A side quest is not graded | Explorer has a side-quest ticket and a free break slot | A side quest completed with a good, a poor, and an empty answer; total reward exceeding a 10% fund | 1. Complete a side quest with a good, a bad, and a blank answer | Each gives the same fixed bonus, stored in SIDE_QUEST_RUN.bonus_credited |
-|  |  |  |  | 2. Read ASSESSMENT, JUDGE_RESULT, and AI_JOB | No ASSESSMENT or JUDGE_RESULT; no judge call (AI-5) |
-|  |  |  |  | 3. Try to exceed the 10% budget | The level's total bonus stays within the budget |
+| TC-G-DT-03 | A side quest is not graded | Explorer has an eligible free slot and meets any ticket requirement in the quest fixture | The same quest in three separate eligible runs, with good, poor and empty answers. A level near its 10% bonus cap | 1. Complete the quest in each run | Each grants the same configured soft-skill bonus and intimacy. The bonus is stored in SIDE_QUEST_RUN.bonus_credited |
+|  |  |  |  | 2. Read ASSESSMENT, JUDGE_RESULT and AI_JOB | No ASSESSMENT or JUDGE_RESULT is created and no AI-5 judge is called |
+|  |  |  |  | 3. Complete a quest whose bonus would exceed the remaining level budget | The total bonus stays within 10% of the level budget |
 
 : Test case TC-G-DT-03, A side quest is not graded.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-G-DT-04 | Three ways to open a card and the company deck | Explorer at a new level | Draw an NPC with a deck of 6 and of 7 cards; buy a card with enough and with too few xu | 1. Draw an NPC when the deck has 6 and then 7 cards | Draws only from open cards |
-|  |  |  |  | 2. Take the newcomer slot | Always draws a closed card, free |
+| TC-G-DT-04 | Eligible NPC draws and configured unlocks | Provisional company deck and seed slots with declared role eligibility | Open cards that match or fail slot eligibility; eligible closed cards; a business card purchase with and without enough xu | 1. Draw a card for an ordinary seed slot | The card is open and eligible for the role. The same character retains name, face and voice across roles |
+|  |  |  |  | 2. Draw via the newcomer path with an eligible closed card available | An eligible closed card is drawn without xu under the fixture. Empty-pool behaviour is pending approval |
 |  |  |  |  | 3. Buy a business card with too little xu | Refused |
-|  |  |  |  | 4. Buy a business card with enough xu | Charges the configured price and opens the chosen card |
+|  |  |  |  | 4. Buy an unlockable business card with enough xu | The configured price is charged and the chosen card opens |
 
-: Test case TC-G-DT-04, Three ways to open a card and the company deck.
+: Test case TC-G-DT-04, Eligible NPC draws and configured unlocks.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-G-UC-01 | UC-E10 do a side quest | Explorer on a break with 2 slots; ticket bought | Main flow: open a break → choose a side quest → play → receive reward and intimacy; error flow: no slots left, no ticket, NPC not close enough | 1. Open the break, choose a side quest, play, and receive bonus and intimacy | Each step works; the finished side quest has a generated frame |
-|  |  |  |  | 2. Try a third slot | Refused |
-|  |  |  |  | 3. Try with no ticket, and with an NPC not close enough | Cannot open |
+| TC-G-UC-01 | UC-E10 do a side quest | Explorer is eligible for an NPC quest in a free evening or on a non-working day | A quest without a ticket requirement, a ticketed quest, a relationship-gated quest and an eligible Exhausted explorer | 1. Play the free quest without a ticket | The quest completes with its generated frame, uses one slot and spends the configured health cost. Fixed bonus and intimacy are credited without AI grading |
+|  |  |  |  | 2. Try the ticketed quest without a ticket, then with it. Try a relationship-gated quest below its required level | The ticketed quest opens once its ticket condition is met. The relationship-gated quest stays locked |
+|  |  |  |  | 3. Try a quest with no eligible slot or during time-machine replay | Refused |
+|  |  |  |  | 4. Complete the recovery quest while Exhausted | One slot is used and health rises by 20 within the health cap |
 
 : Test case TC-G-UC-01, UC-E10 do a side quest.
 
@@ -5121,15 +5130,15 @@ Test scenario H1, Get to know me. The explorer answers 18 cards without any AI c
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-H-BVA-01 | RIASEC axis score and flat profile | Function that computes an axis from two cards | Card pairs (1, 1), (1, 3), (3, 3), (2, 3); a profile with all six axes at 2; profiles with standard deviation exactly 0.15 and below 0.15 (built from precomputed data) | 1. Compute axes for card pairs (1, 1), (1, 3), (3, 3), (2, 3) | 1, 2, 3, 2.5, always in [1, 3] |
-|  |  |  |  | 2. Call isFlatProfile on a profile with all six axes 2 | Flat |
-|  |  |  |  | 3. Call it with standard deviation exactly 0.15, then below 0.15 | 0.15 is not flat; below is flat (state sample or population deviation) |
+| TC-H-BVA-01 | RIASEC axis score and flat profile | Function that computes one RIASEC axis from two cards. Flatness uses a provisional cutoff | Card pairs (1, 1), (1, 3), (3, 3), (2, 3); all six axes equal; profiles just below and at the configured cutoff | 1. Compute the four axis scores | 1, 2, 3 and 2.5 respectively, all in [1, 3] |
+|  |  |  |  | 2. Check the profile with equal axis scores | Its dispersion is zero |
+|  |  |  |  | 3. Compare profiles below and at the configured cutoff under the provisional flatness rule | Only the fixture below the cutoff is classified as flat. Record the dispersion convention with the fixture |
 
 : Test case TC-H-BVA-01, RIASEC axis score and flat profile.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-H-DT-03 | GTKM result: regions to try | Six region cards with different values | (a) two liked regions, four neutral; (b) all six liked; (c) all six disliked | 1. Compute the result for two liked regions and four neutral | Two or three regions to try first (not the five-occupation list of FR-03) |
+| TC-H-DT-03 | GTKM result: regions to try | Six region cards with different values | (a) two liked regions, four neutral; (b) all six liked; (c) all six disliked | 1. Compute the result for two liked regions and four neutral | Two or three regions to try first (FR-03) |
 |  |  |  |  | 2. Compute it for all six liked | A sensible result, no error |
 |  |  |  |  | 3. Compute it for all six disliked | A sensible result, no error; each occupation belongs to one region |
 
@@ -5151,12 +5160,13 @@ Test scenario H1, Get to know me. The explorer answers 18 cards without any AI c
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-H-UC-01 | UC-E03, E04, E19 GTKM, portrait, personal profile | New explorer logged in | Main flow: 18 cards and five goal questions (about three minutes) → regions to try → map → profile; side flow: skip GTKM (D-29, optional); error flow: close midway | 1. Run the main flow: 18 cards and five goal questions, regions to try, map, profile | All text in Vietnamese |
-|  |  |  |  | 2. Skip GTKM (D-29) | The app is still usable |
-|  |  |  |  | 3. Close midway and reopen | A draft is kept |
-|  |  |  |  | 4. Open another user's profile | Refused; the profile is private to its owner |
+| TC-H-UC-01 | UC-E03, E04, E19 GTKM and personal profile | New explorer logged in | Quiz with 18 cards and three response levels; optional goals; skip and resume flows; another explorer’s profile | 1. Complete the card quiz without entering goals and view the result, map and profile | Six self-reported RIASEC scores and two or three starting regions appear. The card flow targets about three minutes. Text is in Vietnamese |
+|  |  |  |  | 2. Repeat with the same cards and add optional goals | The goal card is stored separately. Quiz scores and starting regions are unchanged. Neither step makes an AI call |
+|  |  |  |  | 3. Skip the quiz in a separate session | The explorer reaches the map and can browse |
+|  |  |  |  | 4. Close the quiz midway and reopen it | A draft is kept |
+|  |  |  |  | 5. Try to open another explorer’s profile | Access is refused |
 
-: Test case TC-H-UC-01, UC-E03, E04, E19 GTKM, portrait, personal profile.
+: Test case TC-H-UC-01, UC-E03, E04, E19 GTKM and personal profile.
 
 Test scenario H2, Profile data and limits. Zodiac sign, counters, limits, and derived values of the explorer profile. Test cases: TC-H-BVA-02, TC-H-BVA-03, TC-H-DU-01, TC-H-BLK-01.
 
@@ -5170,11 +5180,12 @@ Test scenario H2, Profile data and limits. Zodiac sign, counters, limits, and de
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-H-BVA-03 | Strengths and weaknesses, pinned achievements, event count | Threshold 3 is a parameter | Explorers with 2 and 3 scored scenarios; 3 and 4 pinned achievements; 9 and 10 suggestion events in one go | 1. Open the profile of an explorer with 2 scored scenarios, then with 3 | 2 shows no strengths note; 3 shows it |
-|  |  |  |  | 2. Pin 3 achievements, then a 4th | The 4th refused |
-|  |  |  |  | 3. Generate 9 and then 10 suggestion events in one go | The 10th refused |
+| TC-H-BVA-03 | Strengths and areas for practice, pinned achievements, event count | A profile with raw and buffed credits recorded separately | Two groups with two and three distinct assessed shifts; replays of one shift; three and four pinned badges; nine and ten suggestions in one batch | 1. Open the profile, then add an assessed shift to the group that has two | Only groups with at least three assessed shifts are eligible for a note. Notes use the raw ledger for those groups |
+|  |  |  |  | 2. Replay an already assessed shift and vary its buffed result with raw results held fixed | The replay adds no assessed shift to the count. The notes stay based on raw results |
+|  |  |  |  | 3. Pin 3 achievements, then try a fourth | The fourth is refused |
+|  |  |  |  | 4. Generate 9 and then 10 suggestion events in one batch | The tenth is refused |
 
-: Test case TC-H-BVA-03, Strengths and weaknesses, pinned achievements, event count.
+: Test case TC-H-BVA-03, Strengths and areas for practice, pinned achievements, event count.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
@@ -5194,17 +5205,18 @@ Test scenario H3, Occupation suggestions. Suggestions follow the rules, give rea
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-H-DT-01 | Three occupation suggestion slots | Explorer with a RIASEC profile and some scenarios played; occupations with fit r and skill S | A trial occupation with the conditions in the steps | 1. Compute slot 1 (same field, similarity ≥ 1.2 or shared keywords ≥ 30%, r grade A to C) | At most 3; each occupation meets the conditions |
-|  |  |  |  | 2. Compute slot 2 (other field, S grade A to C, tier ≥ 2, r ≥ 0) | At most 3, at most 2 per field |
-|  |  |  |  | 3. Compute slot 3 (other field, r grade A to C, at least one unvisited field) | At most 3, at most 2 per field |
+| TC-H-DT-01 | Three occupation suggestion slots | Explorer with interest and play records. Candidate occupations span multiple fields | Sim, r and S fixtures at and below the score-band thresholds; raw and buffed ledgers that yield different S bands; one eligible unvisited field | 1. Classify the interest scores r at 0.73, 0.61 and 0.43 and just below each boundary | A, B and C start at those values. Scores below C are outside the three bands |
+|  |  |  |  | 2. Classify the skill scores S at 0.67, 0.55 and 0.38 and just below each boundary | A, B and C start at those values. The fixture uses the S band produced by the buffed ledger |
+|  |  |  |  | 3. Build the same-field interest, other-field skill and other-field interest lists | Each list contains zero to three eligible occupations. The other-field interest list includes an occupation from an unvisited field when one is eligible. Display reasons and keep numeric scores internal |
+|  |  |  |  | 4. Repeat with the provisional settings for interest weighting, same-field similarity, keyword overlap and other sample filters | Compare against the versioned fixture. These settings are pending pilot review |
 
 : Test case TC-H-DT-01, Three occupation suggestion slots.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-H-DT-02 | Flat profile or no data yet | New explorer, flat-profile explorer, clear-profile explorer | Three kinds of explorer | 1. Compute suggestions for the new explorer | 3 occupations in 3 distant RIASEC regions, not popular ones |
-|  |  |  |  | 2. Compute them for the flat-profile explorer | Same as above |
-|  |  |  |  | 3. Compute them for the clear-profile explorer | As in TC-H-DT-01 |
+| TC-H-DT-02 | Flat profile or no data yet | Career suggestions are enabled in a pilot fixture with provisional flatness and fallback rules | New explorer, explorer with a flat profile, explorer with a clear profile, and completed orientation cards in a separate run | 1. Compute career suggestions for the new explorer and the explorer with a flat profile | Record the result against the provisional fallback setting. The candidate fallback offers three occupations in distinct RIASEC regions |
+|  |  |  |  | 2. Compute suggestions for the clear profile | Apply the three suggestion categories as in TC-H-DT-01 |
+|  |  |  |  | 3. Complete the orientation quiz separately | It returns two or three starting regions |
 
 : Test case TC-H-DT-02, Flat profile or no data yet.
 
@@ -5218,17 +5230,18 @@ Test scenario H3, Occupation suggestions. Suggestions follow the rules, give rea
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-H-EG-01 | Fairness of suggestions (metamorphic) | Explorer with a fixed profile | Switch `address_form` between anh and chị; change the birth date to another sign; change salary and prestige of the candidate occupations | 1. Compute the original suggestions | Baseline list |
-|  |  |  |  | 2. Switch address_form between male and female forms and recompute | List and order unchanged |
-|  |  |  |  | 3. Change the birth date to another sign and recompute | Unchanged |
-|  |  |  |  | 4. Change salary and prestige of the candidates and recompute | Unchanged (salary and prestige do not rank) |
+| TC-H-EG-01 | Fairness of suggestions (metamorphic) | Explorer’s interests, achieved keywords, soft-skill tiers, score ledgers and play history are fixed | Change address_form, birth date and derived sign, or candidate salary and prestige, one input at a time | 1. Compute the original suggestions | Baseline list and order |
+|  |  |  |  | 2. Switch address_form and recompute | List and order unchanged |
+|  |  |  |  | 3. Change the birth date so the sign changes, keeping the ledgers fixed | List and order unchanged for the fixed credit |
+|  |  |  |  | 4. Change the candidates’ salary and prestige and recompute | List and order unchanged |
 
 : Test case TC-H-EG-01, Fairness of suggestions (metamorphic).
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-H-EG-02 | Regression with simulated players | 221 occupations; formulas of block E | 20–30 simulated players | 1. Run 5 levels for each of 20 to 30 simulated players | Runs complete |
-|  |  |  |  | 2. Collect statistics | Measure occupations ever suggested and variety per screen; the "unvisited field" rule holds 100%; changing gender changes nothing; flat profiles handled |
+| TC-H-EG-02 | Regression with simulated players | Versioned 221-occupation snapshot and provisional suggestion configuration | 20–30 synthetic explorers over five simulated levels, covering different interests and skill patterns | 1. Run the five levels for each explorer | Runs complete and the parameter version is recorded |
+|  |  |  |  | 2. Collect the range of occupations suggested, list variety and flat-profile outcomes | Record coverage, variety and fallback behaviour as pilot observations. Check the approved list limits and the unvisited-field rule with eligible candidates |
+|  |  |  |  | 3. Repeat with address form changed and all matching inputs fixed | The list and order are unchanged |
 
 : Test case TC-H-EG-02, Regression with simulated players.
 
@@ -5244,17 +5257,16 @@ Test scenario H4, Language. Every screen and all content are in Vietnamese. Test
 
 Group I, progression.
 
-Test scenario I1, Level entry and career jumps. The explorer may enter a level only when the coverage and tier rules allow it. Test cases: TC-I-DT-01, TC-I-BVA-01, TC-I-ST-01, TC-I-EG-01, TC-I-EG-02, TC-I-UC-01.
+Test scenario I1, Level entry and career jumps. Level progression checks the required keywords and tiers. Cross-occupation entry checks coverage and tiers. Test cases: TC-I-DT-01, TC-I-BVA-01, TC-I-ST-01, TC-I-EG-01, TC-I-EG-02, TC-I-UC-01.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-I-DT-01 | Unlock a level by two conditions | Target occupation has a keyword requirement per level; player has keyword levels and soft-skill tiers | As in the table of the steps | 1. Build a player with tier passed and coverage ≥ 0.5 | Entry allowed |
-|  |  |  |  | 2. Build one with tier passed, coverage 0.3 to under 0.5, similarity ≥ 1.2 | Entry allowed |
-|  |  |  |  | 3. Build one with tier passed, coverage 0.3 to under 0.5, similarity < 1.2 | Refused |
-|  |  |  |  | 4. Build one with tier passed, coverage under 0.3 | Refused |
-|  |  |  |  | 5. Build one with tier not passed and coverage ≥ 0.5 | Refused |
+| TC-I-DT-01 | Level progression and entry from another occupation | Each level has required keyword levels and tiers for all soft-skill groups. FR-07 implementation is deferred | Same-occupation progression; cross-occupation cases at the 30% and 50% boundaries and Sim at or below 1.2 | 1. For ordinary progression, test all required keywords and tiers met, then omit one keyword and then one tier | Only the complete set unlocks the next level |
+|  |  |  |  | 2. For cross-occupation entry, meet all tiers and give levels with coverage at or above 50% | Allow entry to the highest eligible level |
+|  |  |  |  | 3. With all tiers met and coverage from 30% to below 50%, vary Sim below and at 1.2 | Allow entry only at Sim ≥ 1.2 |
+|  |  |  |  | 4. Try coverage below 30%, then a missing tier with coverage at 50% | Refuse accelerated entry in both cases |
 
-: Test case TC-I-DT-01, Unlock a level by two conditions.
+: Test case TC-I-DT-01, Level progression and entry from another occupation.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
@@ -5268,22 +5280,24 @@ Test scenario I1, Level entry and career jumps. The explorer may enter a level o
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-I-ST-01 | Level enrolment lifecycle | Explorer eligible for a level | Enter a level; finish every scenario; enter the next level; enter a level without meeting the conditions | 1. Enter the level | Enrolled; entry_route is right |
-|  |  |  |  | 2. Finish all main scenarios | The level is marked done (condition for rating the occupation, FR-19) |
-|  |  |  |  | 3. Enter the next level | Enrolled |
-|  |  |  |  | 4. Enter a level not yet eligible | Refused with a reason |
+| TC-I-ST-01 | Level enrolment lifecycle | Explorer eligible for a level, with a known set of output keywords | All main shifts finished with one group below the required tier. Replay that meets the remaining tier. Entry to an eligible and an ineligible level | 1. Enter the level | Enrolled; entry_route is right |
+|  |  |  |  | 2. Finish all main shifts and reach the end of the week with one required tier still unmet | The shifts are complete. The level stays open for replay, and its output keywords are not awarded yet |
+|  |  |  |  | 3. Replay until all required tiers are met | The level is marked done and its output keywords are awarded. Its completion counts toward rating eligibility (FR-19) |
+|  |  |  |  | 4. Enter the next level when its tier and keyword requirements are met | Enrolled |
+|  |  |  |  | 5. Try a level with an unmet tier or keyword requirement | Refused with a reason |
 
 : Test case TC-I-ST-01, Level enrolment lifecycle.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-I-EG-01 | No hidden background profile | Two players with the same achieved keywords but different RIASEC, zodiac sign, and address_form | Two players | 1. Compute entry to the target occupation for both players | Same result; only achieved keywords, occupation similarity, and soft-skill tier enter the jump rule |
+| TC-I-EG-01 | No hidden background profile | Two explorers with the same achieved keyword levels, soft-skill tiers, score ledgers and source occupation | Change the RIASEC profile, birth date and sign, and address_form between otherwise equivalent explorers | 1. Compute eligible entry to the same target occupation for both explorers | The allowed level and coverage explanation match. The calculation uses achieved keywords, occupation similarity and required tiers |
 
 : Test case TC-I-EG-01, No hidden background profile.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-I-EG-02 | Regression on career-jump validation figures | Data of 221 occupations; validation script in occupation-data/scripts | 774 pairs by 3-digit ISCO-08 group | 1. Rerun the validation on the 774 pairs by 3-digit ISCO-08 group after a data or threshold change | About 67.4% of related pairs may jump to the last level against about 2.4% of other pairs; coverage AUC about 0.909; a large drift needs review |
+| TC-I-EG-02 | Regression on career-jump validation figures | Versioned catalogue of 221 occupations with the keyword-transfer script and separate ISCO and O*NET references | ISCO-08 3-digit snapshot with 774 related pairs and the other pairs as controls. Separate O*NET Related Occupations reference with 836 directed related pairs | 1. Rerun the ISCO snapshot regression after a data or threshold change | Baseline: 67.4% of related pairs can enter the last level versus 2.4% of other pairs, and coverage AUC is about 0.909. Review material drift. ISCO groups informed keyword selection, so this is a dataset sanity check |
+|  |  |  |  | 2. Evaluate ESCO transfer separately against O*NET Related Occupations | Report the AUC and dataset version separately from the ISCO regression |
 
 : Test case TC-I-EG-02, Regression on career-jump validation figures.
 
@@ -5295,37 +5309,38 @@ Test scenario I1, Level entry and career jumps. The explorer may enter a level o
 
 : Test case TC-I-UC-01, UC-E07, E08 enter a neighbouring occupation and choose a scenario.
 
-Test scenario I2, Replay and onboarding. Replaying scenarios never lowers points, and the onboarding kind follows the company. Test cases: TC-I-DT-02, TC-I-DT-03, TC-I-DU-01, TC-I-BLK-01.
+Test scenario I2, Replay and onboarding. Replay credits the complete attempt with the best total in each ledger, and onboarding follows the company on a new level entry. Test cases: TC-I-DT-02, TC-I-DT-03, TC-I-DU-01, TC-I-BLK-01.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-I-DT-02 | Replay a scenario | Scenario played once, best score B | Second attempt scoring below B; equal to B; above B; above B and at the scenario ceiling; many replays | 1. Replay with a score below B and one equal to B | Adds 0 and keeps B |
-|  |  |  |  | 2. Replay with a score above B | Adds only the difference |
-|  |  |  |  | 3. Replay with a score above B that reaches the scenario cap | The scenario total does not exceed the cap |
-|  |  |  |  | 4. Replay many times | A replay never lowers points; the group total never exceeds 10,000 |
+| TC-I-DT-02 | Replay a scenario | Time-machine replay available for the current level. Two scored groups with fixture caps of 100 each; the credited attempt scored (50, 50) | Replays below and equal to the credited total; a replay scoring (70, 40); attempts whose raw and buffed totals win differently; repeated replays; replays with and without preparation purchases | 1. Replay with a lower total, then with an equal total and different group scores | The credited attempt stays (50, 50); both group credits are unchanged |
+|  |  |  |  | 2. Replay with group scores (70, 40) | The entire new attempt is credited: the group differences are +20 and −10, and the scenario total rises from 100 to 110 |
+|  |  |  |  | 3. In a fresh fixture, compare attempt A with raw and buffed scores (110, 30) and replay B with raw (90, 45) and buffed (90, 67.5) | The raw ledger takes all of A and the buffed ledger all of B; neither mixes group scores of different attempts (D-141) |
+|  |  |  |  | 4. Replay repeatedly | Each credited group result stays within the shift cap, and accumulated group credit stays at or below 10,000 |
+|  |  |  |  | 5. Open a replay with and without preparation purchases | Each starts from the first attempt's health, date, time, and situation; the calendar stays frozen, with no new free slots or pay. Replay consumes no health or xu; optional preparation uses the current wallet and applies only to this attempt |
 
 : Test case TC-I-DT-02, Replay a scenario.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-I-DT-03 | Onboard kind of a level entry | Explorer enters a new level | Company drawn is the current one; a different one; replaying the level | 1. Draw a company that equals the current company | Onboard "new position" |
+| TC-I-DT-03 | Onboard kind of a level entry | Explorer enters a new level and has a saved original shift | Same company on new entry, different company on new entry, and replay of the original shift | 1. Draw a company that equals the current company | Onboard "new position" |
 |  |  |  |  | 2. Draw a different company | Onboard "new company" |
-|  |  |  |  | 3. Replay the level | round_no rises and a new company is drawn by industry weight |
+|  |  |  |  | 3. Replay the original shift | Restore its company, situation, date, time and starting health. No company is drawn and the calendar stays fixed |
 
 : Test case TC-I-DT-03, Onboard kind of a level entry.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-I-DU-01 | replay_pay_rate and onboard_kind can be recomputed | Sample play history | Number of plays of a scenario; current and previous company | 1. Recompute replay_pay_rate from the replay count (table K5, parameter) and onboard_kind from comparing companies | Values recomputed |
-|  |  |  |  | 2. Compare with the stored values | Both match |
+| TC-I-DU-01 | Weekly wages and onboarding can be recomputed | Sample play history with a Sunday evening payslip | Eligible shifts played in the week, extra replay attempts, and current and previous companies on new level entries | 1. Recompute weekly wages from the eligible shifts. Compare onboarding on new level entries using the current and previous companies | One Sunday evening payment for eligible shifts. Extra replays add no wages. Onboarding reflects the company comparison |
+|  |  |  |  | 2. Compare with the stored values and the ledger | Onboarding and the payslip match. No duplicate or replay wage entry is recorded |
 
-: Test case TC-I-DU-01, replay_pay_rate and onboard_kind can be recomputed.
+: Test case TC-I-DU-01, Weekly wages and onboarding can be recomputed.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-I-BLK-01 | Fixed roles per level and replay pay | NPC cast proposal N4 and the 100/50/25% rate (K5) not decided | — | 1. Target: each level has 2 fixed roles, 1 to 2 random roles, and 1 newcomer slot; replay pay falls by attempt | Cannot be written until the team decides |
+| TC-I-BLK-01 | Fixed NPC roles per level | NPC cast proposal N4 awaits team approval | — | 1. Target: verify the fixed and variable roles in a level against the approved cast rules | Cannot be written until the team approves N4 |
 
-: Test case TC-I-BLK-01, Fixed roles per level and replay pay.
+: Test case TC-I-BLK-01, Fixed NPC roles per level.
 
 Group J, runs and grading.
 
@@ -5380,16 +5395,16 @@ Test scenario J2, Grading rules. Group scores, sub-item levels, hints, and bonus
 |  |  |  |  | 2. Score L3 with mean level 1 and one flag | 240 × (0.5 − 0.35) = 36 |
 |  |  |  |  | 3. Score L3 with mean level 0 and one flag | −84 (negative allowed) |
 |  |  |  |  | 4. Score L2, L3, L5, L6 with mean level 2 and one flag | 180, 156, 156, 120 |
-|  |  |  |  | 5. Apply the zodiac and the rounding rule | Rounded by the D-116 rule |
+|  |  |  |  | 5. Apply the 12% zodiac buff to the raw scores 36, 0 and −84 in a group eligible for that buff | Before rounding: 40.32, 0 and −84. The rounding rule is pending approval |
 
 : Test case TC-J-BVA-01, Group score per scenario (D-116).
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-J-DT-02 | Grade written answers: sub-item, "not assessed", flags | Scenario with 3 sub-items; scripted fake judge | A sub-item with evidence (level 0, 1, 2); a sub-item with no chance to show; harmful behaviour in any workplace; behaviour against a rule stated in the scenario; poor behaviour in neither class | 1. Grade a sub-item with evidence at level 0, 1, 2 | Each level recorded |
+| TC-J-DT-02 | Grade written answers: sub-item, "not assessed", flags | Scenario with 3 sub-items and scripted fake judges. The flag fixtures are provisional | Evidence for levels 0, 1 and 2, a sub-item with no opportunity, a flagged behaviour, poor behaviour without a flag, a candidate heavy flag, and a repeated flag across segments | 1. Grade a sub-item with evidence at level 0, 1, 2 | Each level recorded |
 |  |  |  |  | 2. Grade a sub-item with no chance to show | "Not assessed"; left out of the mean, not counted as 0 |
-|  |  |  |  | 3. Show behaviour harmful anywhere, and behaviour against a rule stated in the scenario | A flag for each of the two kinds only |
-|  |  |  |  | 4. Show poor behaviour that breaks no rule | No flag |
+|  |  |  |  | 3. Grade with and without a scripted counterproductive flag | The level and any flag are recorded separately |
+|  |  |  |  | 4. Exercise a candidate heavy flag and the same flag in two segments | Record the prototype outcomes. Level overrides and cross-segment flag aggregation are provisional pending team approval |
 
 : Test case TC-J-DT-02, Grade written answers: sub-item, "not assessed", flags.
 
@@ -5423,11 +5438,11 @@ Test scenario J3, Judge panel and safety. Three judges give verified results, fa
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-J-EG-01 | A judge's quote must be verbatim | Sample player answer | Verbatim quote; quote with one word changed; empty quote; quote from an NPC line instead of the player; quote inside the player's text but from another turn | 1. Return an exact quote from the player's text | Accepted |
-|  |  |  |  | 2. Return a quote with one word changed, an empty quote, a quote from an NPC line, and a quote from another turn | Each discards that judge's result |
-|  |  |  |  | 3. Check the seat | It counts as not answered (go to TC-J-ST-01) |
+| TC-J-EG-01 | Verifiable evidence and judge reliability | Recorded player turns, NPC turns and actions in a sample segment | Three-syllable exact quote, shorter full turn, shorter partial quote, valid action ID, changed or empty quote, NPC quote, quote from another turn, and rejection counts 1/3, 2/7, 2/6 and 2/5 | 1. Return an exact three-syllable excerpt, a shorter entire player turn and a valid recorded action ID | All three are accepted |
+|  |  |  |  | 2. Return a shorter partial quote, a changed or empty quote, a quote from an NPC, and a quote from another turn | Each invalid yes counts as no. The other answers are kept |
+|  |  |  |  | 3. Reject 1 of 3, 2 of 7, 2 of 6, and 2 of 5 yes answers in separate runs | Only 2 of 6 and 2 of 5 mark the judge unreliable for the segment. The warning leaves the computed levels unchanged |
 
-: Test case TC-J-EG-01, A judge's quote must be verbatim.
+: Test case TC-J-EG-01, Verifiable evidence and judge reliability.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
@@ -5455,27 +5470,27 @@ Test scenario J4, Reports and data hygiene. Wrong-content reports, play-test iso
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-J-DU-01 | time_budget can be recomputed | Sample run with overtime and health effects | `clock`, `minutes_per_point`, number of overtimes, extra turns from health | 1. Recompute time_budget from clock, minutes_per_point, overtime count, and extra turns from health | Point budget ± points from health and overtime |
-|  |  |  |  | 2. Compare with the stored value | Matches |
+| TC-J-DU-01 | time_budget can be recomputed | Sample shift with a clock, health tier and recorded overtime | Start and deadline, minutes per point, each health tier, configured overtime extensions | 1. Recompute the base budget from the clock and minutes_per_point, then apply the tier percentage and recorded overtime extensions | The base budget uses time points. Health changes the budget by +10%, 0%, −10% or −25%. Overtime adds the extension from the fixture |
+|  |  |  |  | 2. Compare with the stored time budget at the same point in the shift | Matches using the same point rounding |
 
 : Test case TC-J-DU-01, time_budget can be recomputed.
 
-Test scenario J5, Performance and play. Latency of follow-up and grading, and the player's flow around them. Test cases: TC-J-NF-02, TC-J-UC-01.
+Test scenario J5, Performance and play. End-to-end narration and segment grading latency, and the player's flow around them. Test cases: TC-J-NF-02, TC-J-UC-01.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-J-NF-02 | Latency of follow-up and grading | Real model, measured from Vietnam | At least 200 calls of each kind, taken from the evaluation runs | 1. Take at least 200 calls of each kind from evaluation runs | Calls measured |
-|  |  |  |  | 2. Measure p95 of follow-up and of grading | Follow-up ≤ 5 s and grading of essays ≤ 8 s |
-|  |  |  |  | 3. Measure the time to show progress | Within 2 s |
+| TC-J-NF-02 | End-to-end narration and segment grading latency | Real models in the shift flow, measured from Vietnam | At least 200 turns needing AI and 200 closed segments from evaluation runs. Include checker-plus-narrator turns, deferred grading and a slow AI step | 1. Measure from turn submission to display of validated narration, including any checker step | NFR-01 target: p95 ≤ 5 s. Report checker-plus-narrator turns separately |
+|  |  |  |  | 2. Measure from segment closure to its judgement | NFR-02 target: p95 ≤ 8 s. Report deferred and failed grading separately. Grading leaves play available |
+|  |  |  |  | 3. Measure the frontend progress indicator and the worker delay event separately on a slow turn | NFR-01 targets a status line at 2 s. This status line is pending in the prototype. The current worker delay event follows 4 s of AI-step work |
 
-: Test case TC-J-NF-02, Latency of follow-up and grading.
+: Test case TC-J-NF-02, End-to-end narration and segment grading latency.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-J-UC-01 | UC-E14, E15, E16 follow-up, hint, report an error | Explorer playing Back-end L3 m2; AI_MODE=fake | Main flow: answer → follow-up → answer → hint at another node → report wrong content; error flow: follow-up limit reached, slow model, failing model | 1. Answer, receive a follow-up, answer again | A follow-up shows progress within 2 s |
+| TC-J-UC-01 | UC-E14, E15, E16 follow-up, hint, report an error | Explorer plays a test fixture based on Back-end L3 m2. AI_MODE=fake | Unanswered hook with an assigned NPC, hook answered in the free phase, unresolved hook with no natural speaker in the current scene, hint, content report, slow and failing model | 1. Reach the node with an unanswered hook and answer the NPC's question | The assigned NPC asks exactly one question in the final beat of the probe, without naming the missing item |
 |  |  |  |  | 2. Use a hint at another node, then report wrong content | Each works |
-|  |  |  |  | 3. Reach the follow-up limit | No more than the limit (followup_cap undecided: check "there is a limit") |
-|  |  |  |  | 4. Make the model slow, then fail | A Vietnamese message shows and progress is kept |
+|  |  |  |  | 3. Reach a hook already answered in the free phase. In another run, leave a hook unresolved where nobody can ask it naturally | The answered hook is skipped. The unresolved hook is deferred to Looking back on the shift |
+|  |  |  |  | 4. Make the model slow, then fail | A Vietnamese message shows and progress is kept. Check delay timing under TC-J-NF-02 |
 
 : Test case TC-J-UC-01, UC-E14, E15, E16 follow-up, hint, report an error.
 
@@ -5534,144 +5549,145 @@ Test scenario K1, Health. Health changes stay in range, map to tiers, and recove
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-K-BVA-01 | Health stays in [0, cap] | Function applying a health change; cap 100 | Health 5 with first overtime (−12); health 98 with recovery +10; ceiling 110 with health 108 and recovery +10; change of 0 | 1. Apply the first overtime (−12) to health 5 | Health 0, never negative; the ledger records −12 or −5 by design (check both and confirm with the source) |
-|  |  |  |  | 2. Apply +10 recovery to health 98 | 100 |
-|  |  |  |  | 3. Apply +10 to health 108 with cap 110 | 110 |
-|  |  |  |  | 4. Apply a change of 0 | No change |
+| TC-K-BVA-01 | Health stays in [0, cap] | Health change function with the standard 0–100 range | Health 5 and a synthetic delta of −12; health 98 and a synthetic delta of +10; zero delta | 1. Apply −12 to health 5 | Health is clamped to 0 |
+|  |  |  |  | 2. Apply +10 to health 98 | Health is clamped to 100 |
+|  |  |  |  | 3. Apply a zero delta | Health is unchanged |
 
 : Test case TC-K-BVA-01, Health stays in [0, cap].
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-K-BVA-02 | Health tier and turns | Health tier function | 100, 80, 79, 50, 49, 25, 24, 0 | 1. Compute the tier for 100 and 80 | Vigorous; +1 turn |
-|  |  |  |  | 2. Compute for 79 and 50 | Fine; 0 turns |
-|  |  |  |  | 3. Compute for 49 and 25 | Tired; −1 turn |
-|  |  |  |  | 4. Compute for 24 and 0 | Exhausted; −2 turns |
+| TC-K-BVA-02 | Health tier and shift time budget | Health tier function and health bar | 100, 85, 84, 70, 69, 35, 34, 0 | 1. Compute the tier for 100 and 85 | Healthy; +10% shift time budget |
+|  |  |  |  | 2. Compute it for 84 and 70 | Normal; unchanged time budget |
+|  |  |  |  | 3. Compute it for 69 and 35 | Tired; −10% shift time budget |
+|  |  |  |  | 4. Compute it for 34 and 0 | Exhausted; −25% shift time budget and no overtime offer |
+|  |  |  |  | 5. Inspect the health bar tooltip and the replay preparation screen | Both show the tier’s effect in words. The numeric health value stays internal |
 
-: Test case TC-K-BVA-02, Health tier and turns.
-
-| ID | Description | Precondition | Test data | Step | Expected result |
-|---|---|---|---|---|---|
-| TC-K-BVA-03 | Base wear of a scenario | Work environment with each factor on or off | All factors off; all at maximum (calendar +2, physical risk +4, client contact +2, weekend +1); each factor on alone | 1. Compute the wear with all factors off | 2 |
-|  |  |  |  | 2. Compute it with all at the maximum (schedule +2, physical risk +4, customer contact +2, weekend +1) | 11 |
-|  |  |  |  | 3. Turn each factor on alone | Each adds its own amount; result always in [2, 11] |
-
-: Test case TC-K-BVA-03, Base wear of a scenario.
+: Test case TC-K-BVA-02, Health tier and shift time budget.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-K-DT-05 | Health recovery | Recovery amounts are parameters (S3 undecided); current: break +10 free, rest slot +8, side quest +6, new level at least 70, rest offer when Exhausted +35 | Each recovery source, at low health, near the ceiling, and above 70 | 1. Apply each recovery source at low health | Health rises by its amount |
-|  |  |  |  | 2. Apply them near the cap and above 70 | Never above health_cap, never negative |
-|  |  |  |  | 3. Enter a new level | Health rises to at least 70 and is never lowered |
-|  |  |  |  | 4. Go home for Tet | Health restored fully; amounts read from configuration |
+| TC-K-BVA-03 | Workday wear and occupation pressure | Configured workday wear and O*NET Work Context inputs | A workday with a shift, a workday without one, and pressure profiles with each factor varied in turn | 1. Recompute pressure a from time pressure, hours, schedule, consequence of error and conflict | The weights are 2:2:1:1:1 |
+|  |  |  |  | 2. Apply the same configured base wear to both workdays | Both use base wear × (1 + 0.15 × a) |
+|  |  |  |  | 3. Vary a while holding base wear constant | At a = 0 the result equals base wear. Higher pressure gives greater wear |
+
+: Test case TC-K-BVA-03, Workday wear and occupation pressure.
+
+| ID | Description | Precondition | Test data | Step | Expected result |
+|---|---|---|---|---|---|
+| TC-K-DT-05 | Health recovery | Recovery rules with the remaining amounts configurable pending approval | Rest, side-quest and overtime evenings; an Exhausted explorer eligible for the recovery quest; recovery near the cap | 1. Apply sleep after each of the three evening activities at low health | Health rises by 14 after rest, 10 after a side quest and 6 after overtime |
+|  |  |  |  | 2. Complete the exhaustion recovery quest | Health rises by 20 |
+|  |  |  |  | 3. Repeat the recovery checks near the cap, using an eligible recovery source | Health stays at or below 100 |
+|  |  |  |  | 4. Enter a new level and apply other eligible rest or recovery sources separately | Changing level alone does not raise health. Other recovery uses the configured amount |
 
 : Test case TC-K-DT-05, Health recovery.
 
-Test scenario K2, Overtime. Overtime offers, costs, and the penalty of consecutive overtime. Test cases: TC-K-DT-01, TC-K-DT-02.
+Test scenario K2, Overtime. Overtime eligibility, schedule and limits, with provisional effects of consecutive overtime. Test cases: TC-K-DT-01, TC-K-DT-02.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-K-DT-01 | Overtime: count and health tier | Scenario with overtime offers (ot_offers) | Overtimes used in the scenario (0, 1, 2) × health tier (Exhausted or not) | 1. Ask for an offer with 0 overtimes used, not Exhausted | Offered; accepting gives +2 turns, −12 health, ot.count 1 |
-|  |  |  |  | 2. Ask with 1 used, not Exhausted | Offered; +1 turn, −18 health, ot.count 2 |
-|  |  |  |  | 3. Ask with 2 used, not Exhausted | Over-the-cap event: refuse, accept with double health cost, or call the Justice NPC if close enough; ot.count never above 2 |
-|  |  |  |  | 4. Ask when Exhausted | No offer |
+| TC-K-DT-01 | Overtime eligibility and per-shift limit | Shift ends at clock-off with work remaining. An eligible slot is free | Zero, one and two overtime extensions already used; eligible evening or non-working-day slot; no eligible slot; Exhausted | 1. Request shift-extension overtime with zero, then one extension already used. Accept each in separate fixtures | Each eligible offer can be accepted and uses its free slot. The count becomes one or two, respectively. Extension and health amounts follow the provisional configuration |
+|  |  |  |  | 2. Request a third extension | No third extension is credited |
+|  |  |  |  | 3. Request shift-extension overtime when the deadline is before clock-off or the work is complete | No extension offer |
+|  |  |  |  | 4. Try overtime in a lunch slot, without an eligible free slot, or while Exhausted | No offer in these cases |
 
-: Test case TC-K-DT-01, Overtime: count and health tier.
+: Test case TC-K-DT-01, Overtime eligibility and per-shift limit.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-K-DT-02 | Consecutive overtime | Chain of scenarios | Overtime in 1, 2, 3 consecutive scenarios; one scenario without overtime in between | 1. Take overtime in 1, 2, then 3 scenarios in a row | consecutive_ot counts right |
-|  |  |  |  | 2. Play one scenario without overtime | consecutive_ot returns to 0 |
-|  |  |  |  | 3. Check free recovery after 3 in a row | Halved (slow_recovery); the WHO/ILO warning shows once per occupation |
+| TC-K-DT-02 | Consecutive overtime | Provisional consecutive-overtime and recovery settings | A chain of calendar weeks with different numbers of overtime shifts and one week without overtime | 1. Take overtime in consecutive calendar weeks, with multiple overtime shifts in one week | In the provisional rule, count that week once |
+|  |  |  |  | 2. Pass a full calendar week without overtime | The provisional consecutive-week count returns to zero |
+|  |  |  |  | 3. Check recovery and warnings at the configured trigger | Record effects against the provisional configuration. The recovery penalty and warning presentation are pending approval |
 
 : Test case TC-K-DT-02, Consecutive overtime.
 
-Test scenario K3, Buffs, prices, and the xu ledger. Buff rules, price scales, and an append-only ledger. Test cases: TC-K-DT-03, TC-K-BVA-04, TC-K-GB-01.
+Test scenario K3, Buffs, prices, and the xu ledger. Buff rules, one shared price table, and an append-only ledger. Test cases: TC-K-DT-03, TC-K-BVA-04, TC-K-GB-01.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-K-DT-03 | Buff rules and the +50% overall cap | Soft-skill group G of the scenario, group cap 240 | As in the table of the steps | 1. Compute buff_total with no source | 0% |
-|  |  |  |  | 2. Compute it with zodiac 12%, milestone 5%, and item +30% | 47% |
-|  |  |  |  | 3. Compute it with zodiac, milestone, and luck 50% | 50% (clamped, raw 67%) |
-|  |  |  |  | 4. Compute it with two milestones of the same group (5% each) | 5% (no stacking in one group) |
-|  |  |  |  | 5. Use two buff items in one scenario | The second is refused (at most 1 per scenario) |
+| TC-K-DT-03 | Buff selection and shift credit cap | Graded shift with a 240-point cap for group G | Light, medium and strong items, a Luck card, eligible sign bonus for G, and positive and negative raw scores | 1. Before the shift, select one item of each tier and one Luck card, using different groups | All four are accepted for this shift |
+|  |  |  |  | 2. Try a second item of the same tier, an item targeting an occupied group and a new selection after shift start | Each is refused |
+|  |  |  |  | 3. Grade 100 positive points for G with a configured 50% Luck card and the 12% sign bonus | Raw score stays 100. The 62% combined bonus gives 162 |
+|  |  |  |  | 4. Repeat with 160 positive points, then with a negative raw score | The first result is capped at 240. The negative score is unchanged |
 
-: Test case TC-K-DT-03, Buff rules and the +50% overall cap.
-
-| ID | Description | Precondition | Test data | Step | Expected result |
-|---|---|---|---|---|---|
-| TC-K-BVA-04 | Price scales u and X | Seeded BAND table | `lifestyle_x` of L1…L9; progress items (buff, health recovery, side-quest ticket, NPC gift); life items (milestone, decor) | 1. Read lifestyle_x of L1 to L9 | 84, 92, 98, 103, 107, 114, 124, 131, 149 (rising) |
-|  |  |  |  | 2. Convert the price of progress items (buff, health, side-quest ticket, NPC gift) and life items (milestone, decor) to xu | Progress items priced by u, life items by X; prices always positive |
-
-: Test case TC-K-BVA-04, Price scales u and X.
+: Test case TC-K-DT-03, Buff selection and shift credit cap.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-K-GB-01 | Xu ledger is append-only | Real PostgreSQL | A sequence of xu earned after scenarios, item purchases, milestone purchases; try to edit and delete a transaction; buy without enough xu; transfer xu to another explorer; sign in on consecutive days | 1. Earn xu after scenarios, buy items, buy milestones, and log in on consecutive days | Rows appended |
-|  |  |  |  | 2. Try to edit and delete a transaction | Both refused |
-|  |  |  |  | 3. Buy with too little xu, and try to transfer xu to another explorer | Refused; no transfer API exists |
-|  |  |  |  | 4. Compare balance with the sum of amount | Equal; no penalty or fixed-fee deductions |
+| TC-K-BVA-04 | Shared shop prices in xu | One provisional xu price table for all occupations and bands | Configured buff, side-quest ticket, NPC gift or unlock, lifestyle, recovery and décor items | 1. Read each configured price in two occupations and two bands | The same item has the same positive xu price in every occupation and band |
+|  |  |  |  | 2. Read the six categories from the table | All six use the shared xu price table. Individual prices remain pending approval |
+
+: Test case TC-K-BVA-04, Shared shop prices in xu.
+
+| ID | Description | Precondition | Test data | Step | Expected result |
+|---|---|---|---|---|---|
+| TC-K-GB-01 | Xu ledger is append-only | Real PostgreSQL, with a simulated week and a Sunday evening payroll event | Main missions, eligible overtime, a replay, an item purchase, repeated payroll and sign-in, and a week-42 fixture | 1. Complete the main missions, then check the wallet before and after Sunday evening payroll | One weekly base wage credit at payroll: the main mission count multiplied by the xu rate. The payslip shows eligible overtime pay and the verified salary |
+|  |  |  |  | 2. Repeat payroll for the same week with requests retried. Replay a shift and sign in again | No duplicate payroll, replay pay or sign-in credit. For the same mission count, changing the scores leaves base wages unchanged |
+|  |  |  |  | 3. Run week-42 payroll | The Tết bonus is equivalent to one month’s pay and appears once |
+|  |  |  |  | 4. Buy an item, then try an unaffordable purchase, a player-to-player transfer and edits or deletes of ledger rows | Only the valid purchase appends a debit. The rejected operations leave the ledger unchanged |
+|  |  |  |  | 5. Compare the balance with the sum of ledger amounts | Equal. No fixed-fee or penalty deduction |
 
 : Test case TC-K-GB-01, Xu ledger is append-only.
 
-Test scenario K4, Habits, break slots, and milestones. Limits of habits, break slots, and life milestones. Test cases: TC-K-BVA-05, TC-K-BVA-06, TC-K-DT-04.
+Test scenario K4, Habits, free slots, and achievements. Configured habit limits, scheduled free slots, and achievement conditions. Test cases: TC-K-BVA-05, TC-K-BVA-06, TC-K-DT-04.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-K-BVA-05 | At most 3 career habits | Explorer with 0, 2, and 3 habits | Take the 1st, 3rd, 4th habit | 1. Receive habit 1 and habit 3 | Accepted |
-|  |  |  |  | 2. Receive habit 4 | Refused or must replace one (by design); slot_no unique |
+| TC-K-BVA-05 | Career habit limit | Provisional fixture with a configured slot limit n. The production limit and replacement rule are pending approval | A player with n − 1 habits, then n habits | 1. Add a habit with one slot free | The habit fits within the fixture’s limit |
+|  |  |  |  | 2. Try adding another habit with all slots full | The configured full-slot rule applies. The count stays within n and slot numbers stay unique |
 
-: Test case TC-K-BVA-05, At most 3 career habits.
-
-| ID | Description | Precondition | Test data | Step | Expected result |
-|---|---|---|---|---|---|
-| TC-K-BVA-06 | A break has 2 slots | New break | Spend slots on a side quest, a rest, a milestone scene (with `cost_slots`) | 1. Spend slots on a side quest, rest, and a milestone scene (cost_slots) | slots_total = 2; slots_used counts right (a milestone may cost several) |
-|  |  |  |  | 2. Try a third slot | Refused; gap_slots_left = slots_total − slots_used |
-
-: Test case TC-K-BVA-06, A break has 2 slots.
+: Test case TC-K-BVA-05, Career habit limit.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-K-DT-04 | Life milestones | Explorer has xu and activity slots | Buy a milestone with (enough xu, prerequisites met, slots left); each condition missing; two milestones of one buff group; an alternative-branch milestone | 1. Buy a milestone with enough xu, prerequisites met, and a free slot | Bought; paid once |
-|  |  |  |  | 2. Buy with one condition missing, each in turn | Refused |
-|  |  |  |  | 3. Buy two milestones of one buff group | +5% per group, no stacking, within the +50% cap |
-|  |  |  |  | 4. Buy a milestone of an alternative branch | The siblings in its branch_group are excluded |
+| TC-K-BVA-06 | Free slots in a calendar week | Week with workdays and non-working days; a time-machine replay of the level | Free evening, free daytime slot on a non-working day, lunch, occupied slot and replay | 1. Derive the week’s free slots and spend one on a side quest | Available evenings and non-working-day daytime slots are eligible. The quest consumes exactly one slot |
+|  |  |  |  | 2. Try to use a lunch slot, reuse an occupied slot or act after all eligible slots are spent | Refused. Remaining slots equal the week’s available total minus slots used |
+|  |  |  |  | 3. Open the time-machine replay | No free slots are available |
 
-: Test case TC-K-DT-04, Life milestones.
-
-Test scenario K5, Invariants, balance, and the break flow. Economy invariants over random chains, balance by simulation, and the player's flow. Test cases: TC-K-DU-01, TC-K-EG-01, TC-K-EG-02, TC-K-UC-01, TC-K-BLK-01.
+: Test case TC-K-BVA-06, Free slots in a calendar week.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-K-DU-01 | Group K derived attributes can be recomputed | Sample economy and health history | The `XU_TRANSACTION` ledger, the `HEALTH_CHANGE` ledger, runs, and breaks | 1. Erase balance, health_value, consecutive_ot, gap_slots_left, and slots_used | Values removed |
-|  |  |  |  | 2. Recompute: balance from the sum of XU_TRANSACTION.amount; health_value from HEALTH_CHANGE; consecutive_ot from ot.count of consecutive runs; gap_slots_left from slots_total − slots_used | Values recomputed |
+| TC-K-DT-04 | Achievement conditions and item effects | Draft catalogue pending approval, with a sample lifestyle achievement and its associated item | Condition false, condition true, repeat of qualifying event, associated shop item | 1. Evaluate the sample achievement before and after its condition is met | Locked while false and granted once when true |
+|  |  |  |  | 2. Repeat the qualifying event | The achievement is still granted only once |
+|  |  |  |  | 3. Check wallet, skill credit, buffs and access before and after the badge unlock | All unchanged by the badge |
+|  |  |  |  | 4. Buy the associated lifestyle item in a separate fixture | The purchase follows the shop and any configured effect belongs to that item |
+
+: Test case TC-K-DT-04, Achievement conditions and item effects.
+
+Test scenario K5, Invariants, balance, and the preparation flow. Economy invariants over random chains, balance by simulation, and the player's flow. Test cases: TC-K-DU-01, TC-K-EG-01, TC-K-EG-02, TC-K-UC-01, TC-K-BLK-01.
+
+| ID | Description | Precondition | Test data | Step | Expected result |
+|---|---|---|---|---|---|
+| TC-K-DU-01 | Group K derived attributes can be recomputed | Sample economy and health history | The `XU_TRANSACTION` ledger, the `HEALTH_CHANGE` ledger, runs, and the calendar week | 1. Erase balance, health_value, consecutive_ot, gap_slots_left, and slots_used | Values removed |
+|  |  |  |  | 2. Recompute: balance from the sum of XU_TRANSACTION.amount; health_value from HEALTH_CHANGE; consecutive_ot from the overtime of consecutive calendar weeks, under the provisional rule of TC-K-DT-02; gap_slots_left from the week's free slots minus slots used | Values recomputed |
 |  |  |  |  | 3. Compare with the stored values | Equal |
 
 : Test case TC-K-DU-01, Group K derived attributes can be recomputed.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-K-EG-01 | Economy invariants over random event chains | Generator of events: scenario, purchase, overtime, rest, side quest, milestone | 1,000 random sequences with a fixed seed | 1. Apply 1,000 random chains with a fixed seed | Chains applied |
-|  |  |  |  | 2. Check the invariants after each event | Health in [0, health_cap]; balance ≥ 0; buff_total ≤ 50%; bonus ≤ group cap; ledgers only grow; at most 1 buff item and 2 overtimes per scenario |
+| TC-K-EG-01 | Economy invariants over random event chains | Generator of shifts, purchases, overtime, rest, side quests, achievement unlocks and payroll | 1,000 random sequences with a fixed seed | 1. Apply 1,000 random chains with a fixed seed | Chains applied |
+|  |  |  |  | 2. Check the invariants after each event | Health stays in [0, 100] and balance stays nonnegative. Ledgers only grow. Each shift uses at most two overtimes, one item per tier and one Luck card, with distinct item targets. Buffed credit stays within each shift group cap |
 
 : Test case TC-K-EG-01, Economy invariants over random event chains.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-K-EG-02 | Economy balance: a saver can buy an apartment | Current economy parameters; a median occupation | A simulated saver and a simulated big spender | 1. Simulate a saving player and a spending player through the first occupation | Runs complete |
-|  |  |  |  | 2. Check apartment purchase and idle hoards | A saver in a median occupation buys the apartment within the first occupation; no hoard loses meaning (sinks slightly above sources) |
+| TC-K-EG-02 | Economy simulation: apartment affordability | Versioned salary, price and economy inputs. Prices and balance targets are provisional | Simulated saver and high-spending player in the same representative occupation | 1. Simulate both players through the first occupation | Runs complete under the same economic assumptions |
+|  |  |  |  | 2. Record when each can afford the apartment and compare wallet balances | Report affordability and ending balances as balance observations. Acceptance targets are pending approval |
 
-: Test case TC-K-EG-02, Economy balance: a saver can buy an apartment.
+: Test case TC-K-EG-02, Economy simulation: apartment affordability.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-K-UC-01 | Break: shop, buy, use an item, overtime, summary | Explorer has xu and a break | Main flow: enter a break → buy a buff item → enter the next scenario → use the item → be offered overtime → accept → health and xu summary; error flow: not enough xu, two buffs, overtime attempted while Exhausted | 1. Enter the break and buy a buff item | Xu charged |
-|  |  |  |  | 2. Enter the next scenario and use the item | Buff applied |
-|  |  |  |  | 3. Be offered overtime and accept | Health and turns change as designed |
-|  |  |  |  | 4. Read the health and xu summary | Every rule is visible in Vietnamese; the interface says xu compresses pay differences so every occupation can be played |
-|  |  |  |  | 5. Try with too little xu, then with two buff items | Refused |
+| TC-K-UC-01 | Shop, shift preparation, overtime, and payslip | Explorer has xu, a scheduled shift ending at clock-off, and an eligible free slot | Two buff tiers for different groups, items with a duplicate tier or group, insufficient xu, and an Exhausted explorer | 1. Buy two eligible buff items and select them before starting the shift | Purchases debit xu once. Both selections are accepted |
+|  |  |  |  | 2. Reach clock-off with work remaining and accept an eligible overtime offer | The eligible slot is used. The configured health and time effects apply |
+|  |  |  |  | 3. Complete the shift and inspect the summary | The summary is in Vietnamese. Buffs apply after grading to positive points within each group cap. Eligible overtime pay is recorded for the Sunday payslip |
+|  |  |  |  | 4. Read the Sunday payslip and repeat the request | The payslip is in Vietnamese and shows the week’s pay once, with eligible overtime pay. Base pay follows the mission count and remains independent of score |
+|  |  |  |  | 5. Try an unaffordable purchase, a duplicate tier, a duplicate target group, and overtime while Exhausted | Invalid purchases and selections are refused. No overtime offer while Exhausted |
 
-: Test case TC-K-UC-01, Break: shop, buy, use an item, overtime, summary.
+: Test case TC-K-UC-01, Shop, shift preparation, overtime, and payslip.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
@@ -5710,15 +5726,15 @@ Test scenario L1, Model gateway and cost. The gateway switches models by role, e
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-L-NF-01 | Provider fault injection without losing progress | Strict provider server (strict-provider.ts); a run in play | 5xx, timeout, 429, dropped connection, off-schema reply; repeated at every model of the role | 1. Inject 5xx, timeout, 429, disconnect, and wrong schema mid-turn | Replacement within the role |
-|  |  |  |  | 2. Repeat at every model of a role | No progress record lost |
-|  |  |  |  | 3. Exhaust the models | The player is told within 10 seconds; the run pauses and resumes when a model returns |
+| TC-L-NF-01 | Provider fault injection without losing progress | Strict provider server (strict-provider.ts), a shift in play, and a controllable grading retry clock | 5xx, timeout, 429, dropped connection and off-schema reply. Exhaust narrator or checker models and, separately, one or more judge seats | 1. Inject 5xx, timeout, 429, disconnect and wrong schema with another model available for the role | Replacement stays within the role and a judge stays within its family. No progress record is lost |
+|  |  |  |  | 2. Exhaust narrator or checker models on a submitted turn. Restore a model and request resume | The turn is retained. The run pauses and then resumes. Measure the notice against the 10 s target from submission and record any overrun |
+|  |  |  |  | 3. Exhaust both models in one judge seat, then repeat with fewer than two judges available | Play remains available and the answers are kept. Grading waits on attempts 1 and 2. From attempt 3, two available judges yield the lower level. With fewer than two, grading waits and then fails when attempts are exhausted |
 
 : Test case TC-L-NF-01, Provider fault injection without losing progress.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-L-NF-02 | Change provider, content unchanged | Regression set (gold seed, npc-card-goldens, reference set) | Change the provider of one seat by configuration | 1. Change the provider of one seat by configuration | Done without code change |
+| TC-L-NF-02 | Change provider, content unchanged | Regression set with an isolated draft seed fixture, NPC-card golden fixtures and a reference set | Change the provider of one seat by configuration | 1. Change the provider of one seat by configuration | Done without code change |
 |  |  |  |  | 2. Run the regression set | It passes; no change to content or core logic |
 |  |  |  |  | 3. DE confirms scene quality | Quality unchanged (business verification) |
 
@@ -5736,12 +5752,12 @@ Test scenario L2, Privacy and output checks. Personal data never reaches a model
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|
-| TC-L-DT-04 | Output check: model content or the expert's default line | A follow-up or reply made by a model; the expert's default follow-up is in the seed | Output that passes the checks (R1…R4); output failing one rule; output off schema after one retry | 1. Generate output that passes rules R1 to R4 | Model content is shown |
-|  |  |  |  | 2. Generate output that fails one rule | The expert's default line is shown, never the failed content |
-|  |  |  |  | 3. Generate output wrong against the schema after one retry | The default line is shown |
+| TC-L-DT-04 | Output check: shown, regenerated, or paused | A reply or question made by the narrator in a shift; two narrator models configured | Output that passes the checks (R1…R4); output failing one rule; output failing at every attempt of every model | 1. Generate output that passes rules R1 to R4 | Model content is shown |
+|  |  |  |  | 2. Generate output that fails one rule, then output that passes | The failed content is never shown; the regenerated content is |
+|  |  |  |  | 3. Fail every attempt of every model of the role | The run pauses with its progress kept; no pre-written line replaces the output (D-92, D-108) |
 |  |  |  |  | 4. Read the stored call | Every shown reply has its check_result stored with the call |
 
-: Test case TC-L-DT-04, Output check: model content or the expert's default line.
+: Test case TC-L-DT-04, Output check: shown, regenerated, or paused.
 
 | ID | Description | Precondition | Test data | Step | Expected result |
 |---|---|---|---|---|---|

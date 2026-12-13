@@ -82,9 +82,9 @@ Table of the design mechanisms of Section 5.3.1 that exist in code.
 \hline
 \textbf{Mechanism} & \textbf{Design} & \textbf{Implementation} \\ \hline
 \endhead
-No model call inside a request & 5.3.1, DR-1 & An answer is stored with its job in one transaction and the request returns 202; a worker takes the job from a BullMQ queue (\texttt{grading}, \texttt{shift-\allowbreak{}turn}, generation) \\ \hline
+No model call inside a request & 5.3.1, AR-1 & An answer is stored with its job in one transaction and the request returns 202; a worker takes the job from a BullMQ queue (\texttt{grading}, \texttt{shift-\allowbreak{}turn}, generation) \\ \hline
 Result by server-sent events & 5.3.7 & \texttt{GET /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}stream} through Redis; reconnection with \texttt{Last-\allowbreak{}Event-\allowbreak{}ID} \\ \hline
-Run as append-only events & 5.3.1, DR-2 & Table \texttt{run\_\allowbreak{}event}; state is a fold of the events through \texttt{game-\allowbreak{}core} (\texttt{foldPlay}, and the shift engine in \texttt{game-\allowbreak{}core/\allowbreak{}src/\allowbreak{}shift}); model output enters as events with model, prompt version, cost, and latency \\ \hline
+Run as append-only events & 5.3.1, AR-3 & Table \texttt{run\_\allowbreak{}event}; state is a fold of the events through \texttt{game-\allowbreak{}core} (\texttt{foldPlay}, and the shift engine in \texttt{game-\allowbreak{}core/\allowbreak{}src/\allowbreak{}shift}); model output enters as events with model, prompt version, cost, and latency \\ \hline
 Two roles from one build & 5.3.1 & \texttt{main.\allowbreak{}js} starts the API, or the worker with \texttt{-\allowbreak{}-\allowbreak{}worker}; they share only the queue and Redis \\ \hline
 Model gateway as port and adapter & DC-02, NFR-12 & Adapters per provider, a registry of models, failover to a model of the same role, circuit breaker, cost ledger, call budget \\ \hline
 Judges from different families & DC-01 & Three judge seats from three providers; the panel refuses to start, with the reason logged, if the families would coincide with the narrator's \\ \hline

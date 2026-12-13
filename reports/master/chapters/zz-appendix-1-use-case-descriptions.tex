@@ -2,7 +2,7 @@
 \section*{Appendix 1 --- Use case descriptions}
 \addcontentsline{toc}{section}{Appendix 1 --- Use case descriptions}
 
-The use cases of the model of Section 5.1.2, described in full for those associated directly with an actor or involving the AI model, and in abbreviated form for the included and extending ones. They are grouped by actor.
+The use cases of the model of Section 5.1.2, described in full for those associated directly with an actor or involving the AI model, and in abbreviated form for the included and extending ones. They are grouped by actor. Perform scenario (UC-E11), the key use case, is described in Section 5.1.2 and is not repeated here.
 
 Explorer use cases.
 
@@ -62,24 +62,23 @@ Explorer use cases.
   \ucitem{NFR-05 \textit{Minimal, encrypted, deletable personal data}}
   \ucitem{DR-12 \textit{Quiz answers, RIASEC profile, and fixed portrait texts}}
   \ucitem{Includes UC-E04 \textit{Build user portrait}}}
-\ucrow{Description}{The system shall behave as described in the following use case when \textit{an explorer takes the optional RIASEC quiz to receive occupation suggestions}.}
+\ucrow{Description}{The system shall behave as described in the following use case when \textit{an explorer takes the optional RIASEC quiz to find where to start}.}
 \ucrow{Precondition}{\textit{The explorer is signed in.}}
 \ucsteps{Ordinary Sequence}
 \ucstep{1}{Actor \textit{explorer opens the Get-to-know-me quiz and chooses to take it now}.}
 \ucstep{2}{The system \textit{shows the quiz questions}.}
 \ucstep{3}{Actor \textit{explorer answers every question and submits the answers}.}
 \ucstep{4}{The system \textit{calculates the RIASEC profile}.}
-\ucstep{5}{The system \textit{matches the profile with the O*NET interest code of each occupation and picks the five closest occupations}.}
+\ucstep{5}{The system \textit{picks two or three occupation regions to try first from the region cards} (D-125).}
 \ucstep{6}{The system \textit{picks the portrait for the highest-scoring RIASEC type} (UC-E04).}
 \ucstep{7}{The system \textit{saves the profile, replacing any earlier result}.}
-\ucstep{8}{Actor \textit{explorer views the self-reported portrait, the social index, and the five suggested occupations}.}
-\ucstep{9}{Actor \textit{explorer picks an occupation}, and the system \textit{opens it}.}
-\ucrow{Postcondition}{\textit{The RIASEC profile, the portrait, and the suggestions are stored.}}
+\ucstep{8}{Actor \textit{explorer views the self-reported portrait, the social index, and the regions to try first}.}
+\ucstep{9}{Actor \textit{explorer goes on to the Galaxy Map}, and the system \textit{opens it}.}
+\ucrow{Postcondition}{\textit{The RIASEC profile, the portrait, and the regions to try are stored.}}
 \ucsteps{Exceptions}
 \ucstep{1}{If \textit{the explorer skips the quiz}, the system \textit{opens the Galaxy Map}, then this use case \textit{is cancelled}.}
 \ucstep{3}{If \textit{some answers are missing}, the system \textit{highlights them}, then step 3 \textit{repeats}.}
-\ucstep{9}{If \textit{the explorer chooses to browse all occupations}, the system \textit{opens the Galaxy Map}.}
-\ucrow{Comments}{\textit{The quiz follows Holland's RIASEC model \cite{r41}. No AI is used in the quiz: the suggestions are computed and the portrait is selected by the system. The number of suggestions, five, is project-defined (FR-03).}}
+\ucrow{Comments}{\textit{The quiz follows Holland's RIASEC model \cite{r41}. No AI is used in the quiz: the regions are computed and the portrait is selected by the system. Two or three regions are shown, out of six that group all 221 occupations (D-125).}}
 \end{usecase}
 
 \begin{usecase}{UC-E04}{Build user portrait}
@@ -133,7 +132,7 @@ Explorer use cases.
 \ucsteps{Ordinary Sequence}
 \ucstep{1}{The system \textit{compares the explorer's competencies with the adjacency data of the occupation}.}
 \ucstep{2}{The system \textit{unlocks a higher starting level if the overlap conditions are met}.}
-\ucstep{3}{The system \textit{keeps the entry level open}.}
+\ucstep{3}{The system \textit{keeps the entry level open, except in the twelve occupations covered by the exception of BR-01, whose own condition is checked}.}
 \ucrow{Postcondition}{\textit{The explorer can start at the entry level or at the unlocked level.}}
 \end{usecase}
 
@@ -170,53 +169,53 @@ Explorer use cases.
 \end{usecase}
 
 \begin{usecase}{UC-E10}{Complete side quest}
-\ucrow{Description}{The system shall behave as described in the following use case when \textit{an explorer answers a side quest on the Island Map}.}
+\ucrow{Description}{The system shall behave as described in the following use case when \textit{an explorer does a side quest of the level}.}
 \ucrow{Precondition}{\textit{The explorer is enrolled in the level and is on the Island Map.}}
 \ucsteps{Ordinary Sequence}
 \ucstep{1}{Actor \textit{explorer chooses a side quest}.}
-\ucstep{2}{Actor \textit{explorer answers the quick question}.}
-\ucstep{3}{The system \textit{adds bonus points, recorded separately from competence credit}.}
-\ucrow{Postcondition}{\textit{The bonus points are recorded.}}
+\ucstep{2}{Actor \textit{explorer completes the side quest in a free slot of the week}.}
+\ucstep{3}{The system \textit{deducts the health the quest costs and adds its fixed reward, without grading by AI} (D-135).}
+\ucrow{Postcondition}{\textit{The reward and the health cost are recorded.}}
 \end{usecase}
+
+Perform scenario (UC-E11) is described in Section 5.1.2.
 
 \begin{usecase}{UC-E11}{Perform scenario}
 \ucrow{Dependencies}{%
   \ucitem{FR-09 \textit{Offer role, team, and context before each scenario}}
-  \ucitem{FR-10, FR-11 \textit{Answer forms and anchored scoring by three judges}}
-  \ucitem{FR-13, FR-14, FR-15 \textit{Hints, checked feedback notes, and recorded competencies}}
-  \ucitem{NFR-03, NFR-04 \textit{Progress survives interruption and provider failure}}
-  \ucitem{NFR-05, NFR-07 \textit{De-identified data; AI disclosure}}
+  \ucitem{FR-10, FR-12 \textit{Actions in a shift; characters' replies and follow-up questions}}
+  \ucitem{FR-11, FR-14, FR-15 \textit{Segment grading; result, evidence, and guidance; recorded competencies}}
+  \ucitem{NFR-01 to NFR-04 \textit{Narration and grading time; progress survives interruption and provider failure}}
+  \ucitem{NFR-05, NFR-07, NFR-15 \textit{De-identified data; AI disclosure; narration within expert limits}}
   \ucitem{DR-06, DR-07 \textit{User progress; assessment records}}
   \ucitem{Includes UC-E13; extended by UC-E12, UC-E14, UC-E15, UC-E16; extends UC-E08}}
-\ucrow{Description}{The system shall behave as described in the following use case when \textit{an explorer plays a published scenario of a level they are enrolled in}.}
+\ucrow{Description}{The system shall behave as described in the following use case when \textit{an explorer plays a shift of a published scenario in a level they are enrolled in}.}
 \ucrow{Precondition}{\textit{The explorer is signed in, is enrolled in the level, and has chosen a main quest (UC-E08).}}
 \ucsteps{Ordinary Sequence}
-\ucstep{1}{The system \textit{checks that the scenario is available, loads it at the saved position, and shows the scenario intro}.}
-\ucstep{2}{Actor \textit{explorer reads the intro and may open the scenario context} (UC-E12).}
-\ucstep{3}{The system \textit{opens the activity and shows the NPC line}.}
-\ucstep{4}{Actor \textit{explorer submits an answer}.}
-\ucstep{5}{The system \textit{resolves the activity} (UC-E13).}
-\ucstep{6}{The system \textit{requests a feedback note for the activity}.}
-\ucstep{7}{The AI model \textit{drafts the hidden feedback note from the rubric anchors}.}
-\ucstep{8}{The system \textit{checks the feedback note}.}
-\ucstep{9}{The system \textit{records the competencies, saves progress, and shows the NPC closing line}.}
-\ucstep{10}{Steps 3--9 \textit{repeat for each remaining activity}.}
-\ucstep{11}{The system \textit{totals the activity scores and picks the ending that matches the total}.}
-\ucstep{12}{The system \textit{combines the feedback notes into the end-of-scenario feedback}.}
-\ucstep{13}{The system \textit{updates the progress bars, saves the play history and badges, and unlocks the next level if the credit reaches the threshold}.}
-\ucstep{14}{Actor \textit{explorer views the ending, the feedback, and the guidance, then returns to the Island Map}.}
-\ucrow{Postcondition}{\textit{The evidence, feedback notes, progress, and play history are stored, and the explorer has received the ending, feedback, and guidance.}}
+\ucstep{1}{The system \textit{checks that the scenario is available, rebuilds the run from its recorded events, and, for a new run, shows the introduction slides}.}
+\ucstep{2}{Actor \textit{explorer reads the company, the role, the colleagues, and the team rules, and may open the scenario context} (UC-E12).}
+\ucstep{3}{The system \textit{shows the workspace, the clock with its time budget, and the goal of the shift}.}
+\ucstep{4}{Actor \textit{explorer chooses an action (opening a tool, talking to a character, working on an artefact, or answering a node) and submits it as a turn}.}
+\ucstep{5}{The system \textit{resolves the turn} (UC-E13): \textit{it appends the turn to the run log, advances the clock, and fires any node that falls due}.}
+\ucstep{6}{The system \textit{shows the characters' lines and the result of the action}.}
+\ucstep{7}{Steps 4--6 \textit{repeat until the time budget is spent or the last node closes}.}
+\ucstep{8}{The system \textit{shows ``Looking back on the shift'' with the moments the narrative left open}.}
+\ucstep{9}{Actor \textit{explorer answers the review prompts}.}
+\ucstep{10}{The system \textit{opens the summary, shows grading as pending until every segment is settled, then shows the result, the quoted evidence, and the guidance}.}
+\ucstep{11}{The system \textit{updates progress and play history, and unlocks the next level if the required tiers and keywords are reached}.}
+\ucstep{12}{Actor \textit{explorer views the result, the evidence, and the guidance, then returns to the map}.}
+\ucrow{Postcondition}{\textit{The run log, the graded segments with their evidence, the progress, and the play history are stored, and the explorer has received the result, the evidence, and the guidance.}}
 \ucsteps{Exceptions}
-\ucstep{1}{If \textit{the scenario is not available}, the system \textit{shows a notice}, and actor \textit{explorer returns to the Island Map}, then this use case \textit{is cancelled}.}
-\ucstep{3}{If \textit{a random event is triggered}, the system \textit{shows it}, actor \textit{explorer responds}, and the AI model \textit{grades the response as bonus soft-skill evidence}. The sequence \textit{continues at step 4}.}
-\ucstep{4}{Actor \textit{explorer may open a hint} (UC-E15). The +2 mark of the activity \textit{is then lowered to 0}.}
-\ucstep{5}{If \textit{the free-text answer needs a follow-up and the limit has not been reached}, UC-E14 \textit{Answer follow-up question} runs.}
-\ucstep{8}{If \textit{the feedback note fails the check}, the AI model \textit{redrafts the note}, then step 8 \textit{repeats}.}
-\ucstep{9}{If \textit{the content seems wrong}, actor \textit{explorer flags it} (UC-E16).}
-\ucstep{9}{If \textit{the explorer leaves the scenario}, the system \textit{has saved progress and returns to the Island Map}. The scenario \textit{later resumes at the saved position}.}
-\ucstep{13}{If \textit{the credit is not enough}, the system \textit{suggests tasks to practise}.}
-\ucstep{14}{Actor \textit{explorer may open the profile instead}.}
-\ucrow{Comments}{\textit{AI-written follow-ups must pass the output check, otherwise the expert's default follow-up is shown (FR-12). Feedback notes must pass the output check, otherwise they are redrafted; there is no expert default for feedback (FR-14). Credit is capped per skill per scenario, so replaying never inflates it (FR-15). Random-event answers add bonus soft-skill evidence only and never lower the main score (FR-15, FR-22).}}
+\ucstep{1}{If \textit{the scenario is not available}, the system \textit{shows a notice}, and actor \textit{explorer returns to the map}, then this use case \textit{is cancelled}.}
+\ucstep{4}{Actor \textit{explorer may open a hint} (UC-E15); \textit{its use is recorded and lowers the weight of the response as evidence}.}
+\ucstep{4}{If \textit{time runs out on a timed node}, the system \textit{records the node as unanswered, with no separate penalty}.}
+\ucstep{5}{If \textit{a character asks the explorer a question}, UC-E14 \textit{Answer follow-up question} runs.}
+\ucstep{5}{If \textit{no model can produce acceptable output}, the system \textit{pauses the run, keeps its progress, and notifies the explorer within 10\,s}; actor \textit{explorer resumes later} (NFR-04).}
+\ucstep{6}{If \textit{the content seems wrong}, actor \textit{explorer flags it} (UC-E16).}
+\ucstep{6}{If \textit{the explorer leaves}, the system \textit{keeps every recorded turn}; \textit{the run later resumes from its events}.}
+\ucstep{10}{If \textit{a segment cannot be graded}, the system \textit{shows it as not available, never as zero}.}
+\ucstep{11}{If \textit{the credit is not enough}, \textit{the explorer may replay the scenarios of the level; the attempt with the highest total counts for each} (BR-11).}
+\ucrow{Comments}{\textit{The engine decides who speaks and whether a question may be asked; AI writes the lines only, and no pre-written text replaces model output (D-92). Grading runs in the background as each segment closes and never blocks play (NFR-02). Credit is capped per soft-skill group per shift (FR-15).}}
 \end{usecase}
 
 \begin{usecase}{UC-E12}{View scenario context}
@@ -232,54 +231,52 @@ Explorer use cases.
 
 \begin{usecase}{UC-E13}{Resolve activity}
 \ucrow{Dependencies}{%
-  \ucitem{FR-10 \textit{Choice, ordering, prioritising, and free-text answers}}
-  \ucitem{FR-11 \textit{Anchored scoring by three judges, backed by quotations}}
-  \ucitem{FR-12 \textit{Follow-up decided after grading}}
-  \ucitem{FR-13, FR-15 \textit{Hint penalty; capped competencies}}
-  \ucitem{NFR-02, NFR-04, NFR-05, NFR-14, NFR-17}
-  \ucitem{DR-07 \textit{Assessment records, including each judge's score and the combined grade}}
+  \ucitem{FR-10 \textit{Actions in a shift}}
+  \ucitem{FR-11 \textit{Segment grading by three judges, backed by quotations}}
+  \ucitem{FR-12 \textit{Characters' lines written within the turn the engine assigns}}
+  \ucitem{FR-13, FR-15 \textit{Hint weighting; capped competencies}}
+  \ucitem{NFR-02, NFR-03, NFR-04, NFR-05, NFR-14, NFR-17}
+  \ucitem{DR-07 \textit{Assessment records, including each judge's answers and the combined levels}}
   \ucitem{Included by UC-E11 and UC-E14}}
-\ucrow{Description}{The system shall behave as described in the following use case when \textit{an answer submitted by the explorer has to be scored}.}
-\ucrow{Precondition}{\textit{The explorer has submitted an answer to an activity.}}
+\ucrow{Description}{The system shall behave as described in the following use case when \textit{a turn submitted by the explorer has to be resolved and, when it closes a segment, graded}. \textit{In a shift, an activity is a node or an action of the explorer.}}
+\ucrow{Precondition}{\textit{The explorer has submitted a turn with its turn identifier.}}
 \ucsteps{Ordinary Sequence}
-\ucstep{1}{The system \textit{checks the answer type}.}
-\ucstep{2}{The system \textit{de-identifies the free-text answer}.}
-\ucstep{3}{The system \textit{sends the answer to three AI judges in parallel as separated data, together with the rubric anchors}.}
-\ucstep{4}{Each AI judge \textit{grades the answer against the anchors, quoting the explorer's words}.}
-\ucstep{5}{The system \textit{checks that every quotation appears verbatim in the answer and that every score is a rubric anchor}.}
-\ucstep{6}{The system \textit{combines the three judges' scores into one grade and keeps the evidence with the exact quotations}.}
-\ucstep{7}{The AI model \textit{decides, from the graded answer, whether a follow-up is needed}.}
-\ucstep{8}{The system \textit{shows the NPC response}.}
-\ucrow{Postcondition}{\textit{Each judge's score, the combined grade, and the evidence are stored with their quotations.}}
+\ucstep{1}{The system \textit{checks whether the turn identifier is already recorded}.}
+\ucstep{2}{The system \textit{appends the turn to the run log and lets the engine apply it to the state}.}
+\ucstep{3}{The system \textit{resolves the turn with the engine alone and returns the result}.}
+\ucstep{4}{If \textit{the turn closes a segment}, the system \textit{records a grading job in the same transaction and queues it}.}
+\ucstep{5}{The system \textit{de-identifies the segment and sends it to three AI judges in parallel, as separated data, with the checklist of the segment}.}
+\ucstep{6}{Each AI judge \textit{answers every yes-or-no question of the checklist, quoting the explorer's words or citing an action}.}
+\ucstep{7}{The system \textit{checks every quotation, computes the level of each sub-item from the answers, and combines the three judges}.}
+\ucstep{8}{The system \textit{stores each judge's answers, the combined levels, the flags, and the provenance of every call, and notifies the explorer's screen}.}
+\ucrow{Postcondition}{\textit{The turn is recorded once; when a segment closed, its levels, flags, and evidence are stored with their quotations.}}
 \ucsteps{Exceptions}
-\ucstep{1}{If \textit{the answer is a choice, ordering, or prioritising answer}, the system \textit{scores it with the expert's scores}, then the sequence \textit{continues at step 8}.}
-\ucstep{4}{If \textit{a judge model fails}, the system \textit{switches to another available model of the same family}. If \textit{no model is available}, the system \textit{keeps the progress and notifies the explorer within 10\,s} (NFR-04).}
-\ucstep{5}{If \textit{a quotation is not found or a score is outside the anchors}, the system \textit{rejects that judge's result}.}
-\ucstep{7}{If \textit{a follow-up is needed and the limit has not been reached}, UC-E14 \textit{Answer follow-up question} runs.}
-\ucstep{8}{If \textit{a hint was used in this activity}, the system \textit{lowers +2 to 0}.}
-\ucrow{Comments}{\textit{Every answer, follow-up answers included, is graded as soon as it is submitted and before any follow-up is decided (FR-11, FR-12). Free-text assessment finishes within 8\,s at the 95th percentile (NFR-02). Instructions written inside an answer are ignored (NFR-17). Agreement with experts is checked under NFR-14.}}
+\ucstep{1}{If \textit{the identifier is already recorded}, the system \textit{returns the recorded result}, then this use case \textit{ends}.}
+\ucstep{3}{If \textit{the engine needs AI}, the system \textit{acknowledges the turn at once}, and a worker \textit{obtains the checker's answer or the characters' lines}. \textit{Output that fails the rule checks is regenerated up to twice and then requested from another model of the role}; if \textit{no model passes}, the system \textit{pauses the run with its progress kept} (NFR-04).}
+\ucstep{6}{If \textit{a judge fails at both tiers}, \textit{grading waits; from the third attempt the two remaining judges are combined by the lower level; with fewer than two judges grading stays pending until the attempts are used, after which the segment is marked failed and its turns are kept}.}
+\ucstep{7}{If \textit{a quotation is not found}, \textit{that yes counts as no}.}
+\ucrow{Comments}{\textit{Levels are computed by code and never set by a judge. Grading runs in the background and never blocks play (NFR-02). Instructions written inside the explorer's text are ignored (NFR-17). Agreement with experts is checked under NFR-14.}}
 \end{usecase}
 
 \begin{usecase}{UC-E14}{Answer follow-up question}
 \ucrow{Dependencies}{%
-  \ucitem{FR-12 \textit{AI-generated follow-up questions}}
-  \ucitem{NFR-01 \textit{Follow-up generation time}}
+  \ucitem{FR-12 \textit{Characters' follow-up questions written by AI}}
+  \ucitem{NFR-01 \textit{Narration time}}
   \ucitem{NFR-15 \textit{AI content stays within expert-set limits}}
   \ucitem{Extends UC-E11; includes UC-E13}}
-\ucrow{Description}{The system shall behave as described in the following use case when \textit{the AI model probes a free-text answer further}.}
-\ucrow{Precondition}{\textit{A free-text answer has been graded by the three judges (UC-E13), a follow-up is needed, and the follow-up limit of the activity has not been reached.}}
+\ucrow{Description}{The system shall behave as described in the following use case when \textit{a character asks the explorer a question about what they did}.}
+\ucrow{Precondition}{\textit{The engine has chosen the character and the hook of the question, and the explorer has not already answered that hook.}}
 \ucsteps{Ordinary Sequence}
-\ucstep{1}{The AI model \textit{generates a follow-up question within the expert's follow-up goal}.}
-\ucstep{2}{The system \textit{runs the output check}.}
-\ucstep{3}{The system \textit{shows the follow-up question}.}
-\ucstep{4}{Actor \textit{explorer answers the follow-up question}.}
-\ucstep{5}{The system \textit{has the three judges grade the follow-up answer} (UC-E13).}
-\ucstep{6}{Steps 1--5 \textit{repeat while the graded answer calls for a follow-up and the limit has not been reached}.}
-\ucrow{Postcondition}{\textit{The follow-up answers are stored with each judge's score, the combined grade, and their evidence.}}
+\ucstep{1}{The AI model \textit{writes the character's question for the hook, within the turn the engine assigns}.}
+\ucstep{2}{The system \textit{runs the rule checks on the question}.}
+\ucstep{3}{The system \textit{shows the question as the character's line}.}
+\ucstep{4}{Actor \textit{explorer answers the question}.}
+\ucstep{5}{The system \textit{resolves the answer as a turn} (UC-E13); \textit{the character may reply in one or two lines without judging it}.}
+\ucrow{Postcondition}{\textit{The question and the answer are stored in the run log, and the answer belongs to the segment graded under UC-E13.}}
 \ucsteps{Exceptions}
-\ucstep{1}{If \textit{generation takes longer than 2\,s}, the system \textit{shows progress} (NFR-01).}
-\ucstep{2}{If \textit{the output check fails or the provider returns an error}, the system \textit{shows the expert's default follow-up instead}.}
-\ucrow{Comments}{\textit{Follow-ups are generated within 5\,s at the 95th percentile (NFR-01), and only for free-text answers.}}
+\ucstep{1}{If \textit{narration takes longer than 2\,s}, the system \textit{shows progress} (NFR-01).}
+\ucstep{2}{If \textit{the question fails the rule checks}, \textit{it is regenerated up to twice and then written by another model of the role}; if \textit{no model passes}, the system \textit{pauses the run with its progress kept}.}
+\ucrow{Comments}{\textit{Only the engine decides whether a question may be asked, and a hook that nobody raises naturally moves to ``Looking back on the shift''. Narration is generated within 5\,s at the 95th percentile (NFR-01).}}
 \end{usecase}
 
 \begin{usecase}{UC-E15}{Get hint}
@@ -288,7 +285,7 @@ Explorer use cases.
 \ucsteps{Ordinary Sequence}
 \ucstep{1}{Actor \textit{explorer opens the hint}.}
 \ucstep{2}{The system \textit{shows the hint as an NPC line}.}
-\ucstep{3}{The system \textit{records the hint use and removes the +2 mark for this activity}.}
+\ucstep{3}{The system \textit{records the hint use, which lowers the weight of the response as evidence without blocking progress}.}
 \ucrow{Postcondition}{\textit{The hint use is recorded and shown in the summary.}}
 \end{usecase}
 
@@ -379,27 +376,26 @@ Domain expert use cases.
   \ucitem{DR-04 \textit{Scenario content}}
   \ucitem{DR-13 \textit{Scenario lifecycle record}}
   \ucitem{Includes UC-D02, UC-D03}}
-\ucrow{Description}{The system shall behave as described in the following use case when \textit{the domain expert chosen as author prepares the content of a scenario for a task}.}
+\ucrow{Description}{The system shall behave as described in the following use case when \textit{the domain expert chosen as author prepares the seed of a scenario for a task}.}
 \ucrow{Precondition}{\textit{The content administrator has opened the scenario for the task (UC-C04), and the domain expert is its author.}}
 \ucsteps{Ordinary Sequence}
 \ucstep{1}{Actor \textit{domain expert opens the empty scenario}.}
-\ucstep{2}{The system \textit{offers the situation types and company types}.}
-\ucstep{3}{Actor \textit{domain expert chooses a situation type and a company type}.}
-\ucstep{4}{Actor \textit{domain expert writes the scenario context}.}
-\ucstep{5}{The system \textit{generates the scenario content} (UC-D02).}
-\ucstep{6}{Actor \textit{domain expert reads the generated activities, rubric, and endings}.}
-\ucstep{7}{Actor \textit{domain expert sets the allowed task types of each activity within the level limits and scores each option}.}
-\ucstep{8}{Actor \textit{domain expert checks that every rubric anchor describes observable behaviour}.}
-\ucstep{9}{Actor \textit{domain expert adds sample answers} (UC-D03).}
-\ucstep{10}{Actor \textit{domain expert writes the hints, random events, and side quests}.}
-\ucstep{11}{The system \textit{runs the automatic checks}.}
-\ucstep{12}{Actor \textit{domain expert submits the scenario for review}.}
-\ucstep{13}{The system \textit{moves the scenario to Submitted}.}
+\ucstep{2}{The system \textit{offers two ways to supply the occupational knowledge: the AI interview or a direct draft} (D-99).}
+\ucstep{3}{Actor \textit{domain expert answers the interview and confirms its record, or writes the scenario context directly}.}
+\ucstep{4}{The system \textit{drafts the seed} (UC-D02).}
+\ucstep{5}{Actor \textit{domain expert reads the draft seed: the company, the characters, the canon nodes with their options, and the sub-items each segment observes}.}
+\ucstep{6}{Actor \textit{domain expert sets the key of every option and the check questions of every observed sub-item}.}
+\ucstep{7}{Actor \textit{domain expert checks that every check question describes observable behaviour}.}
+\ucstep{8}{Actor \textit{domain expert adds sample answers} (UC-D03).}
+\ucstep{9}{Actor \textit{domain expert writes the hooks of the questions characters may ask, the random events, and the side quests}.}
+\ucstep{10}{The system \textit{runs the automatic checks}.}
+\ucstep{11}{Actor \textit{domain expert submits the scenario for review}.}
+\ucstep{12}{The system \textit{moves the scenario to Submitted}.}
 \ucrow{Postcondition}{\textit{The scenario is Submitted, and the authorship of every part is recorded.}}
 \ucsteps{Exceptions}
-\ucstep{6}{If \textit{a part needs changes}, actor \textit{domain expert asks the AI model to revise that part}, the AI model \textit{revises it}, and the system \textit{saves a generation record}. Step 6 \textit{repeats}.}
-\ucstep{11}{If \textit{a check fails}, the system \textit{shows the failed part}, actor \textit{domain expert fixes it}, then step 11 \textit{repeats}.}
-\ucrow{Comments}{\textit{Steps 7--10 can be done in any order. Every free-text activity needs a follow-up goal and a default follow-up (FR-22). Only domain experts assigned to the occupation can author its scenarios (FR-22).}}
+\ucstep{5}{If \textit{a part needs changes}, actor \textit{domain expert asks the AI model to revise that part}, the AI model \textit{revises it}, and the system \textit{saves a generation record}. Step 5 \textit{repeats}.}
+\ucstep{10}{If \textit{a check fails}, the system \textit{shows the failed part}, actor \textit{domain expert fixes it}, then step 10 \textit{repeats}.}
+\ucrow{Comments}{\textit{Steps 6--9 can be done in any order. The expert, not a model, sets every key and anchor (D-99). Every hook states why the character would ask the question (FR-22, D-128); no default text is written to replace model output. Whether hints are written by the expert or derived by the engine is still open (A28). The prototype's drafting still produces the earlier activity format (Section 5.3.6). Only domain experts assigned to the occupation can author its scenarios (FR-22).}}
 \end{usecase}
 
 \begin{usecase}{UC-D02}{Generate scenario content}
@@ -408,20 +404,20 @@ Domain expert use cases.
   \ucitem{FR-42 \textit{Generation model and three judge models configured separately}}
   \ucitem{DR-05 \textit{Generated scenarios with provenance}}
   \ucitem{Included by UC-D01}}
-\ucrow{Description}{The system shall behave as described in the following use case when \textit{the AI model generates scenario content from the author's context}.}
-\ucrow{Precondition}{\textit{The author has chosen the situation and company type and written the scenario context.}}
+\ucrow{Description}{The system shall behave as described in the following use case when \textit{the AI model drafts a seed from the author's material}.}
+\ucrow{Precondition}{\textit{The author has confirmed the interview record or written the scenario context.}}
 \ucsteps{Ordinary Sequence}
-\ucstep{1}{Actor \textit{domain expert submits the context for generation}.}
-\ucstep{2}{The system \textit{sends the context, the task and skills of the level, and the generation rules of the occupation to the AI model}.}
-\ucstep{3}{The AI model \textit{generates the activities, the rubric, and the endings}.}
-\ucstep{4}{The system \textit{runs the automated validator on the output}.}
-\ucstep{5}{The system \textit{saves a generation record with the context, model, cost, and check result}.}
-\ucstep{6}{The system \textit{shows the generated content to the author}.}
-\ucrow{Postcondition}{\textit{The generated content and its generation record are stored.}}
+\ucstep{1}{Actor \textit{domain expert submits the material for drafting}.}
+\ucstep{2}{The system \textit{sends the de-identified material, the task and soft skills of the level, the seed schema, and the generation rules of the occupation to the AI model}.}
+\ucstep{3}{The AI model \textit{drafts the seed}.}
+\ucstep{4}{The system \textit{validates the draft against the seed schema and the content checks}.}
+\ucstep{5}{The system \textit{saves a generation record with the material, model, cost, and check result}.}
+\ucstep{6}{The system \textit{shows the draft to the author}.}
+\ucrow{Postcondition}{\textit{The draft seed and its generation record are stored.}}
 \ucsteps{Exceptions}
 \ucstep{3}{If \textit{the AI model fails}, the system \textit{switches to another available model}. If \textit{no model is available}, the system \textit{lists the run as failed with its cause} (UC-S08), then this use case \textit{is cancelled}.}
 \ucstep{4}{If \textit{the validator fails}, the system \textit{shows the failed checks with the content}. The scenario \textit{cannot be submitted until they pass}.}
-\ucrow{Comments}{\textit{The generation model always comes from a model family other than those of the three judges (FR-42). Every run can be traced back to its context and model (DR-05).}}
+\ucrow{Comments}{\textit{The generation model always comes from a model family other than those of the three judges (FR-42). The model sets no key or anchor. Every run can be traced back to its material and model (DR-05).}}
 \end{usecase}
 
 \begin{usecase}{UC-D03}{Build reference set}
@@ -881,7 +877,7 @@ System administrator use cases.
 \begin{usecase}{UC-S06}{Configure AI models}
 \ucrow{Dependencies}{%
   \ucitem{FR-42 \textit{Configure the generation model and the three judge models separately}}
-  \ucitem{NFR-05 \textit{No training on submitted data, no retention}}
+  \ucitem{NFR-05 \textit{Only de-identified text sent, under the provider conditions of Section 5.3.10}}
   \ucitem{NFR-12, NFR-14 \textit{Replaceable provider; grading validated against experts}}
   \ucitem{DC-01 \textit{Four different model families}}
   \ucitem{DR-17 \textit{Platform settings}}}
@@ -894,10 +890,10 @@ System administrator use cases.
 \ucstep{4}{The system \textit{checks that the four models come from four different model families}.}
 \ucstep{5}{The system \textit{saves the settings as a new version and logs the actor and time}.}
 \ucstep{6}{Actor \textit{system administrator views the saved settings}.}
-\ucrow{Postcondition}{\textit{The new models are used from the next AI request.}}
+\ucrow{Postcondition}{\textit{The new models are used by runs started afterwards.}}
 \ucsteps{Exceptions}
 \ucstep{4}{If \textit{two of the models share a model family}, the system \textit{rejects the settings and shows why}, then step 2 \textit{repeats}.}
-\ucrow{Comments}{\textit{Changing a provider needs no change to authored content (NFR-12). When a judge model changes, expert agreement is recomputed (NFR-14). Providers are set to keep no submitted data and not to train on it (NFR-05).}}
+\ucrow{Comments}{\textit{Changing a provider needs no change to authored content (NFR-12). When a judge model changes, expert agreement is recomputed (NFR-14). Every provider must meet the conditions of Section 5.3.10 (NFR-05). This use case is a target: at present the models come from the deployment configuration (Section 5.3.7).}}
 \end{usecase}
 
 \begin{usecase}{UC-S07}{Monitor operation cost}

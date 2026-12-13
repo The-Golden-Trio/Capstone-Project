@@ -1,4 +1,18 @@
 @startwbs SITE-01_ExplorerApp
+<style>
+wbsDiagram {
+  FontName Helvetica
+  LineColor #181818
+  node {
+    BackgroundColor #F1F1F1
+    LineColor #181818
+    Shadowing 0
+  }
+  arrow {
+    LineColor #181818
+  }
+}
+</style>
 * Explorer app
 ** Landing page
 ** Sign in / Register
@@ -9,9 +23,10 @@
 **** Level selection
 ***** Island Map
 ****** Side quest
-****** Scenario intro
-******* Scenario play
-******** Scenario summary
+****** Shift introduction
+******* Shift play
+******** Looking back on the shift
+********* Shift summary
 **** Rate occupation
 ** Profile
 *** Account settings

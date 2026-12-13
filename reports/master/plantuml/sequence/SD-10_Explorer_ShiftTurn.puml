@@ -1,49 +1,67 @@
 @startuml SD-10_Explorer_ShiftTurn
+' 10/12/2026: added the turn the engine resolves alone, the pause (D-92), and the
+' one-transaction grading job; messages shortened so the figure is readable in print.
+skinparam dpi 200
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ParticipantPadding 4
+skinparam sequence {
+  ArrowColor #181818
+  LifeLineBorderColor #181818
+  ParticipantBackgroundColor #F1F1F1
+  ParticipantBorderColor #181818
+  DatabaseBackgroundColor #F1F1F1
+  DatabaseBorderColor #181818
+  QueueBackgroundColor #F1F1F1
+  QueueBorderColor #181818
+}
+hide footbox
 
-actor Explorer
-participant "Explorer app" as App
-participant "Play" as Play
-participant "Result stream" as RS
+participant "Explorer\napp" as App
+participant "Play and\nresult stream" as Play
 database "PostgreSQL" as DB
 queue "Redis" as R
-participant "AI orchestration" as AI
-participant "Model gateway" as GW
+participant "AI\norchestration" as AI
+participant "Model\ngateway" as GW
 
-Explorer -> App : Act, say, choose, ask a hint, or let time run out
-App -> App : Compute provisional state with game-core
-App -> Play : Submit turn with turn id
-Play -> DB : Lock run, append turn event in one transaction
+App -> Play : turn with turn id
+Play -> DB : lock run,\nappend turn if new
 alt turn id already recorded
-  DB --> Play : Existing result
-else new turn
-  Play -> R : Enqueue shift-turn job
+  Play --> App : recorded result
+else engine resolves alone
+  Play --> App : 200, lines and scene
+else AI needed
+  Play -> R : turn job
+  Play --> App : 202, saved
+  R -> AI : take job
+  AI -> DB : load events, fold
+  loop until no AI is needed or the run pauses
+    AI -> GW : check or narrate\n(de-identified)
+    GW --> AI : output, cost,\nlatency
+    alt output accepted
+      AI -> DB : append output\nwith provenance
+      AI -> R : new lines
+      R --> Play : event
+      Play --> App : turn.lines
+    else no model left
+      AI -> DB : append pause
+      AI -> R : paused
+      R --> Play : event
+      Play --> App : run.paused
+    end
+  end
 end
-Play --> App : Accepted, job id
-App --> Explorer : Show "saved, assessing"
-
-R -> AI : Take job
-AI -> DB : Load run events
-AI -> AI : Fold events with game-core, find pending request
-opt engine needs a judgement or a scene
-  AI -> GW : Narrate scene / answer yes-no question (de-identified)
-  GW --> AI : Text with model, prompt version, cost, latency
-end
-AI -> DB : Append result events with provenance
-AI -> R : Publish turn result
-R --> RS : Turn result event
-RS --> App : Push event
-App --> Explorer : Show next beat
-
-opt a segment closed
-  AI -> GW : Grade segment against checklist (judge seats)
-  GW --> AI : Checklist marks with quotations
+opt turn closes a segment
+  note over DB : the grading job is recorded with\nthe event that closes the segment
+  R -> AI : take grading job
+  AI -> GW : segment and checklist,\nthree judges
+  GW --> AI : answers with\nquotations
   alt enough judges
-    AI -> DB : Append grading event
+    AI -> DB : append graded\nsegment
+    AI -> R : judgement.ready
   else too few judges
-    AI -> DB : Keep answer, mark pending
-    AI -> R : Publish provider delay
-    R --> RS : Provider delay event
-    RS --> App : Show wait message
+    AI -> R : retry later
   end
 end
 @enduml
