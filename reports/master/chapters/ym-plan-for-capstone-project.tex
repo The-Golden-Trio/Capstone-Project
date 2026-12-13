@@ -5,7 +5,7 @@
 This is a proposed plan for the 15-week capstone phase. It follows from the limitations of Section 8.2, and it has not yet been agreed with the advisor. Weeks are numbered from the start of the phase; calendar dates are set when the phase is confirmed.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.171\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.507\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.214\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.171\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.519\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.203\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Plan of the capstone phase.} \\
 \hline
 \textbf{Phase} & \textbf{Weeks} & \textbf{Work} & \textbf{Result that closes the phase} \\ \hline
@@ -13,10 +13,10 @@ This is a proposed plan for the 15-week capstone phase. It follows from the limi
 \hline
 \textbf{Phase} & \textbf{Weeks} & \textbf{Work} & \textbf{Result that closes the phase} \\ \hline
 \endhead
-A. Foundation & 1 to 3 & Decide the data-model entries still waiting; migrate the database; remove the modules outside CL-00; fix the failing test; add PostgreSQL and Redis to CI; tag tests with case identifiers & The prototype follows the data model; CI runs integration tests \\ \hline
+A. Foundation & 1 to 3 & Decide the data-model entries still waiting; migrate the database; remove the modules outside CL-00; add PostgreSQL and Redis to CI; tag tests with case identifiers & The prototype follows the data model; CI runs integration tests \\ \hline
 B. Explorer completion & 4 to 7 & Build ImportModule, CareerModule, and LifeModule; define the group ceilings and the numeric score; decide FR-07; connect the explorer screens that now show sample data & An explorer plays, scores, progresses, and sees a real profile \\ \hline
 C. Staff completion & 8 to 10 & Release publication, play-test, grading-\allowbreak{}quality tools, monitoring, and the administrator's screens; author further scenarios with the experts & A scenario goes from seed to published release without developer help \\ \hline
-D. Measurement & 11 to 13 & Build the reference set; measure agreement, latency, cost, and failover (NFR-01, 02, 04, 11 to 15); fix mobile performance and accessibility; manual accessibility audit & Chapter 7 completed with measured results \\ \hline
+D. Measurement & 11 to 13 & Build the reference set; measure agreement, latency, cost, and failover (NFR-01, 02, 04, 11 to 15) and the other non-\allowbreak{}functional requirements; load test on the Stage 1 host; fix mobile performance and accessibility; manual accessibility audit; MC/DC by hand & Chapter 7 completed with measured results \\ \hline
 E. Pilot and delivery & 14 to 15 & Comprehension and usability sessions (NFR-09); penetration test; Stage 1 deployment; final report & Deployed system, final report \\ \hline
 \end{longtable}
 }

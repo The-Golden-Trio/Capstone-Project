@@ -2,39 +2,41 @@
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 1148    4.764902/s
-    checks_succeeded...: 100.00% 1148 out of 1148
-    checks_failed......: 0.00%   0 out of 1148
+    checks_total.......: 3172    8.773703/s
+    checks_succeeded...: 100.00% 3172 out of 3172
+    checks_failed......: 0.00%   0 out of 3172
 
+    ✓ POST /shift-runs 2xx
+    ✓ GET /shift-runs/:id/scene 2xx
+    ✓ GET /v1/me 2xx
     ✓ GET /auth/me 2xx
-    ✓ GET /content/scenarios/:key 2xx
-    ✓ GET /content/bootstrap 2xx
-    ✓ POST /runs 2xx
-    ✓ GET /content/galaxy 2xx
-    ✓ GET /profile 2xx
-    ✓ GET /profile/progress 2xx
-    ✓ GET /profile/roles/:role 2xx
-    ✓ GET /profile/runs 2xx
-    ✓ POST /runs/:id/complete 2xx
+    ✓ POST /turns 2xx
+    ✓ GET /shift-runs/:id/scene (poll) 2xx
+    ✓ GET /shift-runs/tasks 2xx
+    ✓ GET /shift-runs/:id/summary 2xx
 
     CUSTOM
-    t_run_complete.................: avg=16.76ms med=14.92ms p(95)=31.97ms p(99)=37.92ms  max=42.22ms 
+    c_settle_polls.................: 826    2.284703/s
+    c_shifts_finished..............: 42     0.116171/s
+    t_turn_ack_200.................: avg=14.98ms  med=13.66ms  p(95)=28.86ms  p(99)=37.61ms  max=90.57ms 
+    t_turn_ack_202.................: avg=17.85ms  med=15.79ms  p(95)=31.63ms  p(99)=45.17ms  max=169.07ms
+    t_turn_settle..................: avg=123.21ms med=120.92ms p(95)=139.58ms p(99)=151.14ms max=274.07ms
 
     HTTP
-    http_req_duration..............: avg=12.92ms med=7.58ms  p(95)=35.21ms p(99)=141.06ms max=196.57ms
-      { expected_response:true }...: avg=12.92ms med=7.58ms  p(95)=35.21ms p(99)=141.06ms max=196.57ms
-    http_req_failed................: 0.00%  0 out of 1198
-    http_reqs......................: 1198   4.972433/s
+    http_req_duration..............: avg=13.33ms  med=7.8ms    p(95)=29.46ms  p(99)=140.98ms max=352.56ms
+      { expected_response:true }...: avg=13.33ms  med=7.8ms    p(95)=29.46ms  p(99)=140.98ms max=352.56ms
+    http_req_failed................: 0.00%  0 out of 3222
+    http_reqs......................: 3222   8.912002/s
 
     EXECUTION
-    iteration_duration.............: avg=54.56s  med=53.43s  p(95)=1m8s    p(99)=1m11s    max=1m15s   
-    iterations.....................: 182    0.755411/s
-    vus............................: 20     min=0         max=50
+    iteration_duration.............: avg=1m2s     med=23.15s   p(95)=3m58s    p(99)=4m6s     max=4m10s   
+    iterations.....................: 217    0.600219/s
+    vus............................: 33     min=0         max=50
     vus_max........................: 50     min=50        max=50
 
     NETWORK
-    data_received..................: 26 MB  107 kB/s
-    data_sent......................: 483 kB 2.0 kB/s
+    data_received..................: 45 MB  123 kB/s
+    data_sent......................: 1.6 MB 4.4 kB/s
 
 
 

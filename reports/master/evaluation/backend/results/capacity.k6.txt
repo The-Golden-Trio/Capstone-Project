@@ -1,29 +1,31 @@
+time="2026-12-12T20:10:44+07:00" level=warning msg="Insufficient VUs, reached 2000 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=r3000
+time="2026-12-12T20:11:15+07:00" level=warning msg="Insufficient VUs, reached 2000 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=r4000
 
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 151834  434.140451/s
-    checks_succeeded...: 100.00% 151834 out of 151834
-    checks_failed......: 0.00%   0 out of 151834
+    checks_total.......: 589336  1071.11162/s
+    checks_succeeded...: 100.00% 589336 out of 589336
+    checks_failed......: 0.00%   0 out of 589336
 
     ✓ 2xx
 
     HTTP
-    http_req_duration..............: avg=27.91ms med=2.43ms p(95)=147.25ms p(99)=593ms   max=1.31s
-      { expected_response:true }...: avg=27.91ms med=2.43ms p(95)=147.25ms p(99)=593ms   max=1.31s
-    http_req_failed................: 0.00%  0 out of 152034
-    http_reqs......................: 152034 434.712313/s
+    http_req_duration..............: avg=194.09ms med=1.14ms p(95)=722.71ms p(99)=877.1ms  max=1.14s
+      { expected_response:true }...: avg=194.09ms med=1.14ms p(95)=722.71ms p(99)=877.1ms  max=1.14s
+    http_req_failed................: 0.00%  0 out of 589736
+    http_reqs......................: 589736 1071.838616/s
 
     EXECUTION
-    dropped_iterations.............: 1172   3.351111/s
-    iteration_duration.............: avg=27.87ms med=2.51ms p(95)=145.08ms p(99)=593.3ms max=1.31s
-    iterations.....................: 151834 434.140451/s
-    vus............................: 16     min=0           max=592
-    vus_max........................: 946    min=400         max=946
+    dropped_iterations.............: 36171  65.74039/s
+    iteration_duration.............: avg=194.26ms med=1.2ms  p(95)=722.86ms p(99)=877.24ms max=1.22s
+    iterations.....................: 589336 1071.11162/s
+    vus............................: 1917   min=0           max=2000
+    vus_max........................: 4000   min=400         max=4000
 
     NETWORK
-    data_received..................: 299 MB 854 kB/s
-    data_sent......................: 50 MB  144 kB/s
+    data_received..................: 1.8 GB 3.3 MB/s
+    data_sent......................: 201 MB 365 kB/s
 
 
 

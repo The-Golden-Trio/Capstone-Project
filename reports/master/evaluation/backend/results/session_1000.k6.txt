@@ -1,40 +1,64 @@
+time="2026-12-12T19:49:06+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxkeskny00ggjh742r57vw0x/turns\": read tcp 127.0.0.1:57404->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:49:20+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxkesmed00h7jh7427h04gd6/turns\": read tcp 127.0.0.1:58862->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:49:24+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxketxt500x5jh74gk3em4ve/turns\": read tcp 127.0.0.1:58063->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:49:25+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxkesokn00i5jh7406euikzo/turns\": read tcp 127.0.0.1:58149->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:49:39+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxkev4d60133jh74hmir0v3g/turns\": read tcp 127.0.0.1:60917->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:49:41+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxketgz000t0jh7441epcb6b/turns\": read tcp 127.0.0.1:60580->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:49:43+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxketec300s8jh74ndunumoy/turns\": read tcp 127.0.0.1:61401->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:49:47+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxkesuq300khjh74eykeahjj/turns\": read tcp 127.0.0.1:61783->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:50:11+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxkeswsi00lejh74vs439e0d/turns\": read tcp 127.0.0.1:64443->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:50:13+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxket5rn00prjh74hahjmhd1/turns\": read tcp 127.0.0.1:64547->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:50:15+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxkeubtf00zejh74q8tak71c/turns\": read tcp 127.0.0.1:64833->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:50:17+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxket1ta00o4jh74sfikt328/turns\": read tcp 127.0.0.1:65024->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:50:20+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxkeuk48010zjh747nhriok0/turns\": read tcp 127.0.0.1:65258->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:50:34+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxkeswa000l7jh748xc7opmi/turns\": read tcp 127.0.0.1:50056->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:50:35+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxkevktd014bjh74cvh2kc9k/turns\": read tcp 127.0.0.1:50176->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:50:37+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxkesw1m00l1jh749i1x52y6/turns\": read tcp 127.0.0.1:50397->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:50:47+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxkeuly00118jh74lxb684t7/turns\": read tcp 127.0.0.1:51506->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:50:53+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxketj4x00txjh74hye18xkq/turns\": read tcp 127.0.0.1:52033->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:50:54+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxketdms00ryjh74kxkzwpun/turns\": read tcp 127.0.0.1:52079->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:50:58+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxket4th00pdjh74m226n6ag/turns\": read tcp 127.0.0.1:52269->127.0.0.1:3000: read: connection reset by peer"
+time="2026-12-12T19:51:47+07:00" level=warning msg="Request Failed" error="Post \"http://localhost:3000/api/v1/shift-runs/cmxkew99l015jjh744zoylsku/turns\": read tcp 127.0.0.1:57722->127.0.0.1:3000: read: connection reset by peer"
 
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 22998   89.289203/s
-    checks_succeeded...: 100.00% 22998 out of 22998
-    checks_failed......: 0.00%   0 out of 22998
+    checks_total.......: 75318  197.628034/s
+    checks_succeeded...: 99.93% 75270 out of 75318
+    checks_failed......: 0.06%  48 out of 75318
 
-    ✓ GET /content/scenarios/:key 2xx
+    ✓ GET /v1/me 2xx
+    ✓ POST /shift-runs 2xx
+    ✓ GET /shift-runs/:id/scene 2xx
     ✓ GET /auth/me 2xx
-    ✓ GET /content/bootstrap 2xx
-    ✓ POST /runs 2xx
-    ✓ GET /content/galaxy 2xx
-    ✓ GET /profile 2xx
-    ✓ GET /profile/progress 2xx
-    ✓ GET /profile/roles/:role 2xx
-    ✓ GET /profile/runs 2xx
-    ✓ POST /runs/:id/complete 2xx
+    ✗ POST /turns 2xx
+      ↳  99% — ✓ 31682 / ✗ 48
+    ✓ GET /shift-runs/:id/scene (poll) 2xx
+    ✓ GET /shift-runs/tasks 2xx
+    ✓ GET /shift-runs/:id/summary 2xx
 
     CUSTOM
-    t_run_complete.................: avg=16.5ms  med=12.64ms p(95)=36.62ms p(99)=80.91ms  max=207.75ms
+    c_settle_polls.................: 29903  78.462932/s
+    c_shifts_finished..............: 843    2.21196/s
+    t_turn_ack_200.................: avg=72.56ms  med=9.02ms   p(95)=448.35ms p(99)=593ms    max=859.27ms
+    t_turn_ack_202.................: avg=115.64ms med=13.22ms  p(95)=659.8ms  p(99)=842.89ms max=1.11s   
+    t_turn_settle..................: avg=525.4ms  med=118.76ms p(95)=2.66s    p(99)=3.17s    max=3.53s   
 
     HTTP
-    http_req_duration..............: avg=12.13ms med=5.21ms  p(95)=63.7ms  p(99)=138.56ms max=284.64ms
-      { expected_response:true }...: avg=12.13ms med=5.21ms  p(95)=63.7ms  p(99)=138.56ms max=284.64ms
-    http_req_failed................: 0.00%  0 out of 23998
-    http_reqs......................: 23998  93.171679/s
+    http_req_duration..............: avg=95.91ms  med=9.27ms   p(95)=482.67ms p(99)=715.07ms max=1.55s   
+      { expected_response:true }...: avg=95.96ms  med=9.28ms   p(95)=482.71ms p(99)=715.13ms max=1.55s   
+    http_req_failed................: 0.06%  48 out of 76318
+    http_reqs......................: 76318  200.251949/s
 
     EXECUTION
-    iteration_duration.............: avg=54.59s  med=53.35s  p(95)=1m9s    p(99)=1m14s    max=1m17s   
-    iterations.....................: 3647   14.159393/s
-    vus............................: 394    min=0          max=1000
-    vus_max........................: 1000   min=1000       max=1000
+    iteration_duration.............: avg=1m6s     med=23.4s    p(95)=4m8s     p(99)=4m16s    max=4m28s   
+    iterations.....................: 4175   10.954845/s
+    vus............................: 591    min=0           max=1000
+    vus_max........................: 1000   min=1000        max=1000
 
     NETWORK
-    data_received..................: 528 MB 2.0 MB/s
-    data_sent......................: 9.8 MB 38 kB/s
+    data_received..................: 1.3 GB 3.4 MB/s
+    data_sent......................: 36 MB  95 kB/s
 
 
 

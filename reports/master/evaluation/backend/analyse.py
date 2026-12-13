@@ -1,6 +1,6 @@
 """Summarise k6 CSV output per endpoint, excluding the login requests made in setup().
 
-Usage: python3 analyse.py <k6 csv> [<cpu csv>]
+Usage: python3 analyse.py <k6 csv> [api=<cpu csv>] [worker=<cpu csv>]
 Prints JSON with overall and per-endpoint request counts, rates, latency percentiles
 and error counts, and, if given, the API process CPU and memory during the run.
 """
@@ -32,12 +32,16 @@ def stats(durs, errs, t0, t1):
     }
 
 
-def main(path, cpu_path=None):
+def main(path, *cpu_args):
     by = defaultdict(list)
+    custom = defaultdict(list)
     err = defaultdict(int)
     ts = []
     with open(path) as f:
         for row in csv.DictReader(f):
+            if row["metric_name"].startswith(("t_", "c_")):
+                custom[row["metric_name"]].append(float(row["metric_value"]))
+                continue
             if row["metric_name"] != "http_req_duration" or row["name"] == "setup":
                 continue
             d = float(row["metric_value"])
@@ -52,15 +56,21 @@ def main(path, cpu_path=None):
         "overall": stats(allv, sum(err.values()), t0, t1),
         "endpoints": {k: stats(v, err[k], t0, t1) for k, v in sorted(by.items(), key=lambda kv: -len(kv[1]))},
     }
-    if cpu_path:
+    out["custom"] = {
+        k: ({"n": len(v), "sum": sum(v)} if k.startswith("c_") else stats(v, 0, t0, t1))
+        for k, v in sorted(custom.items())
+    }
+    for arg in cpu_args:
+        label, cpu_path = arg.split("=", 1)
         cpu, rss = [], []
         with open(cpu_path) as f:
             for line in f:
                 parts = line.strip().split(",")
-                if len(parts) == 3 and parts[1]:
+                # Only the seconds of the test window: the sign-in of setup() and the idle tail are left out.
+                if len(parts) == 3 and parts[1] and t0 + 2 <= int(parts[0]) <= t1:
                     cpu.append(float(parts[1]))
                     rss.append(int(parts[2]) / 1024)
-        out["api_process"] = {
+        out[label + "_process"] = {
             "cpu_mean_pct": round(sum(cpu) / len(cpu), 1),
             "cpu_max_pct": round(max(cpu), 1),
             "rss_max_mb": round(max(rss)),
