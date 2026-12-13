@@ -1,0 +1,72 @@
+@startuml AD-01i_Explorer_PlayShift
+' Shift flow (game design W45, D-127 to D-130, D-144); realised by SD-10.
+' Replaces AD-01d (activity flow, prototype history) as the core exploration flow.
+' Kept short so that it stays readable on one printed page; exceptions are in UC-E11 and UC-E13.
+skinparam dpi 200
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 15
+skinparam ActivityFontSize 15
+skinparam ActivityDiamondFontSize 14
+skinparam ArrowFontSize 14
+skinparam SwimlaneTitleFontSize 18
+skinparam ActivityBackgroundColor #F1F1F1
+skinparam ActivityBorderColor #181818
+skinparam ActivityDiamondBackgroundColor #F1F1F1
+skinparam ActivityDiamondBorderColor #181818
+skinparam ArrowColor #181818
+skinparam SwimlaneBorderColor #181818
+skinparam shadowing false
+
+|Explorer|
+|System|
+|AI Model|
+
+|Explorer|
+start
+:Start or resume shift;
+|System|
+:Rebuild run from its events;
+:Show introduction (new run),
+workspace, and clock;
+repeat
+  |Explorer|
+  :Act: use a tool, talk,
+  write, or choose;
+  |System|
+  :Record turn once,
+  advance clock, fire due nodes;
+  if () then ([AI needed])
+    |AI Model|
+    :Answer yes-or-no check
+    or write characters' lines;
+    |System|
+    :Check output; regenerate
+    or switch model if rejected;
+    if () then ([accepted])
+      :Record output;
+    else ([no model left])
+      :Pause run,
+      keep progress;
+      |Explorer|
+      :Resume later;
+      |System|
+    endif
+  else ([engine alone])
+  endif
+  |System|
+  :Show result; queue grading
+  if a segment closed;
+repeat while () is ([shift continues]) not ([shift over])
+|Explorer|
+:Look back on the shift;
+|AI Model|
+:Three judges answer the
+checklist of each closed segment;
+|System|
+:Verify quotations,
+compute and combine levels;
+|Explorer|
+:View result, evidence,
+and guidance;
+stop
+@enduml

@@ -15,7 +15,7 @@ The implementation follows one vertical slice through the whole system rather th
 
 \subsubsection{Repository and tooling}
 
-The code is one monorepo managed with pnpm and Nx, matching the decision of one deployable codebase (DR-8); continuous integration uses Node.js 22. The packages follow the architecture: two applications for the two client populations (DR-7), the API with its worker role, and \texttt{game-\allowbreak{}core} as the one place for rules that run in the browser and on the server (DR-2). Figure PK-01 (Appendix 2) shows the packages and how they depend on one another.
+The code is one monorepo managed with pnpm and Nx, matching the decision of one deployable codebase (AR-8); continuous integration uses Node.js 22. The packages follow the architecture: two applications for the two client populations (AR-7), the API with its worker role, and \texttt{game-\allowbreak{}core} as the one place for rules that run in the browser and on the server (AR-2). Figure PK-01 (Appendix 2) shows the packages and how they depend on one another.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.277\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.718\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
@@ -127,12 +127,11 @@ Each constraint of Section 5.3.1 is a mechanism in code. The table gives the mec
 \hline
 \textbf{Mechanism} & \textbf{Design} & \textbf{Implementation} \\ \hline
 \endhead
-No model call inside a request & 5.3.1, DR-1 & An answer is stored with its job in one transaction and the request returns 202; a worker takes the job from one of four BullMQ queues (\texttt{grading}, \texttt{shift-\allowbreak{}turn}, \texttt{generation}, \texttt{email}) \\ \hline
-Result by server-sent events & 5.3.7 & \texttt{GET /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}stream} through Redis publish--subscribe; reconnection with \texttt{Last-\allowbreak{}Event-\allowbreak{}ID} \\ \hline
-Run as append-only events & 5.3.1, DR-2 & Table \texttt{run\_\allowbreak{}event}; state is a fold of the events through \texttt{game-\allowbreak{}core} (\texttt{foldPlay}, and the shift engine in \texttt{game-\allowbreak{}core/\allowbreak{}src/\allowbreak{}shift}); model output enters as events with model, prompt version, cost, and latency \\ \hline
-Safe repeated submission & SD-10 & A turn identifier makes a resubmitted turn return the stored result instead of a second job \\ \hline
-Two roles from one build & 5.3.1 & \texttt{main.\allowbreak{}js} starts the API, or the worker with \texttt{-\allowbreak{}-\allowbreak{}worker}; they share only the queues and Redis \\ \hline
-Model gateway as port and adapter & DC-02, NFR-12 & Adapters per provider, a registry of models in three tiers, failover to a model of the same role, circuit breaker, cost ledger, a ceiling per session \\ \hline
+No model call inside a request & 5.3.1, AR-1 & An answer is stored with its job in one transaction and the request returns 202; a worker takes the job from a BullMQ queue (\texttt{grading}, \texttt{shift-\allowbreak{}turn}, generation) \\ \hline
+Result by server-sent events & 5.3.7 & \texttt{GET /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}stream} through Redis; reconnection with \texttt{Last-\allowbreak{}Event-\allowbreak{}ID} \\ \hline
+Run as append-only events & 5.3.1, AR-3 & Table \texttt{run\_\allowbreak{}event}; state is a fold of the events through \texttt{game-\allowbreak{}core} (\texttt{foldPlay}, and the shift engine in \texttt{game-\allowbreak{}core/\allowbreak{}src/\allowbreak{}shift}); model output enters as events with model, prompt version, cost, and latency \\ \hline
+Two roles from one build & 5.3.1 & \texttt{main.\allowbreak{}js} starts the API, or the worker with \texttt{-\allowbreak{}-\allowbreak{}worker}; they share only the queue and Redis \\ \hline
+Model gateway as port and adapter & DC-02, NFR-12 & Adapters per provider, a registry of models, failover to a model of the same role, circuit breaker, cost ledger, call budget \\ \hline
 Judges from different families & DC-01 & Three judge seats from three providers; the panel refuses to start, with the reason logged, if the families would coincide with the narrator's \\ \hline
 Assessment by a panel & 5.3.6, FR-11 & A panel of three judges returns marks with verbatim quotations, and a quotation not found in the answer is rejected; too few judges leaves the answer pending (D-108); in the shift flow each segment of evidence is graded against a checklist \\ \hline
 Narration and follow-up & 5.3.6, FR-12 & Narrator service with versioned prompts and output rules; de-\allowbreak{}identification of the player's text before every call (DC-03) \\ \hline
@@ -145,7 +144,7 @@ Errors & 5.3.7 & Problem Details with stable codes \\ \hline
 
 \subsection{Testing}
 
-The table gives every kind of test that the plan of Section 5.3.9 names or that the quality of this system calls for, whether it has been done, and where its result is. The rest of the section reports the automated tests; the measurements of performance, accessibility, and AI quality are in Chapter 7.
+The table gives every kind of test that the test plan names or that the quality of this system calls for, whether it has been done, and where its result is. The rest of the section reports the automated tests; the measurements of performance, accessibility, and AI quality are in Chapter 7.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.448\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.433\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.114\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
@@ -162,7 +161,7 @@ AI flow with a fake model, and the AI laboratory & Done & 6.2.2 \\ \hline
 Quality of AI grading (agreement, consistency, real quotes) & Pilot on three scripted playthroughs, no independent labels & 7.3 \\ \hline
 Integration with PostgreSQL and Redis & Not done; the continuous integration starts neither a database nor Redis & 8.2 \\ \hline
 End-to-end in a browser & Not done & 8.2 \\ \hline
-Contract of the 109 operations against the OpenAPI file & Not done & 5.3.9 \\ \hline
+Contract of the 109 operations against the OpenAPI file & Not done & 8.2 \\ \hline
 Performance and capacity & Done on one laptop with a stand-in model & 7.2 \\ \hline
 Accessibility and mobile performance & Automated audit only & 7.1 \\ \hline
 Security & One scripted playthrough with injected instructions; no penetration test & 6.2.2, 8.2 \\ \hline
@@ -274,7 +273,7 @@ Two limits apply to these figures. First, Jest with the V8 provider counts state
 
 The coverage is uneven, and the unevenness follows where the tests were written. The shared rules and the AI layer are well covered: in \texttt{game-\allowbreak{}core} the shift engine reaches 91.2\% of statements and 85.1\% of branches, and in the API the gateway, the narrator, and the judge panel reach 97\% to 100\% of statements and 82\% to 94\% of branches. The services that need a database to run (authentication, catalogue, review, scenario, publishing, profile, and their controllers) are loaded by no test, so their coverage is 0\%. The staff application is the least covered.
 
-The 37 white-box targets of Section 5.3.9 that have code (the thirty-\allowbreak{}eighth, economy and health, is not written) cover 66 files. Their coverage is below.
+The 37 white-box targets of Appendix 5 that have code (the thirty-\allowbreak{}eighth, economy and health, is not written) cover 66 files. Their coverage is below.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.303\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.159\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.140\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.392\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
@@ -298,7 +297,7 @@ All 66 files & 60.7\% (7,103 of 11,694) & 81.8\% (2,255 of 2,756), loaded files 
 \end{longtable}
 }
 
-Against the thresholds of Section 5.3.9, four of the fifteen targets in \texttt{game-\allowbreak{}core} reach 85\% of branches (scenario flags and context, NPC cards, the RIASEC and zodiac rules, and the shift engine). Among the AI targets the gateway reaches 88.7\% against the proposed 90\%, and the adapters, the narrator, and the judge combination are above it. Eight targets are not loaded by any test.
+Against the proposed thresholds of Appendix 5, four of the fifteen targets in \texttt{game-\allowbreak{}core} reach 85\% of branches (scenario flags and context, NPC cards, the RIASEC and zodiac rules, and the shift engine). Among the AI targets the gateway reaches 88.7\% against the proposed 90\%, and the adapters, the narrator, and the judge combination are above it. Eight targets are not loaded by any test.
 
 For path coverage, the table gives the functions of the shift engine, the seed lint, the activity engine, the gateway, and the judges with the highest cyclomatic complexity.
 

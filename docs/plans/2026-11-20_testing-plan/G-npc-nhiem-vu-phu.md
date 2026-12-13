@@ -11,19 +11,19 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 
 ## Lớp tương đương và biên
 
-| Biến                           | Lớp hoặc giá trị                                                                | Biên                                                    | Nguồn                                   |
-| ------------------------------ | ------------------------------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------- |
-| Số lá                          | 22                                                                              | 21; 22; 23                                              | D-133                                   |
-| Lá mở sẵn                      | 6: Chàng Khờ, Nữ Tư Tế, Hoàng Hậu, Hoàng Đế, Tình Nhân, Mặt Trời                | 5; 6; 7                                                 | N1 (đã chốt)                            |
-| Đường mở lá còn lại            | 13 lá bằng danh thiếp hoặc ô người mới; 3 lá bằng cột mốc                       |                                                         | Kinh tế và sức khoẻ, khối 4             |
-| Số chương mỗi lá               | 3                                                                               | 2; 3; 4                                                 | ERD `(3,3)`                             |
-| Số năng lực mỗi lá             | 1–2 (năng lực 1 ở mức Gắn bó, năng lực 2 ở Tri kỷ)                              | 0; 1; 2; 3                                              | ERD `(1,2)`; Kinh tế và sức khoẻ khối 4 |
-| Mức thân                       | Gặp → Thân → Gắn bó → Tri kỷ                                                    | ngưỡng điểm chưa chốt (N2)                              | Hồ sơ NPC §3, N2                        |
-| Điều kiện mở chương (`unlock`) | `min_intimacy`, vé, cột mốc, `min_health`                                       | từng điều kiện đúng và sai                              | ERD `NPC_CHAPTER`                       |
-| Trần độ dài thẻ                | khối người ≤ 250 tiếng; khối đời tư ≤ 200, hoặc ≤ 260 gồm cả ký ức và đỉnh điểm | 250/251; 200/201; 260/261                               | Hồ sơ NPC §6 (đã chốt)                  |
-| Biểu cảm hiếm                  | `hiem_dung` ≤ 10% số nhịp; cuộc nói từ 6 nhịp phải dùng ít nhất 3 mặt khác nhau | 10 nhịp có 1 và 2 nhịp hiếm; 5 và 6 nhịp với 2 và 3 mặt | Hồ sơ NPC §9 mục 4                      |
-| Thưởng nhiệm vụ phụ            | cố định; tổng không vượt quỹ 10% của cấp                                        | 10% và 10,1%                                            | D-119, N5                               |
-| Số nhóm đồ                     | 28                                                                              |                                                         | Hồ sơ NPC §5.2                          |
+| Biến                           | Lớp hoặc giá trị                                                                | Biên                                                              | Nguồn                     |
+| ------------------------------ | ------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------- |
+| Số lá                          | 22                                                                              | 21; 22; 23                                                        | D-133                     |
+| Lá mở sẵn                      | 6 lá trong bộ bài v1.0 dùng làm dữ liệu thử                                     | đối chiếu tập lá mở sẵn với cấu hình                              | D-133; 07 A28/N4          |
+| Đường mở lá còn lại            | danh thiếp, ô người mới và mốc mở từng lá theo cấu hình thử                     | thử từng mốc độc lập; ô người mới có lá hợp lệ                    | Kinh tế và sức khoẻ §B2.6 |
+| Số chương mỗi lá               | 3                                                                               | 2; 3; 4                                                           | ERD `(3,3)`               |
+| Số năng lực mỗi lá             | 1–2 trong schema của cast v1.0; tác dụng cụ thể chờ duyệt                       | 0; 1; 2; 3                                                        | ERD `(1,2)`; 07 H16       |
+| Mức thân                       | Quen biết → Bạn bè → Thân thiết → Tri kỷ                                        | ngưỡng chương 2/3, 9/10, 19/20 điểm; hoàn thành chương để lên mức | D-142                     |
+| Điều kiện mở chương (`unlock`) | `min_intimacy`, vé, cột mốc, `min_health`                                       | từng điều kiện đúng và sai                                        | ERD `NPC_CHAPTER`         |
+| Trần độ dài thẻ                | khối người ≤ 250 tiếng; khối đời tư ≤ 200, hoặc ≤ 260 gồm cả ký ức và đỉnh điểm | 250/251; 200/201; 260/261                                         | Hồ sơ NPC §6 (đã chốt)    |
+| Biểu cảm hiếm                  | `hiem_dung` ≤ 10% số nhịp; cuộc nói từ 6 nhịp phải dùng ít nhất 3 mặt khác nhau | 10 nhịp có 1 và 2 nhịp hiếm; 5 và 6 nhịp với 2 và 3 mặt           | Hồ sơ NPC §9 mục 4        |
+| Thưởng nhiệm vụ phụ            | cố định; tổng không vượt quỹ 10% của cấp                                        | 10% và 10,1%                                                      | D-119, N5                 |
+| Số nhóm đồ                     | 28                                                                              |                                                                   | Hồ sơ NPC §5.2            |
 
 ## Thẻ ca kiểm
 
@@ -42,14 +42,14 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 
 ### TC-G-BVA-01 · Lá mở ban đầu và đường mở thêm
 
-- **Nguồn:** N1 (đã chốt); Kinh tế và sức khoẻ khối 4; ERD `EXPLORER =M= KNOWS`
+- **Nguồn:** D-133; Kinh tế và sức khoẻ §B2.6; ERD quan hệ `KNOWS`; 07 A28/N4
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, giá trị biên
 - **Ưu tiên:** Cao
-- **Tiền điều kiện:** explorer mới tạo
-- **Dữ liệu vào:** khởi tạo; mua danh thiếp; nhận ô người mới ở cấp mới; đạt cột mốc mở lá
-- **Các bước:** 1. Đọc tập lá đã mở. 2. Thực hiện từng đường mở. 3. Đọc lại.
-- **Kết quả mong đợi:** khi khởi tạo đúng 6 lá mở sẵn; danh thiếp mở một lá chọn trước (xu); ô người mới mỗi cấp bốc một lá chưa mở miễn phí; cột mốc mở 3 lá; lá chưa mở không được bốc vào cast của màn; tổng đường mở hết cả 22 lá (6 + 13 + 3)
-- **Hậu điều kiện:** mua danh thiếp ghi một `XU_TRANSACTION`; giá danh thiếp là tham số (N3 chưa chốt), kiểm số xu trừ khớp giá cấu hình
+- **Tiền điều kiện:** bộ bài v1.0 và cấu hình đường mở lá dùng làm dữ liệu kiểm tạm
+- **Dữ liệu vào:** bộ bài ban đầu, danh thiếp, lá chưa mở hợp ô người mới và các mốc độc lập
+- **Các bước:** 1. Khởi tạo hồ sơ và đọc các lá đã mở. 2. Mua danh thiếp hợp lệ. 3. Thử ô người mới khi còn lá hợp vai. 4. Thử riêng từng mốc. 5. Thử bốc lá còn khoá qua bộ bài công ty.
+- **Kết quả mong đợi:** tập ban đầu khớp sáu lá của bộ dữ liệu thử. Danh thiếp mở lá đã chọn và trừ theo giá cấu hình. Ô người mới mở miễn phí một lá hợp lệ. Mỗi mốc chỉ mở lá gắn với mốc đó. Bộ bài công ty từ chối lá còn khoá
+- **Hậu điều kiện:** mua danh thiếp ghi một `XU_TRANSACTION` theo giá cấu hình
 - **Tự động hoá:** `packages/game-core/src/domain/npc.spec.ts` (dự kiến)
 - **Trạng thái:** Chờ hiện thực
 
@@ -92,15 +92,15 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 - **Tự động hoá:** `domain/narration/beats.spec.ts` (mở rộng)
 - **Trạng thái:** Chạy được
 
-### TC-G-ST-01 · Độ thân, chương và năng lực
+### TC-G-ST-01 · Độ thân, chương và phần thưởng quan hệ
 
-- **Nguồn:** Hồ sơ NPC §3 (mức thân), Kinh tế và sức khoẻ khối 4 (chương, năng lực), N2; ERD `INTIMACY_GAIN`, `NPC_CHAPTER`, `NPC_ABILITY`
+- **Nguồn:** D-142; Kinh tế và sức khoẻ §B2.6; ERD `INTIMACY_GAIN`, `NPC_CHAPTER`
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, chuyển trạng thái
 - **Ưu tiên:** Cao
-- **Tiền điều kiện:** explorer đã mở lá L; ngưỡng điểm thân là tham số (N2 chưa chốt)
-- **Dữ liệu vào:** cộng điểm thân qua nhiệm vụ phụ; quà đúng gu; sinh nhật NPC; hoàn thành chương
-- **Các bước:** 1. Cộng điểm thân. 2. Kiểm tra mức. 3. Hoàn thành chương 1, 2, 3.
-- **Kết quả mong đợi:** mức thân đi Gặp → Thân → Gắn bó → Tri kỷ theo ngưỡng cấu hình; chương 1 mở ở Gặp và nâng lên Thân, chương 2 mở ở Thân và nâng lên Gắn bó, chương 3 mở ở Gắn bó và nâng lên Tri kỷ; năng lực 1 mở ở Gắn bó, năng lực 2 ở Tri kỷ; hoạt động ngoài dòng chương chỉ cộng điểm thân, không nâng chương; **mức thân không bao giờ giảm**
+- **Tiền điều kiện:** explorer ở mức Quen biết với lá L, đủ các điều kiện mở chương khác
+- **Dữ liệu vào:** điểm thân 2/3, 9/10 và 19/20 theo thứ tự chương; ca đầu có nhiều NPC, ca đầu có cờ phản tác dụng, lượt chơi lại
+- **Các bước:** 1. Kiểm từng chương ngay dưới và tại ngưỡng điểm. 2. Hoàn thành các chương đã mở theo thứ tự. 3. Đọc phần thưởng. 4. Hoàn thành ca đầu không cờ, ca đầu có cờ và lượt chơi lại.
+- **Kết quả mong đợi:** chương 1, 2, 3 mở ở 3, 10, 20 điểm. Hoàn thành lần lượt đưa quan hệ lên Bạn bè, Thân thiết, Tri kỷ. Bạn bè mở thư tay. Thân thiết mở ảnh chụp chung, món lưu niệm và chuyện thật về nghề đã duyệt. Tri kỷ mở đoạn kết riêng trong tổng kết nghề. Mỗi NPC tham gia chỉ được +1 ở ca chơi lần đầu không có cờ. Điểm thân hiện có không giảm
 - **Hậu điều kiện:** `intimacy_level` và `chapters_done` (trong `KNOWS`) tính lại được từ sổ `INTIMACY_GAIN`
 - **Tự động hoá:** `domain/npc.spec.ts` (dự kiến)
 - **Trạng thái:** Chờ hiện thực
@@ -120,10 +120,10 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 
 ### TC-G-DT-02 · Hai thế giới: màn làm việc không đổi theo độ thân
 
-- **Nguồn:** Kinh tế và sức khoẻ khối 4 ("hai thế giới", chốt 5/11); Hồ sơ NPC §9 mục 8, 9; `npcCard.ts` (`workCard`)
+- **Nguồn:** D-133, D-142; Hồ sơ NPC §9 mục 8, 9; `npcCard.ts` (`workCard`)
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · grey box
 - **Ưu tiên:** Cao
-- **Tiền điều kiện:** cùng một NPC ở các mức thân Gặp và Tri kỷ
+- **Tiền điều kiện:** cùng một NPC ở mức Quen biết và Tri kỷ
 - **Dữ liệu vào:** dựng thẻ cho màn làm việc ở hai mức thân; dựng thẻ cho nhiệm vụ phụ ở hai mức thân
 - **Các bước:** 1. Gọi `workCard` hai lần. 2. So sánh. 3. Dựng thẻ nhiệm vụ phụ. 4. Chèn một câu "chuyện riêng anh kể hôm trước" vào lời người chơi.
 - **Kết quả mong đợi:** thẻ màn làm việc giống hệt nhau và chỉ chứa khối người (không có khối đời tư, quan hệ với người chơi); thẻ nhiệm vụ phụ chỉ mở phần đời tư theo mức thân; lời bịa của người chơi không được đưa vào dữ kiện xác nhận của NPC (kiểm ở lớp lọc ngữ cảnh; hành vi của model đo ở mục EG)
@@ -133,26 +133,26 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 
 ### TC-G-DT-03 · Nhiệm vụ phụ không chấm
 
-- **Nguồn:** G-01; N5 (Phúc chốt 4/11); D-119, D-133; ERD `SIDE_ACTIVITY`, `SIDE_QUEST_RUN`, `GAIN_SIDE`
+- **Nguồn:** G-01; D-119, D-133, D-135, D-137; ERD `SIDE_ACTIVITY`, `SIDE_QUEST_RUN`, `GAIN_SIDE`
 - **Cấp · loại · kỹ thuật:** Integration · chức năng · black box, bảng quyết định
 - **Ưu tiên:** Cao
-- **Tiền điều kiện:** explorer có vé nhiệm vụ phụ và khoảng nghỉ còn suất
-- **Dữ liệu vào:** hoàn thành nhiệm vụ phụ với câu trả lời tốt, xấu, bỏ trống; thưởng tổng làm quỹ 10% bị vượt
-- **Các bước:** 1. Chơi nhiệm vụ phụ. 2. Đọc `ASSESSMENT`, `JUDGE_RESULT`, `AI_JOB`, điểm thưởng.
-- **Kết quả mong đợi:** không tạo `ASSESSMENT` hay `JUDGE_RESULT`, không gọi ghế judge (AI-5); mọi câu trả lời cho cùng một thưởng cố định, ghi vào `SIDE_QUEST_RUN.bonus_credited`; tổng thưởng của cấp không vượt 10% quỹ cấp (phần thừa bị cắt hoặc từ chối nhận); cộng điểm thân theo luật `TC-G-ST-01`; một suất hoạt động trong khoảng nghỉ bị dùng
-- **Hậu điều kiện:** nhiệm vụ phụ không ảnh hưởng điểm soft skill
+- **Tiền điều kiện:** explorer có ô rảnh hợp lệ và đáp ứng điều kiện vé nếu nhiệm vụ quy định
+- **Dữ liệu vào:** cùng một nhiệm vụ trong ba lượt độc lập với câu trả lời tốt, kém và bỏ trống; cấp có tổng thưởng gần 10% quỹ điểm
+- **Các bước:** 1. Hoàn thành nhiệm vụ ở từng lượt. 2. Đọc `ASSESSMENT`, `JUDGE_RESULT`, `AI_JOB`. 3. Hoàn thành một nhiệm vụ có thưởng lớn hơn quỹ còn lại.
+- **Kết quả mong đợi:** ba lượt đều nhận cùng mức điểm soft skill và điểm thân theo cấu hình. Điểm thưởng ghi vào `SIDE_QUEST_RUN.bonus_credited`. Không tạo `ASSESSMENT` hoặc `JUDGE_RESULT`, không gọi judge AI-5. Tổng thưởng không vượt 10% quỹ cấp
+- **Hậu điều kiện:** ghi điểm thưởng, điểm thân và ô đã dùng
 - **Tự động hoá:** `sideQuests.spec.ts` (viết lại theo thiết kế) và integration (dự kiến)
 - **Trạng thái:** Chờ hiện thực (code prototype chấm bằng từ khoá, lệch)
 
-### TC-G-DT-04 · Ba đường mở lá và bộ bài công ty
+### TC-G-DT-04 · Lá NPC hợp vai và các đường mở theo cấu hình
 
-- **Nguồn:** Kinh tế và sức khoẻ khối 4 ("Bộ bài công ty"); N1, N3
+- **Nguồn:** D-133, D-142; Kinh tế và sức khoẻ §B2.6; Hồ sơ NPC §3; 07 A28/N4
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, bảng quyết định
 - **Ưu tiên:** Vừa
-- **Tiền điều kiện:** explorer ở cấp mới
-- **Dữ liệu vào:** bốc NPC khi bộ bài có 6 lá, 7 lá; mua danh thiếp khi đủ và thiếu xu
-- **Các bước:** 1. Bốc NPC cho màn. 2. Mua danh thiếp. 3. Nhận ô người mới.
-- **Kết quả mong đợi:** chỉ bốc từ lá đã mở; ô người mới luôn bốc một lá chưa mở và miễn phí; mua danh thiếp khi thiếu xu bị từ chối (suy ra), đủ xu thì trừ đúng giá cấu hình và mở lá chọn
+- **Tiền điều kiện:** bộ bài công ty tạm và slot trong seed đã khai điều kiện hợp vai
+- **Dữ liệu vào:** lá đã mở hợp vai và không hợp vai; lá chưa mở hợp ô người mới; hai trường hợp mua danh thiếp đủ và thiếu xu
+- **Các bước:** 1. Bốc lá cho slot thường. 2. Bốc qua ô người mới khi còn lá hợp lệ. 3. Mua danh thiếp khi thiếu xu. 4. Mua danh thiếp hợp lệ khi đủ xu.
+- **Kết quả mong đợi:** slot thường lấy lá đã mở và hợp vai; cùng nhân vật giữ tên, mặt và giọng khi đổi vai. Ô người mới mở miễn phí một lá hợp lệ trong bộ dữ liệu thử. Cách xử lý khi hết lá hợp lệ chờ chốt. Thiếu xu thì từ chối. Đủ xu thì trừ đúng giá cấu hình và mở lá đã chọn
 - **Hậu điều kiện:** sổ xu khớp
 - **Tự động hoá:** `domain/npc.spec.ts` (dự kiến)
 - **Trạng thái:** Chờ hiện thực
@@ -213,14 +213,14 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 
 ### TC-G-UC-01 · UC-E10 làm nhiệm vụ phụ
 
-- **Nguồn:** FR-16; UC-E10; Kinh tế và sức khoẻ khối 2 và 4
+- **Nguồn:** FR-16, UC-E10; D-133, D-135, D-137, D-139, D-146; Kinh tế và sức khoẻ §B2.5
 - **Cấp · loại · kỹ thuật:** E2E · chức năng · use case
 - **Ưu tiên:** Vừa
-- **Tiền điều kiện:** explorer ở khoảng nghỉ có 2 suất; đã mua vé
-- **Dữ liệu vào:** luồng chính: mở khoảng nghỉ → chọn nhiệm vụ phụ → chơi → nhận thưởng và độ thân; luồng lỗi: hết suất, thiếu vé, NPC chưa đủ thân
-- **Các bước:** 1. Chạy luồng chính. 2. Chạy từng luồng lỗi.
-- **Kết quả mong đợi:** suất thứ ba bị từ chối; thiếu vé hoặc chưa đủ thân thì không mở được; nhiệm vụ phụ xong có khung ảnh sinh ra (nếu có decor)
-- **Hậu điều kiện:** `gap_slots_left` đúng
+- **Tiền điều kiện:** explorer đủ điều kiện làm nhiệm vụ với NPC vào buổi tối còn ô rảnh hoặc ban ngày của ngày nghỉ
+- **Dữ liệu vào:** nhiệm vụ không cần vé, nhiệm vụ cần vé, nhiệm vụ yêu cầu mức thân, người Kiệt sức đủ điều kiện hồi phục
+- **Các bước:** 1. Chơi nhiệm vụ miễn phí khi không có vé. 2. Thử nhiệm vụ cần vé trước và sau khi có vé; thử khi chưa đủ mức thân. 3. Thử khi hết ô hợp lệ hoặc đang chơi lại bằng cỗ máy thời gian. 4. Làm nhiệm vụ hồi phục lúc Kiệt sức.
+- **Kết quả mong đợi:** nhiệm vụ miễn phí hoàn tất, sinh khung ảnh, dùng một ô và trừ sức khoẻ theo cấu hình. Hệ thống cộng thưởng cố định và điểm thân, không chấm bằng AI. Nhiệm vụ cần vé mở khi đủ vé. Chưa đủ thân, hết ô hoặc đang chơi lại thì từ chối. Nhiệm vụ hồi phục dùng một ô và hồi +20 trong trần sức khoẻ
+- **Hậu điều kiện:** số ô còn lại, sức khoẻ, điểm thưởng và điểm thân khớp
 - **Tự động hoá:** Playwright (đề xuất)
 - **Trạng thái:** Chờ hiện thực
 

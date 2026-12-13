@@ -10,22 +10,22 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 
 ## Lớp tương đương và biên
 
-| Biến               | Lớp hoặc giá trị                                                      | Biên                    | Nguồn                             |
-| ------------------ | --------------------------------------------------------------------- | ----------------------- | --------------------------------- |
-| Thẻ GTKM           | 18 thẻ: 12 RIASEC (2 mỗi trục) và 6 thẻ vùng; mở rộng được tới 24     | 17; 18; 19 thẻ          | Cơ chế game khối C; ERD `(18,18)` |
-| Giá trị thẻ        | 1 Không thích, 2 Bình thường, 3 Thích                                 | 0; 1; 3; 4              | Cơ chế game khối C                |
-| Điểm trục RIASEC   | trung bình hai thẻ, trong [1, 3]                                      | 1; 2; 3                 | Cơ chế game khối B                |
-| Hồ sơ phẳng        | độ lệch chuẩn các trục < 0,15 (E2, tạm)                               | 0,149; 0,15             | Gợi ý nghề khối E                 |
-| Số vùng được gợi ý | 2–3 trong 6 vùng (G-06)                                               |                         | D-125                             |
-| Ô gợi ý            | 3 ô, mỗi ô 0–3 nghề; ô 2 và 3 tối đa 2 nghề mỗi nhóm ngành; ô rỗng ẩn | 0; 3; 4 nghề            | D-111                             |
-| Hạng độ khớp r     | A ≥ 0,73; B ≥ 0,61; C ≥ 0,43                                          | 0,43; 0,429; 0,61; 0,73 | Gợi ý nghề, khối E                |
-| Hạng độ giỏi S     | A ≥ 0,67; B ≥ 0,55; C ≥ 0,38                                          | 0,38; 0,379; 0,55; 0,67 | Gợi ý nghề, khối E                |
-| Số sự kiện gợi ý   | `SUGGESTS (0,9)`                                                      | 9; 10                   | ERD                               |
-| Điểm mạnh yếu      | chỉ hiện sau ít nhất 3 màn có điểm (B5, tạm)                          | 2; 3                    | Cơ chế game                       |
-| Ghim thành tựu     | tối đa 3                                                              | 3; 4                    | Cơ chế game khối D                |
-| Câu mục tiêu       | 5 câu                                                                 | 4; 5; 6                 | Cơ chế game khối C                |
-| Sở thích (`LIKES`) | 0–5 sở thích (`HOBBY`)                                                | 0; 5; 6                 | ERD `(0,5)`                       |
-| Cung hoàng đạo     | 12 cung theo ngày sinh                                                | các ngày biên dưới      | Hoàng đạo 12 cung                 |
+| Biến               | Lớp hoặc giá trị                                                                        | Biên                                                | Nguồn                             |
+| ------------------ | --------------------------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------- |
+| Thẻ GTKM           | 18 thẻ: 12 RIASEC (2 mỗi trục) và 6 thẻ vùng                                            | 17; 18; 19 thẻ                                      | Cơ chế game khối C; ERD `(18,18)` |
+| Giá trị thẻ        | 1 Không thích, 2 Bình thường, 3 Thích                                                   | 0; 1; 3; 4                                          | Cơ chế game khối C                |
+| Điểm trục RIASEC   | trung bình hai thẻ, trong [1, 3]                                                        | 1; 2; 3                                             | Cơ chế game khối B                |
+| Hồ sơ phẳng        | ngưỡng độ phân tán dùng cấu hình thử                                                    | ngay dưới và đúng ngưỡng; ghi cách tính độ phân tán | Gợi ý nghề §2a; 07 H7             |
+| Số vùng được gợi ý | 2–3 trong 6 vùng (G-06)                                                                 |                                                     | D-125                             |
+| Ô gợi ý            | 3 ô, mỗi ô 0–3 nghề; ô khác ngành có thể thích ưu tiên nhóm chưa ghé khi có nghề hợp lệ | 0; 3; 4 nghề                                        | D-111                             |
+| Hạng độ khớp r     | A ≥ 0,73; B ≥ 0,61; C ≥ 0,43                                                            | đúng và ngay dưới từng ngưỡng                       | D-111                             |
+| Hạng độ giỏi S     | A ≥ 0,67; B ≥ 0,55; C ≥ 0,38; lấy từ sổ điểm có buff                                    | đúng và ngay dưới từng ngưỡng                       | D-111, D-141                      |
+| Số sự kiện gợi ý   | `SUGGESTS (0,9)`                                                                        | 9; 10                                               | ERD                               |
+| Điểm mạnh yếu      | mỗi nhóm cần ít nhất 3 ca đã chấm, lấy sổ điểm gốc                                      | 2; 3 ca của cùng nhóm; thử replay                   | D-105 (§J), D-141                 |
+| Ghim thành tựu     | tối đa 3                                                                                | 3; 4                                                | Cơ chế game khối D                |
+| Câu mục tiêu       | 5 câu ở phần tự chọn, lưu riêng và không tính vào quiz                                  | hoàn thành quiz khi bỏ qua hoặc điền mục tiêu       | D-108 (§J)                        |
+| Sở thích (`LIKES`) | 0–5 sở thích (`HOBBY`)                                                                  | 0; 5; 6                                             | ERD `(0,5)`                       |
+| Cung hoàng đạo     | 12 cung theo ngày sinh                                                                  | các ngày biên dưới                                  | Hoàng đạo 12 cung                 |
 
 Ngày biên của 12 cung (đầu – cuối): Bạch Dương 21/3 – 19/4; Kim Ngưu 20/4 – 20/5; Song Tử 21/5 – 20/6; Cự Giải 21/6 – 22/7; Sư Tử 23/7 – 22/8; Xử Nữ 23/8 – 22/9; Thiên Bình 23/9 – 22/10; Bọ Cạp 23/10 – 21/11; Nhân Mã 22/11 – 21/12; Ma Kết 22/12 – 19/1; Bảo Bình 20/1 – 18/2; Song Ngư 19/2 – 20/3.
 
@@ -46,16 +46,16 @@ Ngày biên của 12 cung (đầu – cuối): Bạch Dương 21/3 – 19/4; Kim
 
 ### TC-H-BVA-01 · Điểm trục RIASEC và hồ sơ phẳng
 
-- **Nguồn:** Cơ chế game khối B; Gợi ý nghề khối E; `riasec.ts` (`combinedAxis`, `isFlatProfile`)
+- **Nguồn:** D-104, D-108 (§J), D-111; 07 H7; `riasec.ts` (`combinedAxis`, `isFlatProfile`)
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, giá trị biên
 - **Ưu tiên:** Cao
-- **Tiền điều kiện:** hàm tính trục từ hai thẻ
-- **Dữ liệu vào:** cặp thẻ (1, 1), (1, 3), (3, 3), (2, 3); hồ sơ sáu trục đều 2; hồ sơ có độ lệch chuẩn đúng 0,15 và dưới 0,15 (dựng từ dữ liệu tính trước)
-- **Các bước:** 1. Tính trục. 2. Gọi `isFlatProfile`.
-- **Kết quả mong đợi:** trục là trung bình: 1; 2; 3; 2,5, luôn trong [1, 3]; hồ sơ sáu trục đều nhau là phẳng; độ lệch 0,15 không phải phẳng, dưới 0,15 là phẳng (nếu code dùng độ lệch mẫu hay độ lệch tổng thể thì ghi rõ trong test)
+- **Tiền điều kiện:** hàm tính trục từ hai thẻ; ngưỡng phân loại hồ sơ phẳng là tham số thử
+- **Dữ liệu vào:** cặp thẻ (1, 1), (1, 3), (3, 3), (2, 3); hồ sơ sáu trục bằng nhau; hồ sơ ngay dưới và đúng ngưỡng cấu hình
+- **Các bước:** 1. Tính bốn điểm trục. 2. Đo độ phân tán của hồ sơ sáu trục bằng nhau. 3. So sánh hai hồ sơ ở biên theo cấu hình thử.
+- **Kết quả mong đợi:** điểm lần lượt là 1; 2; 3; 2,5 và đều thuộc [1, 3]. Sáu trục bằng nhau có độ phân tán 0. Trong bộ thử ở biên, chỉ hồ sơ dưới ngưỡng được xếp là phẳng. Ghi cách tính độ phân tán cùng bộ dữ liệu
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** `packages/game-core/src/profile/profile.spec.ts` (mở rộng)
-- **Trạng thái:** Chạy được (xác nhận ngưỡng 0,15 trong code)
+- **Trạng thái:** Chạy được phần tính trục; ngưỡng hồ sơ phẳng chờ duyệt thử nghiệm
 
 ### TC-H-BVA-02 · Cung hoàng đạo theo ngày sinh
 
@@ -72,21 +72,21 @@ Ngày biên của 12 cung (đầu – cuối): Bạch Dương 21/3 – 19/4; Kim
 
 ### TC-H-DT-01 · Ba ô gợi ý nghề
 
-- **Nguồn:** D-111 (đã chốt); Gợi ý nghề khối E; Cơ chế game, khối E; ERD `SUGGESTION_EVENT`, `SUGGESTS`
+- **Nguồn:** D-111, D-141; Gợi ý nghề khối E; 07 H7/H17; ERD `SUGGESTION_EVENT`, `SUGGESTS`
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, bảng quyết định
 - **Ưu tiên:** Cao
-- **Tiền điều kiện:** explorer có hồ sơ RIASEC, đã chơi vài màn, danh sách nghề với độ khớp r và độ giỏi S
-- **Dữ liệu vào:** nghề thử với các điều kiện dưới đây
-- **Các bước:** 1. Tính ba ô. 2. Kiểm từng điều kiện.
+- **Tiền điều kiện:** explorer có dữ liệu sở thích và lượt chơi; nghề ứng viên thuộc nhiều nhóm ngành
+- **Dữ liệu vào:** bộ thử Sim, r và S ở đúng và ngay dưới các ngưỡng hạng; hai sổ điểm cho hạng S khác nhau; một nghề hợp lệ thuộc nhóm ngành chưa ghé
+- **Các bước:** 1. Phân hạng r ở từng ngưỡng và ngay dưới. 2. Làm tương tự với S, kiểm nguồn sổ điểm. 3. Sinh ba ô theo bảng. 4. Lặp lại với trọng số sở thích, ngưỡng tương đồng, độ trùng keyword và bộ lọc tạm.
 - **Kết quả mong đợi:**
 
-| Ô                                    | Điều kiện của một nghề để vào ô                             | Giới hạn                     |
-| ------------------------------------ | ----------------------------------------------------------- | ---------------------------- |
-| 1. Cùng nhóm ngành, bạn có thể thích | độ giống nghề ≥ 1,2 hoặc keyword chung ≥ 30%, và r hạng A–C | tối đa 3                     |
-| 2. Khác nhóm ngành, bạn làm tốt      | S hạng A–C, bậc ≥ 2, r ≥ 0                                  | tối đa 3, mỗi nhóm ngành ≤ 2 |
-| 3. Khác nhóm ngành, bạn có thể thích | r hạng A–C, có ít nhất 1 nghề ở nhóm ngành chưa ghé         | tối đa 3, mỗi nhóm ngành ≤ 2 |
+| Ô                                    | Điều kiện kiểm                                                               | Giới hạn |
+| ------------------------------------ | ---------------------------------------------------------------------------- | -------- |
+| 1. Cùng nhóm ngành, bạn có thể thích | r hạng A–C                                                                   | 0–3 nghề |
+| 2. Khác nhóm ngành, bạn làm tốt      | S hạng A–C, tính từ sổ có buff                                               | 0–3 nghề |
+| 3. Khác nhóm ngành, bạn có thể thích | r hạng A–C; có ít nhất một nghề ở nhóm ngành chưa ghé nếu có ứng viên hợp lệ | 0–3 nghề |
 
-Thêm: biên r = 0,43, 0,429, 0,61, 0,73; S = 0,38, 0,379, 0,55, 0,67; loại nghề đã chơi hoặc đã gợi ý trong 2 lượt gần nhất; ô rỗng ẩn.
+Ngưỡng A/B/C của r lần lượt là 0,73 / 0,61 / 0,43. Ngưỡng của S là 0,67 / 0,55 / 0,38. Điểm dưới C nằm ngoài ba hạng. Hiện lý do bằng chữ và giữ điểm số nội bộ. So các tham số tạm với bộ dữ liệu thử có phiên bản trong khi chờ duyệt.
 
 - **Hậu điều kiện:** mỗi lần gợi ý ghi `SUGGESTION_EVENT` với `scored_scenarios`
 - **Tự động hoá:** `packages/game-core/src/domain/suggest.spec.ts` (dự kiến)
@@ -94,13 +94,13 @@ Thêm: biên r = 0,43, 0,429, 0,61, 0,73; S = 0,38, 0,379, 0,55, 0,67; loại ng
 
 ### TC-H-DT-02 · Hồ sơ phẳng hoặc chưa có dữ liệu
 
-- **Nguồn:** Gợi ý nghề khối E ("Chưa có dữ liệu", E2 tạm); Cơ chế game khối E
+- **Nguồn:** D-111, D-125; Gợi ý nghề khối E; 07 H7
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, bảng quyết định
 - **Ưu tiên:** Vừa
-- **Tiền điều kiện:** explorer mới (chưa chơi), explorer hồ sơ phẳng, explorer hồ sơ rõ
-- **Dữ liệu vào:** ba loại explorer
-- **Các bước:** 1. Tính gợi ý.
-- **Kết quả mong đợi:** hồ sơ phẳng hoặc chưa có dữ liệu → 3 nghề ở 3 vùng RIASEC cách xa nhau, không lấy nghề phổ biến; hồ sơ rõ → theo `TC-H-DT-01`
+- **Tiền điều kiện:** bộ kiểm thử gợi ý nghề với cách nhận diện hồ sơ phẳng và phương án dự phòng tạm
+- **Dữ liệu vào:** explorer mới, explorer có hồ sơ phẳng, explorer có hồ sơ rõ và một phiên hoàn thành quiz riêng
+- **Các bước:** 1. Tính gợi ý cho explorer mới và hồ sơ phẳng. 2. Tính cho hồ sơ rõ. 3. Hoàn thành quiz ở phiên riêng.
+- **Kết quả mong đợi:** ghi kết quả hai trường hợp đầu theo cấu hình thử. Phương án dự phòng đang xét là ba nghề thuộc ba vùng RIASEC khác nhau. Hồ sơ rõ theo ba ô của `TC-H-DT-01`. Quiz trả 2–3 vùng nên thử
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** `suggest.spec.ts` (dự kiến)
 - **Trạng thái:** Chờ hiện thực
@@ -118,28 +118,28 @@ Thêm: biên r = 0,43, 0,429, 0,61, 0,73; S = 0,38, 0,379, 0,55, 0,67; loại ng
 - **Tự động hoá:** `profile.spec.ts` (dự kiến)
 - **Trạng thái:** Chờ hiện thực (quy tắc chọn 2–3 vùng khi đồng điểm chưa ghi; kiểm bất biến số vùng 2–3)
 
-### TC-H-BVA-03 · Điểm mạnh yếu, ghim thành tựu, số sự kiện
+### TC-H-BVA-03 · Điểm mạnh và điểm cần luyện, ghim thành tựu, số sự kiện
 
-- **Nguồn:** Cơ chế game khối B (B5 tạm), khối D; ERD `SUGGESTS (0,9)`, `SUGGESTION_EVENT.scored_scenarios`
+- **Nguồn:** D-105 và D-110 (§J), D-141; ERD `SUGGESTS (0,9)`
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, giá trị biên
 - **Ưu tiên:** Vừa
-- **Tiền điều kiện:** ngưỡng 3 là tham số
-- **Dữ liệu vào:** explorer có 2 và 3 màn có điểm; ghim 3 và 4 thành tựu; 9 và 10 sự kiện gợi ý trong một lần
-- **Các bước:** 1. Mở trang hồ sơ. 2. Ghim. 3. Sinh gợi ý.
-- **Kết quả mong đợi:** 2 màn chưa hiện nhận xét điểm mạnh yếu, 3 màn hiện; ghim thứ 4 bị từ chối; sự kiện thứ 10 bị từ chối
+- **Tiền điều kiện:** hồ sơ lưu sổ điểm gốc và sổ điểm có buff riêng
+- **Dữ liệu vào:** hai nhóm được chấm trong 2 và 3 ca riêng biệt; replay của một ca; ghim 3 và 4 huy hiệu; 9 và 10 gợi ý cùng lần
+- **Các bước:** 1. Mở hồ sơ rồi cho nhóm còn thiếu thêm một ca có đánh giá. 2. Chơi lại ca đã được chấm, đổi kết quả có buff và giữ kết quả gốc. 3. Ghim ba huy hiệu rồi thử ghim cái thứ tư. 4. Sinh 9 rồi 10 sự kiện gợi ý cùng lần.
+- **Kết quả mong đợi:** chỉ nhóm được chấm trong ít nhất ba ca đủ điều kiện có nhận xét, lấy từ sổ điểm gốc. Lượt chơi lại không tăng số ca đã chấm; đổi buff không đổi nhận xét khi điểm gốc giữ nguyên. Từ chối huy hiệu thứ tư và sự kiện thứ mười
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** `suggest.spec.ts`, `profile.spec.ts` (dự kiến)
 - **Trạng thái:** Chờ hiện thực
 
 ### TC-H-EG-01 · Công bằng của gợi ý (kiểm biến đổi)
 
-- **Nguồn:** Gợi ý nghề, "Chọn gợi ý" (không dùng giới tính, lương, độ danh giá); Hồ sơ người chơi khối F (cung hoàng đạo chỉ trang trí)
+- **Nguồn:** D-111, D-113, D-141; Gợi ý nghề §3; 07 H17
 - **Cấp · loại · kỹ thuật:** Unit · công bằng · đoán lỗi (metamorphic)
 - **Ưu tiên:** Cao
-- **Tiền điều kiện:** explorer có hồ sơ cố định
-- **Dữ liệu vào:** đổi `address_form` giữa anh và chị; đổi ngày sinh sang cung khác; đổi lương và độ danh giá của các nghề ứng viên
-- **Các bước:** 1. Tính gợi ý gốc. 2. Đổi từng biến một. 3. Tính lại.
-- **Kết quả mong đợi:** danh sách gợi ý và thứ tự không đổi (lương và danh giá không tham gia xếp hạng; `address_form` chỉ dùng để xưng hô; cung hoàng đạo không là đầu vào của gợi ý hay nhận xét tính cách)
+- **Tiền điều kiện:** giữ nguyên sở thích, keyword đã đạt, bậc soft skill, hai sổ điểm và lịch sử chơi
+- **Dữ liệu vào:** đổi riêng `address_form`, ngày sinh và cung suy ra, hoặc lương và độ danh giá của nghề ứng viên
+- **Các bước:** 1. Tính danh sách và thứ tự gốc. 2. Đổi cách xưng hô và tính lại. 3. Đổi ngày sinh sang cung khác, giữ nguyên hai sổ điểm. 4. Đổi lương và độ danh giá của nghề rồi tính lại.
+- **Kết quả mong đợi:** danh sách và thứ tự giữ nguyên sau từng phép đổi khi các dữ liệu dùng để ghép nghề được giữ cố định
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** `suggest.spec.ts` (dự kiến)
 - **Trạng thái:** Chờ hiện thực
@@ -198,26 +198,26 @@ Thêm: biên r = 0,43, 0,429, 0,61, 0,73; S = 0,38, 0,379, 0,55, 0,67; loại ng
 
 ### TC-H-EG-02 · Hồi quy mô phỏng người chơi giả
 
-- **Nguồn:** Gợi ý nghề khối 4B (mô phỏng 20–30 người chơi giả: mỗi kiểu RIASEC chủ đạo × vài mức soft skill, chạy 5 cấp)
+- **Nguồn:** D-111, D-141; Gợi ý nghề §4B; 07 H7/H17
 - **Cấp · loại · kỹ thuật:** System · chất lượng · thăm dò
 - **Ưu tiên:** Vừa
-- **Tiền điều kiện:** dữ liệu nghề 221 nghề; công thức khối E
-- **Dữ liệu vào:** 20–30 người chơi giả
-- **Các bước:** 1. Chạy 5 cấp cho từng người. 2. Thống kê.
-- **Kết quả mong đợi:** đo số nghề từng được gợi ý, độ đa dạng mỗi màn; luật "nhóm ngành chưa ghé" đúng 100%; đổi giới tính không đổi gợi ý; hồ sơ phẳng xử lý đúng. Đây là bước kiểm định B của nguồn; bước C (chuyên gia chấm, kappa) và D (khoảng 34 học sinh, cần đồng ý của phụ huynh nếu dưới 18 tuổi) là nghiệm thu thủ công, ngoài phạm vi tự động
-- **Hậu điều kiện:** báo cáo số liệu lưu lại để dùng ở chương đánh giá
+- **Tiền điều kiện:** bộ dữ liệu 221 nghề có phiên bản và cấu hình gợi ý tạm
+- **Dữ liệu vào:** 20–30 người chơi giả có sở thích và mẫu kỹ năng đa dạng, qua 5 cấp mô phỏng
+- **Các bước:** 1. Mô phỏng năm cấp cho mỗi người. 2. Thống kê nghề được gợi ý, độ đa dạng danh sách và kết quả với hồ sơ phẳng. 3. Đổi cách xưng hô, giữ nguyên đầu vào dùng để ghép nghề và chạy lại.
+- **Kết quả mong đợi:** hoàn thành mô phỏng và ghi phiên bản tham số. Báo độ phủ, độ đa dạng và hành vi dự phòng dưới dạng quan sát thử nghiệm. Kiểm giới hạn danh sách đã chốt và quy tắc nhóm ngành chưa ghé khi có nghề hợp lệ. Đổi cách xưng hô không đổi danh sách hoặc thứ tự
+- **Hậu điều kiện:** lưu báo cáo mô phỏng để dùng ở chương đánh giá
 - **Tự động hoá:** script mô phỏng (dự kiến)
 - **Trạng thái:** Chờ hiện thực
 
-### TC-H-UC-01 · UC-E03, UC-E04, UC-E19: GTKM, chân dung, hồ sơ cá nhân
+### TC-H-UC-01 · UC-E03, UC-E04, UC-E19: GTKM và hồ sơ cá nhân
 
-- **Nguồn:** FR-03, FR-04, FR-18; `AD-01b`, `SD-03`; NFR-07, NFR-08
+- **Nguồn:** FR-03, FR-04, FR-18; D-29, D-107…D-109 (§J), D-125; `AD-01b`, `SD-03`; NFR-07, NFR-08
 - **Cấp · loại · kỹ thuật:** E2E · chức năng · use case
 - **Ưu tiên:** Cao
 - **Tiền điều kiện:** explorer mới đăng nhập
-- **Dữ liệu vào:** luồng chính: 18 thẻ và năm câu mục tiêu (khoảng ba phút) → kết quả vùng nên thử → vào bản đồ → xem hồ sơ; luồng phụ: bỏ qua GTKM (D-29, tuỳ chọn); luồng lỗi: đóng giữa chừng
-- **Các bước:** 1. Chạy luồng chính. 2. Bỏ qua GTKM. 3. Đóng và mở lại giữa chừng.
-- **Kết quả mong đợi:** mọi chữ hiển thị tiếng Việt; bỏ qua GTKM vẫn dùng được app; đóng giữa chừng giữ bản nháp; hồ sơ cá nhân chỉ riêng tư của người đó
+- **Dữ liệu vào:** 18 thẻ với ba mức trả lời, mục tiêu tuỳ chọn, luồng bỏ qua và mở lại, hồ sơ của explorer khác
+- **Các bước:** 1. Hoàn thành quiz và xem kết quả, bản đồ, hồ sơ mà chưa nhập mục tiêu. 2. Dùng cùng đáp án thẻ, thêm mục tiêu tuỳ chọn. 3. Bỏ qua quiz ở phiên khác. 4. Đóng quiz giữa chừng rồi mở lại. 5. Thử mở hồ sơ người khác.
+- **Kết quả mong đợi:** quiz hiện sáu điểm RIASEC tự khai và 2–3 vùng nên thử. Phần thẻ dự kiến khoảng ba phút, giao diện tiếng Việt. Thẻ mục tiêu lưu riêng, không đổi điểm hay vùng gợi ý. Cả quiz và phần nhập mục tiêu đều không gọi AI. Người bỏ qua vẫn vào bản đồ. Mở lại giữ bản nháp. Truy cập hồ sơ người khác bị từ chối
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** Playwright (đề xuất)
 - **Trạng thái:** Chờ hiện thực

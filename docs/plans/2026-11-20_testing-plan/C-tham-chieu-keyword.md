@@ -12,26 +12,26 @@ Thuộc [testing plan](../2026-11-20_testing-plan.md). Trạng thái ca kiểm g
 
 | Biến                                        | Giá trị hoặc lớp                                                                                 | Biên                                                                                | Nguồn                                         |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | --------------------------------------------- |
-| Số keyword mỗi nghề (`REQUIRES_KEYWORD`)    | 5–10                                                                                             | 4; 5; 10; 11                                                                        | ERD `(5,10)`, G-10                            |
+| Số keyword mỗi nghề (`REQUIRES_KEYWORD`)    | Thiết kế 6–10. Bản chụp có một nghề 5 keyword, chờ rà lại                                        | 5; 6; 10; 11                                                                        | D-120, `TC-C-BVA-01`                          |
 | Số keyword nâng mỗi cấp (`TRAINS`)          | 0–5                                                                                              | 0; 1; 5; 6                                                                          | ERD `(0,5)`; G2 "giữ tạm"                     |
 | Số nghề ESCO và O\*NET của một nghề         | 1–2                                                                                              | 0; 1; 2; 3                                                                          | D-123; ERD `(1,2)`                            |
 | Bậc kỹ năng (điểm tích luỹ mỗi nhóm)        | bậc 0 từ 0; 1 từ 500; 2 từ 1.500; 3 từ 3.000; 4 từ 6.000; 5 từ 10.000; trần 10.000               | 499 / 500 / 1.499 / 1.500 / 2.999 / 3.000 / 5.999 / 6.000 / 9.999 / 10.000 / 10.001 | D-114 (đã chốt; Cơ chế game D1 còn ghi "tạm") |
 | Quỹ điểm của cấp (`BUDGETS`)                | đúng 7 dòng, mỗi nhóm soft skill một dòng; nhóm trọng tâm nhân 1,6; tác giả dời tối đa 30%       | 6 và 8 dòng; dời 30% và 31%                                                         | ERD `(7,7)`; Cơ chế game                      |
 | Mức thành thạo của keyword                  | Làm quen 1, Thành thạo 2, Chuyên sâu 3                                                           |                                                                                     | D-120                                         |
 | Hệ số chuyển đổi `credit` theo độ giống `s` | cùng nhóm = 1; 0,75 ≤ s: 0,5; 0,5 ≤ s < 0,75: 0,25; s < 0,5: 0; lấy giá trị lớn nhất, không cộng | 0,75 / 0,7499 / 0,5 / 0,4999                                                        | D-118                                         |
-| Mục con soft skill                          | 42 mục con trong 7 nhóm                                                                          |                                                                                     | Seed scenario E1                              |
+| Mục con soft skill                          | 43 mục con trong 7 nhóm                                                                          |                                                                                     | Seed scenario E1                              |
 
 ## Thẻ ca kiểm
 
 ### TC-C-BVA-01 · Số keyword của một nghề
 
-- **Nguồn:** ERD `REQUIRES_KEYWORD (5,10)`; G-10; `occupation-data/generated/keyword_map.json`
+- **Nguồn:** D-120, `occupation-data/generated/keyword_map.json`
 - **Cấp · loại · kỹ thuật:** Unit · dữ liệu · black box, giá trị biên
 - **Ưu tiên:** Vừa
-- **Tiền điều kiện:** validator của nghề
-- **Dữ liệu vào:** nghề có 4, 5, 10, 11 keyword
-- **Các bước:** 1. Kiểm tra hợp lệ từng nghề. 2. Chạy trên `keyword_map.json` (221 nghề).
-- **Kết quả mong đợi:** 4 và 11 bị từ chối; 5 và 10 hợp lệ; trên dữ liệu thật mọi nghề trong [5, 10], giá trị nhỏ nhất là 5 (`ONET-43-4031.00`, bù bằng 4 kỹ năng tuỳ chọn), trung bình khoảng 9,4 theo research
+- **Tiền điều kiện:** validator theo khoảng thiết kế và một bản chụp danh mục keyword ESCO có phiên bản
+- **Dữ liệu vào:** nghề tạo cho ca kiểm có 5, 6, 10 hoặc 11 keyword. Bản chụp `keyword_map.json` có 221 nghề.
+- **Các bước:** 1. Kiểm nghề có 6 và 10 keyword. 2. Kiểm nghề có 5 và 11 keyword. 3. Đếm riêng số keyword trong bản chụp.
+- **Kết quả mong đợi:** 6 và 10 hợp lệ theo thiết kế. 5 và 11 ngoài khoảng thiết kế. Trong bản chụp có một nghề chỉ ánh xạ được 5 keyword (`ONET-43-4031.00`), chờ rà lại. Trung bình khoảng 9,4 keyword mỗi nghề.
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** `occupation-data/scripts` kiểm tra hoặc `packages/game-core/src/data/keywordMap.spec.ts` (dự kiến)
 - **Trạng thái:** Chạy được (kiểm dữ liệu sinh); Chờ hiện thực (kiểm trong DB)
@@ -101,29 +101,29 @@ Nhiều nhóm cùng có tín chỉ cho một keyword: lấy lớn nhất, không
 
 ### TC-C-DT-02 · Quy A, B, C ra mức 0, 1, 2
 
-- **Nguồn:** Seed scenario E2 "Quy ra mức" (G-02); D-116; ERD `CHECK_QUESTION` (slot A/B/C)
+- **Nguồn:** D-116, 07 A30(7), Seed scenario E2 (nháp), ERD `CHECK_QUESTION` (slot A/B/C)
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, bảng quyết định
 - **Ưu tiên:** Cao
 - **Tiền điều kiện:** judge trả lời có/không cho từng câu A, B, C của một mục con
 - **Dữ liệu vào:** cả 8 tổ hợp A, B, C
 - **Các bước:** 1. Quy ra mức cho từng tổ hợp. 2. Thêm trường hợp mục con "không xét".
-- **Kết quả mong đợi:** A và B có, C không → 1; A, B, C đều có → 2; mọi tổ hợp còn lại → 0; mục con "không xét" bị loại khỏi trung bình, A, B, C không thể "không xét" riêng lẻ (Seed E2, luật viết số 5)
+- **Kết quả mong đợi:** Code trả một mức trong {0, 1, 2} cho mỗi tổ hợp. Ánh xạ cụ thể còn tạm, chờ nhóm chốt (A30(7)). Mục con "không xét" bị loại khỏi trung bình. A, B, C vẫn là câu có/không.
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** `packages/game-core/src/domain/grading/checklist.spec.ts` (dự kiến)
-- **Trạng thái:** Chờ hiện thực (luật quy mức theo E2, gắn nhãn "nháp E2"; văn bản câu hỏi thuộc `TC-C-BLK-01`)
+- **Trạng thái:** Chờ chốt ánh xạ và hiện thực kiểm tra theo bảng đã duyệt. Văn bản câu hỏi thuộc `TC-C-BLK-01`.
 
 ### TC-C-DT-03 · Keyword thuộc nhiều nhóm ESCO
 
 - **Nguồn:** G-03; Cơ chế game, khối G ("mỗi keyword nghề đích lấy nhóm tốt nhất"); ERD `IN_SKILL_GROUP`
 - **Cấp · loại · kỹ thuật:** Unit · chức năng · black box, bảng quyết định
 - **Ưu tiên:** Vừa
-- **Tiền điều kiện:** keyword K thuộc hai nhóm G1 và G2; người chơi có mức ở G1 là 2 và ở G2 là 1
-- **Dữ liệu vào:** nghề đích cần K
-- **Các bước:** 1. Tính độ phủ của K.
-- **Kết quả mong đợi:** dùng nhóm có tín chỉ cao nhất, tính một lần; keyword thuộc nhiều nhóm không nặng hơn keyword thuộc một nhóm
+- **Tiền điều kiện:** mẫu ánh xạ keyword với nhóm ESCO theo kiểu nhiều–nhiều. Số nhóm một keyword được thuộc còn chờ duyệt.
+- **Dữ liệu vào:** keyword đích K thuộc G1 và G2. Hai nhóm nguồn cho hai tín chỉ hợp lệ khác nhau.
+- **Các bước:** 1. Tính phần đóng góp của K vào độ phủ. 2. So với mẫu K chỉ thuộc một nhóm và cho đúng tín chỉ cao nhất của mẫu đầu.
+- **Kết quả mong đợi:** Lấy tín chỉ hợp lệ cao nhất và tính K một lần. Hai mẫu cho cùng phần đóng góp.
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** `transfer.spec.ts` (dự kiến)
-- **Trạng thái:** Chờ hiện thực
+- **Trạng thái:** Chờ hiện thực. Quan hệ nhiều–nhiều trong mẫu kiểm còn tạm.
 
 ### TC-C-ST-01 · Lô import: nhập, liệt kê lỗi, xử lý, báo DE
 
@@ -151,7 +151,7 @@ Nhiều nhóm cùng có tín chỉ cho một keyword: lấy lớn nhất, không
 - **Tự động hoá:** test truy vấn toàn vẹn (dự kiến)
 - **Trạng thái:** Chờ hiện thực
 
-### TC-C-GB-02 · Danh mục soft skill 7 nhóm, 42 mục con
+### TC-C-GB-02 · Danh mục soft skill 7 nhóm, 43 mục con
 
 - **Nguồn:** DR-02; Seed scenario E1; ERD `SOFT_SKILL_GROUP`, `SOFT_SKILL_ITEM`, `OBSERVED_ITEM`
 - **Cấp · loại · kỹ thuật:** Integration · dữ liệu · grey box
@@ -159,7 +159,7 @@ Nhiều nhóm cùng có tín chỉ cho một keyword: lấy lớn nhất, không
 - **Tiền điều kiện:** DB đã seed danh mục
 - **Dữ liệu vào:** không có
 - **Các bước:** 1. Đếm nhóm và mục con. 2. Tìm mục `OBSERVED_ITEM` không trỏ tới mục con.
-- **Kết quả mong đợi:** 7 nhóm, 42 mục con; không `OBSERVED_ITEM` mồ côi; mỗi mục con có `indicator`
+- **Kết quả mong đợi:** 7 nhóm, 43 mục con; không `OBSERVED_ITEM` mồ côi; mỗi mục con có `indicator`
 - **Hậu điều kiện:** không có
 - **Tự động hoá:** test truy vấn toàn vẹn (dự kiến)
 - **Trạng thái:** Chờ hiện thực
@@ -203,10 +203,10 @@ Nhiều nhóm cùng có tín chỉ cho một keyword: lấy lớn nhất, không
 - **Tự động hoá:** pipeline test (dự kiến)
 - **Trạng thái:** Chạy được (kiểm dữ liệu sinh)
 
-### TC-C-BLK-01 · Thư viện câu hỏi có/không và 13 cờ chung
+### TC-C-BLK-01 · Thư viện câu hỏi có/không và cờ chung
 
 - **Nguồn:** Seed scenario E2 (nháp); ERD `CHECK_QUESTION`, `CONDUCT_FLAG`, `SOFT_SKILL_ITEM.consider_condition` (đều `[CAM]`)
-- **Trạng thái:** Chặn – chờ chốt. Mục tiêu: mỗi mục con có A, B, C, điều kiện xét và cờ hay gặp; cờ chỉ ghi cho hành vi có hại ở mọi nơi làm việc hoặc trái quy định đã nói. Lý do chặn: câu chữ là suy luận của nhóm, chờ duyệt; cần bộ nhỏ có người Việt gắn nhãn trước khi tin thư viện (Seed E2, "Rủi ro")
+- **Trạng thái:** Chặn – chờ duyệt câu chữ, danh mục cờ và quy tắc hợp nhất cờ. Mục tiêu: đối chiếu thư viện với các câu hỏi, điều kiện xét và cờ đã được duyệt.
 
 ### TC-C-BLK-02 · Tên bậc, thành phần O\*NET
 

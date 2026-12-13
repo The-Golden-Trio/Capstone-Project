@@ -1,4 +1,5 @@
 @startuml OV-01_JobQuestOverview
+' 13/12/2026: the PNG in the report is now drawn by docs/project-hub/assets/overview/build_overview_figures.py (colours and legend asked by the advisor); this file is kept as the earlier source.
 ' Overview of JobQuest (Section 4.2.1): the core loop and the four user groups around it.
 skinparam dpi 200
 skinparam shadowing false
