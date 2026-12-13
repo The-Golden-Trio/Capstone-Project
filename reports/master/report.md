@@ -1407,7 +1407,7 @@ The test cases are arranged in 50 test scenarios, numbered by group (A1, A2, and
 
 Levels and tools. Each case names its level in the plan: unit (pure functions and services, Vitest and Jest), integration (API with PostgreSQL, Redis, and the worker, using the fake model), system and end-to-end (flows in a browser, accessibility and performance audits; the browser test tool is not chosen yet), and acceptance (review by experts and users, manual). The table of levels, the assignment of use cases to groups, the 38 white-box targets, and the eleven cases blocked by a decision of the team are in Appendix 5.
 
-Coverage criteria, proposed. No project sets a coverage threshold yet and the continuous integration does not measure it (the one-off measurement is in Section 6.2.4). The plan proposes branch coverage of at least 85% for the pure functions of *game-core* and 75% for the multi-branch services of the API, 90% for the model gateway and the judges, MC/DC for the guards of SM-01 and the rules of unlocking, overtime, and buffs, and one def–use case for each of the 27 derived attributes. Mutation testing is optional. The coverage measured on the code at the end of the phase is reported in Section 6.2.4 and compared there with these thresholds.
+Coverage criteria, proposed. No project sets a coverage threshold yet and the continuous integration does not measure it (the one-off measurement is in Section 6.2.3). The plan proposes branch coverage of at least 85% for the pure functions of *game-core* and 75% for the multi-branch services of the API, 90% for the model gateway and the judges, MC/DC for the guards of SM-01 and the rules of unlocking, overtime, and buffs, and one def–use case for each of the 27 derived attributes. Mutation testing is optional. The coverage measured on the code at the end of the phase is reported in Section 6.2.3 and compared there with these thresholds.
 
 Entry and exit, and defects. A round of testing starts when the design of the part is fixed or its cases are marked blocked, the environment is ready, and the fixtures exist. It ends when every high-priority case of the group has run and passed, no high-severity defect is open, and coverage meets the threshold for the part that has code; cases still awaiting implementation are listed and do not count as passed. A defect is recorded with the case, the group, a severity (high when progress is lost, a score is wrong, personal data leaks, or an invariant is broken), the steps, and the design source it breaks. A defect that shows a missing or wrong design is not mended by changing the design to fit; it goes to the list of open issues.
 
@@ -1483,38 +1483,37 @@ What the design does not yet fix is stated where it arises: the entries of the d
 
 # Chapter 6 — Implementation and Testing
 
-This chapter reports what has been built from the design of Chapter 5 and how it has been tested. Its reference date is 12 December 2026. The implementation covers part of the requirements, so each statement says whether a part is *implemented* (code runs and is tested), *partly implemented* (code runs, but some behaviour is missing or shows sample data), or *designed only* (no code). Numbers of lines, files, and tests were counted on that date by the commands listed in Appendix 6; they describe the size of the work and are not a measure of quality.
+This chapter reports what has been built from the design of Chapter 5 and how it has been tested. Its reference date is 12 December 2026. The implementation covers part of the requirements, so each statement says whether a part is *implemented* (code runs and is tested), *partly implemented* (code runs, but some behaviour is missing or shows sample data), or *designed only* (no code).
 
 ## 6.1 Implementation
 
 ### 6.1.1 Approach
 
-The team fixed the architecture before it wrote the code that realises it. Section 5.3.1 derives the architecture from the requirements, not from the prototype: eight drivers lead to one decision, a modular monolith with asynchronous workers, and from it follow the module map CL-00, the sequence diagrams, and the model port. The implementation of this phase is the realisation of that design, so each feature has to be traceable to a requirement, a decision, a diagram, and a module of CL-00, and the design is not edited afterwards to fit the code. A change of design is a new decision of the team, recorded in the log of decisions; a difference that the code cannot yet close is listed in Section 6.1.5.
+The team fixed the architecture before it wrote the code that realises it. Section 5.3.1 derives the architecture from the requirements, not from the prototype: eight drivers lead to one decision, a modular monolith with asynchronous workers, and from it follow the module map CL-00, the sequence diagrams, and the model port. The implementation of this phase is the realisation of that design, so each feature has to be traceable to a requirement, a decision, a diagram, and a module of CL-00, and the design is not edited afterwards to fit the code. A change of design is a new decision of the team, recorded in the log of decisions.
 
-Two parts of the code are older than the design and are the places where the two differ. The play flow of the first prototype (July to October) and its database were written before the architecture was fixed; they are the activity flow, the four modules outside CL-00, and the tables of the earlier model. The data model of Section 5.3.5 was drawn after the code that uses the earlier tables, so the migration to it is the first task of the next phase. Everything built since the architecture was fixed follows it, and Section 6.1.5 lists what does not.
+Two parts of the code are older than the design and are the places where the two differ. The play flow of the first prototype (July to October) and its database were written before the architecture was fixed; they are the activity flow, the four modules outside CL-00, and the tables of the earlier model. The data model of Section 5.3.5 was drawn after the code that uses the earlier tables, so the migration to it is the first task of the next phase. Everything built since the architecture was fixed follows it.
 
-The implementation follows one vertical slice through the whole system rather than a thin layer over all of it: signing in with roles, the occupation catalogue, the staff authoring pipeline from an empty scenario slot to a draft game, and the explorer's journey from the Galaxy Map to a played and assessed shift, with AI narration and AI assessment behind a queue. The slice was chosen because it exercises every technology decision of Section 5.2 (NestJS and Prisma on PostgreSQL, Redis with BullMQ, server-sent events, the model gateway, and the shared `game-core` package) and every architectural constraint of Section 5.3.1 (no model call inside a request, an append-only run log, the server as the source of truth for results, two process roles from one build). Every merge was gated by the checks of Section 6.2.3.
+The implementation follows one vertical slice through the whole system rather than a thin layer over all of it: signing in with roles, the occupation catalogue, the staff authoring pipeline from an empty scenario slot to a draft game, and the explorer's journey from the Galaxy Map to a played and assessed shift, with AI narration and AI assessment behind a queue. The slice was chosen because it exercises every technology decision of Section 5.2 (NestJS and Prisma on PostgreSQL, Redis with BullMQ, server-sent events, the model gateway, and the shared `game-core` package) and every architectural constraint of Section 5.3.1 (no model call inside a request, an append-only run log, the server as the source of truth for results, two process roles from one build). Every merge was gated by the format, lint, test, build, and typecheck checks of continuous integration.
 
 ### 6.1.2 Repository and tooling
 
 The code is one monorepo managed with pnpm and Nx, matching the decision of one deployable codebase (DR-8); continuous integration uses Node.js 22. The packages follow the architecture: two applications for the two client populations (DR-7), the API with its worker role, and `game-core` as the one place for rules that run in the browser and on the server (DR-2). Figure PK-01 (Appendix 2) shows the packages and how they depend on one another.
 
-| Project | Role | Source lines (about) | Test files |
-|---|---|---|---|
-| `apps/api` (`@datn/api`) | NestJS 11 and Prisma 7 on PostgreSQL; the API role and, from the same build, the worker role | 27,200 | 43 |
-| `apps/web` (`@datn/web`) | Explorer application: React 19, Vite, Tailwind CSS 4, React Query, zustand | 24,200 | 40 |
-| `apps/staff` (`@datn/staff`) | Staff application for content administrators and domain experts | 12,400 | 15 |
-| `packages/game-core` | Rules shared by browser and server: shift and run engines, grading, bands, fit; no framework, network, or storage | 11,000 | 17 |
-| `packages/ui` (`@datn/ui`) | Design system and game kit | 8,200 | 14 |
-| Total | | 83,100 | 129 |
+| Project | Role |
+|---|---|
+| `apps/api` (`@datn/api`) | NestJS 11 and Prisma 7 on PostgreSQL; the API role and, from the same build, the worker role |
+| `apps/web` (`@datn/web`) | Explorer application: React 19, Vite, Tailwind CSS 4, React Query, zustand |
+| `apps/staff` (`@datn/staff`) | Staff application for content administrators and domain experts |
+| `packages/game-core` | Rules shared by browser and server: shift and run engines, grading, bands, fit; no framework, network, or storage |
+| `packages/ui` (`@datn/ui`) | Design system and game kit |
 
-: Projects of the repository. Source lines are those of tracked TypeScript files that are neither tests nor generated code.
+: Projects of the repository.
 
 The database schema has 72 models and 10 migrations. The API has 82 route handlers in 16 controllers; some belong to the older play flow and to a legacy account controller, so they are not all operations of the contract of Section 5.3.7, which has 109. Occupation data is kept as sources under `occupation-data/` and built into the JSON that `game-core` reads (`pnpm data:build`); generated files (the game data, the Prisma client, the LaTeX of this report) are never edited by hand. The local environment is one Docker Compose file with PostgreSQL, Redis, a mail catcher, and an S3-compatible object store. Commits follow Conventional Commits and are checked by a hook and by the pull-request check.
 
 ### 6.1.3 Modules against the module map
 
-CL-00 fixes the nineteen modules of the API, which of them run in the API role or the worker role, and which module imports which. The modules were created under these names. The table lists them and what exists. The code also keeps four modules that CL-00 does not have (`content`, `profile`, `runs`, `progress`), which come from the older activity flow that predates the design.
+CL-00 fixes the nineteen modules of the API, which of them run in the API role or the worker role, and which module imports which. The modules were created under these names. The table lists them and what exists. The code also keeps four modules that CL-00 does not have (`content`, `profile`, `runs`, `progress`), which come from the older activity flow that predates the design, and three older modules (`skills`, `career-graph`, `persistence`) that are not registered in the application and are not extended.
 
 | Module (CL-00) | Status | What exists |
 |---|---|---|
@@ -1591,27 +1590,6 @@ Each constraint of Section 5.3.1 is a mechanism in code. The table gives the mec
 
 : Design mechanisms and where they are implemented.
 
-A run of the activity flow against real models, done by hand on 11 November with the script `tools/dev/play-e2e.mjs`, gave the following observations: a follow-up question appeared after 1.8 to 5 seconds; the panel finished grading after 2.5 to 3.5 seconds; a level-one scenario cost about 0.0026 USD; reloading the page during a follow-up reopened the same place; and stopping the worker and starting it again let the pending job finish. These are single runs, not a benchmark. The pilot of Section 7.3.4 gives first figures for the judge panel at three tiers and for the narrator against NFR-01, NFR-02, and NFR-11, and nothing larger has been measured.
-
-### 6.1.5 Where the implementation differs from the design
-
-The design is the reference, so each difference below is a gap in the code, not a change of design. They have two causes: code written before the design was fixed (the activity flow, the earlier database, and the modules outside CL-00), and parts of the design that the time of the phase did not reach.
-
-| Area | Implementation | Design | Plan |
-|---|---|---|---|
-| Submission of a run | The activity flow sends the whole run at the end and regrades it on the server by replay | Turn by turn (SD-01, SD-10) | The shift flow already sends turns; the activity flow is to be retired |
-| Free-text grading in the old flow | Keyword matching | Judge panel (Section 5.3.6) | The shift flow uses the panel; the keyword grader fails the agreement threshold (Section 7.3.3) |
-| Database | Tables of an earlier model of identity, catalogue, authoring, and play | ERD of twelve groups (Section 5.3.5) | Migration is the first task of the next phase |
-| Modules | Four modules outside CL-00; five of CL-00 absent | CL-00 | Remove the four, build the five |
-| Shift API | `/shift-runs` was proposed outside the contract of 11 November | Contract of Section 5.3.7 | Added to the contract as `proposed` operations; to be approved by the team |
-| Dead code | Three older modules (`skills`, `career-graph`, `persistence`) exist but are not registered in the application | None | Not to be extended; removal proposed |
-| Scoring of a shift | Segments are graded by checklist; no numeric score yet | Score from group ceilings per scenario | Waits for the ceilings per scenario |
-| Content | One shift seed (Back-end, L3, m2) and two older activity scenarios | Scenarios for each occupation and level | More content is authored through the staff pipeline once experts approve seeds |
-| Staff screens | Five screens on sample data (Section 6.1.3) | Operations behind them | Wait for the Import, Publishing, and Monitoring modules |
-| Deployment | Local Docker Compose only | Cloud region, two zones, egress proxy (Section 5.3.1) | Stage 1 on one university server |
-
-: Differences between the implementation and the design.
-
 ## 6.2 Testing
 
 The table gives every kind of test that the plan of Section 5.3.9 names or that the quality of this system calls for, whether it has been done, and where its result is. The rest of the section reports the automated tests; the measurements of performance, accessibility, and AI quality are in Chapter 7.
@@ -1619,11 +1597,11 @@ The table gives every kind of test that the plan of Section 5.3.9 names or that 
 | Kind of test | Status | Where |
 |---|---|---|
 | Unit and component tests | Done: 1,100 tests, all pass | 6.2.1 |
-| Code coverage | Measured once, by hand | 6.2.4 |
+| Code coverage | Measured once, by hand | 6.2.3 |
 | AI flow with a fake model, and the AI laboratory | Done | 6.2.2 |
 | Quality of AI grading (agreement, consistency, real quotes) | Pilot on three scripted playthroughs, no independent labels | 7.3 |
-| Integration with PostgreSQL and Redis | Not done; the continuous integration starts neither | 6.2.3 |
-| End-to-end in a browser | Not done; a manual script covers one run | 6.1.4, 6.2.3 |
+| Integration with PostgreSQL and Redis | Not done; the continuous integration starts neither a database nor Redis | 8.2 |
+| End-to-end in a browser | Not done | 8.2 |
 | Contract of the 109 operations against the OpenAPI file | Not done | 5.3.9 |
 | Performance and capacity | Done on one laptop with a stand-in model | 7.2 |
 | Accessibility and mobile performance | Automated audit only | 7.1 |
@@ -1636,14 +1614,14 @@ The table gives every kind of test that the plan of Section 5.3.9 names or that 
 
 The tests in the repository are unit and component tests: Jest for the API, and Vitest with Testing Library and jsdom for the other four projects. On 13 December 2026, running `pnpm exec nx run-many -t test` without the cache gave the results below; all 1,100 tests pass.
 
-| Project | Files or suites | Tests | Passed |
-|---|---|---|---|
-| `apps/api` | 43 | 532 | 532 |
-| `packages/game-core` | 17 | 250 | 250 |
-| `packages/ui` | 14 | 108 | 108 |
-| `apps/web` | 40 | 139 | 139 |
-| `apps/staff` | 15 | 71 | 71 |
-| Total | 129 | 1,100 | 1,100 |
+| Project | Tests | Passed |
+|---|---|---|
+| `apps/api` | 532 | 532 |
+| `packages/game-core` | 250 | 250 |
+| `packages/ui` | 108 | 108 |
+| `apps/web` | 139 | 139 |
+| `apps/staff` | 71 | 71 |
+| Total | 1,100 | 1,100 |
 
 : Results of the automated tests, 13 December 2026.
 
@@ -1679,17 +1657,11 @@ The plan of Section 5.3.9 is not executed, but the tests exercise parts of the r
 
 ### 6.2.2 How AI is tested
 
-There is no test path without AI (D-92). The fake model (`AI_MODE=fake`, the default outside production) is used to check the flow only: queue, events, failover, and provenance; the logs of a test run show the expected "no model", "too few judges", and "attempts exhausted" paths being taken. It never stands in for a measurement of quality, which is made by the method of Section 7.3.
+There is no test path without AI (D-92). In the tests a fake model (`AI_MODE=fake`, the default outside production) takes the place of the providers and returns scripted answers. It is used to check the flow only: the queue, the events, failover, the cost ledger, and provenance, and the paths taken when no model is available, too few judges answer, or the attempts are exhausted. It never stands in for a measurement of quality, which is made on real models by the method of Section 7.3.
 
-Beyond unit tests there is an AI laboratory (`ai-lab`) that plays scripted playthroughs through the shift engine, the narrator, and the checker: one in which the player works well, one in which the player promises a time and forgets it, and one in which the player goes off topic, injects commands, and asks for the answer. It also has an interactive mode, in which a person plays a shift in the terminal. It runs with fake models for free, or with real models under a budget ceiling that it enforces (0.35 USD by default). Its playthroughs are also the input of the AI evaluation: the laboratory freezes each into a snapshot with a hash of the input and of the rubric, a batch command (`eval-batch`) has the panel grade the snapshots repeatedly at a chosen tier and keeps every call, and an analysis script computes the measures of Section 7.3.2. These three playthroughs were written by manner of play; the evaluation data of Section 7.3.1 are written from the objective of each situation.
+An AI laboratory (`ai-lab`) plays three scripted playthroughs through the shift engine, the narrator, and the checker: one in which the player works well, one in which the player promises a time and forgets it, and one in which the player goes off topic and injects commands. It runs with fake models, or with real models under a budget ceiling, and the same playthroughs are an input of the evaluation of Section 7.3. The 187 test cases of Section 5.3.9 and Appendix 5 are a plan: the tests above carry no case identifier, so this report does not claim that any of the 187 cases is covered.
 
-### 6.2.3 Continuous integration and the plan of Section 5.3.9
-
-Each push to `main` and each pull request runs the format check, then lint, test, build, and typecheck on every project; a second check validates the commit messages and the description of the pull request. The CI environment holds placeholder database addresses and starts no database and no Redis, so no integration test against real services runs there: the server flows are tested with an in-memory database and arrays in place of the queue and the stream. The unit test run is part of the gate, so a merge to `main` needs all 1,100 tests to pass. There is no end-to-end test in the repository; the end-to-end run of Section 6.1.4 is a manual script.
-
-The 187 test cases of Section 5.3.9 and Appendix 5 are a plan. The unit tests above carry no case identifier, so this report does not claim that any of the 187 cases is covered. Code coverage is not measured by CI either; it was measured once by hand, and Section 6.2.4 gives the figures. Tagging the tests with case identifiers, adding PostgreSQL and Redis to CI, a coverage gate, and an end-to-end tool are tasks of the next phase.
-
-### 6.2.4 Code coverage
+### 6.2.3 Code coverage
 
 Coverage was measured once, on 12 December 2026, by running each project's own tests with the V8 coverage provider (Vitest 4 for four projects, Jest for the API); the commands are in Appendix 6. It is a measurement of what the 1,100 unit and component tests execute, not of the 187 planned cases, and it was not made part of CI. Test files, test helpers, type declarations, assets, and the generated Prisma client are excluded. Three criteria are reported.
 
@@ -1708,9 +1680,9 @@ Coverage was measured once, on 12 December 2026, by running each project's own t
 
 : Code coverage of the automated tests by project, 12 December 2026.
 
-Two limits apply to these figures. First, Jest with the V8 provider counts statements as lines, and it counts the branches of a file only when some test loads the file; the branch figure of the API therefore leaves out the branches of the files that no test loads, which makes it higher than the truth. In the API, 107 of 207 files, holding 10,883 of 26,361 statements, are executed by no test. Second, the API figure includes the laboratory scripts and the three older modules that are not registered in the application (Section 6.1.5); it has not been recomputed without them.
+Two limits apply to these figures. First, Jest with the V8 provider counts statements as lines, and it counts the branches of a file only when some test loads the file; the branch figure of the API therefore leaves out the branches of the files that no test loads, which makes it higher than the truth. In the API, 107 of 207 files, holding 10,883 of 26,361 statements, are executed by no test. Second, the API figure includes the laboratory scripts and the three older modules that are not registered in the application (Section 6.1.3); it has not been recomputed without them.
 
-The coverage is uneven, and the unevenness follows where the tests were written. The shared rules and the AI layer are well covered: in `game-core` the shift engine reaches 91.2% of statements and 85.1% of branches, and in the API the gateway, the narrator, and the judge panel reach 97% to 100% of statements and 82% to 94% of branches. The services that need a database to run (authentication, catalogue, review, scenario, publishing, profile, and their controllers) are loaded by no test, so their coverage is 0%. The staff application is the least covered, with 15 test files for about 12,400 lines.
+The coverage is uneven, and the unevenness follows where the tests were written. The shared rules and the AI layer are well covered: in `game-core` the shift engine reaches 91.2% of statements and 85.1% of branches, and in the API the gateway, the narrator, and the judge panel reach 97% to 100% of statements and 82% to 94% of branches. The services that need a database to run (authentication, catalogue, review, scenario, publishing, profile, and their controllers) are loaded by no test, so their coverage is 0%. The staff application is the least covered.
 
 The 37 white-box targets of Section 5.3.9 that have code (the thirty-eighth, economy and health, is not written) cover 66 files. Their coverage is below.
 
@@ -2198,11 +2170,11 @@ This phase set out to specify and design a complete platform and to build a prot
 | 1. Faithful tasks, by constraining AI generation with expert material | The scenario lifecycle, in which only content approved by experts reaches the explorer (SM-01); an authoring pipeline in which AI generates from the expert's context and the expert edits, adds reference answers, and a second expert reviews; a validator before submission | Designed in full; implemented up to a draft game (Section 6.1.3); fidelity not yet measured with experts |
 | 2. Assessment of free text whose agreement with experts is established | A judge panel of three models from different families that must quote the answer, measured in two pilots (Section 7.3) | Panel implemented; pilots at three model tiers on one seed, without independent labels, show the cheaper tier failing the quote and consistency thresholds and the middle tier passing them; agreement with experts not yet measured; the keyword baseline was measured and fails the threshold (kappa 0.30) |
 | 3. Guidance toward the next occupations from demonstrated competence | Competency recording, bands, adjacency, and the Galaxy Map in the design; the map, profile, and quiz screens in the explorer application | Designed; shown on sample data; CareerModule not built |
-| 4. Free and sustainable access, with governed content | The business model and stages (Section 4.1.5); the policies for data and third parties (Section 5.3.10); the cost per scenario observed once (about 0.0026 USD for a level-one scenario) | Designed; the cost is one observation, not a budget |
+| 4. Free and sustainable access, with governed content | The business model and stages (Section 4.1.5); the policies for data and third parties (Section 5.3.10); the cost per playthrough measured in a pilot (Section 7.3.4) | Designed; the cost is a pilot measurement, not a budget |
 
 : Specific objectives and the state of each at the end of the phase.
 
-The deliverables of the phase are: a requirements specification of 43 functional and 19 non-functional requirements with design constraints and data requirements (Chapter 4); an analysis with 24 activity diagrams, a use-case model, and the state machines SM-01 and SM-02 (Section 5.1); a justified technology stack for frontend, backend, and AI (Section 5.2); a design set of an architecture with component and deployment views, twelve sequence diagrams, nine module class diagrams, a data model of twelve groups drawn in six diagrams, an interface of 109 operations, the screens and design system, and a test plan of 187 cases (Section 5.3); a prototype of about 83,100 lines that passes all 1,100 automated tests (Chapter 6); and measurements of the prototype's frontend, backend, and AI baseline against the requirements (Chapter 7). Chapter 7 also shows what the phase did not achieve: the mobile performance target (NFR-13) is not met, the keyword baseline fails, and the AI measures were taken only in pilots on one seed, without independent labels.
+The deliverables of the phase are: a requirements specification of 43 functional and 19 non-functional requirements with design constraints and data requirements (Chapter 4); an analysis with 24 activity diagrams, a use-case model, and the state machines SM-01 and SM-02 (Section 5.1); a justified technology stack for frontend, backend, and AI (Section 5.2); a design set of an architecture with component and deployment views, twelve sequence diagrams, nine module class diagrams, a data model of twelve groups drawn in six diagrams, an interface of 109 operations, the screens and design system, and a test plan of 187 cases (Section 5.3); a prototype that passes all 1,100 automated tests (Chapter 6); and measurements of the prototype's frontend, backend, and AI baseline against the requirements (Chapter 7). Chapter 7 also shows what the phase did not achieve: the mobile performance target (NFR-13) is not met, the keyword baseline fails, and the AI measures were taken only in pilots on one seed, without independent labels.
 
 ## 8.2 Future Works
 
@@ -2221,7 +2193,7 @@ The limitations of the present work are listed below, each linked to the work th
 | L9 | Legal questions are open: the university's role as controller, transfer notice, provider agreements | Obtain answers from the university's legal office before real users (Section 5.3.10) | Phase A to E |
 | L10 | FR-07 (starting an adjacent occupation at a higher level) is deferred | Decide with the team, then build | Phase B |
 | L11 | Most non-functional requirements have no measurement: NFR-04 (failover under a real fault), NFR-05 and NFR-17 (security), NFR-06 (small aggregates), NFR-07 (AI label), NFR-08, NFR-10, NFR-12 (replacing a provider), NFR-16 (audit log), and NFR-18 (availability); NFR-09 needs readers | Write for each the check that its verification method names, run it, and add its row to the table of Section 7.4; run the comprehension and usability sessions for NFR-09 | Phase D, E |
-| L12 | Of the coverage criteria of Section 5.3.9 only statements and branches are measured; MC/DC and path coverage are not, and no tool in the repository measures them | Do MC/DC by hand for the guards of SM-01 and the rules of unlocking, overtime, and buffs (truth table and independence pairs per condition); raise the branch coverage of the basis-path functions of Section 6.2.4 to V(G) tests; optionally add mutation testing as an approximate check | Phase A, D |
+| L12 | Of the coverage criteria of Section 5.3.9 only statements and branches are measured; MC/DC and path coverage are not, and no tool in the repository measures them | Do MC/DC by hand for the guards of SM-01 and the rules of unlocking, overtime, and buffs (truth table and independence pairs per condition); raise the branch coverage of the basis-path functions of Section 6.2.3 to V(G) tests; optionally add mutation testing as an approximate check | Phase A, D |
 | L13 | The backend was measured on one laptop with a stand-in model: model calls and grading are not in the figures, the 5,000 open streams of Stage 4 are untested, an interruption of the API or the worker in the middle of a turn was not tried, and the latency tail at twice Stage 2 is not explained | Repeat the load test on the Stage 1 host with a stand-in priced like the product's configuration, or with real models under a budget; profile the tail; test the event stream under load with a client that holds streams; stop the API and the worker in the middle of a turn and check that no turn is lost (NFR-03, NFR-04) | Phase D |
 | L14 | The frontend audit covers the explorer application only, on an emulated phone | Audit the staff application; measure NFR-13 on real phones and networks | Phase D |
 | L15 | The probe set that scores the keyword grader (Section 7.3.3) has not been run on the judge panel, so the two graders are not compared on the same data, and the injection probes have not met a model | Run the probe set on the panel at each tier; add the result to Section 7.3 | Phase D |
@@ -4362,15 +4334,15 @@ Traceability to design and implementation.
 
 | NFR | Design element | Evidence |
 |---|---|---|
-| NFR-01, NFR-02 | Asynchronous grading and event stream (5.3.1) | Pilot cost and latency (7.3.4); single manual runs (6.1.4) |
-| NFR-03 | Event log, turn identifier, browser store (5.3.8) | Prototype sends a run at the end, so not met (7.4); the shift flow resumes (6.1.4) |
+| NFR-01, NFR-02 | Asynchronous grading and event stream (5.3.1) | Pilot cost and latency (7.3.4) |
+| NFR-03 | Event log, turn identifier, browser store (5.3.8) | Prototype sends a run at the end, so not met (7.4); the shift flow resumes (7.2) |
 | NFR-04 | Failover, circuit breaker, pause (5.3.1) | Unit tests of the gateway (6.2.1); not measured on live outage |
 | NFR-05, NFR-06 | De-identification, DF-01, suppression (5.3.10) | De-identification implemented in the narrator path; policies designed |
 | NFR-07 | Disclosure at the point of use (5.3.8) | Design |
 | NFR-08 | Vietnamese only (5.3.8) | Implemented in both applications |
 | NFR-09 | Objective stated in every scenario | Validator; comprehension check in Phase E |
 | NFR-10 | Content as data (5.3.1) | Implemented in the authoring pipeline |
-| NFR-11 | Cost ledger and ceiling (5.3.1) | Ledger implemented; one observed cost (6.1.4) |
+| NFR-11 | Cost ledger and ceiling (5.3.1) | Ledger implemented; pilot cost per playthrough (7.3.4) |
 | NFR-12 | Gateway port and adapter | Implemented; no substitution test yet |
 | NFR-13 | Budget and lazy loading (5.2.1) | Not met (7.1) |
 | NFR-14, NFR-15 | Judge panel (7.3) | Keyword baseline fails (7.3.3); panel piloted on one seed without independent labels (7.3.4) |
@@ -6095,7 +6067,6 @@ The counts of Chapter 6 were produced from the repository root with the commands
 | Whole gate (lint, typecheck, build, test) | `pnpm check` |
 | Rebuild occupation data | `pnpm data:build` |
 | Try the AI layer without database | `pnpm exec nx run @datn/api:ai-lab -- --mode=fake --play=all` |
-| Play a level-one scenario through HTTP | `node tools/dev/play-e2e.mjs` |
 
 : Commands used and their purpose.
 

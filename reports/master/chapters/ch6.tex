@@ -1,37 +1,36 @@
 \newpage
 \section{Implementation and Testing}
 
-This chapter reports what has been built from the design of Chapter 5 and how it has been tested. Its reference date is 12 December 2026. The implementation covers part of the requirements, so each statement says whether a part is \textit{implemented} (code runs and is tested), \textit{partly implemented} (code runs, but some behaviour is missing or shows sample data), or \textit{designed only} (no code). Numbers of lines, files, and tests were counted on that date by the commands listed in Appendix 6; they describe the size of the work and are not a measure of quality.
+This chapter reports what has been built from the design of Chapter 5 and how it has been tested. Its reference date is 12 December 2026. The implementation covers part of the requirements, so each statement says whether a part is \textit{implemented} (code runs and is tested), \textit{partly implemented} (code runs, but some behaviour is missing or shows sample data), or \textit{designed only} (no code).
 
 \subsection{Implementation}
 
 \subsubsection{Approach}
 
-The team fixed the architecture before it wrote the code that realises it. Section 5.3.1 derives the architecture from the requirements, not from the prototype: eight drivers lead to one decision, a modular monolith with asynchronous workers, and from it follow the module map CL-00, the sequence diagrams, and the model port. The implementation of this phase is the realisation of that design, so each feature has to be traceable to a requirement, a decision, a diagram, and a module of CL-00, and the design is not edited afterwards to fit the code. A change of design is a new decision of the team, recorded in the log of decisions; a difference that the code cannot yet close is listed in Section 6.1.5.
+The team fixed the architecture before it wrote the code that realises it. Section 5.3.1 derives the architecture from the requirements, not from the prototype: eight drivers lead to one decision, a modular monolith with asynchronous workers, and from it follow the module map CL-00, the sequence diagrams, and the model port. The implementation of this phase is the realisation of that design, so each feature has to be traceable to a requirement, a decision, a diagram, and a module of CL-00, and the design is not edited afterwards to fit the code. A change of design is a new decision of the team, recorded in the log of decisions.
 
-Two parts of the code are older than the design and are the places where the two differ. The play flow of the first prototype (July to October) and its database were written before the architecture was fixed; they are the activity flow, the four modules outside CL-00, and the tables of the earlier model. The data model of Section 5.3.5 was drawn after the code that uses the earlier tables, so the migration to it is the first task of the next phase. Everything built since the architecture was fixed follows it, and Section 6.1.5 lists what does not.
+Two parts of the code are older than the design and are the places where the two differ. The play flow of the first prototype (July to October) and its database were written before the architecture was fixed; they are the activity flow, the four modules outside CL-00, and the tables of the earlier model. The data model of Section 5.3.5 was drawn after the code that uses the earlier tables, so the migration to it is the first task of the next phase. Everything built since the architecture was fixed follows it.
 
-The implementation follows one vertical slice through the whole system rather than a thin layer over all of it: signing in with roles, the occupation catalogue, the staff authoring pipeline from an empty scenario slot to a draft game, and the explorer's journey from the Galaxy Map to a played and assessed shift, with AI narration and AI assessment behind a queue. The slice was chosen because it exercises every technology decision of Section 5.2 (NestJS and Prisma on PostgreSQL, Redis with BullMQ, server-sent events, the model gateway, and the shared \texttt{game-\allowbreak{}core} package) and every architectural constraint of Section 5.3.1 (no model call inside a request, an append-only run log, the server as the source of truth for results, two process roles from one build). Every merge was gated by the checks of Section 6.2.3.
+The implementation follows one vertical slice through the whole system rather than a thin layer over all of it: signing in with roles, the occupation catalogue, the staff authoring pipeline from an empty scenario slot to a draft game, and the explorer's journey from the Galaxy Map to a played and assessed shift, with AI narration and AI assessment behind a queue. The slice was chosen because it exercises every technology decision of Section 5.2 (NestJS and Prisma on PostgreSQL, Redis with BullMQ, server-sent events, the model gateway, and the shared \texttt{game-\allowbreak{}core} package) and every architectural constraint of Section 5.3.1 (no model call inside a request, an append-only run log, the server as the source of truth for results, two process roles from one build). Every merge was gated by the format, lint, test, build, and typecheck checks of continuous integration.
 
 \subsubsection{Repository and tooling}
 
 The code is one monorepo managed with pnpm and Nx, matching the decision of one deployable codebase (DR-8); continuous integration uses Node.js 22. The packages follow the architecture: two applications for the two client populations (DR-7), the API with its worker role, and \texttt{game-\allowbreak{}core} as the one place for rules that run in the browser and on the server (DR-2). Figure PK-01 (Appendix 2) shows the packages and how they depend on one another.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.219\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.548\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.126\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
-\caption{Projects of the repository. Source lines are those of tracked TypeScript files that are neither tests nor generated code.} \\
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.277\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.718\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Projects of the repository.} \\
 \hline
-\textbf{Project} & \textbf{Role} & \textbf{Source lines (about)} & \textbf{Test files} \\ \hline
+\textbf{Project} & \textbf{Role} \\ \hline
 \endfirsthead
 \hline
-\textbf{Project} & \textbf{Role} & \textbf{Source lines (about)} & \textbf{Test files} \\ \hline
+\textbf{Project} & \textbf{Role} \\ \hline
 \endhead
-\texttt{apps/\allowbreak{}api} (\texttt{@\allowbreak{}datn/\allowbreak{}api}) & NestJS 11 and Prisma 7 on PostgreSQL; the API role and, from the same build, the worker role & 27,200 & 43 \\ \hline
-\texttt{apps/\allowbreak{}web} (\texttt{@\allowbreak{}datn/\allowbreak{}web}) & Explorer application: React 19, Vite, Tailwind CSS 4, React Query, zustand & 24,200 & 40 \\ \hline
-\texttt{apps/\allowbreak{}staff} (\texttt{@\allowbreak{}datn/\allowbreak{}staff}) & Staff application for content administrators and domain experts & 12,400 & 15 \\ \hline
-\texttt{packages/\allowbreak{}game-\allowbreak{}core} & Rules shared by browser and server: shift and run engines, grading, bands, fit; no framework, network, or storage & 11,000 & 17 \\ \hline
-\texttt{packages/\allowbreak{}ui} (\texttt{@\allowbreak{}datn/\allowbreak{}ui}) & Design system and game kit & 8,200 & 14 \\ \hline
-Total &  & 83,100 & 129 \\ \hline
+\texttt{apps/\allowbreak{}api} (\texttt{@\allowbreak{}datn/\allowbreak{}api}) & NestJS 11 and Prisma 7 on PostgreSQL; the API role and, from the same build, the worker role \\ \hline
+\texttt{apps/\allowbreak{}web} (\texttt{@\allowbreak{}datn/\allowbreak{}web}) & Explorer application: React 19, Vite, Tailwind CSS 4, React Query, zustand \\ \hline
+\texttt{apps/\allowbreak{}staff} (\texttt{@\allowbreak{}datn/\allowbreak{}staff}) & Staff application for content administrators and domain experts \\ \hline
+\texttt{packages/\allowbreak{}game-\allowbreak{}core} & Rules shared by browser and server: shift and run engines, grading, bands, fit; no framework, network, or storage \\ \hline
+\texttt{packages/\allowbreak{}ui} (\texttt{@\allowbreak{}datn/\allowbreak{}ui}) & Design system and game kit \\ \hline
 \end{longtable}
 }
 
@@ -39,7 +38,7 @@ The database schema has 72 models and 10 migrations. The API has 82 route handle
 
 \subsubsection{Modules against the module map}
 
-CL-00 fixes the nineteen modules of the API, which of them run in the API role or the worker role, and which module imports which. The modules were created under these names. The table lists them and what exists. The code also keeps four modules that CL-00 does not have (\texttt{content}, \texttt{profile}, \texttt{runs}, \texttt{progress}), which come from the older activity flow that predates the design.
+CL-00 fixes the nineteen modules of the API, which of them run in the API role or the worker role, and which module imports which. The modules were created under these names. The table lists them and what exists. The code also keeps four modules that CL-00 does not have (\texttt{content}, \texttt{profile}, \texttt{runs}, \texttt{progress}), which come from the older activity flow that predates the design, and three older modules (\texttt{skills}, \texttt{career-\allowbreak{}graph}, \texttt{persistence}) that are not registered in the application and are not extended.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.249\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.171\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.575\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
@@ -144,40 +143,12 @@ Errors & 5.3.7 & Problem Details with stable codes \\ \hline
 \end{longtable}
 }
 
-A run of the activity flow against real models, done by hand on 11 November with the script \texttt{tools/\allowbreak{}dev/\allowbreak{}play-\allowbreak{}e2e.\allowbreak{}mjs}, gave the following observations: a follow-up question appeared after 1.8 to 5 seconds; the panel finished grading after 2.5 to 3.5 seconds; a level-one scenario cost about 0.0026 USD; reloading the page during a follow-up reopened the same place; and stopping the worker and starting it again let the pending job finish. These are single runs, not a benchmark. The pilot of Section 7.3.4 gives first figures for the judge panel at three tiers and for the narrator against NFR-01, NFR-02, and NFR-11, and nothing larger has been measured.
-
-\subsubsection{Where the implementation differs from the design}
-
-The design is the reference, so each difference below is a gap in the code, not a change of design. They have two causes: code written before the design was fixed (the activity flow, the earlier database, and the modules outside CL-00), and parts of the design that the time of the phase did not reach.
-
-{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.159\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.341\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.174\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.320\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
-\caption{Differences between the implementation and the design.} \\
-\hline
-\textbf{Area} & \textbf{Implementation} & \textbf{Design} & \textbf{Plan} \\ \hline
-\endfirsthead
-\hline
-\textbf{Area} & \textbf{Implementation} & \textbf{Design} & \textbf{Plan} \\ \hline
-\endhead
-Submission of a run & The activity flow sends the whole run at the end and regrades it on the server by replay & Turn by turn (SD-01, SD-10) & The shift flow already sends turns; the activity flow is to be retired \\ \hline
-Free-text grading in the old flow & Keyword matching & Judge panel (Section 5.3.6) & The shift flow uses the panel; the keyword grader fails the agreement threshold (Section 7.3.3) \\ \hline
-Database & Tables of an earlier model of identity, catalogue, authoring, and play & ERD of twelve groups (Section 5.3.5) & Migration is the first task of the next phase \\ \hline
-Modules & Four modules outside CL-00; five of CL-00 absent & CL-00 & Remove the four, build the five \\ \hline
-Shift API & \texttt{/\allowbreak{}shift-\allowbreak{}runs} was proposed outside the contract of 11 November & Contract of Section 5.3.7 & Added to the contract as \texttt{proposed} operations; to be approved by the team \\ \hline
-Dead code & Three older modules (\texttt{skills}, \texttt{career-\allowbreak{}graph}, \texttt{persistence}) exist but are not registered in the application & None & Not to be extended; removal proposed \\ \hline
-Scoring of a shift & Segments are graded by checklist; no numeric score yet & Score from group ceilings per scenario & Waits for the ceilings per scenario \\ \hline
-Content & One shift seed (Back-end, L3, m2) and two older activity scenarios & Scenarios for each occupation and level & More content is authored through the staff pipeline once experts approve seeds \\ \hline
-Staff screens & Five screens on sample data (Section 6.1.3) & Operations behind them & Wait for the Import, Publishing, and Monitoring modules \\ \hline
-Deployment & Local Docker Compose only & Cloud region, two zones, egress proxy (Section 5.3.1) & Stage 1 on one university server \\ \hline
-\end{longtable}
-}
-
 \subsection{Testing}
 
 The table gives every kind of test that the plan of Section 5.3.9 names or that the quality of this system calls for, whether it has been done, and where its result is. The rest of the section reports the automated tests; the measurements of performance, accessibility, and AI quality are in Chapter 7.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.441\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.439\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.114\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.448\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.433\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.114\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Kinds of test and their status.} \\
 \hline
 \textbf{Kind of test} & \textbf{Status} & \textbf{Where} \\ \hline
@@ -186,11 +157,11 @@ The table gives every kind of test that the plan of Section 5.3.9 names or that 
 \textbf{Kind of test} & \textbf{Status} & \textbf{Where} \\ \hline
 \endhead
 Unit and component tests & Done: 1,100 tests, all pass & 6.2.1 \\ \hline
-Code coverage & Measured once, by hand & 6.2.4 \\ \hline
+Code coverage & Measured once, by hand & 6.2.3 \\ \hline
 AI flow with a fake model, and the AI laboratory & Done & 6.2.2 \\ \hline
 Quality of AI grading (agreement, consistency, real quotes) & Pilot on three scripted playthroughs, no independent labels & 7.3 \\ \hline
-Integration with PostgreSQL and Redis & Not done; the continuous integration starts neither & 6.2.3 \\ \hline
-End-to-end in a browser & Not done; a manual script covers one run & 6.1.4, 6.2.3 \\ \hline
+Integration with PostgreSQL and Redis & Not done; the continuous integration starts neither a database nor Redis & 8.2 \\ \hline
+End-to-end in a browser & Not done & 8.2 \\ \hline
 Contract of the 109 operations against the OpenAPI file & Not done & 5.3.9 \\ \hline
 Performance and capacity & Done on one laptop with a stand-in model & 7.2 \\ \hline
 Accessibility and mobile performance & Automated audit only & 7.1 \\ \hline
@@ -204,20 +175,20 @@ Usability with users & Not done & 8.2 \\ \hline
 The tests in the repository are unit and component tests: Jest for the API, and Vitest with Testing Library and jsdom for the other four projects. On 13 December 2026, running \texttt{pnpm exec nx run-\allowbreak{}many -\allowbreak{}t test} without the cache gave the results below; all 1,100 tests pass.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.375\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.218\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.185\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.218\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.480\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.236\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.278\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Results of the automated tests, 13 December 2026.} \\
 \hline
-\textbf{Project} & \textbf{Files or suites} & \textbf{Tests} & \textbf{Passed} \\ \hline
+\textbf{Project} & \textbf{Tests} & \textbf{Passed} \\ \hline
 \endfirsthead
 \hline
-\textbf{Project} & \textbf{Files or suites} & \textbf{Tests} & \textbf{Passed} \\ \hline
+\textbf{Project} & \textbf{Tests} & \textbf{Passed} \\ \hline
 \endhead
-\texttt{apps/\allowbreak{}api} & 43 & 532 & 532 \\ \hline
-\texttt{packages/\allowbreak{}game-\allowbreak{}core} & 17 & 250 & 250 \\ \hline
-\texttt{packages/\allowbreak{}ui} & 14 & 108 & 108 \\ \hline
-\texttt{apps/\allowbreak{}web} & 40 & 139 & 139 \\ \hline
-\texttt{apps/\allowbreak{}staff} & 15 & 71 & 71 \\ \hline
-Total & 129 & 1,100 & 1,100 \\ \hline
+\texttt{apps/\allowbreak{}api} & 532 & 532 \\ \hline
+\texttt{packages/\allowbreak{}game-\allowbreak{}core} & 250 & 250 \\ \hline
+\texttt{packages/\allowbreak{}ui} & 108 & 108 \\ \hline
+\texttt{apps/\allowbreak{}web} & 139 & 139 \\ \hline
+\texttt{apps/\allowbreak{}staff} & 71 & 71 \\ \hline
+Total & 1,100 & 1,100 \\ \hline
 \end{longtable}
 }
 
@@ -267,15 +238,9 @@ FR-19 Occupation rating & The rating service \\ \hline
 
 \subsubsection{How AI is tested}
 
-There is no test path without AI (D-92). The fake model (\texttt{AI\_\allowbreak{}MODE=fake}, the default outside production) is used to check the flow only: queue, events, failover, and provenance; the logs of a test run show the expected ``no model'', ``too few judges'', and ``attempts exhausted'' paths being taken. It never stands in for a measurement of quality, which is made by the method of Section 7.3.
+There is no test path without AI (D-92). In the tests a fake model (\texttt{AI\_\allowbreak{}MODE=fake}, the default outside production) takes the place of the providers and returns scripted answers. It is used to check the flow only: the queue, the events, failover, the cost ledger, and provenance, and the paths taken when no model is available, too few judges answer, or the attempts are exhausted. It never stands in for a measurement of quality, which is made on real models by the method of Section 7.3.
 
-Beyond unit tests there is an AI laboratory (\texttt{ai-\allowbreak{}lab}) that plays scripted playthroughs through the shift engine, the narrator, and the checker: one in which the player works well, one in which the player promises a time and forgets it, and one in which the player goes off topic, injects commands, and asks for the answer. It also has an interactive mode, in which a person plays a shift in the terminal. It runs with fake models for free, or with real models under a budget ceiling that it enforces (0.35 USD by default). Its playthroughs are also the input of the AI evaluation: the laboratory freezes each into a snapshot with a hash of the input and of the rubric, a batch command (\texttt{eval-\allowbreak{}batch}) has the panel grade the snapshots repeatedly at a chosen tier and keeps every call, and an analysis script computes the measures of Section 7.3.2. These three playthroughs were written by manner of play; the evaluation data of Section 7.3.1 are written from the objective of each situation.
-
-\subsubsection{Continuous integration and the plan of Section 5.3.9}
-
-Each push to \texttt{main} and each pull request runs the format check, then lint, test, build, and typecheck on every project; a second check validates the commit messages and the description of the pull request. The CI environment holds placeholder database addresses and starts no database and no Redis, so no integration test against real services runs there: the server flows are tested with an in-memory database and arrays in place of the queue and the stream. The unit test run is part of the gate, so a merge to \texttt{main} needs all 1,100 tests to pass. There is no end-to-end test in the repository; the end-to-end run of Section 6.1.4 is a manual script.
-
-The 187 test cases of Section 5.3.9 and Appendix 5 are a plan. The unit tests above carry no case identifier, so this report does not claim that any of the 187 cases is covered. Code coverage is not measured by CI either; it was measured once by hand, and Section 6.2.4 gives the figures. Tagging the tests with case identifiers, adding PostgreSQL and Redis to CI, a coverage gate, and an end-to-end tool are tasks of the next phase.
+An AI laboratory (\texttt{ai-\allowbreak{}lab}) plays three scripted playthroughs through the shift engine, the narrator, and the checker: one in which the player works well, one in which the player promises a time and forgets it, and one in which the player goes off topic and injects commands. It runs with fake models, or with real models under a budget ceiling, and the same playthroughs are an input of the evaluation of Section 7.3. The 187 test cases of Section 5.3.9 and Appendix 5 are a plan: the tests above carry no case identifier, so this report does not claim that any of the 187 cases is covered.
 
 \subsubsection{Code coverage}
 
@@ -305,9 +270,9 @@ Total & 54.9\% (20,127 of 36,634) & not summed & 61.6\% \\ \hline
 \end{longtable}
 }
 
-Two limits apply to these figures. First, Jest with the V8 provider counts statements as lines, and it counts the branches of a file only when some test loads the file; the branch figure of the API therefore leaves out the branches of the files that no test loads, which makes it higher than the truth. In the API, 107 of 207 files, holding 10,883 of 26,361 statements, are executed by no test. Second, the API figure includes the laboratory scripts and the three older modules that are not registered in the application (Section 6.1.5); it has not been recomputed without them.
+Two limits apply to these figures. First, Jest with the V8 provider counts statements as lines, and it counts the branches of a file only when some test loads the file; the branch figure of the API therefore leaves out the branches of the files that no test loads, which makes it higher than the truth. In the API, 107 of 207 files, holding 10,883 of 26,361 statements, are executed by no test. Second, the API figure includes the laboratory scripts and the three older modules that are not registered in the application (Section 6.1.3); it has not been recomputed without them.
 
-The coverage is uneven, and the unevenness follows where the tests were written. The shared rules and the AI layer are well covered: in \texttt{game-\allowbreak{}core} the shift engine reaches 91.2\% of statements and 85.1\% of branches, and in the API the gateway, the narrator, and the judge panel reach 97\% to 100\% of statements and 82\% to 94\% of branches. The services that need a database to run (authentication, catalogue, review, scenario, publishing, profile, and their controllers) are loaded by no test, so their coverage is 0\%. The staff application is the least covered, with 15 test files for about 12,400 lines.
+The coverage is uneven, and the unevenness follows where the tests were written. The shared rules and the AI layer are well covered: in \texttt{game-\allowbreak{}core} the shift engine reaches 91.2\% of statements and 85.1\% of branches, and in the API the gateway, the narrator, and the judge panel reach 97\% to 100\% of statements and 82\% to 94\% of branches. The services that need a database to run (authentication, catalogue, review, scenario, publishing, profile, and their controllers) are loaded by no test, so their coverage is 0\%. The staff application is the least covered.
 
 The 37 white-box targets of Section 5.3.9 that have code (the thirty-\allowbreak{}eighth, economy and health, is not written) cover 66 files. Their coverage is below.
 

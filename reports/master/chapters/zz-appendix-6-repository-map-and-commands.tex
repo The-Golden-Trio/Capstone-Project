@@ -5,7 +5,7 @@
 The counts of Chapter 6 were produced from the repository root with the commands below. The workspace uses pnpm and Nx.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.309\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.686\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.293\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.702\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Commands used and their purpose.} \\
 \hline
 \textbf{Purpose} & \textbf{Command} \\ \hline
@@ -24,7 +24,6 @@ Complexity of a function (V(G)) & ESLint rule \texttt{complexity} with threshold
 Whole gate (lint, typecheck, build, test) & \texttt{pnpm check} \\ \hline
 Rebuild occupation data & \texttt{pnpm data:build} \\ \hline
 Try the AI layer without database & \texttt{pnpm exec nx run @\allowbreak{}datn/\allowbreak{}api:ai-\allowbreak{}lab -\allowbreak{}-\allowbreak{} -\allowbreak{}-\allowbreak{}mode=fake -\allowbreak{}-\allowbreak{}play=all} \\ \hline
-Play a level-one scenario through HTTP & \texttt{node tools/\allowbreak{}dev/\allowbreak{}play-\allowbreak{}e2e.\allowbreak{}mjs} \\ \hline
 \end{longtable}
 }
 
