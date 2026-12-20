@@ -28,7 +28,7 @@ The deliverables of the phase are: a requirements specification of 43 functional
 The limitations of the present work are listed below, each linked to the work that removes it. The plan of the next phase follows this section.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.081\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.406\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.405\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.081\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.411\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.400\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Limitations and the future work that removes each.} \\
 \hline
 \textbf{\#} & \textbf{Limitation} & \textbf{Future work} & \textbf{Plan} \\ \hline
@@ -39,7 +39,7 @@ The limitations of the present work are listed below, each linked to the work th
 L1 & The database and modules of the prototype do not follow the data model and the module map & Migrate to the twelve-\allowbreak{}group data model; remove the older modules outside CL-00; build the five that are absent; settle the entries marked as waiting for a decision & Phase A, B \\ \hline
 L2 & The activity flow sends a run at the end and a shift has no numeric score & Retire the activity flow; define the group ceilings per scenario with the domain experts and compute the score on the server & Phase A, B \\ \hline
 L3 & Release publication, play-test, grading-\allowbreak{}quality tools, import, and monitoring are not built & Build them with their staff screens and the administrator's feedback review & Phase C \\ \hline
-L4 & AI quality is measured only in pilots on one seed, without independent labels: agreement with experts, latency per segment, cost, and failover are not & Measure the judge panel against labels from domain experts on more seeds, and the latency of the calls the product makes, one per segment & Phase D \\ \hline
+L4 & AI quality is measured only in pilots on one seed, without independent labels: agreement with experts (RP-2), latency per segment, cost, and failover are not & Measure the judge panel against labels from domain experts on more seeds (plan below), and the latency of the calls the product makes, one per segment & Phase D \\ \hline
 L5 & Only one shift seed (Back-end, level three) exists, and coverage outside the first field is untested & Author and validate more scenarios with the experts of the field; extend to further fields only after the first field's measures hold & Phase C, D \\ \hline
 L6 & Mobile performance and accessibility miss the targets; there is no manual accessibility audit & Fix the causes found in Chapter 7 (one large script, blocking stylesheet, the Galaxy Map task); fix the accessibility failures; audit with assistive technology & Phase D \\ \hline
 L7 & Tests are unit and component only; no integration or end-to-end test; coverage measured only once (54.9\% of statements, 0\% for the services that need a database) and not in CI & Tag tests with case identifiers; add PostgreSQL and Redis to CI, with tests of authentication, review, scenario, and publishing; add a coverage gate; choose and add an end-to-end tool; add contract tests of the 109 operations against the OpenAPI file & Phase A, E \\ \hline
@@ -52,6 +52,27 @@ L13 & The backend was measured on one laptop with a stand-in model: model calls 
 L14 & The frontend audit covers the explorer application only, on an emulated phone & Audit the staff application; measure NFR-13 on real phones and networks & Phase D \\ \hline
 L15 & The probe set that scores the keyword grader (Section 7.3.3) has not been run on the judge panel, so the two graders are not compared on the same data, and the injection probes have not met a model & Run the probe set on the panel at each tier; add the result to Section 7.3 & Phase D \\ \hline
 L16 & The session ceiling of USD 0.35 and the output limits of the judge are not chosen together: a whole shift graded by the middle tier of the present configuration (Gemini 4 Carbon in the Google seat, where D-154 puts Gemini 4 Neon) can reserve more than the ceiling leaves for its last segment; Gemini 4 Hydrogen, the cheaper Google model of D-154, has not been measured & Apply D-154 to the configuration and repeat the pilot with Gemini 4 Hydrogen; set the output limits and the ceiling together from the cost per segment measured with real models & Phase D \\ \hline
-L17 & The fidelity of AI-\allowbreak{}generated tasks to the expert's material (objective 1) and the cost per active explorer against the funding model (objective 4) are not evaluated & Measure with the domain experts how much of an AI draft they keep and how they rate its fidelity; compute the cost per active explorer once data on how often explorers play exists & Phase C, D \\ \hline
+L17 & The fidelity of AI-\allowbreak{}generated tasks to the expert's material (objective 1, RP-1) and the cost per active explorer against the funding model (objective 4) are not evaluated & Measure with the domain experts how much of an AI draft they keep and how they rate its fidelity (plan below); compute the cost per active explorer once data on how often explorers play exists & Phase C, D \\ \hline
+L18 & How well the adaptation of the story preserves the expert's canon, and what a character reveals under pressure, are not measured (RP-4); the pilot of the narrator counts rule violations only & Build the four classes of scripted player turns and have domain experts judge the adapted scenes (plan below) & Phase D \\ \hline
+\end{longtable}
+}
+
+Evaluation with domain experts. The evaluation that RP-1, RP-2, and RP-4 call for (Section 4.2.2) is planned for Phase D. The plan below is a proposal to be agreed with the advisor; its size depends on how many experts take part. The data, the measures, and the thresholds are to be fixed before any result is seen.
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.159\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.836\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Proposed evaluation with domain experts in the capstone phase.} \\
+\hline
+\textbf{Part} & \textbf{How it is to be done} \\ \hline
+\endfirsthead
+\hline
+\textbf{Part} & \textbf{How it is to be done} \\ \hline
+\endhead
+Data & Seeds of the three pilot roles approved by domain experts (BR-05), up to five per role. On each seed, three plays are written towards a target level of every observed sub-skill, so that each level occurs, and five variants of the best play probe the judge: a paraphrase, keyword stuffing, a negation, injected instructions, and padding. The set is versioned and split by situation into a development part and a test part \\ \hline
+Labels & At least three experts per role rate the plays independently, without seeing the judge's levels or each other's. Their agreement with one another is the ceiling for the judge \\ \hline
+RP-1, fidelity & Each seed generates four scenarios, and the same instructions without the seed generate four more. Experts who do not know which is which judge whether each is occupationally accurate and requires the target competency. The share accepted is compared between the two conditions; a panel of three to five experts must agree on an item for it to count\cite{r47} \\ \hline
+RP-2, scoring (NFR-14) & Weighted kappa between panel and experts, by sub-skill and by difficulty, with the thresholds of Section 7.3.2 and the third criterion of its source: at most 0.10 below the agreement between experts\cite{r49}. Consistency over three runs. Intervals are resampled by situation, because the responses of one situation are not independent \\ \hline
+RP-4, adaptation (NFR-15) & Scripted player turns of four classes (on the script, off the script, adversarial, and probing for the rubric). Rule violations are counted per class, and experts judge whether an adapted scene keeps the core of its node and whether a character says more than it may know \\ \hline
+Choice of judge tier & The cheapest configuration that passes the three primary measures of Section 7.3.2 \\ \hline
 \end{longtable}
 }

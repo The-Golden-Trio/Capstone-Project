@@ -7,11 +7,11 @@ This chapter reports what has been built from the design of Chapter 5 and how it
 
 \subsubsection{Approach}
 
-The team fixed the architecture before it wrote the code that realises it. Section 5.3.1 derives the architecture from the requirements, not from the prototype: eight drivers lead to one decision, a modular monolith with asynchronous workers, and from it follow the module map CL-00, the sequence diagrams, and the model port. The implementation of this phase is the realisation of that design, so each feature has to be traceable to a requirement, a decision, a diagram, and a module of CL-00, and the design is not edited afterwards to fit the code. A change of design is a new decision of the team, recorded in the log of decisions.
+The team fixed the architecture before it wrote the code that realises it. Each feature has to be traceable to a requirement, a decision, a diagram, and a module of CL-00, and the design is not edited afterwards to fit the code: a change of design is a new decision of the team, recorded in the log of decisions.
 
 Two parts of the code are older than the design, and most of the differences between the two lie there. The play flow of the first prototype (July to October) and its database were written before the architecture was fixed; they are the activity flow, the older modules outside CL-00 (Section 6.1.3), and the tables of the earlier model. The data model of Section 5.3.5 was drawn after the code that uses the earlier tables, so the migration to it is the first task of the next phase. What has been built since follows the architecture, with differences in detail that wait for the team's decision: the routes of the shift flow (\texttt{/\allowbreak{}shift-\allowbreak{}runs}) are not yet in the approved contract of Section 5.3.7, and the staff application, the ratings, and the grading of a shift depart from the contract or the data model at points listed in the project's log of open issues.
 
-The implementation follows one vertical slice through the whole system rather than a thin layer over all of it: signing in with roles, the occupation catalogue, the staff authoring pipeline from an empty scenario slot to a draft game, and the explorer's journey from the Galaxy Map to a played and assessed shift, with AI narration and AI assessment behind a queue. The slice was chosen because it exercises every technology decision of Section 5.2 (NestJS and Prisma on PostgreSQL, Redis with BullMQ, server-sent events, the model gateway, and the shared \texttt{game-\allowbreak{}core} package) and every architectural constraint of Section 5.3.1 (no model call inside a request, an append-only run log, the server as the source of truth for results, two process roles from one build). Continuous integration runs the format, lint, test, build, and typecheck checks on every pull request to the main branch. It reports the result but does not block a merge, and a number of pull requests were merged while a check was failing; making the checks mandatory is still to be done.
+The implementation follows one vertical slice through the whole system rather than a thin layer over all of it: signing in with roles, the occupation catalogue, the staff authoring pipeline from an empty scenario slot to a draft game, and the explorer's journey from the Galaxy Map to a played and assessed shift, with AI narration and AI assessment behind a queue. The slice was chosen because it exercises the main technology decisions of Section 5.2 and the architectural constraints of Section 5.3.1, whose mechanisms Section 6.1.4 lists. Continuous integration runs the format, lint, test, build, and typecheck checks on every pull request to the main branch. It reports the result but does not block a merge, and a number of pull requests were merged while a check was failing; making the checks mandatory is still to be done.
 
 \subsubsection{Repository and tooling}
 
@@ -73,46 +73,34 @@ GameCoreModule & Implemented & The package \texttt{game-\allowbreak{}core} \\ \h
 
 Ten of the nineteen modules are implemented, four are partly implemented, and five are designed only. The five that are missing (Import, Career, Life, Quality, Monitoring) are the only writers of some tables of the data model, so those tables have no code yet.
 
-The two applications are built on the shared design system and use the same API client conventions. The tables below give the screens that exist and where their data comes from.
+The two applications are built on the shared design system and use the same API client conventions. The table gives the screens that exist and where their data comes from.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.171\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.342\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.483\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
-\caption{Screens of the explorer application.} \\
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.171\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.415\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.410\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Screens of the two applications and their data sources.} \\
 \hline
-\textbf{Explorer screen group} & \textbf{Routes and features} & \textbf{Data source} \\ \hline
+\textbf{Application and actor} & \textbf{Screens} & \textbf{Data source} \\ \hline
 \endfirsthead
 \hline
-\textbf{Explorer screen group} & \textbf{Routes and features} & \textbf{Data source} \\ \hline
+\textbf{Application and actor} & \textbf{Screens} & \textbf{Data source} \\ \hline
 \endhead
-Entry and account & Landing, registration, sign-in, password reset & Real API \\ \hline
-Orientation & Get-\allowbreak{}to-\allowbreak{}know-\allowbreak{}me onboarding (no AI call, FR-04), Galaxy Map, occupation pages, level map & Sample data: the map, the occupations, the levels, the quiz, and the recommendations have no client for the API yet \\ \hline
-Play & Island, onboarding of a shift, play screen with narration and the clock, reflection, summary & By default the shift engine of \texttt{game-\allowbreak{}core} in the browser, with a scripted stand-in for the model; a client for the shift flow of the API exists and is used when the application is set to the real API; one seed (Back-end, L3, m2) \\ \hline
-Profile and feedback & Profile, occupation rating (FR-19), app feedback (FR-20) & Real API for ratings and feedback; progression and life data are sample data \\ \hline
+Explorer & Entry and account: landing, registration, sign-in, password reset & Real API \\ \hline
+Explorer & Orientation: Get-\allowbreak{}to-\allowbreak{}know-\allowbreak{}me onboarding (no AI call, FR-04), Galaxy Map, occupation pages, level map & Sample data: the map, the occupations, the levels, the quiz, and the recommendations have no client for the API yet \\ \hline
+Explorer & Play: island, onboarding of a shift, play screen with narration and the clock, reflection, summary & By default the shift engine of \texttt{game-\allowbreak{}core} in the browser, with a scripted stand-in for the model; a client for the shift flow of the API exists and is used when the application is set to the real API; one seed (Back-end, L3, m2) \\ \hline
+Explorer & Profile and feedback: profile, occupation rating (FR-19), app feedback (FR-20) & Real API for ratings and feedback; progression and life data are sample data \\ \hline
+Staff (CA, DE) & Sign-in, password reset, portals & Real API \\ \hline
+Staff (CA) & Scenario slots, task types and assets (gamification), asset library with NPC image showcase & Real API \\ \hline
+Staff (CA) & Review criteria & Real API \\ \hline
+Staff (DE) & Authoring (context, AI draft, reference answers, validator, submission) and review & Real API, with generation in the worker and results by event stream \\ \hline
+Staff (CA) & Occupation catalogue & List from the API; creation falls back to sample data \\ \hline
+Staff (CA) & Release publication, reference import, occupation monitoring, system prompts & Sample data (the API answers 404 or 501), labelled as such on screen \\ \hline
+Staff (CA) & Game settings & Sample data only \\ \hline
 \end{longtable}
 }
 
 The explorer application runs in one of three modes chosen by configuration: against the real API for every part that has a client for it, against a mixture (the default, where sign-in, the account, ratings, and feedback use the real API and the rest, including play, runs on sample data labelled as such), or entirely in the browser with the shift engine of \texttt{game-\allowbreak{}core} and a scripted stand-in for the model, which is used for demonstrations.
 
-{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.517\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.375\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
-\caption{Screens of the staff application.} \\
-\hline
-\textbf{Staff screen} & \textbf{Actor} & \textbf{Data source} \\ \hline
-\endfirsthead
-\hline
-\textbf{Staff screen} & \textbf{Actor} & \textbf{Data source} \\ \hline
-\endhead
-Sign-in, password reset, portals & CA, DE & Real API \\ \hline
-Scenario slots, task types and assets (gamification), asset library with NPC image showcase & CA & Real API \\ \hline
-Review criteria & CA & Real API \\ \hline
-Authoring (context, AI draft, reference answers, validator, submission) and review & DE & Real API, with generation in the worker and results by event stream \\ \hline
-Occupation catalogue & CA & List from the API; creation falls back to sample data \\ \hline
-Release publication, reference import, occupation monitoring, system prompts & CA & Sample data (the API answers 404 or 501), labelled as such on screen \\ \hline
-Game settings & CA & Sample data only \\ \hline
-\end{longtable}
-}
-
-The staff screens of the last two rows exist so that the interface can be reviewed, but the operations behind them are not built. A screen falls back to sample data only when the API answers 404 or 501; an authorisation, network, or validation error is shown to the user and never hidden.
+The staff screens on sample data exist so that the interface can be reviewed, but the operations behind them are not built. A screen falls back to sample data only when the API answers 404 or 501; an authorisation, network, or validation error is shown to the user and never hidden.
 
 \subsubsection{Mechanisms implemented}
 
@@ -171,25 +159,7 @@ Usability with users & Not done & 8.2 \\ \hline
 
 \subsubsection{What is tested}
 
-The tests in the repository are unit and component tests: Jest for the API, and Vitest with Testing Library and jsdom for the other four projects. On 13 December 2026, running \texttt{pnpm exec nx run-\allowbreak{}many -\allowbreak{}t test} without the cache gave the results below; all 1,100 tests pass.
-
-{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.480\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.236\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.278\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
-\caption{Results of the automated tests, 13 December 2026.} \\
-\hline
-\textbf{Project} & \textbf{Tests} & \textbf{Passed} \\ \hline
-\endfirsthead
-\hline
-\textbf{Project} & \textbf{Tests} & \textbf{Passed} \\ \hline
-\endhead
-\texttt{apps/\allowbreak{}api} & 532 & 532 \\ \hline
-\texttt{packages/\allowbreak{}game-\allowbreak{}core} & 250 & 250 \\ \hline
-\texttt{packages/\allowbreak{}ui} & 108 & 108 \\ \hline
-\texttt{apps/\allowbreak{}web} & 139 & 139 \\ \hline
-\texttt{apps/\allowbreak{}staff} & 71 & 71 \\ \hline
-Total & 1,100 & 1,100 \\ \hline
-\end{longtable}
-}
+The tests in the repository are unit and component tests: Jest for the API, and Vitest with Testing Library and jsdom for the other four projects. On 13 December 2026, running \texttt{pnpm exec nx run-\allowbreak{}many -\allowbreak{}t test} without the cache ran 1,100 tests, and all of them pass; the table of Section 6.2.3 gives the number for each project.
 
 The tests concentrate where the design puts the risk. The last column names the requirements whose subject the tests touch; it is not a claim that a requirement is verified, and the plan of Section 5.3.9 is not executed.
 
@@ -221,29 +191,23 @@ An AI laboratory (\texttt{ai-\allowbreak{}lab}) plays three scripted playthrough
 
 \subsubsection{Code coverage}
 
-Coverage was measured once, on 12 December 2026, by running each project's own tests with the V8 coverage provider (Vitest 4 for four projects, Jest for the API); the commands are in Appendix 6. It is a measurement of what the 1,100 unit and component tests execute, not of the 187 planned cases, and it was not made part of CI. Test files, test helpers, type declarations, assets, and the generated Prisma client are excluded. Three criteria are reported.
-
-\begin{itemize}[leftmargin=1.5em]
-  \item \textit{Statement coverage}: the share of statements executed by at least one test.
-  \item \textit{Branch coverage}: the share of branch arms (each side of an \texttt{if}, a conditional expression, a \texttt{case}, a short-\allowbreak{}circuit operator) executed at least once.
-  \item \textit{Path coverage}: the share of distinct paths through a function that are executed. Neither Jest nor Vitest measures it, because the number of paths grows exponentially with the number of decisions and loops make it unbounded. It is therefore not reported as a percentage. As the criterion that can be checked, the basis-path count (the cyclomatic complexity V(G) of a function, which is the number of linearly independent paths through it and an upper bound on the tests needed to reach every branch arm) is given for the most complex functions, next to the branch arms their tests reach.
-\end{itemize}
+Coverage was measured once, on 12 December 2026, by running each project's own tests with the V8 coverage provider (Vitest 4 for four projects, Jest for the API); the commands are in Appendix 6. It is a measurement of what the 1,100 unit and component tests execute, not of the 187 planned cases, and it was not made part of CI. Test files, test helpers, type declarations, assets, and the generated Prisma client are excluded. Statement, branch, and function coverage are reported; path coverage is not, because neither Jest nor Vitest measures it. The criteria, the coverage of the white-box targets, and the basis-path count that stands in for path coverage are in Appendix 5.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.188\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.322\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.328\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.157\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
-\caption{Code coverage of the automated tests by project, 12 December 2026.} \\
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.167\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.286\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.291\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.148\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Automated tests, all passing on 13 December 2026, and their code coverage by project, measured on 12 December 2026.} \\
 \hline
-\textbf{Project} & \textbf{Statements} & \textbf{Branches} & \textbf{Functions} \\ \hline
+\textbf{Project} & \textbf{Tests} & \textbf{Statements} & \textbf{Branches} & \textbf{Functions} \\ \hline
 \endfirsthead
 \hline
-\textbf{Project} & \textbf{Statements} & \textbf{Branches} & \textbf{Functions} \\ \hline
+\textbf{Project} & \textbf{Tests} & \textbf{Statements} & \textbf{Branches} & \textbf{Functions} \\ \hline
 \endhead
-\texttt{packages/\allowbreak{}game-\allowbreak{}core} & 89.5\% (2,453 of 2,741) & 80.9\% (1,708 of 2,112) & 89.5\% \\ \hline
-\texttt{apps/\allowbreak{}web} & 69.8\% (3,133 of 4,486) & 61.7\% (2,412 of 3,907) & 69.9\% \\ \hline
-\texttt{packages/\allowbreak{}ui} & 64.1\% (388 of 605) & 53.7\% (706 of 1,315) & 53.8\% \\ \hline
-\texttt{apps/\allowbreak{}api} & 50.5\% (13,308 of 26,361) & 78.4\% (2,130 of 2,717), loaded files only & 66.1\% \\ \hline
-\texttt{apps/\allowbreak{}staff} & 34.6\% (845 of 2,441) & 29.7\% (664 of 2,239) & 27.6\% \\ \hline
-Total & 54.9\% (20,127 of 36,634) & not summed & 61.6\% \\ \hline
+\texttt{packages/\allowbreak{}game-\allowbreak{}core} & 250 & 89.5\% (2,453 of 2,741) & 80.9\% (1,708 of 2,112) & 89.5\% \\ \hline
+\texttt{apps/\allowbreak{}web} & 139 & 69.8\% (3,133 of 4,486) & 61.7\% (2,412 of 3,907) & 69.9\% \\ \hline
+\texttt{packages/\allowbreak{}ui} & 108 & 64.1\% (388 of 605) & 53.7\% (706 of 1,315) & 53.8\% \\ \hline
+\texttt{apps/\allowbreak{}api} & 532 & 50.5\% (13,308 of 26,361) & 78.4\% (2,130 of 2,717), loaded files only & 66.1\% \\ \hline
+\texttt{apps/\allowbreak{}staff} & 71 & 34.6\% (845 of 2,441) & 29.7\% (664 of 2,239) & 27.6\% \\ \hline
+Total & 1,100 & 54.9\% (20,127 of 36,634) & not summed & 61.6\% \\ \hline
 \end{longtable}
 }
 
@@ -251,58 +215,11 @@ Two limits apply to these figures. First, Jest with the V8 provider counts state
 
 The coverage is uneven, and the unevenness follows where the tests were written. The shared rules and the AI layer are well covered: in \texttt{game-\allowbreak{}core} the shift engine reaches 91.2\% of statements and 85.1\% of branches, and in the API the gateway, the narrator, and the judge panel reach 97\% to 100\% of statements and 82\% to 94\% of branches. The services that need a database to run (authentication, catalogue, review, scenario, publishing, profile, and their controllers) are loaded by no test, so their coverage is 0\%. The staff application is the least covered.
 
-The 37 white-box targets of Appendix 5 that have code (the thirty-\allowbreak{}eighth, economy and health, is not written) cover 66 files. Their coverage is below; a target is named by WB, the letter of its group in Appendix 5, and a number.
-
-{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.303\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.159\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.140\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.392\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
-\caption{Coverage of the white-box targets, by area.} \\
-\hline
-\textbf{Area (targets)} & \textbf{Statements} & \textbf{Branches} & \textbf{Remark} \\ \hline
-\endfirsthead
-\hline
-\textbf{Area (targets)} & \textbf{Statements} & \textbf{Branches} & \textbf{Remark} \\ \hline
-\endhead
-Identity and access (WB-A-01 to 03) & 0\% & not loaded & No test loads the authentication service, the guards, or the tokens \\ \hline
-Catalogue, profile service (WB-B-01, WB-H-03) & 0\% & not loaded & Not loaded by any test \\ \hline
-Authoring (WB-F-01 to 06) & 0\% to 100\% & 80\% to 100\% where loaded & Transitions 100\%; state machine 70\%; content store, review assignment, and build 0\%; generation 12.5\% \\ \hline
-Scenario content (WB-D-01, WB-E-01 to 04) & 80\% to 100\% & 66\% to 88\% & Content validator 86.6\% and 77.0\%; seed lint 80.2\% and 65.8\% \\ \hline
-Soft skills, keywords, profile rules (WB-C-01, 02, WB-H-01, 02, WB-I-01) & 58\% to 94\% & 25\% to 91\% & Fit is the weakest at 57.9\% and 25.0\% \\ \hline
-NPC cards and side quests (WB-G-01, 02) & 94\% to 96\% & 82\% to 90\% &  \\ \hline
-Runs and grading (WB-J-01 to 08) & 41\% to 98\% & 66\% to 91\% & Shift engine 91.2\% and 85.1\%; judge combination and panel 97.7\% and 91.0\%; grading processors and transcript (WB-J-06) 40.6\% \\ \hline
-AI operations (WB-L-01 to 05) & 39\% to 100\% & 77\% to 94\% & Gateway 100\% and 88.7\%; narrator 99.7\% and 94.2\%; notifications 38.7\% \\ \hline
-Progression (WB-I-02) & 35.9\% & not measured &  \\ \hline
-All 66 files & 60.7\% (7,103 of 11,694) & 81.8\% (2,255 of 2,756), loaded files only &  \\ \hline
-\end{longtable}
-}
-
-Against the proposed thresholds of Appendix 5, four of the fifteen targets in \texttt{game-\allowbreak{}core} reach 85\% of branches (scenario flags and context, NPC cards, the RIASEC and zodiac rules, and the shift engine). Among the AI targets the gateway reaches 88.7\% against the proposed 90\%, and the adapters, the narrator, and the judge combination are above it. Eight targets are not loaded by any test.
-
-For path coverage, the table gives the functions of the shift engine, the seed lint, the activity engine, the gateway, and the judges with the highest cyclomatic complexity.
-
-{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.497\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.231\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.164\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
-\caption{Basis paths and branch coverage of the most complex functions of the white-box targets.} \\
-\hline
-\textbf{Function} & \textbf{V(G), basis paths} & \textbf{Branch arms reached} & \textbf{Statements reached} \\ \hline
-\endfirsthead
-\hline
-\textbf{Function} & \textbf{V(G), basis paths} & \textbf{Branch arms reached} & \textbf{Statements reached} \\ \hline
-\endhead
-\texttt{lintSeed} (\texttt{shift/\allowbreak{}lint.\allowbreak{}ts}) & 94 & 73 of 111 (66\%) & 138 of 172 \\ \hline
-\texttt{completeAction} (\texttt{shift/\allowbreak{}engine.\allowbreak{}ts}) & 40 & 46 of 65 (71\%) & 58 of 76 \\ \hline
-\texttt{runReducer} (\texttt{domain/\allowbreak{}scenarioEngine.\allowbreak{}ts}) & 25 & 29 of 40 (73\%) & 29 of 40 \\ \hline
-\texttt{actionAvailability} (\texttt{shift/\allowbreak{}context.\allowbreak{}ts}) & 23 & 35 of 38 (92\%) & 27 of 28 \\ \hline
-\texttt{complete} (\texttt{gateway/\allowbreak{}model-\allowbreak{}gateway.\allowbreak{}ts}) & 9 & 13 of 15 (87\%) & 47 of 47 \\ \hline
-\texttt{combineJudgments} (\texttt{judge/\allowbreak{}judge-\allowbreak{}combine.\allowbreak{}ts}) & 5 & 21 of 22 (95\%) & 46 of 47 \\ \hline
-\texttt{pendingRequest} (\texttt{shift/\allowbreak{}engine.\allowbreak{}ts}) & 5 & 4 of 10 (40\%) & 6 of 10 \\ \hline
-\end{longtable}
-}
-
-A complete basis set has V(G) paths and reaches every branch arm, so a function below 100\% of its arms has an incomplete basis set; \texttt{lintSeed}, at 66\%, is the furthest from complete among the large functions. The two columns are counted by different tools: V(G) leaves out the functions nested inside a function, whereas the branch arms include them, which is why \texttt{combineJudgments} has more arms than its V(G) of 5 suggests. The table is a statement of the effort a full basis-path test would need, not a measured path coverage. MC/DC, which the plan proposes for the guards of SM-01 and the rules of unlocking, overtime, and buffs, is not measured by any tool in the repository.
+The 37 white-box targets that have code cover 66 files, of which the tests reach 60.7\% of statements; eight targets are loaded by no test. Against the proposed thresholds, four of the fifteen targets in \texttt{game-\allowbreak{}core} reach 85\% of branches, and the gateway reaches 88.7\% against 90\%. Among the most complex functions of these targets, \texttt{lintSeed} is the furthest from a complete basis set, with 66\% of its branch arms reached. MC/DC, which the plan proposes for the guards of SM-01 and the rules of unlocking, overtime, and buffs, is measured by no tool in the repository.
 
 \subsection{Summary}
 
-The implementation covers the backbone of the platform: identity and roles, the staff authoring pipeline from a scenario slot to a draft game, the explorer's journey from the Galaxy Map through a shift to its summary, and AI narration and assessment by a panel of judges, all through queues, an event log, and a model gateway as designed. It does not yet implement reference-\allowbreak{}data import, the career and life modules, grading-\allowbreak{}quality tools, monitoring, release publication, or the migration to the new data model; the staff screens for some of these exist on sample data.
+The implementation covers the backbone of the platform: identity and roles, the staff authoring pipeline from a scenario slot to a draft game, the explorer's journey from the Galaxy Map through a shift to its summary, and AI narration and assessment by a panel of judges, all through queues, an event log, and a model gateway as designed. It does not yet implement reference-\allowbreak{}data import, the career and life modules, grading-\allowbreak{}quality tools, monitoring, release publication, or the migration to the new data model. All 1,100 automated tests pass and execute 54.9\% of the statements. Appendix 4 traces each requirement to its design and status.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.341\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.654\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
@@ -324,5 +241,3 @@ Import and operation (FR-31, FR-42, FR-43) & Designed only, with screens on samp
 Non-\allowbreak{}functional & Measured only in part (Section 7.4): NFR-13 is measured and not met, NFR-19 is partly met, NFR-01, NFR-11, and NFR-15 have pilot figures, and the rest are not measured or rest on unit tests and partial checks \\ \hline
 \end{longtable}
 }
-
-All 1,100 automated tests pass. The tests execute 54.9\% of the statements of the five projects, 89.5\% in \texttt{game-\allowbreak{}core} and 50.5\% in the API, where the services that need a database are untested; path coverage is not measurable by the tools in use. The detailed matrix from each requirement to its design elements is Appendix 4.

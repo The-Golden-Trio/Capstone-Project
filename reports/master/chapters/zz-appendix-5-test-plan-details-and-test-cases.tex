@@ -84,6 +84,63 @@ Use cases. Every use case of Section 5.1.2 is assigned to a group of the plan, a
 
 White-box targets. Each target is named by WB, the letter of its group, and a number, as in WB-J-01. The 38 targets name the files whose branches the coverage criteria of Section 5.3.9 apply to: three in identity and access (the authentication service, the role and occupation guards, tokens and access policy), one in the catalogue, one in pack lint, four in scenario content (the content validator, seed lint, structured grading, shift context and flags), two in soft skills and keyword grading, three in the explorer profile (RIASEC and zodiac, fit, the profile service), two in progression, six in authoring (the transitions, the state machine, the content store, review assignment, the build, generation), five in AI operations (the gateway, its adapters, the narrator's filter chain, ratings and feedback, notifications), two in NPC cards and side quests, eight in runs and grading (the shift engine, fold and view, the activity engine, judge combination, the run services, the grading processors, the run logs, the narration checks), and one, not yet written, in economy and health.
 
+White-box coverage, measured on 12 December 2026 (Section 6.2.3). Three criteria are defined.
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textit{Statement coverage}: the share of statements executed by at least one test.
+  \item \textit{Branch coverage}: the share of branch arms (each side of an \texttt{if}, a conditional expression, a \texttt{case}, a short-\allowbreak{}circuit operator) executed at least once.
+  \item \textit{Path coverage}: the share of distinct paths through a function that are executed. Neither Jest nor Vitest measures it, because the number of paths grows exponentially with the number of decisions and loops make it unbounded. It is therefore not reported as a percentage. As the criterion that can be checked, the basis-path count (the cyclomatic complexity V(G) of a function, which is the number of linearly independent paths through it and an upper bound on the tests needed to reach every branch arm) is given for the most complex functions, next to the branch arms their tests reach.
+\end{itemize}
+
+The 37 white-box targets that have code (the thirty-\allowbreak{}eighth, economy and health, is not written) cover 66 files. Their coverage is below.
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.303\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.159\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.140\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.392\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Coverage of the white-box targets, by area.} \\
+\hline
+\textbf{Area (targets)} & \textbf{Statements} & \textbf{Branches} & \textbf{Remark} \\ \hline
+\endfirsthead
+\hline
+\textbf{Area (targets)} & \textbf{Statements} & \textbf{Branches} & \textbf{Remark} \\ \hline
+\endhead
+Identity and access (WB-A-01 to 03) & 0\% & not loaded & No test loads the authentication service, the guards, or the tokens \\ \hline
+Catalogue, profile service (WB-B-01, WB-H-03) & 0\% & not loaded & Not loaded by any test \\ \hline
+Authoring (WB-F-01 to 06) & 0\% to 100\% & 80\% to 100\% where loaded & Transitions 100\%; state machine 70\%; content store, review assignment, and build 0\%; generation 12.5\% \\ \hline
+Scenario content (WB-D-01, WB-E-01 to 04) & 80\% to 100\% & 66\% to 88\% & Content validator 86.6\% and 77.0\%; seed lint 80.2\% and 65.8\% \\ \hline
+Soft skills, keywords, profile rules (WB-C-01, 02, WB-H-01, 02, WB-I-01) & 58\% to 94\% & 25\% to 91\% & Fit is the weakest at 57.9\% and 25.0\% \\ \hline
+NPC cards and side quests (WB-G-01, 02) & 94\% to 96\% & 82\% to 90\% &  \\ \hline
+Runs and grading (WB-J-01 to 08) & 41\% to 98\% & 66\% to 91\% & Shift engine 91.2\% and 85.1\%; judge combination and panel 97.7\% and 91.0\%; grading processors and transcript (WB-J-06) 40.6\% \\ \hline
+AI operations (WB-L-01 to 05) & 39\% to 100\% & 77\% to 94\% & Gateway 100\% and 88.7\%; narrator 99.7\% and 94.2\%; notifications 38.7\% \\ \hline
+Progression (WB-I-02) & 35.9\% & not measured &  \\ \hline
+All 66 files & 60.7\% (7,103 of 11,694) & 81.8\% (2,255 of 2,756), loaded files only &  \\ \hline
+\end{longtable}
+}
+
+Against the proposed thresholds above, four of the fifteen targets in \texttt{game-\allowbreak{}core} reach 85\% of branches (scenario flags and context, NPC cards, the RIASEC and zodiac rules, and the shift engine). Among the AI targets the gateway reaches 88.7\% against the proposed 90\%, and the adapters, the narrator, and the judge combination are above it. Eight targets are not loaded by any test.
+
+For path coverage, the table gives the functions of the shift engine, the seed lint, the activity engine, the gateway, and the judges with the highest cyclomatic complexity.
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.497\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.231\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.164\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Basis paths and branch coverage of the most complex functions of the white-box targets.} \\
+\hline
+\textbf{Function} & \textbf{V(G), basis paths} & \textbf{Branch arms reached} & \textbf{Statements reached} \\ \hline
+\endfirsthead
+\hline
+\textbf{Function} & \textbf{V(G), basis paths} & \textbf{Branch arms reached} & \textbf{Statements reached} \\ \hline
+\endhead
+\texttt{lintSeed} (\texttt{shift/\allowbreak{}lint.\allowbreak{}ts}) & 94 & 73 of 111 (66\%) & 138 of 172 \\ \hline
+\texttt{completeAction} (\texttt{shift/\allowbreak{}engine.\allowbreak{}ts}) & 40 & 46 of 65 (71\%) & 58 of 76 \\ \hline
+\texttt{runReducer} (\texttt{domain/\allowbreak{}scenarioEngine.\allowbreak{}ts}) & 25 & 29 of 40 (73\%) & 29 of 40 \\ \hline
+\texttt{actionAvailability} (\texttt{shift/\allowbreak{}context.\allowbreak{}ts}) & 23 & 35 of 38 (92\%) & 27 of 28 \\ \hline
+\texttt{complete} (\texttt{gateway/\allowbreak{}model-\allowbreak{}gateway.\allowbreak{}ts}) & 9 & 13 of 15 (87\%) & 47 of 47 \\ \hline
+\texttt{combineJudgments} (\texttt{judge/\allowbreak{}judge-\allowbreak{}combine.\allowbreak{}ts}) & 5 & 21 of 22 (95\%) & 46 of 47 \\ \hline
+\texttt{pendingRequest} (\texttt{shift/\allowbreak{}engine.\allowbreak{}ts}) & 5 & 4 of 10 (40\%) & 6 of 10 \\ \hline
+\end{longtable}
+}
+
+A complete basis set has V(G) paths and reaches every branch arm, so a function below 100\% of its arms has an incomplete basis set; \texttt{lintSeed}, at 66\%, is the furthest from complete among the large functions. The two columns are counted by different tools: V(G) leaves out the functions nested inside a function, whereas the branch arms include them, which is why \texttt{combineJudgments} has more arms than its V(G) of 5 suggests. The table is a statement of the effort a full basis-path test would need, not a measured path coverage. MC/DC, which the plan proposes for the guards of SM-01 and the rules of unlocking, overtime, and buffs, is not measured by any tool in the repository.
+
 Blocked cases. Eleven cases rest on entries still waiting for a decision; only their aim is recorded, and they are written when the decision is taken.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}

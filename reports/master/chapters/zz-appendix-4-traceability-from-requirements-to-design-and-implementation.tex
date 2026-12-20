@@ -2,6 +2,32 @@
 \section*{Appendix 4 --- Traceability from requirements to design and implementation}
 \addcontentsline{toc}{section}{Appendix 4 --- Traceability from requirements to design and implementation}
 
+Aspects of the system and where each is designed (Section 5.4).
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.319\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.216\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.460\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Coverage of the aspects of a software system.} \\
+\hline
+\textbf{Aspect of the system} & \textbf{Where it is designed} & \textbf{Main diagrams} \\ \hline
+\endfirsthead
+\hline
+\textbf{Aspect of the system} & \textbf{Where it is designed} & \textbf{Main diagrams} \\ \hline
+\endhead
+Business context, processes, rules & 4.1, 5.1.1 & AD-01a to AD-01i, AD-02a to AD-02f, AD-03a to AD-03d, AD-04, AD-05a to AD-05e \\ \hline
+Functional behaviour & 5.1.2, 5.3.3 & UC-00, SD-01 to SD-12 \\ \hline
+Behaviour over time & 5.1.3, 5.3.3 & SM-01, SM-02 \\ \hline
+Structure and deployment & 5.3.1 & Component, deployment, PK-01 (Appendix 2) \\ \hline
+Static structure of the code & 5.3.4 & CL-00 to CL-08 \\ \hline
+Data & 5.3.5, 5.3.10 & ERD-01a to ERD-06d, DF-01 \\ \hline
+Interfaces & 5.3.7 & OpenAPI contract \\ \hline
+User interface & 5.3.2, 5.3.8 & SITE-01 to SITE-04, UI-01 \\ \hline
+AI & 5.2.3, 5.3.6 & AI-00, AI-01, SD-10 \\ \hline
+Quality: testing & 5.3.9, Chapter 7 & Test plan \\ \hline
+Security and privacy & 5.3.1, 5.3.10 & DF-01, threat table \\ \hline
+Traceability & Appendix 4 & Matrix from requirement to design and status \\ \hline
+\end{longtable}
+}
+
 Each row follows one or more functional requirements through the activity diagram, the sequence diagram, the module of CL-00, the group of the data model (A to L, Section 5.3.5), and the API module (Section 5.3.7), and gives the implementation status of Chapter 6. A dash means that no dedicated diagram of that kind exists and the behaviour is shown inside another diagram. The test plan is organised by the same groups, so the test cases of a requirement are found in the groups of its data column (Appendix 5); the few requirements tested in another group are listed in the plan.
 
 Traceability from requirements to use cases.
