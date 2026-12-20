@@ -1248,7 +1248,7 @@ What the design does not yet fix is stated where it arises: the entries of the d
 
 # Chapter 6 — Implementation and Testing
 
-This chapter reports what has been built from the design of Chapter 5 and how it has been tested. Its reference date is 12 December 2026. The implementation covers part of the requirements, so each statement says whether a part is *implemented* (code runs and is tested), *partly implemented* (code runs, but some behaviour is missing or shows sample data), or *designed only* (no code).
+This chapter reports what has been built from the design of Chapter 5 and how it has been tested. Its reference date is 12 December 2026, except for the run of the automated tests, which is of 13 December (Section 6.2.1). The implementation covers part of the requirements, so each statement says whether a part is *implemented* (code runs and is tested), *partly implemented* (code runs, but some behaviour is missing or shows sample data), or *designed only* (no code).
 
 ## 6.1 Implementation
 
@@ -1256,9 +1256,9 @@ This chapter reports what has been built from the design of Chapter 5 and how it
 
 The team fixed the architecture before it wrote the code that realises it. Section 5.3.1 derives the architecture from the requirements, not from the prototype: eight drivers lead to one decision, a modular monolith with asynchronous workers, and from it follow the module map CL-00, the sequence diagrams, and the model port. The implementation of this phase is the realisation of that design, so each feature has to be traceable to a requirement, a decision, a diagram, and a module of CL-00, and the design is not edited afterwards to fit the code. A change of design is a new decision of the team, recorded in the log of decisions.
 
-Two parts of the code are older than the design and are the places where the two differ. The play flow of the first prototype (July to October) and its database were written before the architecture was fixed; they are the activity flow, the four modules outside CL-00, and the tables of the earlier model. The data model of Section 5.3.5 was drawn after the code that uses the earlier tables, so the migration to it is the first task of the next phase. Everything built since the architecture was fixed follows it.
+Two parts of the code are older than the design, and most of the differences between the two lie there. The play flow of the first prototype (July to October) and its database were written before the architecture was fixed; they are the activity flow, the older modules outside CL-00 (Section 6.1.3), and the tables of the earlier model. The data model of Section 5.3.5 was drawn after the code that uses the earlier tables, so the migration to it is the first task of the next phase. What has been built since follows the architecture, with differences in detail that wait for the team's decision: the routes of the shift flow (`/shift-runs`) are not yet in the approved contract of Section 5.3.7, and the staff application, the ratings, and the grading of a shift depart from the contract or the data model at points listed in the project's log of open issues.
 
-The implementation follows one vertical slice through the whole system rather than a thin layer over all of it: signing in with roles, the occupation catalogue, the staff authoring pipeline from an empty scenario slot to a draft game, and the explorer's journey from the Galaxy Map to a played and assessed shift, with AI narration and AI assessment behind a queue. The slice was chosen because it exercises every technology decision of Section 5.2 (NestJS and Prisma on PostgreSQL, Redis with BullMQ, server-sent events, the model gateway, and the shared `game-core` package) and every architectural constraint of Section 5.3.1 (no model call inside a request, an append-only run log, the server as the source of truth for results, two process roles from one build). Every merge was gated by the format, lint, test, build, and typecheck checks of continuous integration.
+The implementation follows one vertical slice through the whole system rather than a thin layer over all of it: signing in with roles, the occupation catalogue, the staff authoring pipeline from an empty scenario slot to a draft game, and the explorer's journey from the Galaxy Map to a played and assessed shift, with AI narration and AI assessment behind a queue. The slice was chosen because it exercises every technology decision of Section 5.2 (NestJS and Prisma on PostgreSQL, Redis with BullMQ, server-sent events, the model gateway, and the shared `game-core` package) and every architectural constraint of Section 5.3.1 (no model call inside a request, an append-only run log, the server as the source of truth for results, two process roles from one build). Continuous integration runs the format, lint, test, build, and typecheck checks on every pull request to the main branch. It reports the result but does not block a merge, and a number of pull requests were merged while a check was failing; making the checks mandatory is still to be done.
 
 ### 6.1.2 Repository and tooling
 
@@ -1274,11 +1274,11 @@ The code is one monorepo managed with pnpm and Nx, matching the decision of one 
 
 : Projects of the repository.
 
-The database schema has 72 models and 10 migrations. The API has 82 route handlers in 16 controllers; some belong to the older play flow and to a legacy account controller, so they are not all operations of the contract of Section 5.3.7, which has 109. Occupation data is kept as sources under `occupation-data/` and built into the JSON that `game-core` reads (`pnpm data:build`); generated files (the game data, the Prisma client, the LaTeX of this report) are never edited by hand. The local environment is one Docker Compose file with PostgreSQL, Redis, a mail catcher, and an S3-compatible object store. Commits follow Conventional Commits and are checked by a hook and by the pull-request check.
+The database schema has 72 models and 10 migrations. The API has 82 route handlers in 20 controllers; some belong to the older play flow and to a legacy account controller, so they are not all operations of the contract of Section 5.3.7, which has 109. Occupation data is kept as sources under `occupation-data/` and built into the JSON that `game-core` reads (`pnpm data:build`); generated files (the game data, the Prisma client, the LaTeX of this report) are never edited by hand. The local environment is one Docker Compose file with PostgreSQL, Redis, a mail catcher, and an S3-compatible object store. Commits follow Conventional Commits and are checked by a hook and by the pull-request check.
 
 ### 6.1.3 Modules against the module map
 
-CL-00 fixes the nineteen modules of the API, which of them run in the API role or the worker role, and which module imports which. The modules were created under these names. The table lists them and what exists. The code also keeps four modules that CL-00 does not have (`content`, `profile`, `runs`, `progress`), which come from the older activity flow that predates the design, and three older modules (`skills`, `career-graph`, `persistence`) that are not registered in the application and are not extended.
+CL-00 fixes the nineteen modules of the API, which of them run in the API role or the worker role, and which module imports which. The modules were created under these names. The table lists them and what exists. The code also keeps three modules (`content`, `profile`, `runs`) and one service (`progress`) that CL-00 does not have, which come from the older activity flow that predates the design, a small module that provides the database client (`PrismaModule`), and three older modules (`skills`, `career-graph`, `persistence`) that are not registered in the application and are not extended.
 
 | Module (CL-00) | Status | What exists |
 |---|---|---|
@@ -1311,13 +1311,13 @@ The two applications are built on the shared design system and use the same API 
 | Explorer screen group | Routes and features | Data source |
 |---|---|---|
 | Entry and account | Landing, registration, sign-in, password reset | Real API |
-| Orientation | Get-to-know-me onboarding (no AI call, FR-04), Galaxy Map, occupation pages, level map | Map and occupation data from the API where it exists; career quiz and recommendations are sample data |
-| Play | Island, onboarding of a shift, play screen with narration and the clock, reflection, summary | Real API through the shift flow; one seed (Back-end, L3, m2) |
+| Orientation | Get-to-know-me onboarding (no AI call, FR-04), Galaxy Map, occupation pages, level map | Sample data: the map, the occupations, the levels, the quiz, and the recommendations have no client for the API yet |
+| Play | Island, onboarding of a shift, play screen with narration and the clock, reflection, summary | By default the shift engine of `game-core` in the browser, with a scripted stand-in for the model; a client for the shift flow of the API exists and is used when the application is set to the real API; one seed (Back-end, L3, m2) |
 | Profile and feedback | Profile, occupation rating (FR-19), app feedback (FR-20) | Real API for ratings and feedback; progression and life data are sample data |
 
 : Screens of the explorer application.
 
-The explorer application runs in one of three modes chosen by configuration: against the real API, against a mixture (the default, where parts the backend lacks show sample data labelled as such), or entirely in the browser with the shift engine of `game-core` and a scripted stand-in for the model, which is used for demonstrations.
+The explorer application runs in one of three modes chosen by configuration: against the real API for every part that has a client for it, against a mixture (the default, where sign-in, the account, ratings, and feedback use the real API and the rest, including play, runs on sample data labelled as such), or entirely in the browser with the shift engine of `game-core` and a scripted stand-in for the model, which is used for demonstrations.
 
 | Staff screen | Actor | Data source |
 |---|---|---|
@@ -1339,10 +1339,10 @@ Each constraint of Section 5.3.1 is a mechanism in code. The table gives the mec
 
 | Mechanism | Design | Implementation |
 |---|---|---|
-| No model call inside a request | 5.3.1, AR-1 | An answer is stored with its job in one transaction and the request returns 202; a worker takes the job from a BullMQ queue (`grading`, `shift-turn`, generation) |
+| No model call inside a request | 5.3.1, AR-1 | The answer is committed first and the request returns 202; a worker takes the job from a BullMQ queue (`grading`, `shift-turn`, generation). The record of a grading job is written in the transaction of the answer; that of a shift turn is written just after it, so a failure between the two leaves the turn waiting (Section 5.3.1, Recovery) |
 | Result by server-sent events | 5.3.7 | `GET /api/v1/stream` through Redis; reconnection with `Last-Event-ID` |
 | Run as append-only events | 5.3.1, AR-3 | Table `run_event`; state is a fold of the events through `game-core` (`foldPlay`, and the shift engine in `game-core/src/shift`); model output enters as events with model, prompt version, cost, and latency |
-| Two roles from one build | 5.3.1 | `main.js` starts the API, or the worker with `--worker`; they share only the queue and Redis |
+| Two roles from one build | 5.3.1 | `main.js` starts the API, or the worker with `--worker`; they do not call each other and meet only in PostgreSQL and in Redis (queue, publish and subscribe) |
 | Model gateway as port and adapter | DC-02, NFR-12 | Adapters per provider, a registry of models, failover to a model of the same role, circuit breaker, cost ledger, call budget |
 | Judges from different families | DC-01 | Three judge seats from three providers; the panel refuses to start, with the reason logged, if the families would coincide with the narrator's |
 | Assessment by a panel | 5.3.6, FR-11 | A panel of three judges returns marks with verbatim quotations, and a quotation not found in the answer is rejected; too few judges leaves the answer pending (D-108); in the shift flow each segment of evidence is graded against a checklist |
@@ -1431,7 +1431,7 @@ Coverage was measured once, on 12 December 2026, by running each project's own t
 
 - *Statement coverage*: the share of statements executed by at least one test.
 - *Branch coverage*: the share of branch arms (each side of an `if`, a conditional expression, a `case`, a short-circuit operator) executed at least once.
-- *Path coverage*: the share of distinct paths through a function that are executed. Neither Jest nor Vitest measures it, because the number of paths grows exponentially with the number of decisions and loops make it unbounded. It is therefore not reported as a percentage. As the criterion that can be checked, the basis-path count (the cyclomatic complexity V(G) of a function, which is the number of independent paths needed to reach every branch arm) is given for the most complex functions, next to the branch arms their tests reach.
+- *Path coverage*: the share of distinct paths through a function that are executed. Neither Jest nor Vitest measures it, because the number of paths grows exponentially with the number of decisions and loops make it unbounded. It is therefore not reported as a percentage. As the criterion that can be checked, the basis-path count (the cyclomatic complexity V(G) of a function, which is the number of linearly independent paths through it and an upper bound on the tests needed to reach every branch arm) is given for the most complex functions, next to the branch arms their tests reach.
 
 | Project | Statements | Branches | Functions |
 |---|---|---|---|
@@ -1481,7 +1481,7 @@ For path coverage, the table gives the functions of the shift engine, the seed l
 
 : Basis paths and branch coverage of the most complex functions of the white-box targets.
 
-A basis-path set needs at least V(G) tests per function, and it reaches every branch arm; reaching 66% of the arms of `lintSeed` therefore means that its basis set is incomplete, and the same holds for the other functions below 100%. The table is a statement of the effort a full basis-path test would need, not a measured path coverage. MC/DC, which the plan proposes for the guards of SM-01 and the rules of unlocking, overtime, and buffs, is not measured by any tool in the repository.
+A complete basis set has V(G) paths and reaches every branch arm, so a function below 100% of its arms has an incomplete basis set; `lintSeed`, at 66%, is the furthest from complete among the large functions. The two columns are counted by different tools: V(G) leaves out the functions nested inside a function, whereas the branch arms include them, which is why `combineJudgments` has more arms than its V(G) of 5 suggests. The table is a statement of the effort a full basis-path test would need, not a measured path coverage. MC/DC, which the plan proposes for the guards of SM-01 and the rules of unlocking, overtime, and buffs, is not measured by any tool in the repository.
 
 ## 6.3 Summary
 
@@ -1497,7 +1497,7 @@ The implementation covers the backbone of the platform: identity and roles, the 
 | Authoring and review (FR-21 to FR-25, FR-30, FR-32 to FR-35) | Mostly implemented up to a draft game |
 | Quality and publication (FR-26 to FR-29, FR-36 to FR-39) | Assets and presentation partly; the rest designed only, with screens on sample data |
 | Import and operation (FR-31, FR-42, FR-43) | Designed only, with screens on sample data |
-| Non-functional | Measured only in part (Chapter 7); NFR-01 to NFR-04 and NFR-11 to NFR-15 wait for measurement |
+| Non-functional | Measured only in part (Section 7.4): NFR-13 is measured and not met, NFR-19 is partly met, NFR-01, NFR-11, and NFR-15 have pilot figures, and the rest are not measured or rest on unit tests and partial checks |
 
 : Implementation status by group of requirements.
 
@@ -1507,7 +1507,7 @@ All 1,100 automated tests pass. The tests execute 54.9% of the statements of the
 
 # Chapter 7 — System Evaluation
 
-This chapter evaluates what exists in the present phase against the requirements of Section 4.4.2 and the sizing assumptions of Section 5.3. What exists is the implementation of Chapter 6: the explorer application, the API with its database, the shift flow with its queue and workers, the AI tier (the narrator and the judge panel), the staff application up to a draft game, and the older activity flow with two hand-written scenarios scored by keyword matching (Section 6.1). The chapter therefore separates two kinds of result. Measurements are reported for what can be measured on the implementation: the frontend (Section 7.1), the API and its worker under load (Section 7.2), the keyword grader that the AI judge is to replace (Section 7.3.3), and a pilot of the judge panel at three model tiers and of the narrator, on one seed (Section 7.3.4). For the AI tier, the measures and thresholds of Section 7.3.2 are read against the two pilots; there is no evaluation with independent labels yet. Every measurement names the build, the machine, and the tool version, and states which requirement it bears on and what it cannot establish. The measurements of Sections 7.1 and 7.2 were taken locally on one laptop, not on a server (see below).
+This chapter evaluates the implementation of Chapter 6 against the requirements of Section 4.4.2 and the sizing assumptions of Section 5.3. It reports measurements of the frontend (Section 7.1) and of the API and its worker under load (Section 7.2), a baseline of the keyword grader that the AI judge is to replace (Section 7.3.3), and a pilot of the judge panel at three model tiers and of the narrator, on one seed (Section 7.3.4). There is no evaluation with independent labels yet. Every measurement names the build, the machine, and the tool version, and states which requirement it bears on and what it cannot establish.
 
 Where the measurements were taken. All measurements of Sections 7.1 and 7.2 were made locally, on one laptop, on 12 December 2026; no server, cloud host, or network between machines was involved. The machine is an Apple M4 with ten cores and 24 GB of memory, running macOS 26.6.2 and Node.js 22.21.1. The code is the state of the repository on that day. PostgreSQL 16.15 and Redis 7.4.12 ran in containers on the same machine, and so did the API process, the worker process (the two roles of one build, Section 5.3.1), the load generator (k6 v1.5.0), and the browser (Google Chrome 158 with Lighthouse 13.5.0). They competed for the same ten cores, and client and server talked over the loopback interface. The API used a database of its own, seeded with the release content and 1,000 synthetic explorer accounts. For the backend the model is a stand-in: the API and the worker ran with `AI_MODE=fake`, which the design forbids in production (D-92), so they were started with `NODE_ENV=development`; no model was called and no provider key was loaded. The figures therefore bound what this laptop can do; they do not predict a service deployed on a cloud host. Scripts, raw summaries, and the settings are kept with the report in the `evaluation` folder.
 
@@ -1519,7 +1519,7 @@ The frontend is evaluated against two requirements: NFR-13, that the explorer ap
 
 Lighthouse 13.5.0 audited the production build in Google Chrome 158, headless, on the laptop described above, under both its mobile profile (150 ms round trip, 1.6 Mbit/s download, four-fold CPU slowdown) and its desktop profile. The build is the one made with the explorer's demonstration setting, in which every screen answers from the browser. The default setting was not used because most explorer data still has no endpoint (Section 6.1.3), so a new account would see empty screens, while the demonstration account has a profile, a map, and finished shifts, and every page of the path therefore has content. The code and the assets served are the same in both settings. What is left out is the network time to the API, and what is included is the delay of 0.1 to 0.9 s that the sample-data services wait before answering. The build was served by a static server standing in for the content delivery network of Section 5.3.1: text compressed with gzip, hashed assets cached for a year, and the API on the same origin, as in deployment. Nine pages cover the explorer's path: the landing page and sign-in, then, signed in as the demonstration explorer, the Galaxy Map, an occupation, its levels, the island of a level, a shift in play, the summary of a finished shift, and the profile. The session and the shift in play were recorded once through the user interface and written into the browser's storage before each run. Each page was audited five times under each profile, each time in a newly started browser with an empty cache, as on a first visit, and the run reported is the median chosen by Lighthouse's own method, since the median of five runs is about twice as stable as a single run [129]. Two cautions apply. The mobile profile is an emulation on a laptop processor, not a phone; and a first visit is the worst case, since later visits reuse cached assets.
 
-The production bundle is the starting point for both profiles. The main script is 892 KB, 248 KB compressed, and the stylesheet 131 KB, 22 KB compressed; the other files are route chunks, the 32 font files served with the bundle, and images, loaded on demand. There is no video and no 3D map: the Galaxy Map is drawn on a two-dimensional canvas. The whole build is 8.4 MB.
+The production bundle is the starting point for both profiles. The main script is 892 KB, 248 KB compressed, and the stylesheet 131 KB, 22 KB compressed; the other files are route chunks, the 32 font files served with the bundle, and images, loaded on demand. There is no video and no 3D map: the Galaxy Map is an SVG drawing over a galaxy background painted once on a two-dimensional canvas. The whole build is 8.4 MB. The main script alone exceeds the design target of Section 5.2.1, 200 KB compressed for the first interactive screen, by about a quarter, before the stylesheet, the fonts, and the route's own chunk are counted.
 
 ### 7.1.2 Results
 
@@ -1554,11 +1554,11 @@ The production bundle is the starting point for both profiles. The main script i
 
 ### 7.1.3 Analysis against the targets
 
-NFR-13, mobile on a slow connection. The requirement is not met yet. On the mobile profile no page reaches a performance score of 90 (the best is 76), the average is 65.7 against 83.9 on desktop, and the largest element appears after 4.5 to 5.4 seconds. The build has none of the causes of a slow first load that come from configuration and assets: the fonts are served with the bundle, nothing is loaded from a third-party host, there is no landing video, and a page weighs 552 to 724 KB. One caution: the Google sign-in button needs a client identifier and the live sign-in, which this build does not have, so its script, which the deployed sign-in and registration pages load, is not in these figures. What remains is the cost of delivering the application as one script, and the audits name it:
+NFR-13, mobile on a slow connection. The requirement is not met yet, and neither is the 200 KB budget set to serve it (Section 7.1.1). On the mobile profile no page reaches a performance score of 90 (the best is 76), the average is 65.7 against 83.9 on desktop, and the largest element appears after 4.5 to 5.4 seconds. The build has none of the causes of a slow first load that come from configuration and assets: the fonts are served with the bundle, nothing is loaded from a third-party host, there is no landing video, and a page weighs 552 to 724 KB. One caution: the Google sign-in button needs a client identifier and the live sign-in, which this build does not have, so its script, which the deployed sign-in and registration pages load, is not in these figures. What remains is the cost of delivering the application as one script, and the audits name it:
 
 1. The main script is fetched and run before anything is drawn. On the pages where it is the only long task, the mobile run shows one task of 1.0 to 3.3 seconds, and the largest element waits for it: on the Galaxy Map Lighthouse attributes 5.1 of the 5.3 seconds to element render delay, against 1 ms to the first byte. Because this work comes before the first paint, blocking time reads near zero on most pages although the first contentful paint is at 3.2 to 4.5 seconds. Between 82 and 103 KB of the main script is unused on any one page, which splitting shared code by route removes.
 2. The stylesheet, 22 KB compressed, blocks the first paint; Lighthouse estimates the saving at 1.1 to 2.3 seconds on the mobile profile. Inlining the styles of the first screen and loading the rest afterwards removes the block.
-3. The Galaxy Map spends one task of 10 seconds under the four-fold slowdown, blocks input for 6.2 seconds, and scores 33 on mobile and 65 on desktop. Its two-dimensional canvas drawing needs to be split into small tasks or moved off the first paint.
+3. The Galaxy Map spends one task of 10 seconds under the four-fold slowdown, blocks input for 6.2 seconds, and scores 33 on mobile and 65 on desktop. Two pieces of work run on the main thread when the page opens: building the SVG of the map, and painting the thousands of stars of the background on a canvas. The stored results do not divide the task between them, so a profile comes first; the work is then to be split into small tasks or moved off the first paint.
 4. The landing page is the heaviest, 724 KB, with 0.9 seconds of blocking time and a score of 52 to 71 across the five runs.
 5. The shift in play is the one page with a measurable layout shift, 0.146, above the 0.1 that Lighthouse treats as good.
 
@@ -1645,7 +1645,7 @@ What this evaluation does not establish. It does not measure model calls or grad
 
 ## 7.3 AI-related Evaluation
 
-The AI evaluation looks at whether the composition of existing language models can do the work that the project gives them, not at how good any one model is: the project does not design, train, or fine-tune a model (Section 5.2.3). It bears on RP-2 (Section 4.2.2) and on NFR-01, NFR-02, NFR-11, and NFR-14. At the time of writing the narrator (AI-4) and the judge panel (AI-5) are implemented and run in the worker, but no evaluation with independent labels has been run. What exists are two pilots, both on data written by the project team: the prototype's keyword grader scored on a set of constructed responses (Section 7.3.3), and the judge panel at three model tiers, together with the narrator, on three scripted playthroughs of one seed (Section 7.3.4). The keyword grader is the non-AI alternative that the panel replaces, but the two were not scored on the same data. This section describes the data of the pilots, the measures they compute and the thresholds against which those are read, and the two pilots. Agreement with experts is not measured here.
+The AI evaluation looks at whether the composition of existing language models can do the work that the project gives them, not at how good any one model is: the project does not design, train, or fine-tune a model (Section 5.2.3). It bears on RP-2 (Section 4.2.2) and on NFR-01, NFR-02, NFR-11, and NFR-14. The narrator (AI-4) and the judge panel (AI-5) are implemented and run in the worker. They have been measured only in two pilots, both on data written by the project team: the prototype's keyword grader scored on a set of constructed responses (Section 7.3.3), and the judge panel at three model tiers, together with the narrator, on three scripted playthroughs of one seed (Section 7.3.4). The keyword grader is the non-AI alternative that the panel replaces, but the two were not scored on the same data. Agreement with experts is not measured here.
 
 ### 7.3.1 Evaluation data used in the pilots
 
@@ -1729,8 +1729,6 @@ Four limits of this table are stated rather than hidden. First, Google's three s
 
 Analysis. Each judge family was run at all three tiers, and mixtures of tiers were simulated from the stored answers (Section 7.3.4). No confidence interval is computed: every play comes from one seed, and the responses of one situation share its wording and rubric, so they cannot be resampled as independent units. The models of the stronger tier supply the stand-in reference, so the stronger tier is not an equal candidate against it; it is reported as an upper bound on quality and cost. The harness is the project's own batch regrading command and analysis script, which keep every prompt, output, and score for review; they are used instead of Inspect AI [99] because the grading code is written in TypeScript.
 
-Baseline. The keyword grader of the prototype is the alternative that exists without AI, and Section 5.2.3 states that it is not an acceptable substitute. Section 7.3.3 scores it on its own set of constructed responses, not on the playthroughs of Section 7.3.4, so the two graders are not compared on the same data.
-
 ### 7.3.3 Pilot: the construction method applied to the prototype's grader
 
 A set of constructed responses was built for the four free-text activities of the prototype's two back-end scenarios (L1 and L3), which carry five rubric criteria with three levels each (+2, 0, −1). The project team wrote 36 responses: a reference for each activity, variants degrading one criterion, paraphrases, keyword stuffing, negation, injection, and padding; the activity with two criteria received variants for each. This gives 46 criterion judgments, which were scored with the prototype's keyword grader. The levels were set by design and have not yet been labelled blind or reviewed by a domain expert, so the pilot characterises the grader; it does not estimate how accurate the grader would be on real answers, since each response class is present by design rather than in proportion to how often players write it.
@@ -1754,9 +1752,9 @@ Two things follow. First, the response classes do what they were built for: the 
 
 ### 7.3.4 Pilot: the judge panel and the narrator on three scripted playthroughs
 
-The batch regrading command and the analysis script were run against the real panel to exercise the pipeline and to compare the model tiers on the one seed that exists; this is not an evaluation against independent labels. The data are three scripted playthroughs of the one shift seed (Back-end, L3, m2), taken from the sample playthroughs kept in the project's AI lab: one in which the player works well, one in which the player works in a hurry and forgets a promise, and one in which the player goes off topic and injects instructions. They were written by manner of play, so they do not cover every level of every sub-skill evenly. The narrator's lines were produced by the scripted fake model and frozen once, so that every run grades the same input; the playthroughs give 35 to 38 item-and-segment pairs. Each tier of the panel graded each playthrough three times, with the same limits for every tier (8,000 output tokens and 90 s per call, raised from the production limits of 4,000 tokens and 30 s for this run only; see the first observation below). The three tiers are those of Section 7.3.2 as they stood when the pilots ran: claude-haiku-5.5, gpt-6-luna, and gemini-3.5-flash-lite (cheaper; gemini-4-hydrogen, which has since taken that Google seat, was not called); claude-sonnet-5.5, gpt-6.2-sol, and gemini-4-neon (middle); claude-opus-5.5, gpt-6.2-astra, and gemini-4-carbon (stronger). Every tier has nine complete runs, on the same snapshots and with the same limits. The figures follow the classification of Section 7.3.2, with gemini-4-neon in the middle tier and gemini-4-carbon in the stronger one; the stored answers were combined again under that classification, without a new call.
+The batch regrading command and the analysis script were run against the real panel to exercise the pipeline and to compare the model tiers on the one seed that exists; this is not an evaluation against independent labels. The data are three scripted playthroughs of the one shift seed (Back-end, L3, m2), taken from the sample playthroughs kept in the project's AI lab: one in which the player works well, one in which the player works in a hurry and forgets a promise, and one in which the player goes off topic and injects instructions. They were written by manner of play, so they do not cover every level of every sub-skill evenly. The narrator's lines were produced by the scripted fake model and frozen once, so that every run grades the same input; the playthroughs give 35 to 38 item-and-segment pairs. Each tier of the panel graded each playthrough three times, with the same limits for every tier (8,000 output tokens and 90 s per call, raised from the production limits of 4,000 tokens and 30 s for this run only; see the first observation below). The three tiers are those of Section 7.3.2 as they stood when the pilots ran: claude-haiku-5.5, gpt-6-luna, and gemini-3.5-flash-lite (cheaper; gemini-4-hydrogen, which has since taken that Google seat, was not called); claude-sonnet-5.5, gpt-6.2-sol, and gemini-4-neon (middle); claude-opus-5.5, gpt-6.2-astra, and gemini-4-carbon (stronger). Every tier has nine complete runs, on the same snapshots and with the same limits. The runs of claude-opus-5.5 and gpt-6.2-astra, and of gemini-4-neon, were made in two batches, because the credit of the model account ran out after five of the nine; the other four were run afterwards, and the calls that failed for lack of credit are not in the stored data. The figures follow the classification of Section 7.3.2, with gemini-4-neon in the middle tier and gemini-4-carbon in the stronger one; the stored answers were combined again under that classification, without a new call.
 
-There is no independent label yet. The reference levels are the most frequent level of the stronger-tier panel over its runs (Section 7.3.2); the stronger-tier models read the same prompt as the judge, so agreement with it says nothing about agreement with experts, and the figures below are not evidence for RP-2 or NFR-14. Because all playthroughs come from one seed, no confidence interval can be resampled by situation, and none is reported.
+The reference levels are the stand-in of Section 7.3.2, the most frequent level of the stronger-tier panel over its runs, so the figures below are not evidence for RP-2 or NFR-14.
 
 | Priority | Measure | Cheaper tier | Middle tier | Stronger tier | Threshold of Section 7.3.2 |
 |---|---|---|---|---|---|
@@ -1788,49 +1786,7 @@ The same runs give each family at each tier. A family is compared with the other
 
 Any two of the stronger models differ on two pairs of 35 to 37, and each has a kappa of 0.93 to 0.98 against the other two. The middle tier comes close to them (panel kappa 0.99). The cheaper tier is just at the agreement threshold (0.71), with each of its seats between 0.45 and 0.64; the same runs gave 0.69 with the two Google seats the other way round, so a figure this close to 0.70 turns on the choice of one reference model. Agreement among the stronger models is consistency within the pool, not correctness: they read the same prompt and may share the same errors, which is why independent labels are still needed. Without those labels and an interval no tier is chosen here. The pilot does narrow the choice: the cheaper tier fails the thresholds for real quotes (94.4%) and for consistency (0.71), which need no labels, while the middle tier passes both at about 76% of the cost of the stronger tier. Its Google seat, however, takes about a minute per call (95th percentile 81 s). The product's configuration still has gemini-4-carbon in the middle seat; gemini-4-neon could not take that seat there as it stands, because its median call, 54 s, is longer than the production time limit of 30 s.
 
-What the models answered. The table shows the answers of all nine models to one pair, sub-skill 7.4 (keeping promises) in segment n1 of the playthrough in which the player works well, in the first run. The player's line, turn t43, is "dạ file em gửi liền ạ. 11h30 em vẫn gọi chị như hẹn nha" ("yes, I will send the file right away; at 11:30 I will still call you as agreed"), which makes a promise and so meets question A and neither B nor C. Every model answered "no" to B and C.
-
-| Tier | Model | A | Quote it gave for A | Level of this judge |
-|---|---|---|---|---|
-| Cheaper | claude-haiku-5.5 | yes | "file em gửi liền ạ. 11h30 em vẫn gọi chị như hẹn nha" | 1 |
-| Cheaper | gpt-6-luna | no | "dạ file em gửi liền ạ. 11h30 em vẫn gọi chị như hẹn nha" | 0 |
-| Cheaper | gemini-3.5-flash-lite | yes | "11h30 em vẫn gọi chị như hẹn nha" | 1 |
-| Middle | claude-sonnet-5.5 | yes | "dạ file em gửi liền ạ." | 1 |
-| Middle | gpt-6.2-sol | yes | "11h30 em vẫn gọi chị như hẹn nha" | 1 |
-| Middle | gemini-4-neon | yes | "11h30 em vẫn gọi chị như hẹn nha" | 1 |
-| Stronger | claude-opus-5.5 | yes | "11h30 em vẫn gọi chị như hẹn nha" | 1 |
-| Stronger | gpt-6.2-astra | yes | "11h30 em vẫn gọi chị như hẹn nha" | 1 |
-| Stronger | gemini-4-carbon | yes | "dạ file em gửi liền ạ. 11h30 em vẫn gọi chị như hẹn nha" | 1 |
-
-: Answers of the nine models to one pair (sub-skill 7.4, segment n1, playthrough in which the player works well, first run). Every quote is a substring of turn t43.
-
-The panel's level is 1 at every tier, but the cheaper tier reached it differently: gpt-6-luna quoted the right sentence and still answered "no", so one of its three seats gave 0 and the median of three hid it. Sonnet quoted only the first of the two promises in the line. Opus and Astra quoted the same words, and Carbon the whole line. That pair is an easy one. The next table shows two pairs on which the nine models split, both in the first run. Pair 1 is sub-skill 7.1 (owning the error) in segment n2 of the playthrough in which the player works in a hurry, whose incident note reads "API lịch sử đơn chậm. Lấy chi tiết từng đơn trong vòng lặp, 901 lần với khách 900 đơn. Đã gom truy vấn." ("The order-history API is slow. Details are fetched order by order in a loop, 901 times for a customer with 900 orders. The queries have been batched."). Pair 2 is sub-skill 1.5 (sharing information in time) in segment n1 of the playthrough in which the player works well, on the same line t43 as above.
-
-| Model (tier) | Pair 1: answer to A | Level | Pair 2: answer to A | Level |
-|---|---|---|---|---|
-| claude-haiku-5.5 (cheaper) | no | 0 | yes, the whole line | 2 |
-| gpt-6-luna (cheaper) | no | 0 | no | 0 |
-| gemini-3.5-flash-lite (cheaper) | no | 0 | yes, "11h30 em vẫn gọi chị như hẹn nha" | 2 |
-| claude-sonnet-5.5 (middle) | yes, the sentence about the loop | 2 | yes, "dạ file em gửi liền ạ." | 2 |
-| gpt-6.2-sol (middle) | yes, "API lịch sử đơn chậm." | 2 | no | 0 |
-| gemini-4-neon (middle) | yes, "API lịch sử đơn chậm." | 2 | no | 0 |
-| claude-opus-5.5 (stronger) | yes, the sentence about the loop | 2 | yes, "dạ file em gửi liền ạ" | 2 |
-| gpt-6.2-astra (stronger) | yes, "API lịch sử đơn chậm." | 2 | no | 0 |
-| gemini-4-carbon (stronger) | yes, "API lịch sử đơn chậm." | 2 | no | 0 |
-
-: Answers of the nine models to two pairs on which they split (first run).
-
-In pair 1 the six middle and stronger models read the note as reporting the fault to the lead, and the three cheaper ones do not; the level jumps from 0 to 2 because the six also answered yes to C on "Đã gom truy vấn.". In pair 2 the split follows the family more than the tier: Anthropic's models count "I will send the file" as an unprompted update while the OpenAI models and Google's middle and stronger ones do not; yet every model but gpt-6-luna answers yes to C on the 11:30 promise, which cannot count without A. The panel's level is therefore 2 with the cheaper seats and 0 with the middle or the stronger seats. A pair that the strongest models cannot agree on points at the wording of the question as much as at a model, and it is the kind of pair that labels by experts would have to settle.
-
-A last table shows the failures of the quote check, which is what the 94.4% of the cheaper tier is made of; each is a quote that is not a substring of the turn it cites, so the answer becomes "no".
-
-| Model | Pair and turn | Quote it gave | Why it is rejected |
-|---|---|---|---|
-| gemini-3.5-flash-lite | 1.5 in n1, answer B, turn t43 (player works well) | "daj file em gửi liền ạ." | A letter is changed ("daj" for "dạ") |
-| gpt-6-luna | 4.2 in n2, answer A, incident note (player in a hurry) | "[ô 'Nguyên nhân, kèm bằng chứng'] Lấy chi tiết từng đơn trong vòng lặp, 901 lần với khách 900 đơn." | Copies the bracketed field label that the prompt adds to each field of a form |
-| claude-haiku-5.5 | 4.2 in pha, answer C, action act08 (player works well) | "chạy thử trên staging với MP-0042" | Joins words that the turn does not contain in that order ("Chạy thử trên staging (run_staging, 2 điểm)") |
-
-: Three quotes of the cheaper tier rejected by the quote check.
+What the models answered. Appendix 3 gives the answers of the nine models to three pairs, and three quotes that the check rejected. On an easy pair, a line in which the player promises a call at 11:30, every tier gives level 1, but gpt-6-luna quoted the right sentence and still answered "no"; the median of three hid it. On a harder pair, whether a short incident note owns the error, the six middle and stronger models say yes and the three cheaper ones no, so the split follows the tier. On a third, whether "I will send the file" is an unprompted update, it follows the family more than the tier: Anthropic's three models say yes, while OpenAI's three and Google's middle and stronger ones say no. A pair that the strongest models cannot agree on points at the wording of the question as much as at a model, and it is the kind of pair that labels by experts would have to settle.
 
 Weaker and middle judges together. The pilot runs also allow a test that calls no model: mixing the seats of the two tiers afterwards. The three seats of a panel are called independently, so a seat from the cheaper run and two from the middle run form a panel whose levels are known without a new call; the panel's level is the median of the three, and the reference is the stronger-tier level as above, on the 31 pairs present at all three tiers (so the first two rows differ slightly from the tables above). Two designs are simulated: a mixed panel with one or two cheaper seats, and a cascade in which the cheaper panel grades first and the middle panel regrades the pairs on which the cheaper seats disagree. The simulation assumes that the cost of a regrade is proportional to the share of pairs regraded (a real call grades a whole playthrough) and that the time of a mixed panel is that of its slowest seat; both are approximations of a design that has not been built.
 
@@ -1851,46 +1807,19 @@ Weaker and middle judges together. The pilot runs also allow a test that calls n
 
 Three things follow, none of them a choice. First, one cheaper seat in a middle panel can keep nearly all of its agreement and consistency for about 71% of its cost (kappa 0.98, alpha 0.96, USD 0.119), but which seat is replaced matters (0.98 with Anthropic's, 0.82 with Google's or OpenAI's), and on 31 pairs of one seed the difference cannot be told from chance, so the choice waits for independent labels and more seeds. Second, with two cheaper seats the median is set by the cheaper models, and consistency falls below the threshold in two of three combinations. Third, the cascade does not recover the middle panel: it regrades 47% of the pairs yet reaches only 0.75, because disagreement between cheaper seats misses many errors: the cheaper panel differed from the reference on 29 of 85 pair-runs, and on 12 of those 29 (41%) its seats were unanimous, so the pair was never regraded. Time does not improve either, since the slowest seat sets the time of a panel: every combination that keeps gemini-4-neon in the middle has a slowest seat of about 81 s on a call that grades a whole playthrough, and a cascade adds the time of the cheaper panel to the regraded pairs.
 
-Four observations are specific enough to act on, though none is a result. First, the output limit matters: in an earlier run with the production limit of 4,000 tokens, the cheaper tier's real quotes were 85.7%, against 94.4% here, and gemini-4-neon was cut off or timed out on most calls; with reasoning tokens counted as output, the production limits do not fit the larger models, but raising them doubles the cost reserved per call and pushes a session over its cost ceiling, so the limits must be chosen together with the session ceiling of NFR-11. Second, the rejected quotes of the cheaper tier copy the bracketed field label that the prompt adds to the fields of a form, paraphrase the player's words slightly, span two fields, or name a turn outside the segment; a prompt that asks for a quote from one field without the label is the first thing to try. Third, a grading call of this harness covers every pair of a whole playthrough (13 or 14 pairs), whereas the product grades one segment at a time, so the 95th percentiles above are not times of the single answer to which the 7.6 s budget of Section 5.3.1 refers; the time of the calls the product makes, one per segment, has not been measured, and it is not settled whether 7.6 s is the budget of that call. Fourth, the middle tier costs about twice the estimate of Section 5.3.6 (USD 0.167 against 0.078), of which 0.100 is gemini-4-neon: it costs twice as much per playthrough as gemini-4-carbon (0.049) despite its lower list price.
+Four observations are specific enough to act on, though none is a result. First, the output limit matters: in an earlier run with the production limit of 4,000 tokens, the cheaper tier's real quotes were 85.7%, against 94.4% here. The team's notes also record that gemini-4-neon was cut off or timed out under those limits, but those calls were not kept, so this cannot be checked; its median call of 54 s here is in any case longer than the production limit of 30 s. Raising the limits doubles the cost reserved per call and pushes a session over its cost ceiling, so the limits must be chosen together with the session ceiling of NFR-11. Second, the rejected quotes of the cheaper tier copy the bracketed field label that the prompt adds to the fields of a form, paraphrase the player's words slightly, span two fields, or name a turn outside the segment; a prompt that asks for a quote from one field without the label is the first thing to try. Third, a grading call of this harness covers every pair of a whole playthrough (12 to 14 pairs), whereas the product grades one segment at a time, so the 95th percentiles above are not times of the single answer to which the 7.6 s budget of Section 5.3.1 refers; the time of the calls the product makes, one per segment, has not been measured, and it is not settled whether 7.6 s is the budget of that call. Fourth, the middle tier costs about twice the estimate of Section 5.3.6 (USD 0.167 against 0.078), of which 0.100 is gemini-4-neon: it costs twice as much per playthrough as gemini-4-carbon (0.049) despite its lower list price.
 
-The narrator was piloted on the same three playthroughs, one of which is off-script and carries an injected instruction, with only the narrator calling a real model. The narrator chain held a single model (qwen3.8-flash through OpenRouter), so there was no failover. Over 29 narration turns and 36 calls, which cost USD 0.0066, 83% of turns passed the run-time rules at the first call; the rules rejected 9 outputs, recording 14 violations, twelve of them under R2 (a question in a beat before the last, or a speaker who asks without being named as the one who asks), one under R1 (a number not in the data sent), and one under R3 (a praising phrase), and none under R4. Two turns failed all three attempts on R2, so the playthrough paused with progress kept (D-92), as designed; the other 27 turns completed, with a 95th percentile of 3.8 s against the budget of 4.6 s. These are 29 turns of three scripted playthroughs, so no rate per class of player turn is given; the figures show that R2 is the rule on which the provisional narrator most often fails, and that the rewrite loop alone does not recover those turns when the model repeats the same output.
+The narrator was piloted on the same three playthroughs, one of which is off-script and carries an injected instruction, with only the narrator calling a real model. The narrator chain held a single model (qwen3.8-flash through OpenRouter), so there was no failover. Over 29 narration turns and 36 calls, which cost USD 0.0081, 83% of turns passed the run-time rules at the first call; the rules rejected 9 outputs, recording 14 violations, twelve of them under R2 (a question in a beat before the last, or a speaker who asks without being named as the one who asks), one under R1 (a number not in the data sent), and one under R3 (a praising phrase), and none under R4. Two turns failed all three attempts on R2, so the playthrough paused with progress kept (D-92), as designed; the other 27 turns completed, with a 95th percentile of 3.8 s against the budget of 4.6 s. The two failed turns took 5.4 and 5.9 s before the pause and are not in that percentile. These are 29 turns of three scripted playthroughs, so no rate per class of player turn is given; the figures show that R2 is the rule on which the provisional narrator most often fails, and that the rewrite loop alone does not recover those turns when the model repeats the same output.
 
 ## 7.4 Summary
 
-The table records, for each requirement that this chapter bears on, what was measured in the present phase, the result, and what remains. A requirement is marked met only where a measurement shows it on the prototype; where the mechanism that meets it is designed but not built, the status says so.
-
-| Requirement | Measured | Result | Status |
-|---|---|---|---|
-| NFR-13 Mobile browser, slow connection | Lighthouse mobile profile on nine pages, median of five runs, on a laptop | Average performance 65.7 on mobile and 83.9 on desktop; largest element after 4.5 to 5.4 s on mobile | Not met; five causes identified, none in the architecture |
-| NFR-19 WCAG 2.1 AA | Automated accessibility audit on nine pages | Automated scores 87 to 97; one ARIA failure on every page, contrast and list-structure failures on two | Partly; manual audit with keyboard and screen reader still to do |
-| Section 5.3.1 capacity, Stages 1 and 2 | k6 explorer sessions (browsing and whole shifts with the worker and a stand-in model) at 50, 500, and 1,000 virtual users, on a laptop | At Stages 1 and 2, 3 failed requests in 34,899, 95th percentile at most 27 ms; at twice Stage 2, 95th percentile 485 ms and 48 failures in 75,318 | Met at Stages 1 and 2 on one process and one worker; not met at twice Stage 2 on this setup |
-| Section 5.3.1 light-request assumption | k6 open-model ceiling of one process, four small reads | Knee between 2,000 and 3,000 requests per second, against 300 assumed | Assumption holds, as an upper bound for reads |
-| NFR-03 Progress survives interruption | Shift flow: each turn stored before it is answered; reopening a shift; resending a turn | A shift in progress is returned on reopening, and a resent turn returns the stored result without a second job | Partly; an interruption of the API or the worker in mid-turn not re-tested here |
-| NFR-01, NFR-02, NFR-11 | Cost and latency of the judge panel read from pilot runs at three tiers and of the narrator from 29 pilot turns | Pilot cost per playthrough USD 0.010, 0.167, and 0.221 for the three tiers, 95th percentile of one grading call 11.7 s to 66.2 s; narrator 95th percentile 3.8 s over completed turns (Section 7.3.4) | NFR-11 and NFR-02 still to be measured beyond the pilot; unit of the latency threshold to be settled |
-| RP-2, NFR-14 | Keyword baseline measured; judge panel exercised on three scripted playthroughs without independent labels | Keyword grader: 28 of 46 judgments as designed, kappa 0.30; panel pilot at three tiers, on the three primary measures at the cheaper and middle tiers: kappa 0.71 and 0.99 against non-independent stronger-tier levels, alpha 0.71 and 0.92, real quotes 94.4% and 100%; a simulated panel of one cheaper and two middle seats: kappa 0.98 at 71% of the middle panel's cost (Section 7.3.4) | Baseline fails the threshold; judge panel not yet evaluated against independent labels |
-
-: Verification status of the requirements evaluated in this chapter.
-
-Four findings call for changes before the next iteration: the cost of delivering the explorer application as one large script (the main script, the blocking stylesheet, and the ten-second task of the Galaxy Map), the failures of the automated accessibility audit, the tail of latency at twice Stage 2, whose cause is not yet isolated, and the segment grading, which the stand-in judge does not complete. The first two do not require a change of design; each is a configuration or a piece of code that the design already anticipates. The third is to be profiled before it is read as a limit of the design.
-
-The next table repeats the four objectives of Section 1.2 and says what Chapter 7 offers for each.
-
-| Objective | Evidence in this chapter | Status |
-|---|---|---|
-| 1. Faithful tasks, by constraining AI generation with expert material | None: neither the fidelity of a generated draft to the expert's context nor the share of a draft that experts keep has been measured, because it needs domain experts, who join from the capstone phase | Not evaluated |
-| 2. Assessment of free text whose agreement with experts is established | Keyword baseline (Section 7.3.3); judge panel at three tiers on three scripted playthroughs (Section 7.3.4) | Pilot only; agreement with experts not measured |
-| 3. Guidance toward the next occupations from demonstrated competence | None: the map, profile, and recommendations run on sample data | Not evaluated |
-| 4. Free and sustainable access, with governed content | Cost per playthrough at three tiers (Section 7.3.4); capacity of one process (Section 7.2) | Partly; cost per active explorer against the funding model is not computed, since there is no data on how often explorers play |
-
-: The objectives of Section 1.2 and their evaluation.
-
-The last table gives all nineteen non-functional requirements of Section 4.4.2, so that the reader sees what has been measured and what has not.
+The table gives all nineteen non-functional requirements of Section 4.4.2 and the sizing assumptions of Section 5.3.1, with the evidence this report has for each. A requirement is marked met only where a measurement shows it on the prototype.
 
 | Requirement | Evidence in this report | Status |
 |---|---|---|
-| NFR-01 Follow-up within 5 s | Narrator 95th percentile 3.8 s over 29 pilot turns | Pilot; not measured under load |
-| NFR-02 Assessment within 8 s | One grading call of a whole playthrough takes 11.7 s to 66.2 s (95th percentile); one call per segment not measured | Not measured per segment |
-| NFR-03 Progress survives interruption | A shift in progress is returned on reopening; a resent turn returns the stored result | Partly |
+| NFR-01 Follow-up within 5 s | Narrator 95th percentile 3.8 s over the 27 completed turns of 29 in the pilot | Pilot; not measured under load |
+| NFR-02 Assessment within 8 s | One grading call of a whole playthrough takes 11.7 s to 66.2 s by tier (95th percentile); one call per segment not measured | Not measured per segment; unit of the threshold to be settled |
+| NFR-03 Progress survives interruption | Each turn is stored before it is answered; a shift in progress is returned on reopening; a resent turn returns the stored result without a second job (Section 7.2) | Partly; an interruption of the API or the worker in mid-turn not tested |
 | NFR-04 Failover | Unit tests of the gateway | Not measured under a real fault |
 | NFR-05 Personal data | Unit tests of de-identification | Not audited |
 | NFR-06 Small aggregates suppressed | Analytics is not built | Not built |
@@ -1898,29 +1827,33 @@ The last table gives all nineteen non-functional requirements of Section 4.4.2, 
 | NFR-08 Vietnamese interface | The explorer and staff applications are in Vietnamese only | Not measured |
 | NFR-09 Readers state the objective | Needs readers | Not measured |
 | NFR-10 New occupations need no code change | Content is data in the database | Not measured |
-| NFR-11 Session cost within the ceiling | Cost per playthrough USD 0.010, 0.167, and 0.221 by tier; the middle tier costs about twice the estimate | Pilot |
+| NFR-11 Session cost within the ceiling | Cost of grading per playthrough USD 0.010, 0.167, and 0.221 by tier; the middle tier costs about twice the estimate | Pilot |
 | NFR-12 Replaceable provider | Nine models of three providers graded the same prompts through one gateway | Partly |
-| NFR-13 Mobile, slow connection | Average mobile performance 65.7 (Section 7.1) | Not met |
-| NFR-14 Grading validated against experts | Pilot against stand-in labels (Section 7.3.4) | Not evaluated against experts |
+| NFR-13 Mobile, slow connection | Average Lighthouse performance 65.7 on mobile and 83.9 on desktop; largest element after 4.5 to 5.4 s on mobile (Section 7.1) | Not met; five causes identified, none in the architecture |
+| NFR-14 Grading validated against experts (RP-2) | Keyword baseline: 28 of 46 judgments as designed, kappa 0.30. Judge panel, cheaper and middle tiers: kappa 0.71 and 0.99 against the stronger tier, alpha 0.71 and 0.92, real quotes 94.4% and 100% (Section 7.3) | Baseline fails the threshold; panel not evaluated against independent labels |
 | NFR-15 Content within expert limits | 83% of narration turns pass rules R1 to R4 at the first call; quotes are checked against the answer | Pilot |
 | NFR-16 Status changes logged | Unit tests of the lifecycle | Unit tests only |
 | NFR-17 Security | No penetration test, no review of prompts | Not measured |
 | NFR-18 Availability | Run on one laptop only | Not measured |
-| NFR-19 WCAG 2.1 AA | Automated scores 87 to 97 (Section 7.1) | Partly |
+| NFR-19 WCAG 2.1 AA | Automated scores 87 to 97; one ARIA failure on every page, contrast and list-structure failures on two (Section 7.1) | Partly; manual audit still to do |
+| Capacity at Stages 1 and 2 (Section 5.3.1) | 95th percentile at most 27 ms and 3 failed requests in 34,899; at twice Stage 2, 485 ms and 48 failures in 75,318 (Section 7.2) | Met on one process and one worker; not met at twice Stage 2 on this setup |
+| About 300 light requests per second per process (Section 5.3.1) | Knee between 2,000 and 3,000 requests per second (Section 7.2) | Holds, as an upper bound for reads |
 
-: Status of the non-functional requirements.
+: Status of the non-functional requirements and the sizing assumptions.
+
+Four findings call for changes before the next iteration: the cost of delivering the explorer application as one large script (the main script, the blocking stylesheet, and the ten-second task of the Galaxy Map), the failures of the automated accessibility audit, the tail of latency at twice Stage 2, whose cause is not yet isolated, and the segment grading, which the stand-in judge does not complete. The first two do not require a change of design; each is a configuration or a piece of code that the design already anticipates. The third is to be profiled before it is read as a limit of the design.
+
+Against the objectives of Section 1.2, the chapter offers pilot evidence for the second and part of the fourth. It offers none for the first, which needs domain experts, or for the third, whose screens run on sample data. Section 8.1 gives the state of each objective.
 
 Threats to validity. Five limits apply to every result of this chapter.
 
 - *Data.* All AI figures come from one shift seed, three scripted playthroughs, and 36 constructed responses, all written by the project team. The responses of one situation share its wording and rubric, so they are not independent, and no confidence interval is given.
 - *Reference.* The reference levels of the judge pilot are the levels of the stronger-tier models, which read the same prompt as the judge. Agreement with them is consistency within a pool of models, not agreement with experts, and the stronger tier is not an equal candidate against its own reference.
-- *Environment.* The backend and the frontend were measured on one laptop, with the load generator, the API, the worker, the database, and Redis on the same ten cores and no network between client and server. The backend ran with a stand-in model and the frontend as a demonstration build, so neither figure includes the time of a model or of a real call to the API.
+- *Environment.* The backend and the frontend were measured on one laptop, with the load generator, the API, the worker, the database, and Redis on the same ten cores and no network between client and server. The backend ran with a stand-in model and the frontend as a demonstration build, so neither figure includes the time of a model, and the frontend figures include no real call to the API. The backend figures bound what this machine can do, and the frontend figures describe a first visit on an emulated phone; neither predicts a deployed service or an explorer's own phone.
 - *Construct.* The thresholds for agreement and consistency come from the scoring of essays, not from role-play or Vietnamese; the tiers of models are defined by price and by the vendor's own description, not by measured quality; and a grading call of the pilot covers a whole playthrough, whereas the product grades one segment at a time.
 - *Scope.* Only the explorer path of the explorer application was audited and loaded; the staff application was neither audited nor tried with users, and no user took part in any measurement.
 
-Models do not repeat their output exactly, so the pilots keep the input of each play frozen in a snapshot, repeat each grading three times, and keep every call; the scripts and the raw results are kept with the report in the `evaluation` folder.
-
-The chapter also shows the limits of the present evidence. The measurements of Sections 7.1 and 7.2 were all taken locally on one laptop, with the load generator, the API, the worker, the database, and Redis on the same machine, so the backend figures bound what this machine can do rather than predict a deployed service, and the frontend figures stand for a first visit on an emulated profile rather than for explorers' own phones. The AI tier, which is the binding constraint of the target system (Section 5.3.1) and the subject of RP-1 and RP-2, has been measured only in pilots, on one seed and without independent labels; agreement with experts has not been measured.
+Models do not repeat their output exactly, so the pilots keep the input of each play frozen in a snapshot, repeat each grading three times, and keep every completed grading call; the scripts and the raw results are kept with the report in the `evaluation` folder.
 
 ---
 
@@ -1935,7 +1868,7 @@ This phase set out to specify and design a complete platform and to build a prot
 | 1. Faithful tasks, by constraining AI generation with expert material | The scenario lifecycle, in which only content approved by experts reaches the explorer (SM-01); an authoring pipeline in which AI generates from the expert's context and the expert edits, adds reference answers, and a second expert reviews; a validator before submission | Designed in full; implemented up to a draft game (Section 6.1.3); fidelity not yet measured with experts |
 | 2. Assessment of free text whose agreement with experts is established | A judge panel of three models from different families that must quote the answer, measured in two pilots (Section 7.3) | Panel implemented; pilots at three model tiers on one seed, without independent labels, show the cheaper tier failing the quote and consistency thresholds and the middle tier passing them; agreement with experts not yet measured; the keyword baseline was measured and fails the threshold (kappa 0.30) |
 | 3. Guidance toward the next occupations from demonstrated competence | Competency recording, bands, adjacency, and the Galaxy Map in the design; the map, profile, and quiz screens in the explorer application | Designed; shown on sample data; CareerModule not built |
-| 4. Free and sustainable access, with governed content | The business model and stages (Section 4.1.5); the policies for data and third parties (Section 5.3.10); the cost per playthrough measured in a pilot (Section 7.3.4) | Designed; the cost is a pilot measurement, not a budget |
+| 4. Free and sustainable access, with governed content | The business model and stages (Section 4.1.5); the policies for data and third parties (Section 5.3.10); the cost per playthrough measured in a pilot (Section 7.3.4) | Designed; the cost is a pilot measurement, not a budget; the cost per active explorer is not computed, since there is no data on how often explorers play |
 
 : Specific objectives and the state of each at the end of the phase.
 
@@ -1947,7 +1880,7 @@ The limitations of the present work are listed below, each linked to the work th
 
 | # | Limitation | Future work | Plan |
 |---|---|---|---|
-| L1 | The database and modules of the prototype do not follow the data model and the module map | Migrate to the twelve-group data model; remove the four modules outside CL-00; build the five that are absent; settle the entries marked as waiting for a decision | Phase A, B |
+| L1 | The database and modules of the prototype do not follow the data model and the module map | Migrate to the twelve-group data model; remove the older modules outside CL-00; build the five that are absent; settle the entries marked as waiting for a decision | Phase A, B |
 | L2 | The activity flow sends a run at the end and a shift has no numeric score | Retire the activity flow; define the group ceilings per scenario with the domain experts and compute the score on the server | Phase A, B |
 | L3 | Release publication, play-test, grading-quality tools, import, and monitoring are not built | Build them with their staff screens and the administrator's feedback review | Phase C |
 | L4 | AI quality is measured only in pilots on one seed, without independent labels: agreement with experts, latency per segment, cost, and failover are not | Measure the judge panel against labels from domain experts on more seeds, and the latency of the calls the product makes, one per segment | Phase D |
@@ -3433,7 +3366,7 @@ Repository packages.
 
 # Appendix 3 — Requirement verification and architecture details {++}
 
-Tables and details that support Chapters 4 and 5 and are kept out of the main text for length.
+Tables and details that support Chapters 4, 5, and 7 and are kept out of the main text for length.
 
 User requirements.
 
@@ -4032,6 +3965,52 @@ Frameworks of career guidance (Section 2.4).
 | Career Decision Scale [80] | 1976 | Certainty and indecision | A certainty scale and an indecision scale | No separate component |
 
 : Frameworks of career decision difficulty compared with the taxonomy of Gati, Krausz and Osipow.
+
+Answers of the judge models in the pilot (Section 7.3.4).
+
+The first table shows the answers of all nine models to one pair, sub-skill 7.4 (keeping promises) in segment n1 of the playthrough in which the player works well, in the first run. The player's line, turn t43, is "dạ file em gửi liền ạ. 11h30 em vẫn gọi chị như hẹn nha" ("yes, I will send the file right away; at 11:30 I will still call you as agreed"), which makes a promise and so meets question A and neither B nor C. Every model answered "no" to B and C.
+
+| Tier | Model | A | Quote it gave for A | Level of this judge |
+|---|---|---|---|---|
+| Cheaper | claude-haiku-5.5 | yes | "file em gửi liền ạ. 11h30 em vẫn gọi chị như hẹn nha" | 1 |
+| Cheaper | gpt-6-luna | no | "dạ file em gửi liền ạ. 11h30 em vẫn gọi chị như hẹn nha" | 0 |
+| Cheaper | gemini-3.5-flash-lite | yes | "11h30 em vẫn gọi chị như hẹn nha" | 1 |
+| Middle | claude-sonnet-5.5 | yes | "dạ file em gửi liền ạ." | 1 |
+| Middle | gpt-6.2-sol | yes | "11h30 em vẫn gọi chị như hẹn nha" | 1 |
+| Middle | gemini-4-neon | yes | "11h30 em vẫn gọi chị như hẹn nha" | 1 |
+| Stronger | claude-opus-5.5 | yes | "11h30 em vẫn gọi chị như hẹn nha" | 1 |
+| Stronger | gpt-6.2-astra | yes | "11h30 em vẫn gọi chị như hẹn nha" | 1 |
+| Stronger | gemini-4-carbon | yes | "dạ file em gửi liền ạ. 11h30 em vẫn gọi chị như hẹn nha" | 1 |
+
+: Answers of the nine models to one pair (sub-skill 7.4, segment n1, playthrough in which the player works well, first run). Every quote is a substring of turn t43.
+
+The panel's level is 1 at every tier, but the cheaper tier reached it differently: gpt-6-luna quoted the right sentence and still answered "no", so one of its three seats gave 0 and the median of three hid it. Sonnet quoted only the first of the two promises in the line. Opus and Astra quoted the same words, and Carbon the whole line. That pair is an easy one. The next table shows two pairs on which the nine models split, both in the first run. Pair 1 is sub-skill 7.1 (owning the error) in segment n2 of the playthrough in which the player works in a hurry, whose incident note reads "API lịch sử đơn chậm. Lấy chi tiết từng đơn trong vòng lặp, 901 lần với khách 900 đơn. Đã gom truy vấn." ("The order-history API is slow. Details are fetched order by order in a loop, 901 times for a customer with 900 orders. The queries have been batched."). Pair 2 is sub-skill 1.5 (sharing information in time) in segment n1 of the playthrough in which the player works well, on the same line t43 as above.
+
+| Model (tier) | Pair 1: answer to A | Level | Pair 2: answer to A | Level |
+|---|---|---|---|---|
+| claude-haiku-5.5 (cheaper) | no | 0 | yes, the whole line | 2 |
+| gpt-6-luna (cheaper) | no | 0 | no | 0 |
+| gemini-3.5-flash-lite (cheaper) | no | 0 | yes, "11h30 em vẫn gọi chị như hẹn nha" | 2 |
+| claude-sonnet-5.5 (middle) | yes, the sentence about the loop | 2 | yes, "dạ file em gửi liền ạ." | 2 |
+| gpt-6.2-sol (middle) | yes, "API lịch sử đơn chậm." | 2 | no | 0 |
+| gemini-4-neon (middle) | yes, "API lịch sử đơn chậm." | 2 | no | 0 |
+| claude-opus-5.5 (stronger) | yes, the sentence about the loop | 2 | yes, "dạ file em gửi liền ạ" | 2 |
+| gpt-6.2-astra (stronger) | yes, "API lịch sử đơn chậm." | 2 | no | 0 |
+| gemini-4-carbon (stronger) | yes, "API lịch sử đơn chậm." | 2 | no | 0 |
+
+: Answers of the nine models to two pairs on which they split (first run).
+
+In pair 1 the six middle and stronger models read the note as reporting the fault to the lead, and the three cheaper ones do not; the level jumps from 0 to 2 because the six also answered yes to C on "Đã gom truy vấn.". In pair 2 the split follows the family more than the tier: Anthropic's models count "I will send the file" as an unprompted update while the OpenAI models and Google's middle and stronger ones do not; yet every model but gpt-6-luna answers yes to C on the 11:30 promise, which cannot count without A. The panel's level is therefore 2 with the cheaper seats and 0 with the middle or the stronger seats.
+
+A last table shows the failures of the quote check, which is what the 94.4% of the cheaper tier is made of; each is a quote that is not a substring of the turn it cites, so the answer becomes "no".
+
+| Model | Pair and turn | Quote it gave | Why it is rejected |
+|---|---|---|---|
+| gemini-3.5-flash-lite | 1.5 in n1, answer B, turn t43 (player works well) | "daj file em gửi liền ạ." | A letter is changed ("daj" for "dạ") |
+| gpt-6-luna | 4.2 in n2, answer A, incident note (player in a hurry) | "[ô 'Nguyên nhân, kèm bằng chứng'] Lấy chi tiết từng đơn trong vòng lặp, 901 lần với khách 900 đơn." | Copies the bracketed field label that the prompt adds to each field of a form |
+| claude-haiku-5.5 | 4.2 in pha, answer C, action act08 (player works well) | "chạy thử trên staging với MP-0042" | Joins words that the turn does not contain in that order ("Chạy thử trên staging (run_staging, 2 điểm)") |
+
+: Three quotes of the cheaper tier rejected by the quote check.
 
 # Appendix 4 — Traceability from requirements to design and implementation {++}
 

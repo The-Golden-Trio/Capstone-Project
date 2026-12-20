@@ -6,7 +6,7 @@
 This phase set out to specify and design a complete platform and to build a prototype that carries part of it (Section 1.2). What has been done is recorded against the four specific objectives and the deliverables of the phase.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.192\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.456\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.347\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.182\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.430\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.383\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Specific objectives and the state of each at the end of the phase.} \\
 \hline
 \textbf{Objective} & \textbf{What was done} & \textbf{Status} \\ \hline
@@ -17,7 +17,7 @@ This phase set out to specify and design a complete platform and to build a prot
 1. Faithful tasks, by constraining AI generation with expert material & The scenario lifecycle, in which only content approved by experts reaches the explorer (SM-01); an authoring pipeline in which AI generates from the expert's context and the expert edits, adds reference answers, and a second expert reviews; a validator before submission & Designed in full; implemented up to a draft game (Section 6.1.3); fidelity not yet measured with experts \\ \hline
 2. Assessment of free text whose agreement with experts is established & A judge panel of three models from different families that must quote the answer, measured in two pilots (Section 7.3) & Panel implemented; pilots at three model tiers on one seed, without independent labels, show the cheaper tier failing the quote and consistency thresholds and the middle tier passing them; agreement with experts not yet measured; the keyword baseline was measured and fails the threshold (kappa 0.30) \\ \hline
 3. Guidance toward the next occupations from demonstrated competence & Competency recording, bands, adjacency, and the Galaxy Map in the design; the map, profile, and quiz screens in the explorer application & Designed; shown on sample data; CareerModule not built \\ \hline
-4. Free and sustainable access, with governed content & The business model and stages (Section 4.1.5); the policies for data and third parties (Section 5.3.10); the cost per playthrough measured in a pilot (Section 7.3.4) & Designed; the cost is a pilot measurement, not a budget \\ \hline
+4. Free and sustainable access, with governed content & The business model and stages (Section 4.1.5); the policies for data and third parties (Section 5.3.10); the cost per playthrough measured in a pilot (Section 7.3.4) & Designed; the cost is a pilot measurement, not a budget; the cost per active explorer is not computed, since there is no data on how often explorers play \\ \hline
 \end{longtable}
 }
 
@@ -36,7 +36,7 @@ The limitations of the present work are listed below, each linked to the work th
 \hline
 \textbf{\#} & \textbf{Limitation} & \textbf{Future work} & \textbf{Plan} \\ \hline
 \endhead
-L1 & The database and modules of the prototype do not follow the data model and the module map & Migrate to the twelve-\allowbreak{}group data model; remove the four modules outside CL-00; build the five that are absent; settle the entries marked as waiting for a decision & Phase A, B \\ \hline
+L1 & The database and modules of the prototype do not follow the data model and the module map & Migrate to the twelve-\allowbreak{}group data model; remove the older modules outside CL-00; build the five that are absent; settle the entries marked as waiting for a decision & Phase A, B \\ \hline
 L2 & The activity flow sends a run at the end and a shift has no numeric score & Retire the activity flow; define the group ceilings per scenario with the domain experts and compute the score on the server & Phase A, B \\ \hline
 L3 & Release publication, play-test, grading-\allowbreak{}quality tools, import, and monitoring are not built & Build them with their staff screens and the administrator's feedback review & Phase C \\ \hline
 L4 & AI quality is measured only in pilots on one seed, without independent labels: agreement with experts, latency per segment, cost, and failover are not & Measure the judge panel against labels from domain experts on more seeds, and the latency of the calls the product makes, one per segment & Phase D \\ \hline

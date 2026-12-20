@@ -10,7 +10,7 @@ Chạy thử đường ống bằng model thật, **không phải kết quả đ
 
 ## AI-4 (narrator), cùng ngày
 
-`ai-lab --mode=live --only=narrator` chạy 3 kịch bản (có một kịch bản lạc đề và chèn lệnh); chỉ AI-4 gọi model thật. Chuỗi narrator lúc chạy chỉ còn một model (`qwen3.8-flash` qua OpenRouter), không có dự phòng. 29 lượt dẫn truyện, 36 lần gọi, 0,0066 USD. `narrator.json` là đầu ra của `analyze.py --narrator-dir`: qua luật ngay lần đầu 82,8%; vi phạm R2 12 lần, R1 một lần, R3 một lần, không có R4; p95 một lượt (các lượt xong) 3,8 s. Hai lượt hết 3 lần thử vì R2 liên tục, nên ca tạm dừng đúng D-92. Đây không phải tập 180 lượt bốn lớp của §7.3.1.
+`ai-lab --mode=live --only=narrator` chạy 3 kịch bản (có một kịch bản lạc đề và chèn lệnh); chỉ AI-4 gọi model thật. Chuỗi narrator lúc chạy chỉ còn một model (`qwen3.8-flash` qua OpenRouter), không có dự phòng. 29 lượt dẫn truyện, 36 lần gọi, 0,0081 USD (tính cả hai lượt hỏng). `narrator.json` là đầu ra của `analyze.py --narrator-dir`: qua luật ngay lần đầu 82,8%; vi phạm R2 12 lần, R1 một lần, R3 một lần, không có R4; p95 một lượt (các lượt xong) 3,8 s. Hai lượt hết 3 lần thử vì R2 liên tục, nên ca tạm dừng đúng D-92. Đây không phải tập 180 lượt bốn lớp của §7.3.1.
 
 ## So 3 họ × 2 bậc
 

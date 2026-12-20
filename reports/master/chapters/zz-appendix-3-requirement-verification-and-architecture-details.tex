@@ -2,7 +2,7 @@
 \section*{Appendix 3 --- Requirement verification and architecture details}
 \addcontentsline{toc}{section}{Appendix 3 --- Requirement verification and architecture details}
 
-Tables and details that support Chapters 4 and 5 and are kept out of the main text for length.
+Tables and details that support Chapters 4, 5, and 7 and are kept out of the main text for length.
 
 User requirements.
 
@@ -748,5 +748,72 @@ Career Indecision Profile\cite{r77} & 2013 & Sources of indecision, including pe
 Career Decision Self-\allowbreak{}Efficacy scale\cite{r78} & 1983 & Confidence in carrying out decision tasks & Five subscales: self-\allowbreak{}appraisal, occupational information, goal selection, planning, problem solving & Partly: confidence in gathering information, not the information that is lacking \\ \hline
 Career Thoughts Inventory\cite{r79} & 1996 & Dysfunctional career thoughts & Three scales: decision-\allowbreak{}making confusion, commitment anxiety, external conflict & No \\ \hline
 Career Decision Scale\cite{r80} & 1976 & Certainty and indecision & A certainty scale and an indecision scale & No separate component \\ \hline
+\end{longtable}
+}
+
+Answers of the judge models in the pilot (Section 7.3.4).
+
+The first table shows the answers of all nine models to one pair, sub-skill 7.4 (keeping promises) in segment n1 of the playthrough in which the player works well, in the first run. The player's line, turn t43, is ``dạ file em gửi liền ạ. 11h30 em vẫn gọi chị như hẹn nha'' (``yes, I will send the file right away; at 11:30 I will still call you as agreed''), which makes a promise and so meets question A and neither B nor C. Every model answered ``no'' to B and C.
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.137\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.191\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.081\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.483\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Answers of the nine models to one pair (sub-skill 7.4, segment n1, playthrough in which the player works well, first run). Every quote is a substring of turn t43.} \\
+\hline
+\textbf{Tier} & \textbf{Model} & \textbf{A} & \textbf{Quote it gave for A} & \textbf{Level of this judge} \\ \hline
+\endfirsthead
+\hline
+\textbf{Tier} & \textbf{Model} & \textbf{A} & \textbf{Quote it gave for A} & \textbf{Level of this judge} \\ \hline
+\endhead
+Cheaper & claude-\allowbreak{}haiku-\allowbreak{}5.\allowbreak{}5 & yes & ``file em gửi liền ạ. 11h30 em vẫn gọi chị như hẹn nha'' & 1 \\ \hline
+Cheaper & gpt-6-luna & no & ``dạ file em gửi liền ạ. 11h30 em vẫn gọi chị như hẹn nha'' & 0 \\ \hline
+Cheaper & gemini-\allowbreak{}3.\allowbreak{}5-\allowbreak{}flash-\allowbreak{}lite & yes & ``11h30 em vẫn gọi chị như hẹn nha'' & 1 \\ \hline
+Middle & claude-\allowbreak{}sonnet-\allowbreak{}5.\allowbreak{}5 & yes & ``dạ file em gửi liền ạ.'' & 1 \\ \hline
+Middle & gpt-6.2-sol & yes & ``11h30 em vẫn gọi chị như hẹn nha'' & 1 \\ \hline
+Middle & gemini-\allowbreak{}4-\allowbreak{}neon & yes & ``11h30 em vẫn gọi chị như hẹn nha'' & 1 \\ \hline
+Stronger & claude-\allowbreak{}opus-\allowbreak{}5.\allowbreak{}5 & yes & ``11h30 em vẫn gọi chị như hẹn nha'' & 1 \\ \hline
+Stronger & gpt-\allowbreak{}6.\allowbreak{}2-\allowbreak{}astra & yes & ``11h30 em vẫn gọi chị như hẹn nha'' & 1 \\ \hline
+Stronger & gemini-\allowbreak{}4-\allowbreak{}carbon & yes & ``dạ file em gửi liền ạ. 11h30 em vẫn gọi chị như hẹn nha'' & 1 \\ \hline
+\end{longtable}
+}
+
+The panel's level is 1 at every tier, but the cheaper tier reached it differently: gpt-6-luna quoted the right sentence and still answered ``no'', so one of its three seats gave 0 and the median of three hid it. Sonnet quoted only the first of the two promises in the line. Opus and Astra quoted the same words, and Carbon the whole line. That pair is an easy one. The next table shows two pairs on which the nine models split, both in the first run. Pair 1 is sub-skill 7.1 (owning the error) in segment n2 of the playthrough in which the player works in a hurry, whose incident note reads ``API lịch sử đơn chậm. Lấy chi tiết từng đơn trong vòng lặp, 901 lần với khách 900 đơn. Đã gom truy vấn.'' (``The order-\allowbreak{}history API is slow. Details are fetched order by order in a loop, 901 times for a customer with 900 orders. The queries have been batched.''). Pair 2 is sub-skill 1.5 (sharing information in time) in segment n1 of the playthrough in which the player works well, on the same line t43 as above.
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.313\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.274\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.203\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.103\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Answers of the nine models to two pairs on which they split (first run).} \\
+\hline
+\textbf{Model (tier)} & \textbf{Pair 1: answer to A} & \textbf{Level} & \textbf{Pair 2: answer to A} & \textbf{Level} \\ \hline
+\endfirsthead
+\hline
+\textbf{Model (tier)} & \textbf{Pair 1: answer to A} & \textbf{Level} & \textbf{Pair 2: answer to A} & \textbf{Level} \\ \hline
+\endhead
+claude-\allowbreak{}haiku-\allowbreak{}5.\allowbreak{}5 (cheaper) & no & 0 & yes, the whole line & 2 \\ \hline
+gpt-6-luna (cheaper) & no & 0 & no & 0 \\ \hline
+gemini-\allowbreak{}3.\allowbreak{}5-\allowbreak{}flash-\allowbreak{}lite (cheaper) & no & 0 & yes, ``11h30 em vẫn gọi chị như hẹn nha'' & 2 \\ \hline
+claude-\allowbreak{}sonnet-\allowbreak{}5.\allowbreak{}5 (middle) & yes, the sentence about the loop & 2 & yes, ``dạ file em gửi liền ạ.'' & 2 \\ \hline
+gpt-6.2-sol (middle) & yes, ``API lịch sử đơn chậm.'' & 2 & no & 0 \\ \hline
+gemini-\allowbreak{}4-\allowbreak{}neon (middle) & yes, ``API lịch sử đơn chậm.'' & 2 & no & 0 \\ \hline
+claude-\allowbreak{}opus-\allowbreak{}5.\allowbreak{}5 (stronger) & yes, the sentence about the loop & 2 & yes, ``dạ file em gửi liền ạ'' & 2 \\ \hline
+gpt-\allowbreak{}6.\allowbreak{}2-\allowbreak{}astra (stronger) & yes, ``API lịch sử đơn chậm.'' & 2 & no & 0 \\ \hline
+gemini-\allowbreak{}4-\allowbreak{}carbon (stronger) & yes, ``API lịch sử đơn chậm.'' & 2 & no & 0 \\ \hline
+\end{longtable}
+}
+
+In pair 1 the six middle and stronger models read the note as reporting the fault to the lead, and the three cheaper ones do not; the level jumps from 0 to 2 because the six also answered yes to C on ``Đã gom truy vấn.''. In pair 2 the split follows the family more than the tier: Anthropic's models count ``I will send the file'' as an unprompted update while the OpenAI models and Google's middle and stronger ones do not; yet every model but gpt-6-luna answers yes to C on the 11:30 promise, which cannot count without A. The panel's level is therefore 2 with the cheaper seats and 0 with the middle or the stronger seats.
+
+A last table shows the failures of the quote check, which is what the 94.4\% of the cheaper tier is made of; each is a quote that is not a substring of the turn it cites, so the answer becomes ``no''.
+
+{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.159\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.249\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.253\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.333\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Three quotes of the cheaper tier rejected by the quote check.} \\
+\hline
+\textbf{Model} & \textbf{Pair and turn} & \textbf{Quote it gave} & \textbf{Why it is rejected} \\ \hline
+\endfirsthead
+\hline
+\textbf{Model} & \textbf{Pair and turn} & \textbf{Quote it gave} & \textbf{Why it is rejected} \\ \hline
+\endhead
+gemini-\allowbreak{}3.\allowbreak{}5-\allowbreak{}flash-\allowbreak{}lite & 1.5 in n1, answer B, turn t43 (player works well) & ``daj file em gửi liền ạ.'' & A letter is changed (``daj'' for ``dạ'') \\ \hline
+gpt-6-luna & 4.2 in n2, answer A, incident note (player in a hurry) & ``[ô 'Nguyên nhân, kèm bằng chứng'] Lấy chi tiết từng đơn trong vòng lặp, 901 lần với khách 900 đơn.'' & Copies the bracketed field label that the prompt adds to each field of a form \\ \hline
+claude-\allowbreak{}haiku-\allowbreak{}5.\allowbreak{}5 & 4.2 in pha, answer C, action act08 (player works well) & ``chạy thử trên staging với MP-0042'' & Joins words that the turn does not contain in that order (``Chạy thử trên staging (run\_\allowbreak{}staging, 2 điểm)'') \\ \hline
 \end{longtable}
 }
