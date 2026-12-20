@@ -5,7 +5,7 @@
 The counts of Chapter 6 were produced from the repository root with the commands below. The workspace uses pnpm and Nx.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.293\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.702\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.273\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.722\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Commands used and their purpose.} \\
 \hline
 \textbf{Purpose} & \textbf{Command} \\ \hline
@@ -18,8 +18,8 @@ Run explorer and API & \texttt{pnpm start} (explorer on port 4200, API on port 3
 Run staff application & \texttt{pnpm exec nx run @\allowbreak{}datn/\allowbreak{}staff:serve} (port 4300, base path \texttt{/\allowbreak{}staff/\allowbreak{}}) \\ \hline
 Local services & \texttt{docker compose -\allowbreak{}f infra/\allowbreak{}local/\allowbreak{}dev-\allowbreak{}stack.\allowbreak{}yml up -\allowbreak{}d} (Redis, PostgreSQL, mail catcher, S3-\allowbreak{}compatible store) \\ \hline
 Run all tests & \texttt{pnpm exec nx run-\allowbreak{}many -\allowbreak{}t test} \\ \hline
-Coverage of a Vitest project (run in its folder) & \texttt{pnpm exec vitest run -\allowbreak{}-\allowbreak{}coverage -\allowbreak{}-\allowbreak{}coverage.\allowbreak{}provider=v8 -\allowbreak{}-\allowbreak{}coverage.\allowbreak{}include='src/\allowbreak{}**/\allowbreak{}*.\allowbreak{}\{ts,tsx\}' -\allowbreak{}-\allowbreak{}coverage.\allowbreak{}exclude='src/\allowbreak{}**/\allowbreak{}*.\allowbreak{}\{spec,test\}.\allowbreak{}\{ts,tsx\}'} \\ \hline
-Coverage of the API (run in \texttt{apps/\allowbreak{}api}) & \texttt{pnpm exec jest -\allowbreak{}-\allowbreak{}coverage -\allowbreak{}-\allowbreak{}coverageProvider=v8 -\allowbreak{}-\allowbreak{}collectCoverageFrom='src/\allowbreak{}**/\allowbreak{}*.\allowbreak{}ts' -\allowbreak{}-\allowbreak{}collectCoverageFrom='!src/\allowbreak{}**/\allowbreak{}*.\allowbreak{}spec.\allowbreak{}ts' -\allowbreak{}-\allowbreak{}collectCoverageFrom='!src/\allowbreak{}generated/\allowbreak{}**'} \\ \hline
+Coverage of a Vitest project (run in its folder) & \texttt{pnpm exec vitest run -\allowbreak{}-\allowbreak{}coverage -\allowbreak{}-\allowbreak{}coverage.\allowbreak{}provider=v8 -\allowbreak{}-\allowbreak{}coverage.\allowbreak{}include='src/\allowbreak{}**/\allowbreak{}*.\allowbreak{}\{ts,tsx\}' -\allowbreak{}-\allowbreak{}coverage.\allowbreak{}exclude='src/\allowbreak{}**/\allowbreak{}*.\allowbreak{}\{spec,test\}.\allowbreak{}\{ts,tsx\}' -\allowbreak{}-\allowbreak{}coverage.\allowbreak{}exclude='src/\allowbreak{}**/\allowbreak{}\{test,testing\}/\allowbreak{}**'} \\ \hline
+Coverage of the API (run in \texttt{apps/\allowbreak{}api}) & \texttt{pnpm exec jest -\allowbreak{}-\allowbreak{}coverage -\allowbreak{}-\allowbreak{}coverageProvider=v8 -\allowbreak{}-\allowbreak{}collectCoverageFrom='src/\allowbreak{}**/\allowbreak{}*.\allowbreak{}ts' -\allowbreak{}-\allowbreak{}collectCoverageFrom='!src/\allowbreak{}**/\allowbreak{}*.\allowbreak{}spec.\allowbreak{}ts' -\allowbreak{}-\allowbreak{}collectCoverageFrom='!src/\allowbreak{}generated/\allowbreak{}**' -\allowbreak{}-\allowbreak{}collectCoverageFrom='!src/\allowbreak{}**/\allowbreak{}testing/\allowbreak{}**'} \\ \hline
 Complexity of a function (V(G)) & ESLint rule \texttt{complexity} with threshold 1, read from the message of each function \\ \hline
 Whole gate (lint, typecheck, build, test) & \texttt{pnpm check} \\ \hline
 Rebuild occupation data & \texttt{pnpm data:build} \\ \hline

@@ -191,49 +191,27 @@ Total & 1,100 & 1,100 \\ \hline
 \end{longtable}
 }
 
-The tests concentrate where the design puts the risk.
+The tests concentrate where the design puts the risk. The last column names the requirements whose subject the tests touch; it is not a claim that a requirement is verified, and the plan of Section 5.3.9 is not executed.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.182\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.813\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
-\caption{Where the tests concentrate.} \\
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.182\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.631\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.182\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\caption{Where the tests concentrate, and the requirements they touch.} \\
 \hline
-\textbf{Area} & \textbf{What the tests check} \\ \hline
+\textbf{Area} & \textbf{What the tests check} & \textbf{Requirements touched} \\ \hline
 \endfirsthead
 \hline
-\textbf{Area} & \textbf{What the tests check} \\ \hline
+\textbf{Area} & \textbf{What the tests check} & \textbf{Requirements touched} \\ \hline
 \endhead
-Shared rules (\texttt{game-\allowbreak{}core}) & The shift engine (clock, flags, turn rules, fold and view of the event log, replay of recorded playthroughs), the activity engine, structured grading, bands, and fit \\ \hline
-AI layer (\texttt{apps/\allowbreak{}api/\allowbreak{}src/\allowbreak{}ai}) & The gateway (adapters, circuit breaker, cost, model registry, failover), the provider contract, the prompts, the output parsers including rejection of a quotation that is not in the answer, the combination of judges, the checklist grading, de-\allowbreak{}identification \\ \hline
-Server flows & The shift flow through the queue with a fake model and an in-memory database, with the turn log, the event stream, and the summary; the lifecycle state machine; ratings; asset showcase \\ \hline
-Staff and explorer applications & Components and pages with Testing Library, such as the reference-\allowbreak{}answer form and the pages of the content administrator \\ \hline
-Design system & The components of \texttt{packages/\allowbreak{}ui} \\ \hline
-AI laboratory & The runner, budget, playthrough loader, batch grading, and the interactive play \\ \hline
+Shared rules (\texttt{game-\allowbreak{}core}) & The shift engine (clock, flags, turn rules, fold and view of the event log, replay of recorded playthroughs), the activity engine, structured grading, bands, and fit; the rules R1 to R4 on the narrator's output & NFR-03, NFR-15 \\ \hline
+AI layer (\texttt{apps/\allowbreak{}api/\allowbreak{}src/\allowbreak{}ai}) & The gateway (adapters, circuit breaker, cost ledger and per-session budget, model registry, failover), the provider contract, the narrator and the prompts, the output parsers including rejection of a quotation that is not in the answer, the combination of judges, the checklist grading, de-\allowbreak{}identification & FR-11, FR-12, NFR-04, NFR-05, NFR-11, NFR-12, NFR-15, DC-03 \\ \hline
+Server flows & The shift flow through the queue with a fake model and an in-memory database, with the turn log, the event stream, and the summary; the transitions and guards of the lifecycle state machine (SM-01); ratings; asset showcase & FR-19, NFR-03, NFR-16 \\ \hline
+Staff and explorer applications & Components and pages with Testing Library, such as the reference-\allowbreak{}answer form and the pages of the content administrator & None named \\ \hline
+Design system & The components of \texttt{packages/\allowbreak{}ui} & None named \\ \hline
+AI laboratory & The runner, budget, playthrough loader, batch grading, and the interactive play & None named \\ \hline
 \end{longtable}
 }
 
 The tests use fixtures that need no external service: the fake model (Section 6.2.2), an in-memory database in place of PostgreSQL, arrays in place of the queue and the event stream, a fixture of the context of the shift seed (Back-end, level 3, mission 2), and recorded playthroughs that are replayed through the shift engine.
-
-The plan of Section 5.3.9 is not executed, but the tests exercise parts of the requirements that can be named by subject. The table gives them; it is a statement about what the tests touch, not a claim that a requirement is verified.
-
-{\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.328\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.667\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
-\caption{Requirements that the automated tests exercise, by subject.} \\
-\hline
-\textbf{Requirement} & \textbf{What the automated tests exercise} \\ \hline
-\endfirsthead
-\hline
-\textbf{Requirement} & \textbf{What the automated tests exercise} \\ \hline
-\endhead
-NFR-03 Progress survives interruption & Folding of the event log into the state of a shift, and replay of recorded playthroughs \\ \hline
-NFR-04, NFR-12 Failover and replaceable provider & The gateway: adapters per provider, circuit breaker, failover within a role, model registry \\ \hline
-NFR-05, DC-03 Personal data & De-\allowbreak{}identification of the player's text before a model call \\ \hline
-NFR-11 Cost ceiling & The cost ledger and the per-session budget \\ \hline
-NFR-15 Content stays within limits & The rules R1 to R4 on the narrator's output; rejection of a quotation that is not in the answer \\ \hline
-NFR-16 Audit of status changes & The transitions and guards of the lifecycle state machine (SM-01) \\ \hline
-FR-11, FR-12 Assessment and narration & The judge panel and its combination of marks, the checklist grading, the narrator and its prompts \\ \hline
-FR-19 Occupation rating & The rating service \\ \hline
-\end{longtable}
-}
 
 \subsubsection{How AI is tested}
 
@@ -273,7 +251,7 @@ Two limits apply to these figures. First, Jest with the V8 provider counts state
 
 The coverage is uneven, and the unevenness follows where the tests were written. The shared rules and the AI layer are well covered: in \texttt{game-\allowbreak{}core} the shift engine reaches 91.2\% of statements and 85.1\% of branches, and in the API the gateway, the narrator, and the judge panel reach 97\% to 100\% of statements and 82\% to 94\% of branches. The services that need a database to run (authentication, catalogue, review, scenario, publishing, profile, and their controllers) are loaded by no test, so their coverage is 0\%. The staff application is the least covered.
 
-The 37 white-box targets of Appendix 5 that have code (the thirty-\allowbreak{}eighth, economy and health, is not written) cover 66 files. Their coverage is below.
+The 37 white-box targets of Appendix 5 that have code (the thirty-\allowbreak{}eighth, economy and health, is not written) cover 66 files. Their coverage is below; a target is named by WB, the letter of its group in Appendix 5, and a number.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.303\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.159\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.140\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.392\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
@@ -327,7 +305,7 @@ A complete basis set has V(G) paths and reaches every branch arm, so a function 
 The implementation covers the backbone of the platform: identity and roles, the staff authoring pipeline from a scenario slot to a draft game, the explorer's journey from the Galaxy Map through a shift to its summary, and AI narration and assessment by a panel of judges, all through queues, an event log, and a model gateway as designed. It does not yet implement reference-\allowbreak{}data import, the career and life modules, grading-\allowbreak{}quality tools, monitoring, release publication, or the migration to the new data model; the staff screens for some of these exist on sample data.
 
 {\small\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.376\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.619\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.341\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.654\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Implementation status by group of requirements.} \\
 \hline
 \textbf{Group of requirements} & \textbf{Status} \\ \hline
@@ -337,7 +315,7 @@ The implementation covers the backbone of the platform: identity and roles, the 
 \endhead
 Account and access (FR-01, FR-02, FR-40, FR-41) & FR-01 implemented; account editing and administration partly \\ \hline
 Orientation and map (FR-03 to FR-05, FR-17) & Screens built; data is sample data until CareerModule exists \\ \hline
-Play and assessment (FR-09 to FR-15) & Implemented in the shift flow and in the activity flow; no numeric score yet in the shift flow \\ \hline
+Play and assessment (FR-09 to FR-15) & FR-09 to FR-12 implemented in the shift flow and in the activity flow. FR-13 to FR-15 partly: a hint is recorded but does not lower the weight of the response, and a finished shift has no numeric score and grants no credit \\ \hline
 Progression and life (FR-06 to FR-08, FR-16, FR-18) & Designed; partly shown with sample data \\ \hline
 Feedback (FR-19, FR-20) & Implemented for explorers; administrator side not built \\ \hline
 Authoring and review (FR-21 to FR-25, FR-30, FR-32 to FR-35) & Mostly implemented up to a draft game \\ \hline
