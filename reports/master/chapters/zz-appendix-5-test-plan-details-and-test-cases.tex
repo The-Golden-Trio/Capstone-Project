@@ -2383,7 +2383,7 @@ TC-J-DU-01 & time\_budget can be recomputed & Sample shift with a clock, health 
 Test scenario J5, Performance and play. End-to-end narration and segment grading latency, and the player's flow around them. Test cases: TC-J-NF-02, TC-J-UC-01.
 
 {\footnotesize\setstretch{1}\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.143\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.153\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.163\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.143\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.168\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.223\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.143\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.153\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.163\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.143\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.168\textwidth-2\tabcolsep-\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.224\textwidth-2\tabcolsep-\arrayrulewidth\relax}|}
 \caption{Test case TC-J-NF-02, End-to-end narration and segment grading latency.} \\
 \hline
 \textbf{ID} & \textbf{Description} & \textbf{Precondition} & \textbf{Test data} & \textbf{Step} & \textbf{Expected result} \\ \hline
@@ -2392,7 +2392,7 @@ Test scenario J5, Performance and play. End-to-end narration and segment grading
 \textbf{ID} & \textbf{Description} & \textbf{Precondition} & \textbf{Test data} & \textbf{Step} & \textbf{Expected result} \\ \hline
 \endhead
 TC-J-NF-02 & End-to-end narration and segment grading latency & Real models in the shift flow, measured from Vietnam & At least 200 turns needing AI and 200 closed segments from evaluation runs. Include checker-\allowbreak{}plus-\allowbreak{}narrator turns, deferred grading and a slow AI step & 1. Measure from turn submission to display of validated narration, including any checker step & NFR-01 target: p95 $\leq$ 5 s. Report checker-\allowbreak{}plus-\allowbreak{}narrator turns separately \\ \cline{5-6}
- &  &  &  & 2. Measure from segment closure to its judgement & NFR-02 target: p95 $\leq$ 8 s. Report deferred and failed grading separately. Grading leaves play available \\ \cline{5-6}
+ &  &  &  & 2. Measure from segment closure to its judgment & NFR-02 target: p95 $\leq$ 8 s. Report deferred and failed grading separately. Grading leaves play available \\ \cline{5-6}
  &  &  &  & 3. Measure the frontend progress indicator and the worker delay event separately on a slow turn & NFR-01 targets a status line at 2 s. This status line is pending in the prototype. The current worker delay event follows 4 s of AI-step work \\ \hline
 \end{longtable}
 }
