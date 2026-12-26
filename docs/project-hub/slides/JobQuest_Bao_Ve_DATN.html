@@ -2137,6 +2137,17 @@
         width: 32px;
         height: 32px;
       }
+      .found.names > div {
+        grid-template-columns: 56px 278px 24px 1fr;
+        padding: 2px 14px;
+      }
+      .found.names {
+        gap: 6px;
+      }
+      .l-table .tbl.cmp th {
+        padding-left: 5px;
+        padding-right: 5px;
+      }
       .found .h3 {
         font-size: var(--fs-body);
       }
@@ -2249,15 +2260,15 @@
           Engineering · HCMUT · December 2026
         </p>
         <aside class="notes">
-          0:20. Good morning, members of the committee. Today we present
-          JobQuest: an AI-native experiential career-exploration platform. The
-          idea: try the job before you pick the career. We are Nguyễn Hữu Phúc,
-          Trương Gia Kỳ Nam, and Châu Anh Nhật, and our advisor is Associate
-          Professor Võ Thị Ngọc Châu. [Bản tiếng Việt] 0:20. Kính chào thầy cô.
-          Nhóm xin trình bày đề tài JobQuest: nền tảng khám phá nghề qua trải
-          nghiệm, AI-native, giúp người chọn nghề được làm thử một ca công việc
-          trước khi chọn nghề. Nhóm gồm ba thành viên, giảng viên hướng dẫn là
-          PGS. TS. Võ Thị Ngọc Châu.
+          0:25. Good morning, members of the committee. Today we present
+          JobQuest: an AI-native experiential career-exploration platform. Our
+          idea is simple: try the job before you pick the career. We are Nguyễn
+          Hữu Phúc, Trương Gia Kỳ Nam, and Châu Anh Nhật, and our advisor is
+          Associate Professor Võ Thị Ngọc Châu. [Bản tiếng Việt] 0:25. Kính chào
+          thầy cô. Nhóm xin trình bày đề tài JobQuest: nền tảng khám phá nghề
+          qua trải nghiệm, AI-native, giúp người chọn nghề được làm thử một ca
+          công việc trước khi chọn nghề. Nhóm gồm ba thành viên, giảng viên
+          hướng dẫn là PGS. TS. Võ Thị Ngọc Châu.
         </aside>
       </section>
 
@@ -2295,11 +2306,11 @@
         <div class="footbar"></div>
         <aside class="notes">
           0:10. Our talk has three parts: the problem and objectives, the
-          solution with a demo, and the evaluation. [Bản tiếng Việt] 0:10. Bài
-          trình bày có ba phần. Phần một trả lời vì sao cần đề tài, các công
-          trình đã có, và đề tài muốn đạt gì. Phần hai trình bày khó khăn, cách
-          nhóm giải và hệ thống đã làm được, kèm demo. Phần ba đánh giá hệ
-          thống, nêu đóng góp và kế hoạch giai đoạn tiếp theo.
+          solution with a demo, and the evaluation and conclusion. [Bản tiếng
+          Việt] 0:10. Bài trình bày có ba phần. Phần một trả lời vì sao cần đề
+          tài, các công trình đã có, và đề tài muốn đạt gì. Phần hai trình bày
+          khó khăn, cách nhóm giải và hệ thống đã làm được, kèm demo. Phần ba
+          đánh giá hệ thống, nêu đóng góp và kế hoạch giai đoạn tiếp theo.
         </aside>
       </section>
 
@@ -2318,8 +2329,8 @@
           </p>
         </div>
         <aside class="notes">
-          0:05. Part one: the problem and our objectives. [Bản tiếng Việt]
-          Chuyển sang phần một.
+          0:05. Let us start with the problem and our objectives. [Bản tiếng
+          Việt] Chuyển sang phần một.
         </aside>
       </section>
 
@@ -2420,17 +2431,17 @@
           </div>
         </div>
         <p class="src c" style="top: 452px">
-          Survey of nearly 9,200 students at ten universities, 2026 [4]
+          Survey of nearly 9,200 students at ten universities, 2026
         </p>
         <div class="footbar"></div>
         <aside class="notes">
           0:25. Many students choose a major before they see the job. In a 2026
-          survey of nearly 9,200 students at ten universities, about a third
-          were unsure about keeping their major. More than one in five chose it
-          under parental guidance, and nearly one in five had no clear career
-          direction. Why? [Bản tiếng Việt] 0:25. Nhiều người chọn nghề trước khi
-          thấy công việc được làm ra sao. Ở Việt Nam, học sinh vào đại học phải
-          cân nhắc cùng lúc cơ hội trúng tuyển, thời gian, thông tin và lời
+          survey of nearly 9,200 students, about a third were unsure about
+          keeping their major. More than one in five chose it under parental
+          guidance, and nearly one in five had no clear career direction. Why
+          does this happen? [Bản tiếng Việt] 0:25. Nhiều người chọn nghề trước
+          khi thấy công việc được làm ra sao. Ở Việt Nam, học sinh vào đại học
+          phải cân nhắc cùng lúc cơ hội trúng tuyển, thời gian, thông tin và lời
           khuyên của gia đình, nhà trường. Một khảo sát năm 2026 với gần 9.200
           sinh viên ở 10 trường cho thấy: khoảng một phần ba còn phân vân khi
           được hỏi có đổi ngành không nếu được chọn lại, hơn một phần năm chọn
@@ -2483,9 +2494,7 @@
                 </div>
                 <div>
                   <div class="h3">Missing facts</div>
-                  <p>
-                    make it harder to choose a&nbsp;career&nbsp;[1]&#8288;[2]
-                  </p>
+                  <p>make it harder to choose a&nbsp;career</p>
                 </div>
               </div>
               <div>
@@ -2497,7 +2506,7 @@
                 </div>
                 <div>
                   <div class="h3">An honest preview</div>
-                  <p>is linked to more accurate expectations&nbsp;[6][7]</p>
+                  <p>is linked to more accurate expectations</p>
                 </div>
               </div>
             </div>
@@ -2691,20 +2700,20 @@
           Experts write the facts and rules. AI tells the story and scores.
         </p>
         <aside class="notes">
-          0:25. Our objective is to let people try, learn, and decide: try real
-          work tasks, get feedback, and choose what to explore next. Our
-          approach: experts write the facts and the scoring rules; AI tells the
-          story and scores the answers within them. The aim: more jobs, still
-          true to the work. [Bản tiếng Việt] 0:25. Mục tiêu chung là cho mọi
-          người làm thử công việc tiêu biểu của một nghề, nhận phản hồi trên
-          chính câu trả lời của mình, rồi quyết định nên khám phá nghề nào tiếp.
-          Cách làm: chuyên gia nghề viết sự kiện và tiêu chí chấm; AI dẫn truyện
-          và chấm trong khung đó. Nhờ vậy có thể mở rộng ra nhiều nghề hơn mà
-          vẫn đúng với công việc. [Nếu được hỏi] Mục 1.1 và 1.3 của báo cáo:
-          tách ba phần là chuyên gia soạn nội dung, AI dẫn truyện khi chơi, và
-          AI chấm. Sự kiện đã duyệt được hiển thị nguyên văn; AI chỉ thay đổi
-          lời thoại, phản ứng và câu hỏi thêm được phép. Việc mở rộng mà vẫn
-          trung thực là điều đề tài muốn kiểm chứng, chưa phải kết quả.
+          0:20. Our objective is to let people try, learn, and decide. They try
+          real work tasks, get feedback, and then choose what to explore next.
+          To make this work, experts write the facts and the rules, and AI tells
+          the story and scores the answers. [Bản tiếng Việt] 0:20. Mục tiêu
+          chung là cho mọi người làm thử công việc tiêu biểu của một nghề, nhận
+          phản hồi trên chính câu trả lời của mình, rồi quyết định nên khám phá
+          nghề nào tiếp. Cách làm: chuyên gia nghề viết sự kiện và tiêu chí
+          chấm; AI dẫn truyện và chấm trong khung đó. [Nếu được hỏi] Mục đích
+          của cách làm này là mở rộng ra nhiều nghề hơn mà vẫn đúng với công
+          việc. Mục 1.1 và 1.3 của báo cáo: tách ba phần là chuyên gia soạn nội
+          dung, AI dẫn truyện khi chơi, và AI chấm. Sự kiện đã duyệt được hiển
+          thị nguyên văn; AI chỉ thay đổi lời thoại, phản ứng và câu hỏi thêm
+          được phép. Việc mở rộng mà vẫn trung thực là điều đề tài muốn kiểm
+          chứng, chưa phải kết quả.
         </aside>
       </section>
 
@@ -2721,7 +2730,7 @@
                   />
                 </svg>
               </div>
-              <div class="h3">Experiential learning [10]</div>
+              <div class="h3">Experiential learning</div>
               <svg class="icon" viewBox="0 0 24 24">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
@@ -2734,7 +2743,7 @@
                   <circle cx="12" cy="12" r="3" />
                 </svg>
               </div>
-              <div class="h3">Realistic job previews [6][7]</div>
+              <div class="h3">Realistic job previews</div>
               <svg class="icon" viewBox="0 0 24 24">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
@@ -2748,7 +2757,7 @@
                   <circle cx="12" cy="12" r="2" />
                 </svg>
               </div>
-              <div class="h3">Evidence-centered design [13]</div>
+              <div class="h3">Evidence-centered design</div>
               <svg class="icon" viewBox="0 0 24 24">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
@@ -2761,7 +2770,7 @@
                   <path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z" />
                 </svg>
               </div>
-              <div class="h3">Career theory [8][31]</div>
+              <div class="h3">Career theory</div>
               <svg class="icon" viewBox="0 0 24 24">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
@@ -2776,7 +2785,7 @@
                   <path d="M19 15v4M17 17h4" />
                 </svg>
               </div>
-              <div class="h3">AI research [40][41]</div>
+              <div class="h3">AI research</div>
               <svg class="icon" viewBox="0 0 24 24">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
@@ -2785,31 +2794,32 @@
           </div>
         </div>
         <aside class="notes">
-          0:25. Five areas of research support the design. Experiential
-          learning: try a task, get feedback, try again. Realistic job previews:
-          show the good and the hard sides. Evidence-centered design: score what
-          players do. Career theory: use interests and experience. And AI
-          research: AI can drift and misjudge, so we limit it and check its
-          scores. [Bản tiếng Việt] 0:25. Thiết kế dựa trên năm mảng nghiên cứu ở
-          Chương 2. Học qua trải nghiệm: làm một việc, nhận phản hồi, làm lại.
-          Xem trước công việc thật: cho thấy cả mặt tốt lẫn mặt khó của nghề.
-          Evidence-centered design: chấm điều người chơi thật sự làm. Lý thuyết
-          hướng nghiệp: sở thích là điểm bắt đầu, trải nghiệm dẫn bước tiếp
-          theo. Nghiên cứu về AI: AI có thể đi lạc và chấm lệch, nên cần khung
-          của chuyên gia và cần kiểm điểm chấm. [Nếu được hỏi] Kolb [10]: chu
-          trình trải nghiệm, suy ngẫm, khái quát, thử lại; Chernikova [12] tổng
-          hợp 145 nghiên cứu, thấy học qua mô phỏng hỗ trợ kỹ năng phức tạp.
-          Phillips [6] tổng hợp 40 nghiên cứu, Earnest [7] 52 nghiên cứu, đều
-          trong bối cảnh tuyển dụng. Evidence-centered design nối ba mô hình:
-          năng lực, bằng chứng, nhiệm vụ; stealth assessment của Shute [13] áp
-          dụng nó vào game. Holland [31] cho phần định hướng RIASEC, không bắt
-          buộc; Lent và cộng sự [8] nối niềm tin vào năng lực bản thân với sở
-          thích và lựa chọn nghề. SNAP [40]: kế hoạch soạn sẵn giúp truyện bớt
-          trôi. MT-Bench [41]: GPT-4 trùng với người trong hơn 80% so sánh sở
-          thích, nhưng vẫn bị ảnh hưởng bởi thứ tự, độ dài và thiên vị bài của
-          chính nó; vì vậy điểm phải được đối chiếu với chuyên gia. Dữ liệu
-          người chơi: Luật Bảo vệ dữ liệu cá nhân có hiệu lực từ 1/1/2026, nên
-          bài làm được khử định danh trước khi gửi cho model.
+          0:25. Our design builds on five areas of research. From experiential
+          learning, people try a task, get feedback, and try again. From
+          realistic job previews, we show the good and hard sides. From
+          evidence-centered design, we score what players do. From career
+          theory, we use interests and experience. And from AI research, we
+          limit the AI and check its scores. [Bản tiếng Việt] 0:25. Thiết kế dựa
+          trên năm mảng nghiên cứu ở Chương 2. Học qua trải nghiệm: làm một
+          việc, nhận phản hồi, làm lại. Xem trước công việc thật: cho thấy cả
+          mặt tốt lẫn mặt khó của nghề. Evidence-centered design: chấm điều
+          người chơi thật sự làm. Lý thuyết hướng nghiệp: sở thích là điểm bắt
+          đầu, trải nghiệm dẫn bước tiếp theo. Nghiên cứu về AI: AI có thể đi
+          lạc và chấm lệch, nên cần khung của chuyên gia và cần kiểm điểm chấm.
+          [Nếu được hỏi] Kolb [10]: chu trình trải nghiệm, suy ngẫm, khái quát,
+          thử lại; Chernikova [12] tổng hợp 145 nghiên cứu, thấy học qua mô
+          phỏng hỗ trợ kỹ năng phức tạp. Phillips [6] tổng hợp 40 nghiên cứu,
+          Earnest [7] 52 nghiên cứu, đều trong bối cảnh tuyển dụng.
+          Evidence-centered design nối ba mô hình: năng lực, bằng chứng, nhiệm
+          vụ; stealth assessment của Shute [13] áp dụng nó vào game. Holland
+          [31] cho phần định hướng RIASEC, không bắt buộc; Lent và cộng sự [8]
+          nối niềm tin vào năng lực bản thân với sở thích và lựa chọn nghề. SNAP
+          [40]: kế hoạch soạn sẵn giúp truyện bớt trôi. MT-Bench [41]: GPT-4
+          trùng với người trong hơn 80% so sánh sở thích, nhưng vẫn bị ảnh hưởng
+          bởi thứ tự, độ dài và thiên vị bài của chính nó; vì vậy điểm phải được
+          đối chiếu với chuyên gia. Dữ liệu người chơi: Luật Bảo vệ dữ liệu cá
+          nhân có hiệu lực từ 1/1/2026, nên bài làm được khử định danh trước khi
+          gửi cho model.
         </aside>
       </section>
 
@@ -2986,96 +2996,134 @@
           </div>
         </div>
         <p class="take" style="top: 478px; padding: 8px 18px">
-          Games can support motivation [22][30]. Feedback comes from the work.
+          Games can support motivation. Feedback comes from the work.
         </p>
         <aside class="notes">
-          0:20. We make it a game because games can support motivation. Choices:
-          players decide what to do in the shift. Progress: feedback and levels
-          show growth. Characters: colleagues react to them. But feedback comes
-          from the work, not from game bonuses. Has anyone done this before?
-          [Bản tiếng Việt] 0:20. Nhóm làm trải nghiệm này thành game vì các
-          nghiên cứu cho thấy gamification có thể hỗ trợ động lực. Game của nhóm
-          dựa trên ba nhu cầu. Lựa chọn: người chơi tự quyết trong ca làm. Tiến
-          bộ: phản hồi và các cấp cho thấy mình đang đi tới đâu. Nhân vật: đồng
-          nghiệp trong truyện phản ứng lại với người chơi. Nhưng phản hồi dựa
-          trên bài làm, không dựa trên điểm thưởng của game. [Nếu được hỏi] Mục
-          2.3 của báo cáo. Ba nhu cầu là tự chủ, năng lực, gắn kết theo thuyết
-          tự quyết [30]. Sailer và Homner [22] tổng hợp: hiệu ứng trung bình g =
-          0,49 về nhận thức, 0,36 về động lực, 0,25 về hành vi, và phụ thuộc
-          cách thiết kế. Bằng chứng không một chiều: Wouters và cộng sự [27]
-          thấy game nghiêm túc có lợi cho học và ghi nhớ nhưng không hơn hẳn về
-          động lực. Vì vậy nhóm không coi game là thứ tạo ra năng lực; mức gắn
-          bó của người chơi còn phải đo. Buff có tác dụng tới việc mở cấp, nhưng
-          phản hồi dùng điểm gốc. Không có phần thưởng ngẫu nhiên trả tiền, vì
-          có liên hệ với vấn đề cờ bạc [29]. Lớp đời sống quanh ca làm (tiền,
-          sức khoẻ, nhiệm vụ phụ, thành tựu) đã thiết kế, chưa hiện thực.
+          0:20. We also make it a game, because games can support motivation.
+          Players make their own choices, see their progress, and work with
+          characters who react to them. But the feedback comes from the work,
+          not from the game. So, has anyone done this before? [Bản tiếng Việt]
+          0:20. Nhóm làm trải nghiệm này thành game vì các nghiên cứu cho thấy
+          gamification có thể hỗ trợ động lực. Game của nhóm dựa trên ba nhu
+          cầu. Lựa chọn: người chơi tự quyết trong ca làm. Tiến bộ: phản hồi và
+          các cấp cho thấy mình đang đi tới đâu. Nhân vật: đồng nghiệp trong
+          truyện phản ứng lại với người chơi. Nhưng phản hồi dựa trên bài làm,
+          không dựa trên điểm thưởng của game. [Nếu được hỏi] Mục 2.3 của báo
+          cáo. Ba nhu cầu là tự chủ, năng lực, gắn kết theo thuyết tự quyết
+          [30]. Sailer và Homner [22] tổng hợp: hiệu ứng trung bình g = 0,49 về
+          nhận thức, 0,36 về động lực, 0,25 về hành vi, và phụ thuộc cách thiết
+          kế. Bằng chứng không một chiều: Wouters và cộng sự [27] thấy game
+          nghiêm túc có lợi cho học và ghi nhớ nhưng không hơn hẳn về động lực.
+          Vì vậy nhóm không coi game là thứ tạo ra năng lực; mức gắn bó của
+          người chơi còn phải đo. Buff có tác dụng tới việc mở cấp, nhưng phản
+          hồi dùng điểm gốc. Không có phần thưởng ngẫu nhiên trả tiền, vì có
+          liên hệ với vấn đề cờ bạc [29]. Lớp đời sống quanh ca làm (tiền, sức
+          khoẻ, nhiệm vụ phụ, thành tựu) đã thiết kế, chưa hiện thực.
         </aside>
       </section>
 
       <!-- 6 academic review -->
-      <section class="slide l-3col">
-        <h2 class="title center">Related work: academic research</h2>
-        <div class="cols" style="top: 150px">
-          <div>
-            <div class="ico-c">
+      <section class="slide l-diagram">
+        <h2 class="title">Related work: academic research</h2>
+        <div class="stage top">
+          <div class="found names">
+            <div>
+              <div class="ico-c white sm">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path
+                    d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                  />
+                </svg>
+              </div>
+              <div class="h3">CareerSim</div>
               <svg class="icon" viewBox="0 0 24 24">
-                <path
-                  d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"
-                />
+                <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
+              <p>Follow an avatar through career stages</p>
             </div>
-            <div class="h3">Reflection</div>
-            <p>
-              Follow an avatar, or talk to your future
-              self&nbsp;[53]&#8288;–&#8288;[55]
-            </p>
-          </div>
-          <div>
-            <div class="ico-c">
+            <div>
+              <div class="ico-c white sm">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                </svg>
+              </div>
+              <div class="h3">Future You</div>
               <svg class="icon" viewBox="0 0 24 24">
-                <circle cx="6" cy="19" r="3" />
-                <path
-                  d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"
-                />
-                <circle cx="18" cy="5" r="3" />
+                <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
+              <p>Talk to your future self</p>
             </div>
-            <div class="h3">Simulated careers</div>
-            <p>Meet career events in a pool game&nbsp;[56]</p>
-          </div>
-          <div>
-            <div class="ico-c">
+            <div>
+              <div class="ico-c white sm">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <rect x="3" y="5" width="18" height="14" />
+                  <path d="M3 7l9 6 9-6" />
+                </svg>
+              </div>
+              <div class="h3">Letters from Future Self</div>
               <svg class="icon" viewBox="0 0 24 24">
-                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
+              <p>Exchange letters with your future self</p>
             </div>
-            <div class="h3">Counselling</div>
-            <p>Ask a chatbot about career choices&nbsp;[57]</p>
+            <div>
+              <div class="ico-c white sm">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <circle cx="6" cy="19" r="3" />
+                  <path
+                    d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"
+                  />
+                  <circle cx="18" cy="5" r="3" />
+                </svg>
+              </div>
+              <div class="h3">CareerPooler</div>
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+              <p>Meet career events in a pool game</p>
+            </div>
+            <div>
+              <div class="ico-c white sm">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01" />
+                </svg>
+              </div>
+              <div class="h3">Counselling chatbot</div>
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+              <p>Ask about career choices</p>
+            </div>
           </div>
         </div>
-        <p class="take">
+        <p class="take" style="top: 464px; padding: 8px 18px">
           Users think about a career, but they do not do the work.
         </p>
-        <div class="footbar rev"></div>
         <aside class="notes">
-          0:25. Research follows three directions. Reflection: you follow an
-          avatar in CareerSim, or talk to your future self in Future You and
-          Letters from Future Self. Simulated careers: CareerPooler turns career
-          events into a pool game. Counselling: you ask a chatbot. In all three,
-          users think about a career, but they do not do the work. [Bản tiếng
-          Việt] 0:25. Về mặt học thuật có ba hướng, nói theo việc người dùng
-          làm. Một là suy ngẫm: với CareerSim, người dùng theo một nhân vật đi
-          qua các chặng nghề; với Future You và Letters from Future Self, họ trò
-          chuyện, viết thư với chính mình sau này. Hai là mô phỏng nghề:
-          CareerPooler biến kỹ năng, cột mốc và biến cố thành ván bida. Ba là tư
-          vấn: hỏi chatbot về chuyện chọn nghề. Điểm chung: người dùng nghĩ về
-          nghề, chưa làm việc của nghề. [Nếu được hỏi] Các nghiên cứu này chủ
-          yếu xét suy ngẫm, tự báo cáo và mức tham gia; JobQuest đề xuất thêm
-          việc chấm câu trả lời trên công việc đã làm. Cỡ mẫu: Future You 344
-          người, Letters from Future Self 36 người trong một tuần, CareerPooler
-          24 người, chatbot 20 sinh viên. CareerPooler được đánh giá tham gia và
-          hài lòng cao hơn chatbot, nhưng lượng thông tin thu được không khác
-          biệt có ý nghĩa thống kê (p = 0,07).
+          0:30. We reviewed five research prototypes. In CareerSim, you follow
+          an avatar through career stages. In Future You, you talk to your
+          future self. In Letters from Future Self, you do this by letter.
+          CareerPooler turns career events into a pool game. And a counselling
+          chatbot answers questions about career choices. In all five, users
+          think about a career, but they do not do the work. [Bản tiếng Việt]
+          0:30. Về mặt học thuật có ba hướng, nói theo việc người dùng làm. Một
+          là suy ngẫm: với CareerSim, người dùng theo một nhân vật đi qua các
+          chặng nghề; với Future You và Letters from Future Self, họ trò chuyện,
+          viết thư với chính mình sau này. Hai là mô phỏng nghề: CareerPooler
+          biến kỹ năng, cột mốc và biến cố thành ván bida. Ba là tư vấn: hỏi
+          chatbot về chuyện chọn nghề. Điểm chung: người dùng nghĩ về nghề, chưa
+          làm việc của nghề. [Nếu được hỏi] CareerSim (nghiên cứu) và
+          Careersim.ai (sản phẩm luyện phỏng vấn ở slide sau) là hai hệ thống
+          khác nhau. Các nghiên cứu này chủ yếu xét suy ngẫm, tự báo cáo và mức
+          tham gia; JobQuest đề xuất thêm việc chấm câu trả lời trên công việc
+          đã làm. Cỡ mẫu: Future You 344 người, Letters from Future Self 36
+          người trong một tuần, CareerPooler 24 người, chatbot 20 sinh viên.
+          CareerPooler được đánh giá tham gia và hài lòng cao hơn chatbot, nhưng
+          lượng thông tin thu được không khác biệt có ý nghĩa thống kê (p =
+          0,07).
         </aside>
       </section>
 
@@ -3092,7 +3140,7 @@
                 </svg>
               </div>
               <div class="h3"><span>Forage, EntryLevel, Anthropos</span></div>
-              <p>Do a sample work task&nbsp;[58]–[60]</p>
+              <p>Do a sample work task</p>
               <div class="no">No path to other careers</div>
             </div>
             <div>
@@ -3105,7 +3153,7 @@
                 </svg>
               </div>
               <div class="h3"><span>Careersim.ai</span></div>
-              <p>Role-play an interview, get a score&nbsp;[61]</p>
+              <p>Role-play an interview, get a score</p>
               <div class="no">Conversation, not the whole job</div>
             </div>
             <div>
@@ -3116,7 +3164,7 @@
                 </svg>
               </div>
               <div class="h3"><span>Hidden Door</span></div>
-              <p>Make choices in a story world&nbsp;[62]</p>
+              <p>Make choices in a story world</p>
               <div class="no">Fiction, not<br />a real job</div>
             </div>
             <div>
@@ -3127,7 +3175,7 @@
                 </svg>
               </div>
               <div class="h3"><span>O*NET, JobWay, AI Hay</span></div>
-              <p>Answer questions, get career ideas [45][63][66]</p>
+              <p>Answer questions, get career ideas</p>
               <div class="no">No work task to try</div>
             </div>
           </div>
@@ -3135,23 +3183,23 @@
         <aside class="notes">
           0:25. Deployed systems fall into four groups. Forage, EntryLevel, and
           Anthropos offer sample work tasks, but no path to other careers.
-          Careersim.ai scores role-played interviews, not the whole job. Hidden
-          Door offers choices in a story world, but it is fiction. O*NET,
-          JobWay, and AI Hay give career ideas, but no work task to try. [Bản
-          tiếng Việt] 0:25. Hệ thống thực tế chia bốn nhóm. Forage, EntryLevel,
-          Anthropos: được làm việc mẫu, nhưng không dẫn sang nghề khác.
-          Careersim.ai: đóng vai phỏng vấn và được chấm, nhưng chỉ là hội thoại,
-          chưa phải cả công việc. Hidden Door: đưa ra lựa chọn trong một thế
-          giới truyện, nhưng là hư cấu. O*NET, JobWay, AI Hay: trả lời câu hỏi
-          rồi nhận gợi ý nghề, nhưng không có việc để làm thử. [Nếu được hỏi]
-          Forage: việc do doanh nghiệp soạn, một số bài có đáp án mẫu và phản
-          hồi bằng AI. EntryLevel: AI sinh dự án theo ngành, kỹ năng, độ khó
-          người học chọn. Anthropos: làm việc với đồng nghiệp AI, phục vụ tuyển
-          dụng, đánh giá, đào tạo. Careersim.ai có cả hội thoại công sở. Hidden
-          Door không phải hệ thống hướng nghiệp; nhóm học cách tách thế giới
-          soạn sẵn khỏi phần truyện sinh ra. JobWay mô tả khoảng 300 nghề, kể cả
-          khó khăn của nghề; AI Hay có chatbot tuyển sinh và hướng nghiệp. Báo
-          cáo còn xét JobTest [64] và Hướng nghiệp Sông An [65].
+          Careersim.ai lets you role-play an interview, but that is not the
+          whole job. Hidden Door lets you make choices in a story, but it is
+          fiction. O*NET, JobWay, and AI Hay give career ideas, but no work task
+          to try. [Bản tiếng Việt] 0:25. Hệ thống thực tế chia bốn nhóm. Forage,
+          EntryLevel, Anthropos: được làm việc mẫu, nhưng không dẫn sang nghề
+          khác. Careersim.ai: đóng vai phỏng vấn và được chấm, nhưng chỉ là hội
+          thoại, chưa phải cả công việc. Hidden Door: đưa ra lựa chọn trong một
+          thế giới truyện, nhưng là hư cấu. O*NET, JobWay, AI Hay: trả lời câu
+          hỏi rồi nhận gợi ý nghề, nhưng không có việc để làm thử. [Nếu được
+          hỏi] Forage: việc do doanh nghiệp soạn, một số bài có đáp án mẫu và
+          phản hồi bằng AI. EntryLevel: AI sinh dự án theo ngành, kỹ năng, độ
+          khó người học chọn. Anthropos: làm việc với đồng nghiệp AI, phục vụ
+          tuyển dụng, đánh giá, đào tạo. Careersim.ai có cả hội thoại công sở.
+          Hidden Door không phải hệ thống hướng nghiệp; nhóm học cách tách thế
+          giới soạn sẵn khỏi phần truyện sinh ra. JobWay mô tả khoảng 300 nghề,
+          kể cả khó khăn của nghề; AI Hay có chatbot tuyển sinh và hướng nghiệp.
+          Báo cáo còn xét JobTest [64] và Hướng nghiệp Sông An [65].
         </aside>
       </section>
 
@@ -3165,9 +3213,9 @@
                 <th></th>
                 <th>Forage</th>
                 <th>EntryLevel, Anthropos</th>
-                <th>Interview practice</th>
-                <th>O*NET, Vietnam</th>
-                <th>Research</th>
+                <th>Careersim.ai</th>
+                <th>O*NET, JobWay</th>
+                <th>CareerSim, CareerPooler</th>
                 <th>JobQuest</th>
               </tr>
             </thead>
@@ -3279,28 +3327,28 @@
         </p>
         <div class="edge-r"></div>
         <aside class="notes">
-          0:25. Look at the first two rows. Systems with realistic tasks offer
-          no career pathways. Systems that suggest careers offer no realistic
-          tasks. Research covers both only in part. So no known system combines
-          all parts. The gap: one system with expert-guided tasks, scores
-          checked against experts, and career pathways. The JobQuest column
-          shows our design, not measured results. [Bản tiếng Việt] 0:25. Bảng
-          rút gọn từ Bảng 3.1 của báo cáo. Nhìn hai hàng đầu: hệ thống cho làm
-          việc thật thì không dẫn sang nghề khác; hệ thống gợi ý nghề thì không
-          cho làm việc thật; nghiên cứu học thuật có một phần của cả hai. Vậy
-          chưa thấy hệ thống nào kết hợp đủ. Khoảng trống là một hệ thống có cả
-          ba: công việc trong khung chuyên gia, điểm chấm được đối chiếu với
-          chuyên gia, và lộ trình qua các nghề. Cột JobQuest là thiết kế, không
-          phải kết quả đo. [Nếu được hỏi] Vì sao không có hàng về bằng chứng
-          điểm số: Bảng 3.1 có tiêu chí C4 này, nhưng phần lớn ghi "chưa đủ bằng
-          chứng công khai". Các hệ thống có quyền không công khai, nên nhóm
-          không coi đó là điểm yếu của họ; đối chiếu điểm với chuyên gia là yêu
-          cầu nhóm tự đặt cho JobQuest. Dấu hỏi trên slide cũng chỉ nghĩa là
-          chưa có thông tin công khai. Slide chọn 6 trong 8 tiêu chí; tiêu chí
-          còn lại là dùng lâu dài (C6), chưa hệ thống nào có thông tin. Nhóm
-          truyện sinh như Hidden Door có trong bảng đầy đủ. JobQuest: độ khớp
-          với chuyên gia còn chờ, mới đo thử trên một seed; vào nghề kề ở cấp
-          cao hơn (FR-07) đang hoãn.
+          0:30. In this table, please look at the first two rows. Systems with
+          realistic tasks offer no career pathways. Systems that suggest careers
+          offer no realistic tasks. CareerSim and CareerPooler cover both only
+          in part. So no known system combines all parts. The gap is one system
+          with expert-guided tasks, scores checked against experts, and career
+          pathways. The JobQuest column shows our design, not measured results.
+          [Bản tiếng Việt] 0:30. Bảng rút gọn từ Bảng 3.1 của báo cáo. Nhìn hai
+          hàng đầu: hệ thống cho làm việc thật thì không dẫn sang nghề khác; hệ
+          thống gợi ý nghề thì không cho làm việc thật; nghiên cứu học thuật có
+          một phần của cả hai. Vậy chưa thấy hệ thống nào kết hợp đủ. Khoảng
+          trống là một hệ thống có cả ba: công việc trong khung chuyên gia, điểm
+          chấm được đối chiếu với chuyên gia, và lộ trình qua các nghề. Cột
+          JobQuest là thiết kế, không phải kết quả đo. [Nếu được hỏi] Vì sao
+          không có hàng về bằng chứng điểm số: Bảng 3.1 có tiêu chí C4 này,
+          nhưng phần lớn ghi "chưa đủ bằng chứng công khai". Các hệ thống có
+          quyền không công khai, nên nhóm không coi đó là điểm yếu của họ; đối
+          chiếu điểm với chuyên gia là yêu cầu nhóm tự đặt cho JobQuest. Dấu hỏi
+          trên slide cũng chỉ nghĩa là chưa có thông tin công khai. Slide chọn 6
+          trong 8 tiêu chí; tiêu chí còn lại là dùng lâu dài (C6), chưa hệ thống
+          nào có thông tin. Nhóm truyện sinh như Hidden Door có trong bảng đầy
+          đủ. JobQuest: độ khớp với chuyên gia còn chờ, mới đo thử trên một
+          seed; vào nghề kề ở cấp cao hơn (FR-07) đang hoãn.
         </aside>
       </section>
 
@@ -3373,28 +3421,28 @@
           This phase: design and prototype. Next: a pilot with experts.
         </p>
         <aside class="notes">
-          0:35. So we set four objectives. One: tasks true to the occupation,
-          with experts guiding the AI. Two: scores that agree with experts, also
-          for open answers. Three: guidance on what to explore next, based on
-          skills shown. Four: free and sustainable access, with content run by
-          experts. We have 221 job profiles, 22 in IT. This phase: design and
-          prototype. Next: a pilot with experts in back-end, DevOps and cloud,
-          and business analysis. Results are feedback only. [Bản tiếng Việt]
-          0:35. Từ khoảng trống đó, đề tài có bốn mục tiêu cụ thể. Một, kịch bản
-          trung thực với nghề, bằng cách giới hạn AI trong nội dung chuyên gia
-          soạn. Hai, chấm tự động cả câu tự luận; độ khớp với chuyên gia phải
-          được kiểm định thì phản hồi mới đáng tin. Ba, chuyển năng lực đã thể
-          hiện thành gợi ý nghề nên khám phá tiếp. Bốn, miễn phí và bền vững,
-          nội dung do chuyên gia nghề quản lý. Về phạm vi, danh mục có hồ sơ 221
-          nghề, trong đó 22 nghề IT; thử nghiệm ở capstone dự kiến với ba nghề
-          IT, vì cần kịch bản và đánh giá từ chuyên gia đúng ngành. Giai đoạn
-          này làm thiết kế và prototype, có vài phép đo thử; giai đoạn sau thử
-          nghiệm và đánh giá với chuyên gia nghề. Kết quả chỉ để phản hồi, không
-          quyết định thay người dùng. [Nếu được hỏi] Hồ sơ nghề dựa trên O*NET
-          31.0 và ESCO 1.2.1. Báo cáo nêu bốn bài toán nghiên cứu ở mục 4.2.2:
-          RP-1 và RP-2 ứng với mục tiêu một và hai; RP-3 (engine chạy một ca
-          làm) và RP-4 (điều phối câu chuyện) là nền cho mục tiêu một và ba. Có
-          hồ sơ nghề không có nghĩa là nghề đó đã chơi được.
+          0:40. From this gap, we set four objectives. The first is tasks that
+          are true to the occupation, with experts guiding the AI. The second is
+          scores that agree with experts, also for open answers. The third is
+          guidance on what to explore next, based on skills shown. The fourth is
+          free and sustainable access, with content run by experts. We have 221
+          job profiles, and 22 are in IT. This phase covers the design and a
+          prototype. Next is a pilot with experts in three IT roles. [Bản tiếng
+          Việt] 0:40. Từ khoảng trống đó, đề tài có bốn mục tiêu cụ thể. Một,
+          kịch bản trung thực với nghề, bằng cách giới hạn AI trong nội dung
+          chuyên gia soạn. Hai, chấm tự động cả câu tự luận; độ khớp với chuyên
+          gia phải được kiểm định thì phản hồi mới đáng tin. Ba, chuyển năng lực
+          đã thể hiện thành gợi ý nghề nên khám phá tiếp. Bốn, miễn phí và bền
+          vững, nội dung do chuyên gia nghề quản lý. Về phạm vi, danh mục có hồ
+          sơ 221 nghề, trong đó 22 nghề IT; thử nghiệm ở capstone dự kiến với ba
+          nghề IT, vì cần kịch bản và đánh giá từ chuyên gia đúng ngành. Giai
+          đoạn này làm thiết kế và prototype, có vài phép đo thử; giai đoạn sau
+          thử nghiệm và đánh giá với chuyên gia nghề. [Nếu được hỏi] Kết quả chỉ
+          để phản hồi, không quyết định thay người dùng. Hồ sơ nghề dựa trên
+          O*NET 31.0 và ESCO 1.2.1. Báo cáo nêu bốn bài toán nghiên cứu ở mục
+          4.2.2: RP-1 và RP-2 ứng với mục tiêu một và hai; RP-3 (engine chạy một
+          ca làm) và RP-4 (điều phối câu chuyện) là nền cho mục tiêu một và ba.
+          Có hồ sơ nghề không có nghĩa là nghề đó đã chơi được.
         </aside>
       </section>
 
@@ -3451,23 +3499,23 @@
           </div>
         </div>
         <aside class="notes">
-          0:20. In practice, students, graduates, and workers can try jobs for
-          free before choosing, and schools get support for career counselling.
-          In science, we study content generation: is AI content true to the
-          job? And scoring: does AI agree with experts? Next, the challenges and
-          our solution. [Bản tiếng Việt] 0:20. Ý nghĩa thực tiễn: học sinh chọn
-          ngành, sinh viên ra trường và người muốn chuyển nghề được làm thử công
-          việc tiêu biểu miễn phí, nhận phản hồi và luyện lại. Hệ thống bổ sung
-          cho tư vấn viên và nhà trường, vì người học được gặp yêu cầu cụ thể
-          của nghề trước khi cam kết. Ý nghĩa khoa học có hai phần. Một là độ
-          trung thực của nội dung AI sinh: AI viết trong khung chuyên gia,
-          chuyên gia xét xem sự kiện và hành vi của nghề có còn nguyên không.
-          Hai là chấm câu tự luận trong công việc mô phỏng: rubric dựa trên bằng
-          chứng hành vi, và cách đo độ khớp giữa điểm của AI và của chuyên gia
-          độc lập. [Nếu được hỏi] Hiện mới có các phép đo thử; đánh giá với
-          chuyên gia độc lập nằm ở giai đoạn capstone. Thiết kế dựa trên nghiên
-          cứu về xem trước công việc thật [6][7] và niềm tin vào năng lực bản
-          thân [8][9].
+          0:25. Our work matters in practice and in science. Learners can try
+          jobs for free before choosing, and schools get support for career
+          counselling. In science, we study whether AI content is true to the
+          job, and whether AI scores agree with experts. Next, we will present
+          the challenges and our solution. [Bản tiếng Việt] 0:25. Ý nghĩa thực
+          tiễn: học sinh chọn ngành, sinh viên ra trường và người muốn chuyển
+          nghề được làm thử công việc tiêu biểu miễn phí, nhận phản hồi và luyện
+          lại. Hệ thống bổ sung cho tư vấn viên và nhà trường, vì người học được
+          gặp yêu cầu cụ thể của nghề trước khi cam kết. Ý nghĩa khoa học có hai
+          phần. Một là độ trung thực của nội dung AI sinh: AI viết trong khung
+          chuyên gia, chuyên gia xét xem sự kiện và hành vi của nghề có còn
+          nguyên không. Hai là chấm câu tự luận trong công việc mô phỏng: rubric
+          dựa trên bằng chứng hành vi, và cách đo độ khớp giữa điểm của AI và
+          của chuyên gia độc lập. [Nếu được hỏi] Hiện mới có các phép đo thử;
+          đánh giá với chuyên gia độc lập nằm ở giai đoạn capstone. Thiết kế dựa
+          trên nghiên cứu về xem trước công việc thật [6][7] và niềm tin vào
+          năng lực bản thân [8][9].
         </aside>
       </section>
 
@@ -4971,10 +5019,10 @@
           </ul>
         </div>
         <aside class="notes">
-          0:15. These are the sources cited on the slides, numbered as in the
+          0:15. These are the main sources behind the slides, numbered as in the
           report. The full list of 146 references is in the report. [Bản tiếng
-          Việt] 0:15. Đây là các tài liệu đã trích trên slide, đánh số theo báo
-          cáo. Danh mục đầy đủ gồm 146 tài liệu nằm trong báo cáo.
+          Việt] 0:15. Đây là các nguồn chính của nội dung trên slide, đánh số
+          theo báo cáo. Danh mục đầy đủ gồm 146 tài liệu nằm trong báo cáo.
         </aside>
       </section>
 
@@ -5038,10 +5086,10 @@
           <p class="xs">The full list of 146 references is in the report.</p>
         </div>
         <aside class="notes">
-          0:15. These are the sources cited on the slides, numbered as in the
+          0:15. These are the main sources behind the slides, numbered as in the
           report. The full list of 146 references is in the report. [Bản tiếng
-          Việt] 0:15. Đây là các tài liệu đã trích trên slide, đánh số theo báo
-          cáo. Danh mục đầy đủ gồm 146 tài liệu nằm trong báo cáo.
+          Việt] 0:15. Đây là các nguồn chính của nội dung trên slide, đánh số
+          theo báo cáo. Danh mục đầy đủ gồm 146 tài liệu nằm trong báo cáo.
         </aside>
       </section>
 
