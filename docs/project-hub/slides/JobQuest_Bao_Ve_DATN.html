@@ -1427,6 +1427,7 @@
       }
       .l-toc .toc.three .toc-item {
         grid-template-columns: 1fr;
+        align-content: start;
         row-gap: 6px;
         min-height: 0;
         padding: 0 var(--inset);
@@ -1816,6 +1817,9 @@
         width: 50%;
         background: var(--navy);
       }
+      .footbar.rev::before {
+        background: var(--blue);
+      }
 
       /* Two headed panels (business rules, research problems) */
       .two {
@@ -1905,6 +1909,182 @@
         color: var(--navy);
       }
 
+      /* Chapters 1-3: icon circles, iceberg, three-step strip */
+      .ico-c {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        background: var(--gray);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+      }
+      .ico-c.sm {
+        width: 64px;
+        height: 64px;
+      }
+      .ico-c.navy {
+        background: var(--navy);
+      }
+      .ico-c.white {
+        background: var(--white);
+      }
+      .ico-c.navy .icon {
+        stroke: var(--white);
+      }
+      .ring-w {
+        position: relative;
+        width: fit-content;
+        margin: 0 auto;
+      }
+      .ring-w > .icon {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 34px;
+        height: 34px;
+      }
+      .see {
+        width: 810px;
+        display: grid;
+        grid-template-columns: 452px 1fr;
+        column-gap: 28px;
+        align-items: center;
+      }
+      .see .rows3 {
+        display: grid;
+        gap: 26px;
+      }
+      .see .rows3 > div {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        column-gap: 16px;
+        align-items: center;
+      }
+      .steps3 {
+        width: 810px;
+        display: grid;
+        grid-template-columns: 1fr 32px 1fr 32px 1fr;
+        column-gap: 9px;
+      }
+      .steps3 .icon.go {
+        width: 32px;
+        height: 32px;
+        margin-top: 78px;
+      }
+      .steps3 .ill {
+        display: block;
+        width: 100%;
+      }
+      .steps3 .h3 {
+        margin-top: 14px;
+        text-align: center;
+      }
+      .l-3col .cols .ico-c {
+        margin: 0 auto 10px;
+      }
+      .l-3col .cols .ico-c .icon {
+        margin: 0;
+      }
+      .take {
+        position: absolute;
+        left: 75px;
+        top: 418px;
+        width: 810px;
+        background: var(--navy);
+        color: var(--white);
+        font-weight: 700;
+        text-align: center;
+        padding: 14px 18px;
+      }
+      .l-grid6 .grid.ico {
+        top: 126px;
+        row-gap: 34px;
+      }
+      .l-grid6 .grid.ico .h3 {
+        margin: 8px 0 4px;
+      }
+      .l-table .tbl.cmp td .icon {
+        width: 24px;
+        height: 24px;
+        vertical-align: middle;
+        margin-right: 10px;
+      }
+      .goals {
+        width: 810px;
+        display: grid;
+        gap: 26px;
+      }
+      .goals .four {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .goals .four .box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        padding: 18px 12px;
+        min-height: 190px;
+      }
+      .goals .four .t {
+        font-weight: 700;
+        color: var(--navy);
+      }
+      .goals .stats {
+        display: grid;
+        grid-template-columns: 210px 150px 1fr;
+        column-gap: 24px;
+      }
+      .goals .stats > div {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .goals .stats .n {
+        font-size: var(--fs-h2l);
+        font-weight: 700;
+        color: var(--blue);
+      }
+      .l-quad .quad:has(.one) > :nth-child(3n) {
+        margin-left: 0;
+      }
+      .l-quad .q-b.one {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 10px 18px;
+      }
+      .l-quad .q-b.one .icon {
+        flex: none;
+      }
+
+      .ways {
+        width: 810px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .ways > div {
+        background: var(--gray);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 20px 10px;
+        min-height: 246px;
+      }
+      .ways .h3 {
+        margin: 14px 0 10px;
+        font-size: var(--fs-body);
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+      }
+
       /* ===================== Presentation shell (not part of the look) ===================== */
       .hud {
         position: fixed;
@@ -1979,15 +2159,19 @@
           <span>Job<span class="hl">Quest</span></span>
         </h1>
         <p class="cv-sub">
-          Nền tảng khám phá nghề qua trải nghiệm, ứng dụng AI<br />Thử làm một
-          nghề trước khi chọn nghề
+          An AI-native experiential career-exploration platform<br />Try the job
+          before you pick the career
         </p>
         <p class="cv-meta">
           <b>Golden Trio</b> · Nguyễn Hữu Phúc · Trương Gia Kỳ Nam · Châu Anh
-          Nhật<br />GVHD: PGS. TS. Võ Thị Ngọc Châu<br />Khoa Khoa học và Kỹ
-          thuật Máy tính · HCMUT · 12/2026
+          Nhật<br />Advisor: Assoc. Prof. Võ Thị Ngọc Châu<br />Faculty of
+          Computer Science and Engineering · HCMUT · December 2026
         </p>
         <aside class="notes">
+          0:15. Good morning, members of the committee. We are Golden Trio, and
+          this is JobQuest, a platform that lets people try the work of an
+          occupation before they choose it. Our team has three members, and our
+          advisor is Associate Professor Võ Thị Ngọc Châu. [Bản tiếng Việt]
           0:15. Kính chào thầy cô. Nhóm Golden Trio xin trình bày đề tài
           JobQuest, nền tảng giúp người chọn nghề được làm thử một ca công việc
           trước khi chọn nghề. Nhóm gồm ba thành viên, giảng viên hướng dẫn là
@@ -1997,36 +2181,45 @@
 
       <!-- 2 toc -->
       <section class="slide l-toc">
-        <h2 class="title center">Nội dung trình bày</h2>
+        <h2 class="title center">Agenda</h2>
         <div class="toc three">
           <div class="toc-item">
             <div class="toc-num">01</div>
             <div>
-              <div class="h3">Vấn đề và mục tiêu</div>
-              <p>Vì sao cần đề tài, đã có gì, đề tài muốn đạt gì</p>
+              <div class="h3">Problem and objectives</div>
+              <p>
+                Why the project is needed, what exists today, and what we aim to
+                achieve
+              </p>
             </div>
           </div>
           <div class="toc-item">
             <div class="toc-num">02</div>
             <div>
-              <div class="h3">Giải pháp</div>
-              <p>Khó khăn, thiết kế, hệ thống đã hiện thực, demo</p>
+              <div class="h3">Solution</div>
+              <p>Challenges, design, the system we built, and a demo</p>
             </div>
           </div>
           <div class="toc-item">
             <div class="toc-num">03</div>
             <div>
-              <div class="h3">Đánh giá và kết luận</div>
-              <p>Đánh giá frontend, backend, AI; đóng góp, kế hoạch</p>
+              <div class="h3">Evaluation and conclusion</div>
+              <p>
+                Frontend, backend, and AI results; contributions and next steps
+              </p>
             </div>
           </div>
         </div>
         <div class="footbar"></div>
         <aside class="notes">
-          0:15. Bài trình bày có ba phần. Phần một trả lời vì sao cần đề tài,
-          các công trình đã có, và đề tài muốn đạt gì. Phần hai trình bày khó
-          khăn, cách nhóm giải và hệ thống đã làm được, kèm demo. Phần ba đánh
-          giá hệ thống, nêu đóng góp và kế hoạch giai đoạn tiếp theo.
+          0:15. The talk has three parts. First, why the project is needed and
+          what we aim to achieve. Second, our design and the system we built,
+          with a demo. Third, the evaluation, our contributions, and next steps.
+          [Bản tiếng Việt] 0:15. Bài trình bày có ba phần. Phần một trả lời vì
+          sao cần đề tài, các công trình đã có, và đề tài muốn đạt gì. Phần hai
+          trình bày khó khăn, cách nhóm giải và hệ thống đã làm được, kèm demo.
+          Phần ba đánh giá hệ thống, nêu đóng góp và kế hoạch giai đoạn tiếp
+          theo.
         </aside>
       </section>
 
@@ -2039,241 +2232,475 @@
         <div class="blk blue" style="left: 279px; top: 0; height: 270px"></div>
         <div class="sec">
           <div class="sec-num">01</div>
-          <div class="sec-title">Vấn đề và mục tiêu</div>
-          <p class="sec-sub">Vì sao cần đề tài, và đề tài muốn đạt gì?</p>
+          <div class="sec-title">Problem and objectives</div>
+          <p class="sec-sub">
+            Why is this project needed, and what does it aim to achieve?
+          </p>
         </div>
-        <aside class="notes">Chuyển sang phần một.</aside>
+        <aside class="notes">
+          Part one: the problem and the objectives. [Bản tiếng Việt] Chuyển sang
+          phần một.
+        </aside>
       </section>
 
       <!-- 4 context -->
       <section class="slide l-donuts">
-        <h2 class="title center">Chọn ngành khi chưa thấy nghề</h2>
+        <h2 class="title center">Choosing a major before seeing the job</h2>
         <div class="cols" style="--n: 3">
           <div>
-            <svg class="ring" viewBox="0 0 120 120">
-              <circle
-                class="s-gray"
-                cx="60"
-                cy="60"
-                r="46"
-                fill="none"
-                stroke-width="24"
-              />
-              <circle
-                class="s-navy"
-                cx="60"
-                cy="60"
-                r="46"
-                fill="none"
-                stroke-width="24"
-                pathLength="100"
-                stroke-dasharray="33 100"
-                transform="rotate(-90 60 60)"
-              />
-            </svg>
-            <div class="pct">&gt;33%</div>
-            <p>phân vân hoặc muốn đổi ngành nếu được chọn lại</p>
+            <div class="ring-w">
+              <svg class="ring" viewBox="0 0 120 120">
+                <circle
+                  class="s-gray"
+                  cx="60"
+                  cy="60"
+                  r="46"
+                  fill="none"
+                  stroke-width="24"
+                />
+                <circle
+                  class="s-navy"
+                  cx="60"
+                  cy="60"
+                  r="46"
+                  fill="none"
+                  stroke-width="24"
+                  pathLength="100"
+                  stroke-dasharray="33 100"
+                  transform="rotate(-90 60 60)"
+                /></svg
+              ><svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01" />
+              </svg>
+            </div>
+            <div class="pct">~33%</div>
+            <p>unsure about keeping their major</p>
           </div>
           <div>
-            <svg class="ring" viewBox="0 0 120 120">
-              <circle
-                class="s-gray"
-                cx="60"
-                cy="60"
-                r="46"
-                fill="none"
-                stroke-width="24"
-              />
-              <circle
-                class="s-navy"
-                cx="60"
-                cy="60"
-                r="46"
-                fill="none"
-                stroke-width="24"
-                pathLength="100"
-                stroke-dasharray="20 100"
-                transform="rotate(-90 60 60)"
-              />
-            </svg>
+            <div class="ring-w">
+              <svg class="ring" viewBox="0 0 120 120">
+                <circle
+                  class="s-gray"
+                  cx="60"
+                  cy="60"
+                  r="46"
+                  fill="none"
+                  stroke-width="24"
+                />
+                <circle
+                  class="s-navy"
+                  cx="60"
+                  cy="60"
+                  r="46"
+                  fill="none"
+                  stroke-width="24"
+                  pathLength="100"
+                  stroke-dasharray="20 100"
+                  transform="rotate(-90 60 60)"
+                /></svg
+              ><svg class="icon" viewBox="0 0 24 24">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
             <div class="pct">&gt;20%</div>
-            <p>chọn ngành theo định hướng của cha mẹ</p>
+            <p>chose a major under parental guidance</p>
           </div>
           <div>
-            <svg class="ring" viewBox="0 0 120 120">
-              <circle
-                class="s-gray"
-                cx="60"
-                cy="60"
-                r="46"
-                fill="none"
-                stroke-width="24"
-              />
-              <circle
-                class="s-navy"
-                cx="60"
-                cy="60"
-                r="46"
-                fill="none"
-                stroke-width="24"
-                pathLength="100"
-                stroke-dasharray="19 100"
-                transform="rotate(-90 60 60)"
-              />
-            </svg>
+            <div class="ring-w">
+              <svg class="ring" viewBox="0 0 120 120">
+                <circle
+                  class="s-gray"
+                  cx="60"
+                  cy="60"
+                  r="46"
+                  fill="none"
+                  stroke-width="24"
+                />
+                <circle
+                  class="s-navy"
+                  cx="60"
+                  cy="60"
+                  r="46"
+                  fill="none"
+                  stroke-width="24"
+                  pathLength="100"
+                  stroke-dasharray="19 100"
+                  transform="rotate(-90 60 60)"
+                /></svg
+              ><svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z" />
+              </svg>
+            </div>
             <div class="pct">~20%</div>
-            <p>vào đại học khi chưa rõ định hướng nghề</p>
+            <p>had no clear career direction</p>
           </div>
         </div>
         <p class="src c" style="top: 452px">
-          Khảo sát trực tuyến tháng 4/2026, gần 9.200 sinh viên ở 10 trường đại
-          học [4]
+          Survey of nearly 9,200 students at ten universities, 2026 [4]
         </p>
         <div class="footbar"></div>
         <aside class="notes">
-          0:30. Ở Việt Nam, việc chọn ngành gần như xong ở tuổi 17, 18, dựa trên
-          điểm thi và điểm chuẩn, thường dưới áp lực thời gian và gia đình. Một
-          khảo sát tháng 4/2026 với gần 9.200 sinh viên ở 10 trường cho thấy:
-          hơn một phần ba phân vân hoặc muốn đổi ngành nếu được chọn lại, hơn
-          20% chọn ngành theo định hướng của cha mẹ, và gần 20% vào đại học khi
-          chưa rõ định hướng nghề. Hệ quả kéo dài sang thị trường lao động: tỉ
-          lệ cử nhân làm đúng ngành giảm dần, làm lệch ngành thì thu nhập thấp
-          hơn [5]. Nguồn khảo sát là báo chí, nhóm dùng làm bối cảnh, không làm
-          bằng chứng chính.
+          0:30. Many people choose an occupation before they see how the work is
+          done. In Vietnam, students entering university weigh admission
+          chances, time, information, and advice from family and school all at
+          once. In a 2026 survey of nearly 9,200 students at ten universities,
+          about a third were undecided when asked whether they would change
+          majors. More than one fifth chose their major under parental guidance.
+          Nearly one fifth entered university without a clear career direction.
+          [Bản tiếng Việt] 0:30. Nhiều người chọn nghề trước khi thấy công việc
+          được làm ra sao. Ở Việt Nam, học sinh vào đại học phải cân nhắc cùng
+          lúc cơ hội trúng tuyển, thời gian, thông tin và lời khuyên của gia
+          đình, nhà trường. Một khảo sát năm 2026 với gần 9.200 sinh viên ở 10
+          trường cho thấy: khoảng một phần ba còn phân vân khi được hỏi có đổi
+          ngành không nếu được chọn lại, hơn một phần năm chọn ngành theo định
+          hướng của cha mẹ, và gần một phần năm vào đại học khi chưa rõ định
+          hướng nghề. [Nếu được hỏi] Nguồn là báo chí (VietnamNet), nhóm dùng
+          làm bối cảnh, không làm bằng chứng chính. Về hệ quả: Tran và cộng sự
+          [5] thấy cử nhân làm lệch trình độ, hoặc lệch cả trình độ lẫn ngành,
+          có thu nhập thấp hơn; nghiên cứu đó không chứng minh hướng nghiệp tốt
+          hơn sẽ tránh được việc này.
         </aside>
       </section>
 
       <!-- 5 problem statement -->
-      <section class="slide l-2col">
-        <div class="blk gray" style="left: 661px; top: 0; height: 215px"></div>
-        <div
-          class="blk blue"
-          style="left: 789px; top: 215px; height: 270px"
-        ></div>
-        <h2 class="title">Phát biểu vấn đề</h2>
-        <div class="cols">
-          <div>
-            <div class="h3">Thiếu thông tin về nghề</div>
-            <p>
-              Khó khăn chính khi chọn nghề là thiếu thông tin về công việc,
-              không phải thiếu quyết đoán [1][2]. Người chọn hiếm khi được thấy
-              công việc thật.
-            </p>
-          </div>
-          <div>
-            <div class="h3">Cách hiện nay khó mở rộng</div>
-            <p>
-              Trắc nghiệm chỉ đo điều người dùng nghĩ về mình. Xem trước công
-              việc thật giúp chọn đúng hơn [8][9], nhưng phải soạn tay từng
-              nghề.
-            </p>
+      <section class="slide l-diagram">
+        <h2 class="title">Problem: real work is hard to see</h2>
+        <div class="stage">
+          <div class="see">
+            <svg viewBox="0 0 452 370" width="452" height="370">
+              <polygon
+                class="f-gray"
+                points="112,122 160,58 196,76 232,14 274,70 300,60 340,122"
+              />
+              <polygon
+                class="f-navy"
+                points="60,134 392,134 366,232 300,300 226,356 150,304 84,226"
+              />
+              <path
+                class="s-blue"
+                fill="none"
+                stroke-width="4"
+                d="M0 128 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0"
+              />
+              <g text-anchor="middle" font-size="18.67">
+                <text class="f-ink" x="228" y="88">Job title</text>
+                <text class="f-ink" x="228" y="112">Salary</text>
+                <g font-weight="700">
+                  <text class="f-white" x="226" y="184">Daily pressures</text>
+                  <text class="f-white" x="226" y="224">Recurring tasks</text>
+                  <text class="f-white" x="226" y="264">Trade-offs</text>
+                </g>
+              </g>
+            </svg>
+            <div class="rows3" style="gap: 44px">
+              <div>
+                <div class="ico-c sm">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="h3">Missing facts</div>
+                  <p>
+                    make it harder to choose a&nbsp;career&nbsp;[1]&#8288;[2]
+                  </p>
+                </div>
+              </div>
+              <div>
+                <div class="ico-c sm">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="h3">Seeing the job</div>
+                  <p>is linked to more accurate expectations&nbsp;[6][7]</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
         <aside class="notes">
-          0:30. Phát biểu vấn đề. Ai gặp vấn đề: học sinh chọn ngành, sinh viên
-          ra trường, người muốn chuyển nghề. Vấn đề là gì: theo phân loại của
-          Gati, đã được kiểm lại ở 13 nước, khó khăn chính khi chọn nghề là
-          thiếu thông tin về nghề, không phải do người chọn thiếu quyết đoán. Vì
-          sao chưa được giải: công cụ phổ biến là trắc nghiệm tính cách, chỉ cho
-          biết người dùng nghĩ gì về mình, không cho biết công việc thật ra sao.
-          Cách có bằng chứng tốt là xem trước công việc thật (realistic job
-          preview): các phân tích gộp cho thấy nó giúp chọn phù hợp hơn và giảm
-          nghỉ việc. Nhưng cách này cần đến tận nơi làm hoặc soạn tay nội dung
-          cho từng nghề, nên không mở rộng được. Đó là chỗ mô hình ngôn ngữ mới
-          thay đổi được tính khả thi.
+          0:30. Students, graduates, and people changing careers share one
+          problem. Job titles and salaries are easy to find. Daily pressures,
+          recurring tasks, and trade-offs are hard to see before starting work.
+          In Gati's taxonomy, missing information about occupations is one
+          source of career decision difficulty, and it is the one our design can
+          address. Seeing the good and bad sides of a job in advance is
+          associated with more accurate expectations and lower turnover. [Bản
+          tiếng Việt] 0:30. Ai gặp vấn đề: học sinh chọn ngành, sinh viên ra
+          trường, người muốn chuyển nghề. Tên nghề và mức lương thì dễ tìm; áp
+          lực hằng ngày, việc lặp lại và những đánh đổi thì khó thấy trước khi
+          đi làm. Theo phân loại của Gati, thiếu thông tin về nghề là một trong
+          các nguồn khó khăn khi chọn nghề, và là phần đề tài tác động được.
+          Được xem trước cả mặt tốt lẫn mặt khó của công việc đi cùng kỳ vọng
+          chính xác hơn và tỉ lệ nghỉ việc thấp hơn. [Nếu được hỏi] Bằng chứng
+          về xem trước công việc thật (realistic job preview) là phân tích gộp
+          của Phillips trên 40 nghiên cứu và của Earnest trên 52 nghiên cứu,
+          trong bối cảnh tuyển dụng; tác dụng với việc chọn nghề còn phải đánh
+          giá. Các nguồn khó khăn khác theo Gati: chưa sẵn sàng, thông tin mâu
+          thuẫn.
+        </aside>
+      </section>
+
+      <!-- current options and their limits -->
+      <section class="slide l-diagram">
+        <h2 class="title">Current options leave a gap</h2>
+        <div class="stage top">
+          <div class="ways">
+            <div>
+              <div class="ico-c white">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <rect x="8" y="2" width="8" height="4" rx="1" />
+                  <path
+                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"
+                  />
+                </svg>
+              </div>
+              <div class="h3">
+                <span>Interest tests,<br />AI chatbots</span>
+              </div>
+              <p>Give advice, not real work</p>
+            </div>
+            <div>
+              <div class="ico-c white">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                </svg>
+              </div>
+              <div class="h3"><span>Career counselling</span></div>
+              <p>One adviser, many students</p>
+            </div>
+            <div>
+              <div class="ico-c white">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </div>
+              <div class="h3"><span>Workplace visits</span></div>
+              <p>Short, and few places offer them</p>
+            </div>
+            <div>
+              <div class="ico-c white">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <rect x="2" y="7" width="20" height="14" rx="2" />
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg>
+              </div>
+              <div class="h3">
+                <span>Internships,<br />job trials</span>
+              </div>
+              <p>Limited places, take a lot of time</p>
+            </div>
+          </div>
+        </div>
+        <p class="take" style="top: 410px">
+          What scales does not show the job. What shows the job does not scale.
+        </p>
+        <aside class="notes">
+          0:30. How do people explore careers today? Interest tests and AI
+          chatbots are easy to reach, but they only give advice. In career
+          counselling, one adviser supports many students. Workplace visits are
+          short, and few places offer them. Internships and job trials are
+          closest to real work, but places are limited and they take a lot of
+          time. So what scales does not show the job, and what shows the job
+          does not scale. JobQuest does not replace these options; it aims to
+          fill this gap. [Bản tiếng Việt] 0:30. Hiện nay mọi người tìm hiểu nghề
+          bằng cách nào? Trắc nghiệm sở thích và chatbot AI dễ tiếp cận nhưng
+          chỉ đưa lời khuyên. Tư vấn hướng nghiệp thì một người phải lo cho
+          nhiều học sinh. Tham quan doanh nghiệp thì ngắn và ít nơi nhận. Thực
+          tập, thử việc gần công việc thật nhất nhưng số chỗ có hạn và tốn nhiều
+          thời gian. Tóm lại: cách dễ mở rộng thì chưa cho thấy công việc, còn
+          cách cho thấy công việc thì khó mở rộng. JobQuest không thay thế các
+          cách này mà nhắm vào khoảng trống đó. [Nếu được hỏi] Đây là nhận định
+          chung của nhóm, không phải số liệu khảo sát. Mục 1.1 của báo cáo có
+          nêu: trải nghiệm tại nơi làm việc và các bản xem trước do chuyên gia
+          viết đều cần thời gian của tổ chức và chuyên gia. JobQuest thử dùng
+          khung nội dung của chuyên gia cộng với AI dẫn truyện để nhiều người
+          thử được nhiều nghề hơn.
         </aside>
       </section>
 
       <!-- 5b objectives and significance up front -->
-      <section class="slide l-intro alt">
-        <div class="blk navy" style="left: 0; top: 270px; height: 270px"></div>
-        <div
-          class="blk blue"
-          style="left: 128px; top: 130px; height: 140px"
-        ></div>
-        <div class="txt">
-          <div class="t">Mục tiêu và ý nghĩa</div>
-          <p>
-            Cho người chọn nghề <b>làm thử</b> công việc của một nghề,
-            <b>được chấm</b>, và dùng kết quả để chọn nghề khám phá tiếp, trước
-            khi cam kết.
-          </p>
-          <p class="sm" style="margin-top: 14px">
-            <b>Thực tiễn:</b> trải nghiệm nghề miễn phí, trước khi chọn
-            ngành.<br /><b>Khoa học:</b> AI sinh nội dung bám chuyên gia, và
-            chấm bằng LLM có kiểm định.
-          </p>
+      <section class="slide l-diagram">
+        <h2 class="title">Our objective: try, learn, decide</h2>
+        <div class="stage">
+          <div class="steps3">
+            <div>
+              <svg class="ill" viewBox="0 0 230 190">
+                <rect class="f-gray" width="230" height="190" />
+                <rect class="f-navy" x="55" y="34" width="120" height="82" />
+                <rect class="f-white" x="63" y="42" width="104" height="66" />
+                <path
+                  class="s-blue"
+                  fill="none"
+                  stroke-width="4"
+                  d="M72 92 L92 78 L108 86 L128 58 L142 72 L158 62"
+                />
+                <rect class="f-navy" x="107" y="116" width="16" height="18" />
+                <rect class="f-navy" x="88" y="132" width="54" height="6" />
+                <rect class="f-blue" x="24" y="138" width="182" height="8" />
+                <rect class="f-blue" x="36" y="146" width="8" height="30" />
+                <rect class="f-blue" x="186" y="146" width="8" height="30" />
+                <rect class="f-navy" x="180" y="118" width="16" height="20" />
+                <path
+                  class="s-navy"
+                  fill="none"
+                  stroke-width="3"
+                  d="M196 123 h6 v9 h-6"
+                />
+              </svg>
+              <div class="h3">Try real work tasks</div>
+            </div>
+            <svg class="icon go" viewBox="0 0 24 24">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+            <div>
+              <svg class="ill" viewBox="0 0 230 190">
+                <rect class="f-gray" width="230" height="190" />
+                <rect class="f-white" x="58" y="22" width="114" height="146" />
+                <rect class="f-navy" x="58" y="22" width="114" height="22" />
+                <circle class="f-blue" cx="84" cy="68" r="10" />
+                <path
+                  class="s-white"
+                  fill="none"
+                  stroke-width="3"
+                  d="M79 68 l4 4 l7 -8"
+                />
+                <rect class="f-gray" x="104" y="64" width="54" height="8" />
+                <circle class="f-blue" cx="84" cy="102" r="10" />
+                <path
+                  class="s-white"
+                  fill="none"
+                  stroke-width="3"
+                  d="M79 102 l4 4 l7 -8"
+                />
+                <rect class="f-gray" x="104" y="98" width="40" height="8" />
+                <circle class="f-navy" cx="84" cy="136" r="10" />
+                <path
+                  class="s-white"
+                  fill="none"
+                  stroke-width="3"
+                  d="M79 136 l4 4 l7 -8"
+                />
+                <rect class="f-gray" x="104" y="132" width="50" height="8" />
+                <path
+                  class="f-blue"
+                  d="M150 118 h56 v38 h-34 l-12 12 v-12 h-10 z"
+                />
+                <rect class="f-white" x="160" y="129" width="36" height="5" />
+                <rect class="f-white" x="160" y="140" width="24" height="5" />
+              </svg>
+              <div class="h3">Get feedback</div>
+            </div>
+            <svg class="icon go" viewBox="0 0 24 24">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+            <div>
+              <svg class="ill" viewBox="0 0 230 190">
+                <rect class="f-gray" width="230" height="190" />
+                <rect class="f-navy" x="111" y="24" width="8" height="142" />
+                <rect class="f-navy" x="80" y="164" width="70" height="6" />
+                <path class="f-blue" d="M119 38 h58 l16 15 l-16 15 h-58 z" />
+                <path class="f-navy" d="M111 76 h-58 l-16 15 l16 15 h58 z" />
+                <path class="f-blue" d="M119 114 h44 l16 15 l-16 15 h-44 z" />
+              </svg>
+              <div class="h3">Choose what to explore next</div>
+            </div>
+          </div>
         </div>
         <aside class="notes">
-          0:25. Nói trước mục tiêu để hội đồng nắm hướng đi. Đề tài muốn cho
-          người đang chọn nghề được làm thử công việc thật của một nghề, được
-          chấm trên chính việc mình làm, và dùng kết quả đó để chọn nghề khám
-          phá tiếp, trước khi cam kết vào một ngành. Ý nghĩa thực tiễn là một
-          cách miễn phí để trải nghiệm nghề. Ý nghĩa khoa học nằm ở hai bài toán
-          còn mở của AI trong giáo dục: sinh nội dung bám đúng chuyên gia, và
-          chấm bằng mô hình ngôn ngữ có kiểm định với chuyên gia. Phần tổng quan
-          tiếp theo cho thấy vì sao đây là khoảng trống; mục tiêu cụ thể và ý
-          nghĩa chi tiết ở hai slide sau phần so sánh.
+          0:25. Here is our overall objective. JobQuest lets people try
+          representative work tasks, receive feedback on their own responses,
+          and decide which occupations to explore further. In practice, this
+          gives free access to the demands of a job before committing to it. The
+          detailed objectives come after the comparison with existing work. [Bản
+          tiếng Việt] 0:25. Nói trước mục tiêu để hội đồng nắm hướng đi. Mục
+          tiêu chung là cho mọi người làm thử công việc tiêu biểu của một nghề,
+          nhận phản hồi trên chính câu trả lời của mình, rồi quyết định nên khám
+          phá nghề nào tiếp. Ý nghĩa thực tiễn là một cách miễn phí để gặp yêu
+          cầu thật của nghề trước khi cam kết. Mục tiêu cụ thể và ý nghĩa chi
+          tiết ở hai slide sau phần so sánh. [Nếu được hỏi] Giai đoạn này đặc tả
+          hệ thống, hiện thực một phần trong prototype và đo thử; đánh giá với
+          chuyên gia nghề nằm ở giai đoạn capstone.
         </aside>
       </section>
 
       <!-- 6 academic review -->
       <section class="slide l-3col">
-        <h2 class="title center">Tổng quan: nghiên cứu học thuật</h2>
-        <div class="cols">
+        <h2 class="title center">Related work: academic research</h2>
+        <div class="cols" style="top: 150px">
           <div>
-            <svg class="icon" viewBox="0 0 24 24">
-              <path
-                d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
-              />
-              <path d="M9 18h6" />
-              <path d="M10 22h4" />
-            </svg>
-            <div class="h3">Dừng ở suy ngẫm</div>
+            <div class="ico-c">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path
+                  d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"
+                />
+              </svg>
+            </div>
+            <div class="h3">Reflection</div>
             <p>
-              CareerSim [76]: game dùng LLM giúp nghĩ về lộ trình nghề, chưa cho
-              làm việc
+              CareerSim, Future You, Letters from Future Self&nbsp;[53]–[55]
             </p>
           </div>
           <div>
-            <svg class="icon" viewBox="0 0 24 24">
-              <circle cx="6" cy="19" r="3" />
-              <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
-              <circle cx="18" cy="5" r="3" />
-            </svg>
-            <div class="h3">Lộ trình, không việc</div>
-            <p>
-              CareerPooler [79]: mô phỏng biến cố nghề nghiệp, tăng độ rõ, không
-              có công việc
-            </p>
+            <div class="ico-c">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="6" cy="19" r="3" />
+                <path
+                  d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"
+                />
+                <circle cx="18" cy="5" r="3" />
+              </svg>
+            </div>
+            <div class="h3">Simulated careers</div>
+            <p>CareerPooler: career events as a pool game&nbsp;[56]</p>
           </div>
           <div>
-            <svg class="icon" viewBox="0 0 24 24">
-              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-            </svg>
-            <div class="h3">Tư vấn, không đo</div>
-            <p>
-              Chatbot theo thuyết tự quyết [82]: giảm khó khăn, chỉ đo bằng tự
-              báo cáo
-            </p>
+            <div class="ico-c">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+              </svg>
+            </div>
+            <div class="h3">Counselling</div>
+            <p>Chatbot for career decisions&nbsp;[57]</p>
           </div>
         </div>
-        <p class="src c" style="top: 440px">
-          Điểm chung: chưa đo năng lực từ việc người dùng làm; mẫu thử phần lớn
-          12–36 người, chủ yếu định tính
+        <p class="take">
+          They study reflection and engagement. We also propose scoring the
+          work.
         </p>
         <div class="footbar rev"></div>
         <aside class="notes">
-          0:35. Về mặt học thuật, hướng dùng game và mô hình ngôn ngữ cho hướng
-          nghiệp đang được nghiên cứu, nhưng có ba hạn chế lặp lại. Một: dừng ở
-          suy ngẫm, như CareerSim, người dùng nghĩ về lộ trình nghề chứ không
-          làm việc của nghề. Hai: mô phỏng lộ trình mà bỏ qua công việc, như
-          CareerPooler, dù đây là bằng chứng tốt nhất hiện có rằng khám phá nghề
-          có tương tác tốt hơn chỉ trò chuyện. Ba: cải thiện phần tư vấn nhưng
-          không đo lường, như chatbot theo thuyết tự quyết, kết quả chỉ đo bằng
-          tự báo cáo. Ngoài ra, cách đánh giá chủ yếu là định tính với 12 đến 36
-          người, đủ để chứng minh khả thi nhưng chưa đủ để nói về độ chính xác
-          của việc chấm.
+          0:35. Academic work follows three directions. The first is reflection:
+          CareerSim, Future You, and Letters from Future Self help users think
+          about possible futures. The second is simulated careers: CareerPooler
+          turns skills, milestones, and random events into a pool game, and
+          users reported clearer career direction than before. The third is
+          counselling, such as a chatbot tested with twenty students. These
+          studies mainly evaluate reflection, self-reports, and engagement. We
+          also propose scoring the work that users do, so we need evidence of
+          agreement with experts. [Bản tiếng Việt] 0:35. Về mặt học thuật có ba
+          hướng. Một là suy ngẫm: CareerSim cho nhân vật đi qua các chặng nghề;
+          Future You và Letters from Future Self cho người dùng trò chuyện, viết
+          thư với chính mình sau này. Hai là mô phỏng lộ trình: CareerPooler
+          biến kỹ năng, cột mốc và biến cố thành ván bida, và người dùng rõ
+          hướng nghề hơn so với trước khi dùng. Ba là tư vấn: chatbot theo
+          thuyết tự quyết, thử với 20 sinh viên. Điểm chung: các nghiên cứu này
+          chủ yếu xét suy ngẫm, tự báo cáo và mức tham gia. JobQuest đề xuất
+          thêm việc chấm câu trả lời trên công việc người dùng đã làm, nên phải
+          có bằng chứng so với chuyên gia. [Nếu được hỏi] Cỡ mẫu: Future You 344
+          người, Letters from Future Self 36 người trong một tuần, CareerPooler
+          24 người. CareerPooler được đánh giá tham gia và hài lòng cao hơn
+          chatbot, nhưng lượng thông tin thu được không khác biệt có ý nghĩa
+          thống kê (p = 0,07).
         </aside>
       </section>
 
@@ -2284,63 +2711,89 @@
           class="blk navy"
           style="left: 832px; top: 270px; height: 270px"
         ></div>
-        <h2 class="title">Tổng quan: hệ thống thực tế</h2>
-        <div class="grid">
+        <h2 class="title">Related work: deployed systems</h2>
+        <div class="grid ico">
           <div>
+            <svg class="icon" viewBox="0 0 24 24">
+              <rect x="2" y="7" width="20" height="14" rx="2" />
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+            </svg>
             <div class="h3">Forage</div>
-            <p>
-              Mô phỏng do doanh nghiệp soạn; nội dung cố định, chỉ so với bài
-              mẫu [83]
-            </p>
+            <p>Tasks written by employers&nbsp;[58]</p>
           </div>
           <div>
+            <svg class="icon" viewBox="0 0 24 24">
+              <path
+                d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"
+              />
+              <path d="M19 15v4M17 17h4" />
+            </svg>
             <div class="h3">EntryLevel</div>
-            <p>AI sinh dự án theo nghề và kỹ năng; các dự án rời rạc [84]</p>
+            <p>Projects generated by AI&nbsp;[59]</p>
           </div>
           <div>
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
             <div class="h3">Anthropos</div>
-            <p>
-              Đo hành vi qua tình huống công việc, nhưng phục vụ tuyển dụng [85]
-            </p>
+            <p>Work with AI colleagues&nbsp;[60]</p>
           </div>
           <div>
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3" />
+            </svg>
+            <div class="h3">Careersim.ai</div>
+            <p>Scored interview practice&nbsp;[61]</p>
+          </div>
+          <div>
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
             <div class="h3">Hidden Door</div>
-            <p>
-              Truyện AI sinh trong khung soạn sẵn; không gắn với nghề thật [89]
-            </p>
+            <p>Stories in fixed fictional worlds&nbsp;[62]</p>
           </div>
           <div>
-            <div class="h3">O*NET</div>
-            <p>
-              Trắc nghiệm sở thích rồi gợi ý danh sách nghề; không có trải
-              nghiệm
-            </p>
-          </div>
-          <div>
-            <div class="h3">Việt Nam</div>
-            <p>
-              JobWay, AI Hay: trắc nghiệm tính cách hoặc chatbot tư vấn [90][94]
-            </p>
+            <svg class="icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z" />
+            </svg>
+            <div class="h3">O*NET, Vietnam</div>
+            <p>Interest tests, job guides&nbsp;[45][63][66]</p>
           </div>
         </div>
         <aside class="notes">
-          0:35. Về phía hệ thống thực tế. Forage là nền tảng mô phỏng công việc
-          lớn nhất, nhưng nội dung do doanh nghiệp đặt soạn, chơi lại thì giống
-          hệt, và chỉ so bài của người dùng với bài mẫu. EntryLevel cho thấy AI
-          sinh được nội dung công việc, nhưng các dự án rời rạc, không nối nghề
-          này với nghề khác. Anthropos gần nhất với việc đo năng lực từ hành vi,
-          nhưng phục vụ nhà tuyển dụng. Hidden Door không phải hệ thống hướng
-          nghiệp, nhưng cho thấy sinh truyện trong khung soạn sẵn giữ được mạch
-          lạc, nhóm học cách làm này. O*NET và các công cụ cùng loại cho trắc
-          nghiệm rồi trả danh sách nghề. Ở Việt Nam, các hệ thống khảo sát đều
-          là trắc nghiệm hoặc chatbot; chưa có hệ thống nào cho người dùng làm
-          thử công việc do AI sinh.
+          0:35. Among deployed systems, Forage offers tasks written by
+          employers, and some include AI feedback. EntryLevel generates projects
+          by industry, skill, and difficulty. Anthropos lets users work with AI
+          colleagues, for hiring, assessment, and training. Careersim.ai offers
+          scored practice for interviews and workplace conversations. Hidden
+          Door is not a career tool, but it shows how to separate a fixed world
+          from generated stories. O*NET suggests occupations from interests. In
+          Vietnam, JobWay describes occupations, including their difficulties,
+          and AI Hay offers a guidance chatbot. [Bản tiếng Việt] 0:35. Về phía
+          hệ thống thực tế. Forage cho làm việc mẫu do doanh nghiệp soạn, một số
+          bài có phản hồi bằng AI. EntryLevel cho AI sinh dự án theo ngành, kỹ
+          năng, độ khó người học chọn. Anthropos cho làm việc với đồng nghiệp
+          AI, phục vụ tuyển dụng, đánh giá và đào tạo nhân sự. Careersim.ai
+          luyện phỏng vấn và hội thoại công sở, có chấm và góp ý. Hidden Door
+          không phải hệ thống hướng nghiệp, nhưng cho thấy cách tách thế giới
+          soạn sẵn khỏi phần truyện sinh ra. O*NET gợi ý nghề từ sở thích. Ở
+          Việt Nam, JobWay mô tả nghề, kể cả khó khăn của nghề; AI Hay có
+          chatbot tuyển sinh và hướng nghiệp. [Nếu được hỏi] Forage: tài liệu
+          công khai chưa cho thấy phản hồi AI khớp với chuyên gia độc lập đến
+          đâu. JobWay có khoảng 300 nghề. Báo cáo còn xét JobTest [64] và Hướng
+          nghiệp Sông An [65]. Nhóm so theo tài liệu công khai, lượng bằng chứng
+          của mỗi hệ thống không đều nhau.
         </aside>
       </section>
 
       <!-- 8 comparison and gap -->
       <section class="slide l-table">
-        <h2 class="title">So sánh: chưa hệ thống nào kết hợp đủ</h2>
+        <h2 class="title">No known system combines all parts</h2>
         <div class="tblwrap">
           <table class="tbl cmp">
             <thead>
@@ -2348,201 +2801,307 @@
                 <th></th>
                 <th>Forage</th>
                 <th>EntryLevel, Anthropos</th>
-                <th>O*NET, Việt Nam</th>
-                <th>Nghiên cứu</th>
+                <th>Interview practice</th>
+                <th>O*NET, Vietnam</th>
+                <th>Research</th>
                 <th>JobQuest</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Làm việc của nghề</td>
+                <td style="width: 200px">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <rect x="2" y="7" width="20" height="14" rx="2" />
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg
+                  >Realistic tasks
+                </td>
                 <td><span class="dot navy"></span></td>
                 <td><span class="dot navy"></span></td>
+                <td><span class="dot sm"></span></td>
                 <td></td>
                 <td><span class="dot sm"></span></td>
-                <td><span class="dot navy"></span></td>
+                <td><span class="dot ring sm"></span></td>
               </tr>
               <tr>
-                <td>Nói cả mặt khó của nghề</td>
-                <td><span class="dot navy"></span></td>
+                <td style="width: 200px">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" /></svg
+                  >Shows downsides
+                </td>
+                <td>?</td>
+                <td>?</td>
+                <td></td>
                 <td><span class="dot sm"></span></td>
                 <td><span class="dot sm"></span></td>
-                <td><span class="dot sm"></span></td>
-                <td><span class="dot navy"></span></td>
+                <td><span class="dot ring sm"></span></td>
               </tr>
               <tr>
-                <td>Thích ứng từng người</td>
-                <td></td>
-                <td><span class="dot navy"></span></td>
+                <td style="width: 200px">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path
+                      d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"
+                    /></svg
+                  >Adapts in the task
+                </td>
+                <td><span class="dot sm"></span></td>
                 <td><span class="dot sm"></span></td>
                 <td><span class="dot navy"></span></td>
-                <td><span class="dot navy"></span></td>
+                <td></td>
+                <td><span class="dot sm"></span></td>
+                <td><span class="dot ring sm"></span></td>
               </tr>
               <tr>
-                <td>Đo năng lực có kiểm định</td>
+                <td style="width: 200px">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                    <path d="m9 12 2 2 4-4" /></svg
+                  >Evidence for scores
+                </td>
+                <td>?</td>
+                <td>?</td>
+                <td>?</td>
+                <td>?</td>
                 <td></td>
-                <td><span class="dot sm"></span></td>
-                <td></td>
-                <td></td>
-                <td><span class="dot sm"></span></td>
+                <td><span class="dot ring sm"></span></td>
               </tr>
               <tr>
-                <td>Dẫn sang nghề kế tiếp</td>
+                <td style="width: 200px">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <circle cx="6" cy="19" r="3" />
+                    <path
+                      d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"
+                    />
+                    <circle cx="18" cy="5" r="3" /></svg
+                  >Career pathways
+                </td>
                 <td></td>
                 <td></td>
-                <td><span class="dot navy"></span></td>
+                <td></td>
                 <td><span class="dot sm"></span></td>
-                <td><span class="dot navy"></span></td>
+                <td><span class="dot sm"></span></td>
+                <td><span class="dot ring sm"></span></td>
               </tr>
               <tr>
-                <td>Mở rộng nội dung</td>
-                <td></td>
-                <td><span class="dot navy"></span></td>
+                <td style="width: 200px">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"
+                    /></svg
+                  >Updatable content
+                </td>
                 <td><span class="dot sm"></span></td>
                 <td><span class="dot sm"></span></td>
-                <td><span class="dot navy"></span></td>
+                <td>?</td>
+                <td><span class="dot sm"></span></td>
+                <td>?</td>
+                <td><span class="dot ring sm"></span></td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="src legend" style="top: 440px">
-          <span><span class="dot navy sm"></span>Có, là tính chất cốt lõi</span
+          <span><span class="dot navy sm"></span>Core feature</span
           ><span
-            ><span class="dot sm" style="width: 12px; height: 12px"></span>Một
-            phần</span
-          ><span>Ô trống: không có</span><span>JobQuest: theo thiết kế</span>
+            ><span class="dot sm" style="width: 12px; height: 12px"></span
+            >Partial</span
+          ><span>? Not enough evidence</span><span>Blank: out of scope</span
+          ><span><span class="dot ring sm"></span>By design</span>
         </div>
         <p class="src gap" style="top: 470px">
-          <b>Khoảng trống:</b> (1) chưa hệ thống nào kết hợp làm việc thật,
-          thích ứng, dẫn sang nghề kế tiếp và mở rộng nội dung; (2) chưa hệ
-          thống nào kiểm định việc chấm so với chuyên gia.
+          <b>Gap:</b> no public evidence of one system with expert-guided tasks,
+          validated scores, and career paths.
         </p>
         <div class="edge-r"></div>
         <aside class="notes">
-          0:35. Nhóm so sánh các nhóm hệ thống theo tiêu chí rút từ bằng chứng
-          nghiên cứu, không theo tính năng của JobQuest, để tránh so sánh vòng
-          quanh. Mỗi tiêu chí đã có hệ thống làm tốt: Forage làm việc thật và
-          nói cả mặt khó; nhóm AI sinh mô phỏng thì thích ứng và mở rộng được;
-          O*NET dẫn sang nghề khác. Khoảng trống phát triển: chưa hệ thống nào
-          kết hợp được các tính chất này. Khoảng trống nghiên cứu nằm ở hàng thứ
-          tư: không hệ thống nào kiểm định việc chấm năng lực so với chuyên gia.
-          Cột JobQuest là mức thiết kế, không phải kết quả đo; riêng hàng đo
-          năng lực, nhóm chỉ ghi một phần vì độ khớp với chuyên gia còn phải
-          chứng minh.
+          0:35. This table is condensed from Table 3.1 and uses public
+          documents. Each group covers part of the need. Forage, EntryLevel, and
+          Anthropos offer representative tasks. Interview practice adapts well
+          in conversation. O*NET, the Vietnamese systems, and research
+          prototypes partly link to other careers. Please look at row four: some
+          systems give scores, but we found no public evidence that the scores
+          agree with independent experts. The gap is one system with all three
+          parts: expert-guided tasks, validated scores, and a path across
+          occupations. The JobQuest column shows design intent, not measured
+          results. [Bản tiếng Việt] 0:35. Bảng rút gọn từ Bảng 3.1 của báo cáo,
+          so các nhóm hệ thống theo tài liệu công khai. Mỗi nhóm làm tốt một
+          phần: Forage, EntryLevel và Anthropos cho làm việc của nghề; nhóm
+          luyện phỏng vấn thích ứng tốt trong hội thoại; O*NET, hệ thống Việt
+          Nam và nghiên cứu học thuật dẫn sang nghề khác được một phần. Hàng cần
+          chú ý là hàng thứ tư: có hệ thống chấm điểm, nhưng chưa thấy bằng
+          chứng công khai rằng điểm khớp với chuyên gia độc lập. Khoảng trống là
+          một hệ thống kết hợp cả ba: công việc trong khung chuyên gia, điểm
+          chấm được kiểm định, và lộ trình qua các nghề liên quan. Cột JobQuest
+          là thiết kế, không phải kết quả đo. [Nếu được hỏi] Dấu hỏi nghĩa là
+          chưa đủ bằng chứng công khai, không phải là không có. Tiêu chí rút từ
+          cơ sở lý thuyết ở Chương 2. Bảng đầy đủ có thêm nhóm truyện sinh như
+          Hidden Door, vốn chỉ mạnh ở phần thích ứng, và hai tiêu chí: phản hồi
+          theo câu trả lời, dùng lâu dài. JobQuest: độ khớp với chuyên gia còn
+          chờ, mới đo thử trên một seed; vào nghề kề ở cấp cao hơn (FR-07) đang
+          hoãn.
         </aside>
       </section>
 
       <!-- 9 objectives -->
       <section class="slide l-diagram">
-        <h2 class="title">Đề tài làm gì, mong đạt gì</h2>
-        <div class="stage top">
-          <div class="obj">
-            <div class="box navy goal">
-              Cho người chọn nghề làm thử công việc của một nghề, được chấm, và
-              dùng kết quả đó để chọn nghề khám phá tiếp, trước khi cam kết.
-            </div>
+        <h2 class="title">Four objectives and the scope</h2>
+        <div class="stage">
+          <div class="goals">
             <div class="four">
               <div class="box">
-                <span class="nb">1</span
-                ><span class="t">Kịch bản trung thực với nghề</span
-                ><span class="sm"
-                  >AI sinh trong khuôn nội dung của chuyên gia</span
-                ><span><span class="tag">RP-1</span></span>
+                <div class="ico-c white">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <rect x="2" y="7" width="20" height="14" rx="2" />
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                  </svg>
+                </div>
+                <span class="t">Tasks true to the occupation</span>
               </div>
               <div class="box">
-                <span class="nb">2</span
-                ><span class="t">Điểm chấm khớp chuyên gia</span
-                ><span class="sm"
-                  >Chấm cả câu tự luận, độ khớp được kiểm định</span
-                ><span><span class="tag">RP-2</span></span>
+                <div class="ico-c white">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="12" r="6" />
+                    <circle cx="12" cy="12" r="2" />
+                  </svg>
+                </div>
+                <span class="t">Scores that agree with experts</span>
               </div>
               <div class="box">
-                <span class="nb">3</span
-                ><span class="t">Gợi ý nghề kế tiếp</span
-                ><span class="sm">Từ năng lực người chơi đã thể hiện</span>
+                <div class="ico-c white">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z" />
+                  </svg>
+                </div>
+                <span class="t">Guidance on what to explore next</span>
               </div>
               <div class="box">
-                <span class="nb">4</span
-                ><span class="t">Miễn phí, bền vững</span
-                ><span class="sm">Nội dung do chuyên gia nghề quản lý</span>
+                <div class="ico-c white">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"
+                    />
+                  </svg>
+                </div>
+                <span class="t">Free and sustainable access</span>
               </div>
             </div>
-            <p class="scope">
-              <b>Phạm vi giai đoạn này:</b> ngành công nghệ thông tin; thiết kế
-              không phụ thuộc ngành. <b>Định vị:</b> tự trải nghiệm nghề; điểm
-              chỉ để phản hồi, không quyết định thay người dùng.
-            </p>
+            <div class="stats">
+              <div>
+                <span class="n">221</span><span>occupation profiles</span>
+              </div>
+              <div><span class="n">22</span><span>are in IT</span></div>
+              <div>
+                <span class="n">3</span
+                ><span
+                  >pilot roles planned: back-end, DevOps and cloud, business
+                  analysis</span
+                >
+              </div>
+            </div>
           </div>
         </div>
         <aside class="notes">
-          0:40. Từ khoảng trống đó, đề tài làm gì: cho người chọn nghề làm thử
-          công việc của một nghề, được chấm, và dùng kết quả để chọn nghề khám
-          phá tiếp. Bốn mục tiêu cụ thể. Một, kịch bản trung thực với nghề, bằng
-          cách bắt AI sinh trong khuôn nội dung của chuyên gia. Hai, điểm chấm
-          khớp với chuyên gia, kể cả câu trả lời tự luận. Ba, gợi ý nghề kế tiếp
-          từ năng lực đã thể hiện. Bốn, miễn phí và bền vững. Hai mục tiêu đầu
-          là hai câu hỏi nghiên cứu. RP-1: khi sinh từ seed của chuyên gia, tỉ
-          lệ kịch bản chuyên gia chấp nhận có cao hơn sinh không seed không.
-          RP-2: điểm của AI khớp với chuyên gia đến đâu, đo bằng hệ số kappa có
-          trọng số. Phạm vi giai đoạn này là ngành IT, vì nhóm có chuyên môn để
-          dựng bộ dữ liệu chuẩn cho ngành này.
+          0:40. From this gap, we set four specific objectives. One: tasks that
+          stay true to the occupation, by keeping AI within expert-written
+          material. Two: automatic scoring, including open answers, whose
+          agreement with experts must be established before users can rely on
+          it. Three: guidance on what to explore next, based on the competence
+          users have shown. Four: free and sustainable access, with content
+          governed by domain experts. The catalogue holds 221 occupation
+          profiles, 22 of them in IT. The capstone pilot plans to cover three IT
+          roles. Results are for feedback only; they do not decide for the user.
+          [Bản tiếng Việt] 0:40. Từ khoảng trống đó, đề tài có bốn mục tiêu cụ
+          thể. Một, kịch bản trung thực với nghề, bằng cách giới hạn AI trong
+          nội dung chuyên gia soạn. Hai, chấm tự động cả câu tự luận; độ khớp
+          với chuyên gia phải được kiểm định thì phản hồi mới đáng tin. Ba,
+          chuyển năng lực đã thể hiện thành gợi ý nghề nên khám phá tiếp. Bốn,
+          miễn phí và bền vững, nội dung do chuyên gia nghề quản lý. Về phạm vi,
+          danh mục có hồ sơ 221 nghề, trong đó 22 nghề IT; thử nghiệm ở capstone
+          dự kiến với ba nghề IT, vì cần kịch bản và đánh giá từ chuyên gia đúng
+          ngành. Kết quả chỉ để phản hồi, không quyết định thay người dùng. [Nếu
+          được hỏi] Báo cáo nêu bốn bài toán nghiên cứu ở mục 4.2.2: RP-1 và
+          RP-2 ứng với mục tiêu một và hai; RP-3 (engine chạy một ca làm) và
+          RP-4 (điều phối câu chuyện) là nền cho mục tiêu một và ba. Có hồ sơ
+          nghề không có nghĩa là nghề đó đã chơi được.
         </aside>
       </section>
 
       <!-- 10 significance -->
       <section class="slide l-quad">
-        <h2 class="title center">Ý nghĩa thực tiễn và khoa học</h2>
-        <div class="quad">
-          <div class="side">Thực tiễn</div>
+        <h2 class="title center">Practical and scientific significance</h2>
+        <div
+          class="quad"
+          style="left: 122px; grid-template-columns: 42px 317px 317px"
+        >
+          <div class="side">Practical</div>
           <div>
-            <div class="q-h">Người học</div>
-            <div class="q-b">
-              <ul class="ul">
-                <li>Thử nghề miễn phí trước khi chọn</li>
-                <li>Phản hồi trên việc mình làm</li>
-              </ul>
+            <div class="q-h">Learners</div>
+            <div class="q-b one">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path
+                  d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 3 9 3 12 0v-5M22 10v6"
+                />
+              </svg>
+              <p>Try jobs for free before choosing</p>
             </div>
           </div>
           <div>
-            <div class="q-h">Nhà trường</div>
-            <div class="q-b">
-              <ul class="ul">
-                <li>Bổ sung tư vấn hướng nghiệp</li>
-                <li>Chuyên gia đóng góp nội dung</li>
-              </ul>
+            <div class="q-h">Schools</div>
+            <div class="q-b one">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+              </svg>
+              <p>Support career counselling</p>
             </div>
           </div>
-          <div class="side">Khoa học</div>
+          <div class="side">Scientific</div>
           <div>
-            <div class="q-h">Sinh nội dung</div>
-            <div class="q-b">
-              <ul class="ul">
-                <li>Chuyên gia trong vòng lặp</li>
-                <li>Đo độ trung thực theo bộ chuẩn</li>
-              </ul>
+            <div class="q-h">Content generation</div>
+            <div class="q-b one">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path
+                  d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"
+                />
+              </svg>
+              <p>Is AI content true to the job?</p>
             </div>
           </div>
           <div>
-            <div class="q-h">Chấm điểm</div>
-            <div class="q-b">
-              <ul class="ul">
-                <li>Kiểm định khớp chuyên gia</li>
-                <li>Kappa, phân tầng độ khó</li>
-              </ul>
+            <div class="q-h">Scoring</div>
+            <div class="q-b one">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+              <p>Does AI agree with experts?</p>
             </div>
           </div>
         </div>
         <aside class="notes">
-          0:35. Ý nghĩa thực tiễn: người học có cách miễn phí để trải nghiệm
-          nghề trước khi cam kết, và nhận phản hồi dựa trên chính việc mình làm,
-          không phải trên điều mình tự khai. Nhà trường có thêm công cụ bổ sung
-          cho tư vấn hướng nghiệp vốn thiếu người; hướng này khớp với định hướng
-          giáo dục hướng nghiệp và phân luồng hiện nay. Ý nghĩa khoa học nằm ở
-          AI cho giáo dục, với hai bài toán còn mở. Một là sinh nội dung bám một
-          miền cụ thể, có chuyên gia trong vòng lặp và đo theo bộ chuẩn. Hai là
-          kiểm định việc chấm bằng mô hình ngôn ngữ: các con số độ khớp hay được
-          báo cáo lạc quan; nhóm dùng kappa có hiệu chỉnh ngẫu nhiên và phân
-          tầng theo độ khó, trong bối cảnh đánh giá năng lực qua việc làm.
+          0:35. In practice, students, graduates, and people changing careers
+          can try representative tasks for free, get feedback, and practise
+          again. The system complements counsellors and schools, because
+          learners meet the demands of a job before they commit. The scientific
+          value has two parts. The first is fidelity: AI writes within expert
+          material, and experts check whether the facts and expected behaviours
+          survive generation. The second is scoring open answers in a simulated
+          task: rubrics rest on behavioural evidence, and we define how to
+          measure agreement with independent experts. [Bản tiếng Việt] 0:35. Ý
+          nghĩa thực tiễn: học sinh chọn ngành, sinh viên ra trường và người
+          muốn chuyển nghề được làm thử công việc tiêu biểu miễn phí, nhận phản
+          hồi và luyện lại. Hệ thống bổ sung cho tư vấn viên và nhà trường, vì
+          người học được gặp yêu cầu cụ thể của nghề trước khi cam kết. Ý nghĩa
+          khoa học có hai phần. Một là độ trung thực của nội dung AI sinh: AI
+          viết trong khung chuyên gia, chuyên gia xét xem sự kiện và hành vi của
+          nghề có còn nguyên không. Hai là chấm câu tự luận trong công việc mô
+          phỏng: rubric dựa trên bằng chứng hành vi, và cách đo độ khớp giữa
+          điểm của AI và của chuyên gia độc lập. [Nếu được hỏi] Hiện mới có các
+          phép đo thử; đánh giá với chuyên gia độc lập nằm ở giai đoạn capstone.
+          Thiết kế dựa trên nghiên cứu về xem trước công việc thật [6][7] và
+          niềm tin vào năng lực bản thân [8][9].
         </aside>
       </section>
 
@@ -3961,7 +4520,7 @@
 
       <!-- 29 references -->
       <section class="slide l-text wide">
-        <h2 class="title">Tài liệu tham khảo</h2>
+        <h2 class="title">References</h2>
         <div class="body" style="top: 114px">
           <ul class="refs">
             <li>
@@ -3988,7 +4547,7 @@
               >
             </li>
             <li>
-              <b>[8]</b
+              <b>[6]</b
               ><span
                 >J. M. Phillips, "Effects of realistic job previews on multiple
                 organizational outcomes: A meta-analysis," Academy of Management
@@ -3996,11 +4555,41 @@
               >
             </li>
             <li>
-              <b>[9]</b
+              <b>[7]</b
               ><span
                 >D. R. Earnest, D. G. Allen, R. S. Landis, "Mechanisms linking
                 realistic job previews with turnover," Personnel Psychology,
                 2011.</span
+              >
+            </li>
+            <li>
+              <b>[53]–[55]</b
+              ><span
+                >W. Du et al., "CareerSim," CHI EA 2024; P. Pataranutaporn et
+                al., "Future You," arXiv:2405.12514, 2024; H. Jeon et al.,
+                "Letters from Future Self," CHI 2025.</span
+              >
+            </li>
+            <li>
+              <b>[56]</b
+              ><span
+                >Z. Wang et al., "CareerPooler: AI-powered metaphorical pool
+                simulation…," arXiv:2509.11461, 2026.</span
+              >
+            </li>
+            <li>
+              <b>[57]</b
+              ><span
+                >H. Han, B. Park, K. Seo, "A self-determination theory-based
+                career counseling chatbot," CHI EA 2025.</span
+              >
+            </li>
+            <li>
+              <b>[45], [58]–[66]</b
+              ><span
+                >Deployed systems: O*NET [45], Forage [58], EntryLevel [59],
+                Anthropos [60], Careersim.ai [61], Hidden Door [62], JobWay
+                [63], AI Hay [66].</span
               >
             </li>
             <li>
@@ -4010,41 +4599,14 @@
                 evaluation and use of automated scoring," EM:IP, 2012.</span
               >
             </li>
-            <li>
-              <b>[76]</b
-              ><span
-                >W. Du et al., "CareerSim: Gamification design leveraging LLMs
-                for career development reflection," CHI EA 2024.</span
-              >
-            </li>
-            <li>
-              <b>[79]</b
-              ><span
-                >Z. Wang et al., "CareerPooler: AI-powered metaphorical pool
-                simulation…," arXiv:2509.11461, 2025.</span
-              >
-            </li>
-            <li>
-              <b>[82]</b
-              ><span
-                >H. Han, B. Park, K. Seo, "A self-determination theory-based
-                career counseling chatbot," CHI EA 2025.</span
-              >
-            </li>
-            <li>
-              <b>[83]–[94]</b
-              ><span
-                >Hệ thống thực tế: Forage [83], EntryLevel [84], Anthropos [85],
-                Hidden Door [89] (trang sản phẩm); JobWay [90], AI Hay [94] (báo
-                chí Việt Nam).</span
-              >
-            </li>
           </ul>
-          <p class="xs">Danh mục đầy đủ gồm 205 tài liệu trong báo cáo.</p>
+          <p class="xs">The full list of 146 references is in the report.</p>
         </div>
         <aside class="notes">
-          0:15. Đây là các tài liệu đã trích trên slide, đánh số theo báo cáo.
-          Danh mục đầy đủ gồm 205 tài liệu nằm trong báo cáo.
+          0:15. These are the sources cited on the slides, numbered as in the
+          report. The full list of 146 references is in the report. [Bản tiếng
+          Việt] 0:15. Đây là các tài liệu đã trích trên slide, đánh số theo báo
+          cáo. Danh mục đầy đủ gồm 146 tài liệu nằm trong báo cáo.
         </aside>
       </section>
 
