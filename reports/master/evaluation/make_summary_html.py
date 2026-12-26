@@ -147,7 +147,7 @@ for lab, v, col in narr_rows:
 narr_html.append('<p class="sub" style="margin-top:14px">Vi phạm luật (tổng 14 lần):</p>')
 for lab, v in narr_viol:
     narr_html.append(f'<div class="row"><div class="lab wide">{esc(lab)}</div><div class="track"><span class="fill" style="width:{v/12*100:.0f}%;background:#e07a5f"></span></div><div class="val">{v}</div></div>')
-narr_html.append('<p class="note">2/29 lượt viết sai luật cả 3 lần nên ván chơi tạm dừng và giữ tiến độ — đúng thiết kế (D-92). Thời gian trả lời nhóm 5% chậm nhất: 3,8 giây (mục tiêu 4,6 giây) → đạt. Chi phí: $0,0066 cho cả 29 lượt.</p></div>')
+narr_html.append('<p class="note">2/29 lượt viết sai luật cả 3 lần nên ván chơi tạm dừng và giữ tiến độ — đúng thiết kế (D-92). Thời gian trả lời nhóm 5% chậm nhất: 3,8 giây (mục tiêu 4,6 giây) → đạt. Chi phí: $0,0081 cho cả 29 lượt.</p></div>')
 c_narr = "\n".join(narr_html)
 
 commits = [

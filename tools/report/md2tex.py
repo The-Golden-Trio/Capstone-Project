@@ -392,7 +392,6 @@ MAIN = r"""% Sinh tự động từ report.md bằng tools/report/md2tex.py. S�
 \reporttype{%%REPORTTYPE%%}
 \title{JobQuest: An AI-Native Experiential Career-Exploration Platform}
 \advisor{& Assoc. Prof. Võ Thị Ngọc Châu &}
-\groupname{& Golden Trio &}
 \stuname{%
   & Nguyễn Hữu Phúc & 2352938 \\
   & Trương Gia Kỳ Nam & 2352787 \\

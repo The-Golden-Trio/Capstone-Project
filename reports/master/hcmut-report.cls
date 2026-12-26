@@ -65,8 +65,6 @@
 \newcommand{\@advisor}{Advisor}
 \newcommand{\advisor}[1]{\renewcommand{\@advisor}{#1}}
 
-\newcommand{\@groupname}{Group}
-\newcommand{\groupname}[1]{\renewcommand{\@groupname}{#1}}
 
 \newcommand{\@stuname}{STUDENT:\ H (xxxxxxx)}
 \newcommand{\stuname}[1]{\renewcommand{\@stuname}{#1}}
@@ -201,7 +199,6 @@
     \mdseries
     \begin{tabular}{rll}
       Advisor(s): \@advisor \\
-      Group: \@groupname \\
       Student(s): \@stuname \\
     \end{tabular}
     \vfill

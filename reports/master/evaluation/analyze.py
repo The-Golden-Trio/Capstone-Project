@@ -225,7 +225,7 @@ def narrator_report(directory):
         "attempts": len(attempts),
         "violations_by_rule": dict(by_rule),
         "p95_turn_ms": p95(lat),
-        "cost_usd_total": sum(d["provenance"]["costUsd"] for d in done if d.get("provenance")) or None,
+        "cost_usd_total": sum(g.get("costUsd") or 0 for _, d in turns for g in d["gateway"]) or None,
     }
 
 
