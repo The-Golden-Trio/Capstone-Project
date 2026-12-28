@@ -1,6 +1,6 @@
 # JobQuest defence script, part 2 (slides 15–29)
 
-Deck: [JobQuest_Bao_Ve_DATN.html](JobQuest_Bao_Ve_DATN.html). About 6:42 at 140 words per minute, 8:32 at a slower pace of 110. Times start when part 2 starts. Bold marks the words to stress. Slides 43–56 are backup for questions and are not in this script; their notes are in the deck.
+Deck: [JobQuest_Bao_Ve_DATN.html](JobQuest_Bao_Ve_DATN.html). About 6:42 at 140 words per minute, 8:32 at a slower pace of 110. Times start when part 2 starts. Bold marks the words to stress. Slides 44–57 are backup for questions and are not in this script; their notes are in the deck.
 
 ## Slide 15: Part 2: Solution (0:00)
 
