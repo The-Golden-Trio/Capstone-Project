@@ -90,7 +90,7 @@ What is in the game? First, you **explore careers**, with a Galaxy Map, a quick 
 
 ### Slide 20: How we design the game (6:56)
 
-How do we design it? Each **level** of a job is one week of work, with several shifts. One **shift** takes 10 to 15 minutes, around one main task. Inside it, there are three layers. **Experts fix** the facts, the key events, and what to score. **Players choose** what to do, whom to ask, and how to answer. **AI writes** what the colleagues say. We score how you work, not what you already know.
+How do we design it? Each **level** of a job is one week of work, with several shifts. One **shift** takes 10 to 15 minutes, around one main task. **Experts fix** the facts, the key events, and what to score. **Players choose** what to do, whom to ask, and how to answer. **AI writes** what the colleagues say. We assess **observable behaviours** across seven soft-skill groups. Players receive feedback and accumulate credit across shifts.
 
 ### Slide 21: Rules that protect the user (7:32)
 
