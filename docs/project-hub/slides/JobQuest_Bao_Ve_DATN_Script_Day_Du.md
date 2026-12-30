@@ -1,12 +1,12 @@
-# JobQuest defence script: full 15-minute version
+# JobQuest defence script: full version
 
-Deck: [JobQuest_Bao_Ve_DATN.html](JobQuest_Bao_Ve_DATN.html). 1829 words, about **14:58** at 130 words per minute with a short pause at each slide. The time after each title is when that slide starts, counted from the beginning of the talk. Bold marks the words to stress.
+Deck: [JobQuest_Bao_Ve_DATN.html](JobQuest_Bao_Ve_DATN.html). 1769 words, about **14:29** at 130 words per minute with a short pause at each slide. The time after each title is when that slide starts, counted from the beginning of the talk. Bold marks the words to stress.
 
 | Speaker | Slides | Words | Starts at | Length |
 | ------- | ------ | ----- | --------- | ------ |
 | 1       | 1–14   | 603   | 0:00      | 4:59   |
 | 2       | 15–25  | 619   | 4:59      | 5:02   |
-| 3       | 26–37  | 607   | 10:01     | 4:56   |
+| 3       | 26–37  | 547   | 10:01     | 4:28   |
 
 ## Speaker 1 (slides 1–14)
 
@@ -114,46 +114,46 @@ Our architecture is a **modular monolith**: one codebase, two processes, built w
 
 ## Speaker 3 (slides 26–37)
 
-### Slide 26: AI works, code controls (10:01)
+### Slide 26: How we use AI in a shift (10:01)
 
-Thank you. Today, we use existing models, and **our code controls them**. Before play, AI will help experts draft and test scenarios. During play, Qwen writes the lines, but it **never sees the scoring keys**. Three judges, from Anthropic, OpenAI, and Google, grade the answers. Every yes needs evidence, and our code checks it. Without AI, the shift pauses and keeps your progress, so JobQuest is **AI-native**. Later, with enough expert-checked grades and real plays, we plan to **train a small decision model** to cut the cost.
+Thank you. We don't train our own model. In a shift, Qwen plays your colleagues, and it **never sees the scoring keys**. Three judges from three different companies grade the answers. When a judge says yes, it has to point to something the player wrote or did, and **our code checks that**.
 
-### Slide 27: How data leaves Vietnam (10:43)
+### Slide 27: How data leaves Vietnam (10:26)
 
-The AI providers are abroad. In our design, accounts and answers are stored **in Vietnam**. Before each AI call, the worker replaces known personal details, and sends only what the task needs. Providers must not train on it. Each call is still a **cross-border transfer**, so consent and a legal assessment come before real users.
+The AI providers are abroad. Accounts and answers stay **in Vietnam**, and we send only what the task needs. It is still a **cross-border transfer**, so we need consent and a legal assessment before any real user plays. This is the target design.
 
-### Slide 28: UI/UX: choose, work, see the result (11:10)
+### Slide 28: UI/UX: choose, work, see the result (10:48)
 
-Here is the player's app. On the **Galaxy Map**, you choose a job. The **job profile** shows the work, even the hard sides. You pick a **level**, work a **shift** with a chat and a clock, and use **work tools** to find the clues. At the end, you see the **result** and the feedback. These screens use sample data.
+You pick a job on the **galaxy map**, read its profile, hard sides included, and choose a level. Then you work a **shift**: colleagues message you, the clock runs, and you search logs and documents to find out what went wrong. At the end you get your **result** with feedback. What you see here is sample data.
 
-### Slide 29: Part 3: Evaluation and conclusion (11:38)
+### Slide 29: Part 3: Evaluation and conclusion (11:16)
 
-Now, how good is it?
+Now the evaluation.
 
-### Slide 30: Evaluation overview: FE, BE, AI (11:42)
+### Slide 30: Evaluation overview: FE, BE, AI (11:18)
 
-The **frontend** must work on a phone with slow internet. It is not there yet. The **backend** must save each answer within 0.2 seconds, and it does, at the load we expect. The **AI** must grade like an expert. Keyword grading failed, while our AI judges look promising. All unit and component tests pass. But **no real users or experts took part yet**, and most non-functional requirements are not fully measured.
+We tested three parts. The **frontend** has to run on a phone with slow internet, and it does not meet that yet. The **backend** meets its limit at the load we expect. For **AI**, keyword grading failed, so we moved to AI judges, which no expert has checked yet. We also have 1,100 unit and component tests. They all pass and cover **55 percent** of the statements: almost 90 in the game rules, but zero in the services that need a database.
 
-### Slide 31: Frontend and backend: measured (12:16)
+### Slide 31: Frontend and backend results (11:58)
 
-On mobile, the average performance score is **65.7**, against 83.9 on desktop. The main cause is one large script, not the architecture. Accessibility scores 94.6, but it still needs a manual check. For the backend, with up to 500 virtual users, 95 percent of requests finished in **under 30 milliseconds**. In a stress test with 1,000 users, it was 485 milliseconds, over our budget. We used one laptop, and a stand-in AI.
+On mobile, the player's app scores **65.7** for performance, against 83.9 on desktop. That misses our target, mostly because one large script has to load first. The backend does better. With 500 users, 95 percent of requests took **under 30 milliseconds**, and our budget is 200. At 1,000 users, twice the load we expect, it went up to 485. Everything ran on **one MacBook Pro with an M4 chip**, with a stand-in AI.
 
-### Slide 32: Pilot: AI judges and AI narrator (12:51)
+### Slide 32: AI results on three test plays (12:33)
 
-We tried our **three AI judges** on three scripted plays. The **cheaper** models failed: they were not consistent, and some quotes were not real. The **middle** models passed, at about three quarters of the cost of the stronger ones. But one of them took 54 seconds per call, and our limit is 30. We compared them with the stronger models, **not with human experts**. So this is promising, but not proof. The **AI narrator** is fast: 95 percent of finished turns took under four seconds, and 83 percent of all turns passed our checks at the first call.
+We tested grading on three scripted plays, with cheap, mid-range and strong models. The cheap ones are out: their grades change between runs, and some of their quotes are not real. The **mid-range ones pass on quality**, but they are too slow: 66 seconds per call, and our limit is 30. We measured agreement with the strong models, because **we have no expert grades yet**. The narrator is fast enough, 3.8 seconds per turn, but 2 of its 29 turns failed and paused the shift.
 
-### Slide 33: Conclusion and contributions (13:38)
+### Slide 33: Conclusion and contributions (13:13)
 
-To conclude, we had four goals. **Realistic tasks**: our process works up to a draft game. **Fair grading**: the panel works, but it is not yet compared with experts. **Guidance**: it is designed, and runs on sample data. **Free access**: grading one play cost at most 22 cents in our pilot. Our main contributions are a way for experts and AI to write scenarios together, a way to check AI grading, and a prototype of two applications.
+To conclude, we set four goals. Our process runs from an expert's brief to a **draft game**. The three judges run in a **pilot**. Guidance to the next job is designed, and runs on sample data. And grading one play cost at most **22 cents**. What we add is a way for experts and AI to write scenarios together, a way to check AI grading, and a prototype of two applications.
 
-### Slide 34: Limitations and plan for the next phase (14:15)
+### Slide 34: Limitations and plan for the next phase (13:48)
 
-Our biggest limitation is that **no expert has checked our results yet**. We also have only one playable shift, and open legal questions. We propose a **15-week plan**. We fix the foundation, complete both apps, and then compare our AI with at least three experts per role. Finally, we test with users and deploy. The main risk is the experts' time, so we will book them early.
+The biggest gap is that **no expert has checked our results**. Only one shift is playable, and some legal questions are open. We propose **15 weeks** for the next phase: finish both apps, have at least three experts per role grade the same plays as our AI, then test with users. The experts' time is the main risk, so we want to book them early.
 
-### Slide 35–36: References (14:47)
+### Slide 35–36: References (14:19)
 
 These are our main sources.
 
-### Slide 37: Thank you (14:51)
+### Slide 37: Thank you (14:23)
 
 Thank you for listening. We are happy to take your questions.
