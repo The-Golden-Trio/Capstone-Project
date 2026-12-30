@@ -8,11 +8,11 @@ Part two is our **solution**.
 
 ## Slide 16: JobQuest at a glance (0:03)
 
-The whole system has **three processes**: exploring jobs, making content, and evaluating the AI. A **domain expert** writes the job content, AI drafts the scenario, and a second expert reviews it. A **content administrator** publishes it. Then the **explorer** plays a shift, and AI judges grade it.
+JobQuest has **three processes**. We create content, explore jobs and evaluate AI. One **domain expert** writes the scenario with AI support. Another reviews it. The **content administrator** adds characters and backgrounds, builds the game and publishes it after testing. AI colleagues respond as the **explorer** completes tasks.
 
 ## Slide 17: What each user group needs (0:27)
 
-We serve **four user groups**. The **player** wants real job tasks, fair feedback, and higher levels. The **expert** wants AI help, but facts and scores must stay as set. The **content administrator** takes content from draft to release. The **system administrator** manages accounts, AI models, and cost. Our quality goals are fast replies, no lost progress, private results, and play on a phone.
+We serve **four user groups**. The **player** wants realistic tasks, fair feedback and higher levels. The **domain expert** defines the facts and scoring criteria. The **content administrator** uploads artwork, assigns characters and turns approved scenarios into playable shifts. The **system administrator** manages accounts, AI models and costs. Our quality goals are fast replies, no lost progress, private results and play on a phone.
 
 ## Slide 18: Where the job data comes from (0:57)
 
@@ -28,7 +28,7 @@ How do we design it? Each **level** of a job is one week of work, with several s
 
 ## Slide 21: Rules that protect the user (2:33)
 
-Our rules **protect the user**. In most jobs, the first level is open to everyone. Skill opens the next one, never money. **Experts check the content** before release, and we show the hard side of each job. Results never go to employers. JobQuest is **free**, funders have no say in the content, and we **tell users** what AI writes and grades.
+Most jobs are open to beginners. **Skills unlock levels**, and we plan to recognise shared skills across related jobs. Players can **rate a job** only after completing every level. Experts review content, including the hard parts of each job. Employers never receive a player’s assessment results. JobQuest is **free**. Funders cannot influence content, and users know what AI writes and grades.
 
 ## Slide 22: Four research problems (3:02)
 
@@ -40,7 +40,7 @@ Difficulties shape our design. AI can be wrong, so experts set the facts, and **
 
 ## Slide 24: Every scenario needs expert review (4:09)
 
-One expert writes a scenario, and **a different expert reviews it**. An administrator builds the game, and the author plays it. **Only published scenarios reach players**, and they never change. Today, the prototype works up to the draft game.
+One expert writes the scenario. **Another reviews it**. The content administrator builds the game, and the author tests the draft before publication. **Only published scenarios reach players**. Each release stays unchanged. Our prototype currently stops at the draft game.
 
 ## Slide 25: Save first, call AI later (4:28)
 
