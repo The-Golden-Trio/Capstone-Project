@@ -6038,16 +6038,15 @@
           Players choose what to do, whom to ask, and how to answer. AI writes
           what the colleagues say. We assess observable behaviours across seven
           soft-skill groups. Players receive feedback and accumulate credit
-          across shifts. [Bản tiếng Việt] Nhóm thiết kế game
-          thế nào? Mỗi nghề có nhiều cấp. Mỗi cấp là một tuần làm việc với nhiều
-          ca. Một ca dài 10 đến 15 phút, xoay quanh một việc chính lấy từ hồ sơ
-          nghề. Trong ca có ba lớp. Chuyên gia cố định sự kiện, các mốc chính và
-          phần chấm. Người chơi tự chọn làm gì trước, hỏi ai, trả lời thế nào.
-          AI viết lời đồng nghiệp. Hệ thống đánh giá các hành vi quan sát được
-          thuộc bảy nhóm kỹ năng mềm. Người chơi nhận phản hồi và tích lũy tín
-          chỉ năng lực qua các ca.
-          [Nếu được hỏi] Để lên cấp, người chơi phải hoàn thành cấp hiện tại
-          và đạt bậc yêu cầu ở từng nhóm kỹ năng (BR-02). Các mốc chính được
+          across shifts. [Bản tiếng Việt] Nhóm thiết kế game thế nào? Mỗi nghề
+          có nhiều cấp. Mỗi cấp là một tuần làm việc với nhiều ca. Một ca dài 10
+          đến 15 phút, xoay quanh một việc chính lấy từ hồ sơ nghề. Trong ca có
+          ba lớp. Chuyên gia cố định sự kiện, các mốc chính và phần chấm. Người
+          chơi tự chọn làm gì trước, hỏi ai, trả lời thế nào. AI viết lời đồng
+          nghiệp. Hệ thống đánh giá các hành vi quan sát được thuộc bảy nhóm kỹ
+          năng mềm. Người chơi nhận phản hồi và tích lũy tín chỉ năng lực qua
+          các ca. [Nếu được hỏi] Để lên cấp, người chơi phải hoàn thành cấp hiện
+          tại và đạt bậc yêu cầu ở từng nhóm kỹ năng (BR-02). Các mốc chính được
           cố định để có thể so sánh cách người chơi xử lý cùng tình huống. Phần
           chấm dựa trên thư viện 43 kỹ năng con trong bảy nhóm, dựa trên Great
           Eight, NACE và chương trình phổ thông Việt Nam; mỗi ca quan sát vài kỹ
@@ -6400,26 +6399,21 @@
 
       <section class="slide l-diagram figs">
         <h2 class="title ft">
-          <span>AI works,<br />code controls</span>
+          <span>How we use AI<br />in a shift</span>
         </h2>
         <div class="ftx">
           <ul class="ul gap">
+            <li>We use existing models and do not train our own</li>
             <li>
-              <b>Before play:</b> AI helps experts draft and test scenarios
-              (target design)
-            </li>
-            <li><b>AI-4 narrator:</b> Qwen; never sees the scoring keys</li>
-            <li><b>AI-5 judges:</b> Anthropic, OpenAI, Google</li>
-            <li>
-              <b>Code</b> checks every line and quote, then takes the median
+              Qwen plays the colleagues and <b>never sees the scoring keys</b>
             </li>
             <li>
-              <b>AI-native:</b> without AI, the shift pauses and keeps progress
+              Judges from Anthropic, OpenAI and Google grade the answers, and
+              <b>our code checks their evidence</b>
             </li>
           </ul>
           <p class="nt">
-            Today: existing models, not our own.<br />Later: train a small
-            decision model on expert-checked grades and real plays, to cut cost.
+            If the AI goes down, the shift pauses and progress is kept.
           </p>
         </div>
         <img
@@ -6436,36 +6430,31 @@
           "
         />
         <aside class="notes">
-          0:40. Thank you. Today, we use existing models, and our code controls
-          them. Before play, AI will help experts draft and test scenarios.
-          During play, Qwen writes the lines, but it never sees the scoring
-          keys. Three judges, from Anthropic, OpenAI, and Google, grade the
-          answers. Every yes needs evidence, and our code checks it. Without AI,
-          the shift pauses and keeps your progress, so JobQuest is AI-native.
-          Later, with enough expert-checked grades and real plays, we plan to
-          train a small decision model to cut the cost. [Bản tiếng Việt] Nhóm
-          không huấn luyện model; hiện dùng model có sẵn, code kiểm soát. Trước
-          khi chơi, AI giúp chuyên gia soạn nháp và chơi thử kịch bản. Qwen viết
-          lời thoại nhưng không bao giờ thấy đáp án chấm; ba judge là model của
-          Anthropic, OpenAI và Google. Judge trả lời có hoặc không, mỗi "có" cần
-          bằng chứng; code kiểm bằng chứng và lấy mức giữa. JobQuest là
-          AI-native: không có AI thì đồng nghiệp không trả lời được, nên ca tạm
-          dừng và giữ tiến độ. Về sau, khi đủ bài chấm đã được chuyên gia kiểm
-          và đủ lượt chơi thật, nhóm dự định huấn luyện một decision model nhỏ
-          để giảm chi phí. [Nếu được hỏi] Hình là phần 2 và 3 của AI-00. Về
-          decision model: đây là hướng phát triển của nhóm, chưa có trong báo
-          cáo và chưa có thời hạn. Đó là một model nhỏ chỉ trả lời có hoặc không
-          cho từng câu trong checklist, thay dần các lần gọi LLM khi chấm. Báo
-          cáo chưa huấn luyện model riêng vì chưa có đủ bài đã được chuyên gia
-          chấm (mục 5.2.3). Điều kiện trước khi làm: đủ dữ liệu đã được chuyên
-          gia kiểm, người chơi đồng ý cho dùng bài làm để huấn luyện, điều khoản
-          của nhà cung cấp LLM cho phép dùng kết quả của họ, và model mới phải
-          đạt cùng các ngưỡng như panel ba judge. Mức tiết kiệm chưa đo. Trong
-          lần thử nhỏ, cả 454 trích dẫn của nhóm judge tầm trung đều có thật;
-          điểm thì vẫn cần chuyên gia đối chiếu. Nhóm judge rẻ chỉ đạt 94,4%
-          trích dẫn thật, dưới ngưỡng 99%. AI-1 mới ở mức thiết kế, AI-2 còn
-          theo định dạng cũ, AI-3 chạy trong công cụ thử. Bài viết thì được lưu
-          và chờ chấm, không mất.
+          0:25. Thank you. We don't train our own model. In a shift, Qwen plays
+          your colleagues, and it never sees the scoring keys. Three judges from
+          three different companies grade the answers. When a judge says yes, it
+          has to point to something the player wrote or did, and our code checks
+          that. [Bản tiếng Việt] Nhóm không huấn luyện model riêng. Trong ca,
+          Qwen đóng vai đồng nghiệp và không bao giờ thấy đáp án chấm. Chấm điểm
+          dùng ba judge của ba hãng: Anthropic, OpenAI và Google. Judge trả lời
+          có thì phải chỉ ra điều người chơi thật sự đã viết hoặc đã làm; code
+          kiểm bằng chứng đó và lấy mức giữa. AI dừng thì ca tạm dừng, tiến độ
+          được giữ. [Nếu được hỏi] Hình là phần 2 (chơi một ca) và phần 3 (chấm
+          một đoạn) của AI-00. AI còn giúp chuyên gia soạn nháp và chơi thử kịch
+          bản trước khi chơi (thiết kế đích). JobQuest là AI-native: không có AI
+          thì đồng nghiệp không trả lời được. Về decision model: đây là hướng
+          phát triển của nhóm, chưa có trong báo cáo và chưa có thời hạn. Đó là
+          một model nhỏ chỉ trả lời có hoặc không cho từng câu trong checklist,
+          thay dần các lần gọi LLM khi chấm. Báo cáo chưa huấn luyện model riêng
+          vì chưa có đủ bài đã được chuyên gia chấm (mục 5.2.3). Điều kiện trước
+          khi làm: đủ dữ liệu đã được chuyên gia kiểm, người chơi đồng ý cho
+          dùng bài làm để huấn luyện, điều khoản của nhà cung cấp LLM cho phép
+          dùng kết quả của họ, và model mới phải đạt cùng các ngưỡng như panel
+          ba judge. Mức tiết kiệm chưa đo. Trong lần thử nhỏ, cả 454 trích dẫn
+          của nhóm judge tầm trung đều có thật; điểm thì vẫn cần chuyên gia đối
+          chiếu. Nhóm judge rẻ chỉ đạt 94,4% trích dẫn thật, dưới ngưỡng 99%.
+          AI-1 mới ở mức thiết kế, AI-2 còn theo định dạng cũ, AI-3 chạy trong
+          công cụ thử. Bài viết thì được lưu và chờ chấm, không mất.
         </aside>
       </section>
 
@@ -6475,18 +6464,12 @@
         </h2>
         <div class="ftx">
           <ul class="ul gap">
-            <li>Accounts, answers and backups are stored <b>in Vietnam</b></li>
+            <li>Accounts and answers are stored <b>in Vietnam</b></li>
             <li>
-              The worker replaces the player’s name, email, phone and ID number
+              Each AI call is still a <b>cross-border transfer</b>, so consent
+              and a legal assessment come before real users
             </li>
-            <li>
-              AI providers get <b>only what the task needs</b>, and must not
-              train on it
-            </li>
-            <li>Every call still counts as a <b>cross-border transfer</b></li>
-            <li>Consent and legal assessment come before real users</li>
           </ul>
-          <p class="nt">This is the target design.</p>
         </div>
         <img
           class="ucimg shot bare"
@@ -6502,11 +6485,10 @@
           "
         />
         <aside class="notes">
-          0:25. The AI providers are abroad. In our design, accounts and answers
-          are stored in Vietnam. Before each AI call, the worker replaces known
-          personal details, and sends only what the task needs. Providers must
-          not train on it. Each call is still a cross-border transfer, so
-          consent and a legal assessment come before real users. [Bản tiếng
+          0:20. The AI providers are abroad. Accounts and answers stay in
+          Vietnam, and we send only what the task needs. It is still a
+          cross-border transfer, so we need consent and a legal assessment
+          before any real user plays. This is the target design. [Bản tiếng
           Việt] Nhà cung cấp AI ở nước ngoài, nên quyền riêng tư rất quan trọng.
           Theo thiết kế, tài khoản và câu trả lời nằm ở Việt Nam. Trước mỗi lần
           gọi AI, worker thay các thông tin cá nhân đã biết và chỉ gửi đúng phần
@@ -6609,19 +6591,19 @@
           Built screens, sample data. The interface is in Vietnamese.
         </p>
         <aside class="notes">
-          0:25. Here is the player's app. On the Galaxy Map, you choose a job.
-          The job profile shows the work, even the hard sides. You pick a level,
-          work a shift with a chat and a clock, and use work tools to find the
-          clues. At the end, you see the result and the feedback. These screens
-          use sample data. [Bản tiếng Việt] Ứng dụng của người chơi qua sáu màn
-          hình. Trên bản đồ ngân hà, người chơi chọn nghề. Hồ sơ nghề cho thấy
-          công việc, kể cả mặt khó. Sau đó chọn cấp và làm một ca với chat và
-          đồng hồ, dùng công cụ làm việc để tìm manh mối. Cuối ca có kết quả và
-          phản hồi. Các màn này dùng dữ liệu mẫu. [Nếu được hỏi] Ảnh lấy từ báo
-          cáo (UI-02, UI-07, UI-08, UI-03, UI-12, UI-04), chụp với dữ liệu mẫu
-          và AI giả. Con số 68/100 trong ảnh cũng là dữ liệu mẫu; chấm thật hiện
-          trả về mức, chưa có điểm số. Nếu AI dừng, màn hình báo rõ và tiến độ
-          được giữ. Giao diện chỉ có tiếng Việt.
+          0:30. You pick a job on the galaxy map, read its profile, hard sides
+          included, and choose a level. Then you work a shift: colleagues
+          message you, the clock runs, and you search logs and documents to find
+          out what went wrong. At the end you get your result with feedback.
+          What you see here is sample data. [Bản tiếng Việt] Ứng dụng của người
+          chơi qua sáu màn hình. Trên bản đồ ngân hà, người chơi chọn nghề. Hồ
+          sơ nghề cho thấy công việc, kể cả mặt khó. Sau đó chọn cấp và làm một
+          ca với chat và đồng hồ, dùng công cụ làm việc để tìm manh mối. Cuối ca
+          có kết quả và phản hồi. Các màn này dùng dữ liệu mẫu. [Nếu được hỏi]
+          Ảnh lấy từ báo cáo (UI-02, UI-07, UI-08, UI-03, UI-12, UI-04), chụp
+          với dữ liệu mẫu và AI giả. Con số 68/100 trong ảnh cũng là dữ liệu
+          mẫu; chấm thật hiện trả về mức, chưa có điểm số. Nếu AI dừng, màn hình
+          báo rõ và tiến độ được giữ. Giao diện chỉ có tiếng Việt.
         </aside>
       </section>
 
@@ -6636,7 +6618,7 @@
           <div class="sec-title">Evaluation and conclusion</div>
         </div>
         <aside class="notes">
-          0:05. Now, how good is it? [Bản tiếng Việt] Chuyển sang phần ba.
+          0:05. Now the evaluation. [Bản tiếng Việt] Chuyển sang phần đánh giá.
         </aside>
       </section>
 
@@ -6687,38 +6669,46 @@
           class="sm"
           style="position: absolute; left: 85px; top: 448px; width: 800px"
         >
-          <b>Tests:</b> all unit and component tests pass. <b>Still open:</b> no
-          real users or experts took part yet, and most non-functional
-          requirements are not fully measured.
+          <b>Tests:</b> all 1,100 unit and component tests pass, with 54.9%
+          statement coverage: 89.5% in the shared game rules, 0% in services
+          that need a database. <b>Still open:</b> no real users or experts took
+          part yet.
         </p>
         <div class="edge-r"></div>
         <aside class="notes">
-          0:35. The frontend must work on a phone with slow internet. It is not
-          there yet. The backend must save each answer within 0.2 seconds, and
-          it does, at the load we expect. The AI must grade like an expert.
-          Keyword grading failed, while our AI judges look promising. All unit
-          and component tests pass. But no real users or experts took part yet,
-          and most non-functional requirements are not fully measured. [Bản
-          tiếng Việt] Đánh giá theo ba tầng, mỗi tầng đối chiếu với yêu cầu phi
-          chức năng. Frontend: Lighthouse trên 9 trang của app người chơi, mỗi
-          trang 5 lần lấy trung vị; yêu cầu chạy tốt trên mobile mạng chậm chưa
-          đạt, đã chỉ ra năm nguyên nhân, không cái nào nằm ở kiến trúc. Khả
-          năng truy cập đạt một phần, chưa kiểm thủ công. Backend: k6 theo đúng
-          tải dự kiến; đạt ở 50 và 500 người dùng ảo, còn 1.000, gấp đôi tải dự
-          kiến, là đo thêm để biết giới hạn chứ không phải yêu cầu, và ở mức đó
-          vượt 0,2 giây. AI: hai pilot trên dữ liệu nhóm tự viết. Pilot một là
-          cách chấm từ khoá của prototype, không đạt ngưỡng. Pilot hai là panel
-          ba judge ở ba bậc model, cùng với narrator. Chưa có nhãn độc lập của
-          chuyên gia nên chưa kết luận về độ khớp với chuyên gia. Mọi số
-          frontend và backend đo trên một laptop với model giả, app người chơi ở
-          bản demo, nên không dự đoán cho hệ thống đã triển khai. Phần lớn trong
-          19 yêu cầu phi chức năng chưa được đo đầy đủ, ví dụ đổi model khi có
-          lỗi thật, bảo mật, tính sẵn sàng.
+          0:40. We tested three parts. The frontend has to run on a phone with
+          slow internet, and it does not meet that yet. The backend meets its
+          limit at the load we expect. For AI, keyword grading failed, so we
+          moved to AI judges, which no expert has checked yet. We also have
+          1,100 unit and component tests. They all pass and cover 55 percent of
+          the statements: almost 90 in the game rules, but zero in the services
+          that need a database. [Bản tiếng Việt] Đánh giá theo ba tầng, mỗi tầng
+          đối chiếu với yêu cầu phi chức năng. Frontend: Lighthouse trên 9 trang
+          của app người chơi, mỗi trang 5 lần lấy trung vị; yêu cầu chạy tốt
+          trên mobile mạng chậm chưa đạt, đã chỉ ra năm nguyên nhân, không cái
+          nào nằm ở kiến trúc. Khả năng truy cập đạt một phần, chưa kiểm thủ
+          công. Backend: k6 theo đúng tải dự kiến; đạt ở 50 và 500 người dùng
+          ảo, còn 1.000, gấp đôi tải dự kiến, là đo thêm để biết giới hạn chứ
+          không phải yêu cầu, và ở mức đó vượt 0,2 giây. AI: hai pilot trên dữ
+          liệu nhóm tự viết. Pilot một là cách chấm từ khoá của prototype, không
+          đạt ngưỡng. Pilot hai là panel ba judge ở ba bậc model, cùng với
+          narrator. Chưa có nhãn độc lập của chuyên gia nên chưa kết luận về độ
+          khớp với chuyên gia. Mọi số frontend và backend đo trên một laptop với
+          model giả, app người chơi ở bản demo, nên không dự đoán cho hệ thống
+          đã triển khai. Phần lớn trong 19 yêu cầu phi chức năng chưa được đo
+          đầy đủ, ví dụ đổi model khi có lỗi thật, bảo mật, tính sẵn sàng. [Nếu
+          được hỏi] Code coverage đo một lần ngày 12/12/2026 bằng V8, chưa đưa
+          vào CI (báo cáo mục 6.2.3). Theo câu lệnh: tổng 54,9% (20.127 trên
+          36.634); game-core 89,5%, web 69,8%, ui 64,1%, api 50,5%, staff 34,6%.
+          Gateway, narrator và panel judge đạt 97 đến 100%. Các service cần cơ
+          sở dữ liệu (đăng nhập, danh mục, duyệt, kịch bản, xuất bản) là 0% vì
+          chưa có test tích hợp; bổ sung PostgreSQL và Redis vào CI là việc của
+          giai đoạn A.
         </aside>
       </section>
 
       <section class="slide l-chart">
-        <h2 class="title">Frontend and backend: measured</h2>
+        <h2 class="title">Frontend and backend results</h2>
         <div class="left">
           <svg width="390" height="240" viewBox="0 0 390 240">
             <g transform="translate(0,22)">
@@ -6759,9 +6749,8 @@
             </g>
           </svg>
           <p class="sm" style="margin-top: 12px">
-            <b>Frontend:</b> Lighthouse scores, average of 9 pages. Main cause
-            on mobile: one large script that loads first. No cause is in the
-            architecture. Accessibility still needs a manual check.
+            Lighthouse scores, average of 9 pages. On mobile, one large script
+            loads first. Accessibility still needs a manual check.
           </p>
         </div>
         <div class="right">
@@ -6770,25 +6759,49 @@
             ><span class="l">of backend requests, up to 500 users</span>
           </div>
           <ul class="ul gap sm" style="margin-top: 18px; text-align: left">
-            <li>Budget: 200 ms per request</li>
-            <li>Stress test, 1,000 users: 95% under 485 ms, over budget</li>
-            <li>One laptop, stand-in AI</li>
+            <li>Our budget is 200 ms per request</li>
+            <li>
+              At 1,000 users, twice the expected load, 95% took under 485 ms
+            </li>
           </ul>
+          <div
+            class="sm"
+            style="
+              margin-top: 22px;
+              padding-top: 12px;
+              border-top: 2px solid var(--blue);
+              text-align: left;
+              line-height: 1.35;
+            "
+          >
+            <b>Test environment</b>
+            <p style="margin-top: 6px">
+              MacBook Pro, Apple M4 (10 cores), 24 GB RAM, macOS 26.6
+            </p>
+            <p style="margin-top: 6px">
+              <b>Frontend:</b> demo build in Chrome 158, Lighthouse 13.5. Mobile
+              is emulated: 1.6 Mbit/s, 150 ms round trip, CPU slowed 4×
+            </p>
+            <p style="margin-top: 6px">
+              <b>Backend:</b> Node.js 22, PostgreSQL 16, Redis 7, k6 1.5, all on
+              this machine, with a stand-in AI
+            </p>
+          </div>
         </div>
         <div class="edge-r"></div>
         <aside class="notes">
-          0:35. On mobile, the average performance score is 65.7, against 83.9
-          on desktop. The main cause is one large script, not the architecture.
-          Accessibility scores 94.6, but it still needs a manual check. For the
-          backend, with up to 500 virtual users, 95 percent of requests finished
-          in under 30 milliseconds. In a stress test with 1,000 users, it was
-          485 milliseconds, over our budget. We used one laptop, and a stand-in
-          AI. [Bản tiếng Việt] Frontend: hiệu năng trung bình 65,7 trên mobile
-          so với 83,9 trên desktop; phần tử lớn nhất hiện sau 4,5 đến 5,4 giây
-          trên mobile. Năm nguyên nhân: script chính 248 KB nén, vượt mục tiêu
-          200 KB, phải chạy xong mới vẽ; stylesheet chặn lần vẽ đầu; bản đồ ngân
-          hà chặn nhập liệu 6,2 giây; trang chủ nặng nhất, 724 KB; và màn chơi
-          bị xô layout 0,146, trên mức tốt 0,1. Khả năng truy cập tự động 87 đến
+          0:35. On mobile, the player's app scores 65.7 for performance, against
+          83.9 on desktop. That misses our target, mostly because one large
+          script has to load first. The backend does better. With 500 users, 95
+          percent of requests took under 30 milliseconds, and our budget is 200.
+          At 1,000 users, twice the load we expect, it went up to 485.
+          Everything ran on one MacBook Pro with an M4 chip, with a stand-in AI.
+          [Bản tiếng Việt] Frontend: hiệu năng trung bình 65,7 trên mobile so
+          với 83,9 trên desktop; phần tử lớn nhất hiện sau 4,5 đến 5,4 giây trên
+          mobile. Năm nguyên nhân: script chính 248 KB nén, vượt mục tiêu 200
+          KB, phải chạy xong mới vẽ; stylesheet chặn lần vẽ đầu; bản đồ ngân hà
+          chặn nhập liệu 6,2 giây; trang chủ nặng nhất, 724 KB; và màn chơi bị
+          xô layout 0,146, trên mức tốt 0,1. Khả năng truy cập tự động 87 đến
           97, trung bình 94,6; lỗi còn lại ít và cụ thể: một lỗi ARIA ở mọi
           trang, độ tương phản và cấu trúc danh sách ở hai trang. Backend: ở
           giai đoạn 1 và 2, tức 50 và 500 người dùng ảo, p95 là 27,4 và 17,2
@@ -6804,101 +6817,106 @@
       </section>
 
       <section class="slide l-table">
-        <h2 class="title">Pilot: AI judges and AI narrator</h2>
+        <h2 class="title">AI results on three test plays</h2>
         <div class="tblwrap">
           <table class="tbl filled left sm">
             <thead>
               <tr>
-                <th style="width: 34%">AI judges</th>
-                <th>Cheaper</th>
-                <th>Middle</th>
-                <th>Stronger</th>
-                <th style="width: 21%">Threshold</th>
+                <th style="width: 34%">Grading</th>
+                <th>Cheap</th>
+                <th>Mid-range</th>
+                <th>Strong</th>
+                <th style="width: 19%">Required</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="k">Match stronger tier (κ)</td>
+                <td class="k">Agreement with strong models (κ)</td>
                 <td>0.71</td>
                 <td>0.99</td>
-                <td>baseline</td>
+                <td>–</td>
                 <td>≥ 0.70 [49]</td>
               </tr>
               <tr>
-                <td class="k">Same when repeated (α)</td>
+                <td class="k">Consistency over 3 runs (α)</td>
                 <td>0.71, fails</td>
                 <td>0.92</td>
                 <td>0.99</td>
                 <td>≥ 0.80 [50]</td>
               </tr>
               <tr>
-                <td class="k">Quotes are real</td>
+                <td class="k">Real quotes</td>
                 <td>94.4%, fails</td>
                 <td>100%</td>
                 <td>100%</td>
                 <td>≥ 99%</td>
               </tr>
               <tr>
+                <td class="k">Time per call (p95)</td>
+                <td>11.7 s</td>
+                <td>66.2 s, fails</td>
+                <td>26.3 s</td>
+                <td>≤ 30 s</td>
+              </tr>
+              <tr>
                 <td class="k">Cost per play</td>
                 <td>USD 0.010</td>
                 <td>USD 0.167</td>
                 <td>USD 0.221</td>
-                <td>≤ 0.35 per shift</td>
+                <td>≤ USD 0.35</td>
+              </tr>
+            </tbody>
+          </table>
+          <table class="tbl filled left sm" style="margin-top: 16px">
+            <thead>
+              <tr>
+                <th style="width: 34%">Narrator, 29 turns</th>
+                <th>Result</th>
+                <th style="width: 19%">Required</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="k">Time per finished turn (p95)</td>
+                <td>3.8 s</td>
+                <td>≤ 4.6 s</td>
+              </tr>
+              <tr>
+                <td class="k">Turns that failed</td>
+                <td>2 of 29</td>
+                <td>–</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <ul
-          class="ul gap"
-          style="
-            position: absolute;
-            left: 85px;
-            top: 336px;
-            width: 800px;
-            font-size: var(--fs-sm);
-            line-height: 1.35;
-          "
-        >
-          <li>
-            <b>Promising, not proof:</b> 3 scripted plays of one shift, compared
-            with stronger models, not with experts. No tier is chosen yet.
-          </li>
-          <li>
-            <b>Middle tier is still too slow:</b> its Google model takes 54 s
-            per call; our limit is 30 s.
-          </li>
-          <li>
-            <b>AI narrator:</b> 95% of finished turns took under 4 s, and 83% of
-            all turns passed our checks at the first call. 2 of 29 turns failed,
-            so the shift paused and kept progress.
-          </li>
-        </ul>
         <div class="edge-r"></div>
         <aside class="notes">
-          0:45. We tried our three AI judges on three scripted plays. The
-          cheaper models failed: they were not consistent, and some quotes were
-          not real. The middle models passed, at about three quarters of the
-          cost of the stronger ones. But one of them took 54 seconds per call,
-          and our limit is 30. We compared them with the stronger models, not
-          with human experts. So this is promising, but not proof. The AI
-          narrator is fast: 95 percent of finished turns took under four
-          seconds, and 83 percent of all turns passed our checks at the first
-          call. [Bản tiếng Việt] Pilot thứ hai chạy panel ba judge với model
-          thật, ở ba bậc giá, trên ba lượt chơi kịch bản của seed Back-end cấp
-          3; mỗi bậc chấm ba lần. Ba thước đo chính: độ khớp, độ nhất quán và
-          trích dẫn có thật. Bậc rẻ vừa chạm ngưỡng khớp với 0,71 nhưng trượt
-          nhất quán, 0,71 so với 0,80, và trượt trích dẫn, 94,4% so với 99%. Hai
-          thước đo này không cần nhãn chuyên gia nên kết luận được. Bậc giữa đạt
-          cả hai, với khoảng 76% chi phí của bậc mạnh. Phải nói rõ: kappa ở đây
-          so với bậc mạnh, nên chỉ là sự nhất quán giữa các model, không phải độ
-          khớp với chuyên gia; vì vậy nhóm chưa chọn bậc nào. Độ trễ là của một
-          lần gọi chấm cả lượt chơi, trong khi sản phẩm chấm từng đoạn, nên chưa
-          so được với ngân sách 7,6 giây. Riêng judge Google ở bậc giữa có trung
-          vị 54 giây, vượt giới hạn 30 giây của sản phẩm. Chi phí mới là phần
-          chấm, narrator và phần kiểm cũng dùng chung trần 0,35 USD. Narrator:
-          29 lượt, 83% qua luật R1 đến R4 ngay lần gọi đầu; 27 lượt hoàn tất với
-          p95 3,8 giây; hai lượt trượt cả ba lần nên phiên tạm dừng và giữ tiến
-          độ, đúng thiết kế.
+          0:40. We tested grading on three scripted plays, with cheap, mid-range
+          and strong models. The cheap ones are out: their grades change between
+          runs, and some of their quotes are not real. The mid-range ones pass
+          on quality, but they are too slow: 66 seconds per call, and our limit
+          is 30. We measured agreement with the strong models, because we have
+          no expert grades yet. The narrator is fast enough, 3.8 seconds per
+          turn, but 2 of its 29 turns failed and paused the shift. [Bản tiếng
+          Việt] Pilot thứ hai chạy panel ba judge với model thật, ở ba bậc giá,
+          trên ba lượt chơi kịch bản của seed Back-end cấp 3; mỗi bậc chấm ba
+          lần. Ba thước đo chính: độ khớp, độ nhất quán và trích dẫn có thật.
+          Bậc rẻ vừa chạm ngưỡng khớp với 0,71 nhưng trượt nhất quán, 0,71 so
+          với 0,80, và trượt trích dẫn, 94,4% so với 99%. Hai thước đo này không
+          cần nhãn chuyên gia nên kết luận được. Bậc giữa đạt cả hai, với khoảng
+          76% chi phí của bậc mạnh. Phải nói rõ: kappa ở đây so với bậc mạnh,
+          nên chỉ là sự nhất quán giữa các model, không phải độ khớp với chuyên
+          gia; vì vậy nhóm chưa chọn bậc nào. Độ trễ là của một lần gọi chấm cả
+          lượt chơi, trong khi sản phẩm chấm từng đoạn, nên chưa so được với
+          ngân sách 7,6 giây. Riêng judge Google ở bậc giữa có trung vị 54 giây,
+          vượt giới hạn 30 giây của sản phẩm. Chi phí mới là phần chấm, narrator
+          và phần kiểm cũng dùng chung trần 0,35 USD. Narrator: 29 lượt, 83% qua
+          luật R1 đến R4 ngay lần gọi đầu; 27 lượt hoàn tất với p95 3,8 giây;
+          hai lượt trượt cả ba lần nên phiên tạm dừng và giữ tiến độ, đúng thiết
+          kế. [Nếu được hỏi] Thời gian trên slide là p95 của một lần gọi chấm cả
+          lượt chơi; bậc giữa chậm vì model Google, trung vị 54 giây. Pilot thứ
+          nhất là cách chấm từ khoá của prototype, trên dữ liệu nhóm tự viết:
+          kappa 0,30, ngưỡng 0,70.
         </aside>
       </section>
 
@@ -6912,8 +6930,7 @@
                 <div>
                   <div class="t">Tasks faithful to the occupation</div>
                   <div class="s">
-                    Our process works up to a draft game. Not yet checked by
-                    experts.
+                    Our process runs from an expert’s brief to a draft game.
                   </div>
                 </div>
               </div>
@@ -6922,8 +6939,8 @@
                 <div>
                   <div class="t">Assessment that agrees with experts</div>
                   <div class="s">
-                    Three AI judges work, and we tried them in a pilot. Not yet
-                    compared with experts.
+                    Three AI judges run in a pilot. Not yet compared with
+                    experts.
                   </div>
                 </div>
               </div>
@@ -6947,23 +6964,17 @@
             </div>
             <div class="contrib">
               <div>
-                <div class="hd">Scientific contributions</div>
+                <div class="hd">What we contribute</div>
                 <div class="bd">
                   <ul class="ul">
-                    <li>Experts and AI write scenarios together</li>
                     <li>
-                      A way to check AI grading: measures and thresholds, tried
-                      in two pilots
+                      A way for experts and AI to write scenarios together
                     </li>
-                  </ul>
-                </div>
-              </div>
-              <div>
-                <div class="hd">Practical contributions</div>
-                <div class="bd">
-                  <ul class="ul">
-                    <li>Prototype of two applications and an AI layer</li>
-                    <li>Data on 221 occupations as a base for growth</li>
+                    <li>A way to check AI grading, tried in two pilots</li>
+                    <li>
+                      A prototype of two applications, with data on 221
+                      occupations
+                    </li>
                   </ul>
                 </div>
               </div>
@@ -6971,29 +6982,28 @@
           </div>
         </div>
         <aside class="notes">
-          0:35. To conclude, we had four goals. Realistic tasks: our process
-          works up to a draft game. Fair grading: the panel works, but it is not
-          yet compared with experts. Guidance: it is designed, and runs on
-          sample data. Free access: grading one play cost at most 22 cents in
-          our pilot. Our main contributions are a way for experts and AI to
-          write scenarios together, a way to check AI grading, and a prototype
-          of two applications. [Bản tiếng Việt] Kết luận theo bốn mục tiêu. Mục
-          tiêu một: vòng đời kịch bản, AI sinh nháp từ ngữ cảnh của chuyên gia,
-          bộ kiểm và duyệt chéo đã chạy tới bản nháp game; độ trung thực chưa đo
-          với chuyên gia. Mục tiêu hai: panel ba judge khác hãng, bắt buộc trích
-          nguyên văn, đã hiện thực; pilot trên một seed cho thấy bậc rẻ trượt
-          ngưỡng nhất quán và trích dẫn, bậc giữa đạt cả hai; độ khớp với chuyên
-          gia chưa đo; cách chấm từ khoá đã đo và không đạt, kappa 0,30. Mục
-          tiêu ba: ghi nhận năng lực, cấp, nghề kề và bản đồ đã thiết kế; giao
-          diện chạy trên dữ liệu mẫu vì CareerModule chưa làm. Mục tiêu bốn: mô
-          hình công ích theo giai đoạn và chính sách dữ liệu đã có; chi phí chấm
-          một lượt chơi từ 0,010 đến 0,221 USD là số pilot, chưa phải ngân sách,
-          và chưa tính được chi phí trên mỗi người chơi. Sản phẩm của giai đoạn
-          này: đặc tả 43 yêu cầu chức năng và 19 phi chức năng, bộ thiết kế đầy
-          đủ gồm mô hình dữ liệu 113 thực thể, 109 operation API và 187 test
-          case, một prototype qua hết 1.100 test, và các phép đo ở phần đánh
-          giá. Những gì chưa đạt cũng nói thẳng: hiệu năng mobile, và AI mới có
-          số pilot, chưa có nhãn độc lập.
+          0:35. To conclude, we set four goals. Our process runs from an
+          expert's brief to a draft game. The three judges run in a pilot.
+          Guidance to the next job is designed, and runs on sample data. And
+          grading one play cost at most 22 cents. What we add is a way for
+          experts and AI to write scenarios together, a way to check AI grading,
+          and a prototype of two applications. [Bản tiếng Việt] Kết luận theo
+          bốn mục tiêu. Mục tiêu một: vòng đời kịch bản, AI sinh nháp từ ngữ
+          cảnh của chuyên gia, bộ kiểm và duyệt chéo đã chạy tới bản nháp game;
+          độ trung thực chưa đo với chuyên gia. Mục tiêu hai: panel ba judge
+          khác hãng, bắt buộc trích nguyên văn, đã hiện thực; pilot trên một
+          seed cho thấy bậc rẻ trượt ngưỡng nhất quán và trích dẫn, bậc giữa đạt
+          cả hai; độ khớp với chuyên gia chưa đo; cách chấm từ khoá đã đo và
+          không đạt, kappa 0,30. Mục tiêu ba: ghi nhận năng lực, cấp, nghề kề và
+          bản đồ đã thiết kế; giao diện chạy trên dữ liệu mẫu vì CareerModule
+          chưa làm. Mục tiêu bốn: mô hình công ích theo giai đoạn và chính sách
+          dữ liệu đã có; chi phí chấm một lượt chơi từ 0,010 đến 0,221 USD là số
+          pilot, chưa phải ngân sách, và chưa tính được chi phí trên mỗi người
+          chơi. Sản phẩm của giai đoạn này: đặc tả 43 yêu cầu chức năng và 19
+          phi chức năng, bộ thiết kế đầy đủ gồm mô hình dữ liệu 113 thực thể,
+          109 operation API và 187 test case, một prototype qua hết 1.100 test,
+          và các phép đo ở phần đánh giá. Những gì chưa đạt cũng nói thẳng: hiệu
+          năng mobile, và AI mới có số pilot, chưa có nhãn độc lập.
         </aside>
       </section>
 
@@ -7003,9 +7013,7 @@
           <div class="plan">
             <p class="lim">
               <b>Limitations:</b> no expert has checked the results · one
-              playable shift, no score yet · no publishing or deployment ·
-              mobile target missed · no integration, end-to-end, or security
-              tests · legal questions open
+              playable shift, no score yet · legal questions open
             </p>
             <div class="hdr">
               <span>Phase</span>
@@ -7065,33 +7073,33 @@
           </div>
         </div>
         <aside class="notes">
-          0:30. Our biggest limitation is that no expert has checked our results
-          yet. We also have only one playable shift, and open legal questions.
-          We propose a 15-week plan. We fix the foundation, complete both apps,
-          and then compare our AI with at least three experts per role. Finally,
-          we test with users and deploy. The main risk is the experts' time, so
-          we will book them early. [Bản tiếng Việt] Các hạn chế chính: cơ sở dữ
-          liệu và module của prototype chưa theo mô hình dữ liệu và sơ đồ
-          module; ca làm chưa có điểm số; chưa có xuất bản, chơi thử, import,
-          giám sát; AI mới đo ở mức pilot trên một seed, chưa có nhãn độc lập;
-          mobile và khả năng truy cập chưa đạt; chưa có test tích hợp, E2E, kiểm
-          bảo mật và chưa triển khai ngoài máy dev. Kế hoạch đề xuất 15 tuần,
-          năm giai đoạn, mỗi giai đoạn khép bằng một kết quả kiểm được. A, ba
-          tuần: chuyển cơ sở dữ liệu, đưa PostgreSQL và Redis vào CI. B, bốn
-          tuần: Import, Career, Life và điểm số cho ca làm. C, ba tuần: xuất
-          bản, chơi thử, giám sát, viết thêm kịch bản với chuyên gia. D, ba
-          tuần: đo với chuyên gia. Cách đo đề xuất: ít nhất ba chuyên gia mỗi
-          vai chấm độc lập; RP-1 so kịch bản sinh có seed với không seed; RP-2
-          đo kappa giữa panel và chuyên gia, không thấp hơn độ khớp giữa các
-          chuyên gia quá 0,10; RP-4 thử narrator với bốn loại lượt chơi; rồi
-          chọn cấu hình judge rẻ nhất đạt cả ba thước đo chính. D cũng sửa hiệu
-          năng mobile, khả năng truy cập và đo tải lại trên máy chủ thật. E, hai
-          tuần: thử với người dùng, kiểm bảo mật, triển khai giai đoạn 1 trên
-          máy chủ của trường. Các câu hỏi pháp lý, như vai trò của trường và
-          thông báo chuyển dữ liệu ra nước ngoài, cần phòng pháp chế trả lời
-          trước khi có người dùng thật. Rủi ro chính là lịch của chuyên gia;
-          cách xử lý là chốt giờ từ đầu và gán nhãn theo từng đợt nhỏ. Nếu độ
-          khớp dưới ngưỡng, nhóm báo đúng kết quả, không hạ ngưỡng.
+          0:30. The biggest gap is that no expert has checked our results. Only
+          one shift is playable, and some legal questions are open. We propose
+          15 weeks for the next phase: finish both apps, have at least three
+          experts per role grade the same plays as our AI, then test with users.
+          The experts' time is the main risk, so we want to book them early.
+          [Bản tiếng Việt] Các hạn chế chính: cơ sở dữ liệu và module của
+          prototype chưa theo mô hình dữ liệu và sơ đồ module; ca làm chưa có
+          điểm số; chưa có xuất bản, chơi thử, import, giám sát; AI mới đo ở mức
+          pilot trên một seed, chưa có nhãn độc lập; mobile và khả năng truy cập
+          chưa đạt; chưa có test tích hợp, E2E, kiểm bảo mật và chưa triển khai
+          ngoài máy dev. Kế hoạch đề xuất 15 tuần, năm giai đoạn, mỗi giai đoạn
+          khép bằng một kết quả kiểm được. A, ba tuần: chuyển cơ sở dữ liệu, đưa
+          PostgreSQL và Redis vào CI. B, bốn tuần: Import, Career, Life và điểm
+          số cho ca làm. C, ba tuần: xuất bản, chơi thử, giám sát, viết thêm
+          kịch bản với chuyên gia. D, ba tuần: đo với chuyên gia. Cách đo đề
+          xuất: ít nhất ba chuyên gia mỗi vai chấm độc lập; RP-1 so kịch bản
+          sinh có seed với không seed; RP-2 đo kappa giữa panel và chuyên gia,
+          không thấp hơn độ khớp giữa các chuyên gia quá 0,10; RP-4 thử narrator
+          với bốn loại lượt chơi; rồi chọn cấu hình judge rẻ nhất đạt cả ba
+          thước đo chính. D cũng sửa hiệu năng mobile, khả năng truy cập và đo
+          tải lại trên máy chủ thật. E, hai tuần: thử với người dùng, kiểm bảo
+          mật, triển khai giai đoạn 1 trên máy chủ của trường. Các câu hỏi pháp
+          lý, như vai trò của trường và thông báo chuyển dữ liệu ra nước ngoài,
+          cần phòng pháp chế trả lời trước khi có người dùng thật. Rủi ro chính
+          là lịch của chuyên gia; cách xử lý là chốt giờ từ đầu và gán nhãn theo
+          từng đợt nhỏ. Nếu độ khớp dưới ngưỡng, nhóm báo đúng kết quả, không hạ
+          ngưỡng.
         </aside>
       </section>
 
