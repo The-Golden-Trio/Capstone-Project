@@ -2167,11 +2167,18 @@
         height: 32px;
       }
       .found.names > div {
-        grid-template-columns: 56px 278px 24px 1fr;
+        grid-template-columns: 56px 244px 24px 1fr;
         padding: 2px 14px;
       }
       .found.names {
         gap: 6px;
+      }
+      .l-table .tbl.cmp tr.key td.lim {
+        font-size: var(--fs-sm);
+        font-weight: 400;
+        line-height: 1.15;
+        padding: 4px;
+        text-align: center;
       }
       .l-table .tbl.cmp th {
         padding-left: 5px;
@@ -2206,8 +2213,22 @@
         line-height: 1.25;
       }
 
+      .slide::after {
+        content: attr(data-no);
+        position: absolute;
+        left: 28px;
+        bottom: 8px;
+        z-index: 3;
+        font: 600 var(--fs-xs) / 1 var(--font);
+        color: var(--navy);
+      }
+      .slide:has(> .footbar)::after {
+        color: var(--white);
+      }
+
       /* ===================== Presentation shell (not part of the look) ===================== */
       .hud {
+        display: none;
         position: fixed;
         right: 14px;
         bottom: 12px;
@@ -4500,7 +4521,7 @@
       </section>
 
       <section class="slide l-diagram">
-        <h2 class="title">Real work is hard to see</h2>
+        <h2 class="title">Problem: real work is hard to see</h2>
         <div class="stage">
           <div class="see">
             <svg viewBox="0 0 452 370" width="452" height="370">
@@ -4651,7 +4672,7 @@
       </section>
 
       <section class="slide l-diagram">
-        <h2 class="title">Try a job before choosing it</h2>
+        <h2 class="title">Our objective: try, learn, decide</h2>
         <div class="stage top">
           <div class="steps3">
             <div>
@@ -4833,31 +4854,32 @@
           </div>
         </div>
         <aside class="notes">
-          0:25. Our design builds on five areas of research. Experiential
-          learning: try a task, get feedback, and try again. Realistic job
-          previews: show the good and hard sides. Evidence-centered design:
-          score what players do. Career theory: use interests and experience.
-          And AI research: limit the AI, and check its scores. [Bản tiếng Việt]
-          Thiết kế dựa trên năm mảng nghiên cứu ở Chương 2. Học qua trải nghiệm:
-          làm một việc, nhận phản hồi, làm lại. Xem trước công việc thật: cho
-          thấy cả mặt tốt lẫn mặt khó của nghề. Evidence-centered design: chấm
-          điều người chơi thật sự làm. Lý thuyết hướng nghiệp: sở thích là điểm
-          bắt đầu, trải nghiệm dẫn bước tiếp theo. Nghiên cứu về AI: AI có thể
-          đi lạc và chấm lệch, nên cần khung của chuyên gia và cần kiểm điểm
-          chấm. [Nếu được hỏi] Kolb [10]: chu trình trải nghiệm, suy ngẫm, khái
-          quát, thử lại; Chernikova [12] tổng hợp 145 nghiên cứu, thấy học qua
-          mô phỏng hỗ trợ kỹ năng phức tạp. Phillips [6] tổng hợp 40 nghiên cứu,
-          Earnest [7] 52 nghiên cứu, đều trong bối cảnh tuyển dụng.
-          Evidence-centered design nối ba mô hình: năng lực, bằng chứng, nhiệm
-          vụ; stealth assessment của Shute [13] áp dụng nó vào game. Holland
-          [31] cho phần định hướng RIASEC, không bắt buộc; Lent và cộng sự [8]
-          nối niềm tin vào năng lực bản thân với sở thích và lựa chọn nghề. SNAP
-          [40]: kế hoạch soạn sẵn giúp truyện bớt trôi. MT-Bench [41]: GPT-4
-          trùng với người trong hơn 80% so sánh sở thích, nhưng vẫn bị ảnh hưởng
-          bởi thứ tự, độ dài và thiên vị bài của chính nó; vì vậy điểm phải được
-          đối chiếu với chuyên gia. Dữ liệu người chơi: Luật Bảo vệ dữ liệu cá
-          nhân có hiệu lực từ 1/1/2026, nên bài làm được khử định danh trước khi
-          gửi cho model.
+          0:35. Our design builds on five areas of research. From experiential
+          learning, players try a task, get feedback, and try again. From
+          realistic job previews, we show both the good and the hard sides of a
+          job. From evidence-centered design, we score what players actually do.
+          From career theory, we use interests and experience to guide what
+          players explore next. And AI research tells us to limit the AI and
+          check its scores. [Bản tiếng Việt] Thiết kế dựa trên năm mảng nghiên
+          cứu ở Chương 2. Học qua trải nghiệm: làm một việc, nhận phản hồi, làm
+          lại. Xem trước công việc thật: cho thấy cả mặt tốt lẫn mặt khó của
+          nghề. Evidence-centered design: chấm điều người chơi thật sự làm. Lý
+          thuyết hướng nghiệp: sở thích là điểm bắt đầu, trải nghiệm dẫn bước
+          tiếp theo. Nghiên cứu về AI: AI có thể đi lạc và chấm lệch, nên cần
+          khung của chuyên gia và cần kiểm điểm chấm. [Nếu được hỏi] Kolb [10]:
+          chu trình trải nghiệm, suy ngẫm, khái quát, thử lại; Chernikova [12]
+          tổng hợp 145 nghiên cứu, thấy học qua mô phỏng hỗ trợ kỹ năng phức
+          tạp. Phillips [6] tổng hợp 40 nghiên cứu, Earnest [7] 52 nghiên cứu,
+          đều trong bối cảnh tuyển dụng. Evidence-centered design nối ba mô
+          hình: năng lực, bằng chứng, nhiệm vụ; stealth assessment của Shute
+          [13] áp dụng nó vào game. Holland [31] cho phần định hướng RIASEC,
+          không bắt buộc; Lent và cộng sự [8] nối niềm tin vào năng lực bản thân
+          với sở thích và lựa chọn nghề. SNAP [40]: kế hoạch soạn sẵn giúp
+          truyện bớt trôi. MT-Bench [41]: GPT-4 trùng với người trong hơn 80% so
+          sánh sở thích, nhưng vẫn bị ảnh hưởng bởi thứ tự, độ dài và thiên vị
+          bài của chính nó; vì vậy điểm phải được đối chiếu với chuyên gia. Dữ
+          liệu người chơi: Luật Bảo vệ dữ liệu cá nhân có hiệu lực từ 1/1/2026,
+          nên bài làm được khử định danh trước khi gửi cho model.
         </aside>
       </section>
 
@@ -5060,7 +5082,7 @@
       </section>
 
       <section class="slide l-diagram">
-        <h2 class="title">What academic research offers</h2>
+        <h2 class="title">Related work: academic research</h2>
         <div class="stage top">
           <div class="found names">
             <div>
@@ -5089,7 +5111,7 @@
               <svg class="icon" viewBox="0 0 24 24">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
-              <p>Talk to your future self</p>
+              <p>Chat with an AI version of your future self</p>
             </div>
             <div>
               <div class="ico-c white sm">
@@ -5131,7 +5153,7 @@
               <svg class="icon" viewBox="0 0 24 24">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
-              <p>Ask about career choices</p>
+              <p>Get help with career decisions</p>
             </div>
           </div>
         </div>
@@ -5139,31 +5161,33 @@
           Users think about a career, but they do not do the work.
         </p>
         <aside class="notes">
-          0:30. Has anyone done this before? We reviewed five research
+          0:35. Has anyone done this before? We reviewed five research
           prototypes. In CareerSim, you follow an avatar through career stages.
-          In Future You and Letters from Future Self, you talk or write to your
-          future self. CareerPooler turns career events into a pool game. And a
-          counselling chatbot answers career questions. In all five, users think
-          about a career, but they do not do the work. [Bản tiếng Việt] Về mặt
-          học thuật có ba hướng, nói theo việc người dùng làm. Một là suy ngẫm:
-          với CareerSim, người dùng theo một nhân vật đi qua các chặng nghề; với
-          Future You và Letters from Future Self, họ trò chuyện, viết thư với
-          chính mình sau này. Hai là mô phỏng nghề: CareerPooler biến kỹ năng,
-          cột mốc và biến cố thành ván bida. Ba là tư vấn: hỏi chatbot về chuyện
-          chọn nghề. Điểm chung: người dùng nghĩ về nghề, chưa làm việc của
-          nghề. [Nếu được hỏi] CareerSim (nghiên cứu) và Careersim.ai (sản phẩm
-          luyện phỏng vấn ở slide sau) là hai hệ thống khác nhau. Các nghiên cứu
-          này chủ yếu xét suy ngẫm, tự báo cáo và mức tham gia; JobQuest đề xuất
-          thêm việc chấm câu trả lời trên công việc đã làm. Cỡ mẫu: Future You
-          344 người, Letters from Future Self 36 người trong một tuần,
-          CareerPooler 24 người, chatbot 20 sinh viên. CareerPooler được đánh
-          giá tham gia và hài lòng cao hơn chatbot, nhưng lượng thông tin thu
-          được không khác biệt có ý nghĩa thống kê (p = 0,07).
+          In Future You, you chat with an AI version of your future self. In
+          Letters from Future Self, you exchange letters with it. CareerPooler
+          turns career events into a game of pool, like billiards. And from a
+          counselling chatbot, you get help with career decisions. In all five,
+          users think about a career, but they do not do the work. [Bản tiếng
+          Việt] Về mặt học thuật có ba hướng, nói theo việc người dùng làm. Một
+          là suy ngẫm: với CareerSim, người dùng theo một nhân vật đi qua các
+          chặng nghề; với Future You và Letters from Future Self, họ trò chuyện,
+          viết thư với phiên bản tương lai của mình do AI đóng. Hai là mô phỏng
+          nghề: CareerPooler biến kỹ năng, cột mốc và biến cố thành ván bida. Ba
+          là tư vấn: hỏi chatbot về chuyện chọn nghề. Điểm chung: người dùng
+          nghĩ về nghề, chưa làm việc của nghề. [Nếu được hỏi] CareerSim (nghiên
+          cứu) và Careersim.ai (sản phẩm luyện phỏng vấn ở slide sau) là hai hệ
+          thống khác nhau. Các nghiên cứu này chủ yếu xét suy ngẫm, tự báo cáo
+          và mức tham gia; JobQuest đề xuất thêm việc chấm câu trả lời trên công
+          việc đã làm. Cỡ mẫu: Future You 344 người, Letters from Future Self 36
+          người trong một tuần, CareerPooler 24 người, chatbot 20 sinh viên.
+          CareerPooler được đánh giá tham gia và hài lòng cao hơn chatbot, nhưng
+          lượng thông tin thu được không khác biệt có ý nghĩa thống kê (p =
+          0,07).
         </aside>
       </section>
 
       <section class="slide l-diagram">
-        <h2 class="title">What deployed systems offer</h2>
+        <h2 class="title">Related work: deployed systems</h2>
         <div class="stage top">
           <div class="ways lim">
             <div>
@@ -5290,9 +5314,9 @@
                 </td>
                 <td><span class="dot navy"></span></td>
                 <td><span class="dot navy"></span></td>
-                <td><span class="dot sm"></span></td>
+                <td class="lim">Conversation only</td>
                 <td></td>
-                <td><span class="dot sm"></span></td>
+                <td class="lim">Career stages only</td>
                 <td><span class="dot ring sm"></span></td>
               </tr>
               <tr class="key">
@@ -5308,8 +5332,8 @@
                 <td></td>
                 <td></td>
                 <td></td>
-                <td><span class="dot sm"></span></td>
-                <td><span class="dot sm"></span></td>
+                <td class="lim">Ideas only</td>
+                <td class="lim">Story only</td>
                 <td><span class="dot ring sm"></span></td>
               </tr>
               <tr>
@@ -5332,7 +5356,7 @@
                     <path
                       d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"
                     /></svg
-                  >Adapts in the task
+                  >AI adapts to user
                 </td>
                 <td><span class="dot sm"></span></td>
                 <td><span class="dot sm"></span></td>
@@ -5378,7 +5402,7 @@
           <span><span class="dot navy sm"></span>Core feature</span
           ><span
             ><span class="dot sm" style="width: 12px; height: 12px"></span
-            >Partial</span
+            >Limited</span
           ><span>? Not public</span><span>Blank: out of scope</span
           ><span><span class="dot ring sm"></span>By design</span>
         </div>
@@ -5388,26 +5412,33 @@
         </p>
         <div class="edge-r"></div>
         <aside class="notes">
-          0:20. Look at the first two rows. Systems with realistic tasks offer
+          0:40. Look at the first two rows. Systems with realistic tasks offer
           no career pathways. Systems that suggest careers offer no realistic
-          tasks. So the gap is one system with expert-guided tasks, scores
-          checked against experts, and career pathways. The JobQuest column
-          shows our design, not measured results. [Bản tiếng Việt] Bảng rút gọn
-          từ Bảng 3.1 của báo cáo. Nhìn hai hàng đầu: hệ thống cho làm việc thật
-          thì không dẫn sang nghề khác; hệ thống gợi ý nghề thì không cho làm
-          việc thật; nghiên cứu học thuật có một phần của cả hai. Vậy chưa thấy
-          hệ thống nào kết hợp đủ. Khoảng trống là một hệ thống có cả ba: công
-          việc trong khung chuyên gia, điểm chấm được đối chiếu với chuyên gia,
-          và lộ trình qua các nghề. Cột JobQuest là thiết kế, không phải kết quả
-          đo. [Nếu được hỏi] Vì sao không có hàng về bằng chứng điểm số: Bảng
-          3.1 có tiêu chí C4 này, nhưng phần lớn ghi "chưa đủ bằng chứng công
-          khai". Các hệ thống có quyền không công khai, nên nhóm không coi đó là
-          điểm yếu của họ; đối chiếu điểm với chuyên gia là yêu cầu nhóm tự đặt
-          cho JobQuest. Dấu hỏi trên slide cũng chỉ nghĩa là chưa có thông tin
-          công khai. Slide chọn 6 trong 8 tiêu chí; tiêu chí còn lại là dùng lâu
-          dài (C6), chưa hệ thống nào có thông tin. Nhóm truyện sinh như Hidden
-          Door có trong bảng đầy đủ. JobQuest: độ khớp với chuyên gia còn chờ,
-          mới đo thử trên một seed; vào nghề kề ở cấp cao hơn (FR-07) đang hoãn.
+          tasks. CareerSim and CareerPooler may look close, but users only
+          follow career stages and events. They do not do the daily work. In
+          Careersim.ai, the AI adapts to the user, but only in conversation
+          practice. So in our review, we found no single system with
+          expert-guided tasks, scores checked against experts, and career
+          pathways. The JobQuest column shows our design, not measured results.
+          [Bản tiếng Việt] Bảng rút gọn từ Bảng 3.1 của báo cáo. Nhìn hai hàng
+          đầu: hệ thống cho làm việc thật thì không dẫn sang nghề khác; hệ thống
+          gợi ý nghề thì không cho làm việc thật; CareerSim và CareerPooler
+          trông gần đủ, nhưng người dùng chỉ đi theo các chặng và biến cố của sự
+          nghiệp, không làm công việc hằng ngày. Ở Careersim.ai, AI thích ứng
+          theo người dùng, nhưng chỉ khi luyện hội thoại. Vậy trong các hệ thống
+          đã xem, nhóm chưa thấy hệ thống nào kết hợp đủ. Khoảng trống là một hệ
+          thống có cả ba: công việc trong khung chuyên gia, điểm chấm được đối
+          chiếu với chuyên gia, và lộ trình qua các nghề. Cột JobQuest là thiết
+          kế, không phải kết quả đo. [Nếu được hỏi] Vì sao không có hàng về bằng
+          chứng điểm số: Bảng 3.1 có tiêu chí C4 này, nhưng phần lớn ghi "chưa
+          đủ bằng chứng công khai". Các hệ thống có quyền không công khai, nên
+          nhóm không coi đó là điểm yếu của họ; đối chiếu điểm với chuyên gia là
+          yêu cầu nhóm tự đặt cho JobQuest. Dấu hỏi trên slide cũng chỉ nghĩa là
+          chưa có thông tin công khai. Slide chọn 6 trong 8 tiêu chí; tiêu chí
+          còn lại là dùng lâu dài (C6), chưa hệ thống nào có thông tin. Nhóm
+          truyện sinh như Hidden Door có trong bảng đầy đủ. JobQuest: độ khớp
+          với chuyên gia còn chờ, mới đo thử trên một seed; vào nghề kề ở cấp
+          cao hơn (FR-07) đang hoãn.
         </aside>
       </section>
 
@@ -7358,6 +7389,7 @@
         const deck = document.querySelector('.deck'),
           slides = [...deck.querySelectorAll('.slide')],
           hud = document.getElementById('hud');
+        slides.forEach((s, k) => (s.dataset.no = k + 1));
         let i = 0;
         try {
           i = Math.min(
