@@ -18,7 +18,7 @@ We serve **four user groups**. The **player** wants realistic tasks, fair feedba
 
 Our job data combines three kinds of sources. **O\*NET**, from the US, gives work activities. **ESCO**, from Europe, gives the skills. **Vietnamese sources**, like job ads and salary reports, give local pay. We merge similar jobs, match them with skills, and adapt them to Vietnam. The result is **221 job profiles**, 22 in IT, which experts must still check.
 
-## Slide 19: The game: explore, play, grow (1:26)
+## Slide 19: Players explore, play and grow (1:26)
 
 What is in the game? First, you **explore careers**, with a Galaxy Map, a quick quiz, job profiles, and career paths. Second, you **play a work shift**: time is limited, and you use work tools, solve a problem, and talk with AI colleagues, while surprise events interrupt you. Third, you **grow**: you get feedback, reach new levels, and collect coins, buffs, and achievements.
 

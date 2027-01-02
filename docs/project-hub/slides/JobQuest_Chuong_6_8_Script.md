@@ -10,7 +10,7 @@ Thank you. We don't train our own model. In a shift, Qwen plays your colleagues,
 
 The AI providers are abroad. Accounts and answers stay **in Vietnam**, and we send only what the task needs. It is still a **cross-border transfer**, so we need consent and a legal assessment before any real user plays. This is the target design.
 
-## Slide 28: UI/UX: choose, work, see the result (0:47)
+## Slide 28: From choosing a job to seeing the result (0:47)
 
 You pick a job on the **galaxy map**, read its profile, hard sides included, and choose a level. Then you work a **shift**: colleagues message you, the clock runs, and you search logs and documents to find out what went wrong. At the end you get your **result** with feedback. What you see here is sample data.
 
@@ -18,7 +18,7 @@ You pick a job on the **galaxy map**, read its profile, hard sides included, and
 
 Now the evaluation.
 
-## Slide 30: Evaluation overview: FE, BE, AI (1:17)
+## Slide 30: How we evaluated the system (1:17)
 
 We tested three parts. The **frontend** has to run on a phone with slow internet, and it does not meet that yet. The **backend** meets its limit at the load we expect. For **AI**, keyword grading failed, so we moved to AI judges, which no expert has checked yet. We also have 1,100 unit and component tests. They all pass and cover **55 percent** of the statements: almost 90 in the game rules, but zero in the services that need a database.
 
@@ -28,7 +28,7 @@ On mobile, the player's app scores **65.7** for performance, against 83.9 on des
 
 ## Slide 32: AI results on three test plays (2:32)
 
-We tested grading on three scripted plays, with cheap, mid-range and strong models. The cheap ones are out: their grades change between runs, and some of their quotes are not real. The **mid-range ones pass on quality**, but they are too slow: 66 seconds per call, and our limit is 30. We measured agreement with the strong models, because **we have no expert grades yet**. The narrator is fast enough, 3.8 seconds per turn, but 2 of its 29 turns failed and paused the shift.
+We tested grading on three scripted plays, with cheap, mid-range and strong models. The cheap ones are out: their grades change between runs, and some of their quotes are not real. The **mid-range ones pass on quality**, but they are too slow: 66 seconds per call, and our limit is 30. **We have no expert grades yet.** The narrator is fast enough, 3.8 seconds per turn, but 2 of its 29 turns failed and paused the shift.
 
 ## Slide 33: Conclusion and contributions (3:12)
 
